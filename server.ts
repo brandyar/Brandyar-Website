@@ -417,8 +417,25 @@ function injectSeoIntoHtml(
 
 async function startServer() {
   const app = express();
+  app.disable('x-powered-by');
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '100kb' }));
+
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
+
+  // Healthcheck endpoint for Coolify / Docker zero-downtime deployments
+  app.get('/health', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(200).json({
+      ok: true,
+      status: 'healthy',
+      uptime: Math.round(process.uptime()),
+    });
+  });
 
   // Live API Proxy Endpoints
   app.get('/api/releases/latest', async (_req, res) => {
@@ -508,7 +525,20 @@ async function startServer() {
   const isProd = process.env.NODE_ENV === 'production' && fs.existsSync(distDir);
 
   if (isProd) {
-    app.use(express.static(distDir, { index: false }));
+    app.use(
+      '/assets',
+      express.static(path.join(distDir, 'assets'), {
+        index: false,
+        maxAge: '1y',
+        immutable: true,
+      }),
+    );
+    app.use(
+      express.static(distDir, {
+        index: false,
+        maxAge: '1d',
+      }),
+    );
     const prodTemplate = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
 
     app.get('*', async (req, res) => {
@@ -531,6 +561,7 @@ async function startServer() {
         .status(200)
         .setHeader('Content-Type', 'text/html; charset=utf-8')
         .setHeader('Content-Language', LOCALE_REGISTRY[parsed.locale].htmlLang)
+        .setHeader('Cache-Control', 'public, max-age=0, must-revalidate')
         .send(html);
     });
   } else {
@@ -572,9 +603,22 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`Brandyar SEO-ready server running on http://0.0.0.0:${PORT}`);
   });
+
+  const shutdown = (signal: string) => {
+    console.log(`Received ${signal}, shutting down gracefully...`);
+    server.close(() => {
+      process.exit(0);
+    });
+    setTimeout(() => {
+      process.exit(1);
+    }, 8_000).unref();
+  };
+
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
 }
 
 startServer();
