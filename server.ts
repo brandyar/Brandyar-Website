@@ -1,0 +1,580 @@
+import 'dotenv/config';
+import express from 'express';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  LOCALE_REGISTRY,
+  parsePathname,
+  type SupportedLocale,
+} from './src/i18n/config.ts';
+import {
+  generateSitemapXml,
+  renderCrawlerBodyShell,
+  renderSeoHeadTags,
+} from './src/seo/routeMeta.ts';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const PORT = Number(process.env.PORT || 3000);
+const CACHE_TTL_MS = 120_000;
+
+interface ReleasePlatformInfo {
+  url: string;
+  signature?: string;
+}
+
+interface ReleaseManifest {
+  version: string;
+  notes: string;
+  pub_date: string;
+  platforms: Record<string, ReleasePlatformInfo>;
+  source: 'live' | 'fallback';
+  fetchedAt: string;
+}
+
+interface PublicPlan {
+  code: string;
+  slug?: string;
+  name?: string;
+  nameFa?: string;
+  nameEn?: string;
+  includedSeats: number;
+  maxSeats: number;
+  priceMonthlyIrt: number;
+  priceAnnualIrt: number;
+  extraSeatMonthlyIrt: number;
+  extraSeatAnnualIrt: number;
+  priceMonthlyUsdCents: number;
+  priceAnnualUsdCents: number;
+  extraSeatMonthlyUsdCents: number;
+  extraSeatAnnualUsdCents: number;
+  priceMonthlyEurCents: number;
+  priceAnnualEurCents: number;
+  extraSeatMonthlyEurCents: number;
+  extraSeatAnnualEurCents: number;
+  trialDays?: number;
+  isPopular?: boolean;
+}
+
+interface PlansPayload {
+  plans: PublicPlan[];
+  source: 'live' | 'fallback';
+  fetchedAt: string;
+}
+
+const FALLBACK_RELEASE: Omit<ReleaseManifest, 'fetchedAt'> = {
+  version: '1.0.7',
+  notes:
+    'Offline desktop stability improvements, one-click Office LAN Host/Client synchronization, sales rep privacy enforcement, and Cloud ↔ Offline workspace transfer reliability updates.',
+  pub_date: '2026-12-16T00:00:00Z',
+  platforms: {
+    'windows-x86_64': {
+      url: 'https://dl.brandyar.com/1.0.7/Brandyar_1.0.7_x64-setup.exe',
+    },
+    'darwin-aarch64': {
+      url: 'https://dl.brandyar.com/1.0.7/Brandyar_1.0.7_aarch64.dmg',
+    },
+    'darwin-x86_64': {
+      url: 'https://dl.brandyar.com/1.0.7/Brandyar_1.0.7_x64.dmg',
+    },
+    'linux-x86_64': {
+      url: 'https://dl.brandyar.com/1.0.7/Brandyar_1.0.7_amd64.AppImage',
+    },
+  },
+  source: 'fallback',
+};
+
+const FALLBACK_PLANS: PublicPlan[] = [
+  {
+    code: 'free',
+    slug: 'free',
+    name: 'Free Offline Desktop',
+    nameFa: 'دسکتاپ آفلاین رایگان',
+    nameEn: 'Free Offline Desktop',
+    includedSeats: 3,
+    maxSeats: 3,
+    priceMonthlyIrt: 0,
+    priceAnnualIrt: 0,
+    extraSeatMonthlyIrt: 0,
+    extraSeatAnnualIrt: 0,
+    priceMonthlyUsdCents: 0,
+    priceAnnualUsdCents: 0,
+    extraSeatMonthlyUsdCents: 0,
+    extraSeatAnnualUsdCents: 0,
+    priceMonthlyEurCents: 0,
+    priceAnnualEurCents: 0,
+    extraSeatMonthlyEurCents: 0,
+    extraSeatAnnualEurCents: 0,
+    trialDays: 0,
+    isPopular: false,
+  },
+  {
+    code: 'pro',
+    slug: 'pro',
+    name: 'Pro Cloud',
+    nameFa: 'ابر حرفه‌ای (Pro)',
+    nameEn: 'Pro Cloud',
+    includedSeats: 3,
+    maxSeats: 50,
+    priceMonthlyIrt: 1490000,
+    priceAnnualIrt: 14900000,
+    extraSeatMonthlyIrt: 250000,
+    extraSeatAnnualIrt: 2500000,
+    priceMonthlyUsdCents: 2900,
+    priceAnnualUsdCents: 29000,
+    extraSeatMonthlyUsdCents: 500,
+    extraSeatAnnualUsdCents: 5000,
+    priceMonthlyEurCents: 2700,
+    priceAnnualEurCents: 27000,
+    extraSeatMonthlyEurCents: 450,
+    extraSeatAnnualEurCents: 4500,
+    trialDays: 30,
+    isPopular: true,
+  },
+  {
+    code: 'enterprise',
+    slug: 'enterprise',
+    name: 'Enterprise',
+    nameFa: 'سازمانی (Enterprise)',
+    nameEn: 'Enterprise',
+    includedSeats: 10,
+    maxSeats: 500,
+    priceMonthlyIrt: 5900000,
+    priceAnnualIrt: 59000000,
+    extraSeatMonthlyIrt: 200000,
+    extraSeatAnnualIrt: 2000000,
+    priceMonthlyUsdCents: 11900,
+    priceAnnualUsdCents: 119000,
+    extraSeatMonthlyUsdCents: 400,
+    extraSeatAnnualUsdCents: 4000,
+    priceMonthlyEurCents: 10900,
+    priceAnnualEurCents: 109000,
+    extraSeatMonthlyEurCents: 350,
+    extraSeatAnnualEurCents: 3500,
+    trialDays: 0,
+    isPopular: false,
+  },
+];
+
+let releaseCache: { data: ReleaseManifest; expiresAt: number } | null = null;
+let plansCache: { data: PlansPayload; expiresAt: number } | null = null;
+
+function sanitizeVersion(raw: unknown): string {
+  if (typeof raw !== 'string') return FALLBACK_RELEASE.version;
+  const cleaned = raw.trim().replace(/^v/i, '');
+  return /^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$/.test(cleaned)
+    ? cleaned
+    : FALLBACK_RELEASE.version;
+}
+
+function normalizePlan(raw: Record<string, unknown>, fallback: PublicPlan): PublicPlan {
+  const num = (val: unknown, fb: number): number => {
+    const parsed = typeof val === 'number' ? val : Number(val);
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : fb;
+  };
+
+  const localizedName =
+    raw.name && typeof raw.name === 'object' ? (raw.name as Record<string, unknown>) : null;
+
+  return {
+    code: String(raw.code || raw.slug || fallback.code).toLowerCase(),
+    slug: String(raw.slug || raw.code || fallback.slug || fallback.code).toLowerCase(),
+    name:
+      typeof raw.name === 'string'
+        ? raw.name
+        : typeof localizedName?.en === 'string'
+          ? localizedName.en
+          : fallback.name,
+    nameFa:
+      typeof raw.nameFa === 'string'
+        ? raw.nameFa
+        : typeof localizedName?.fa === 'string'
+          ? localizedName.fa
+          : fallback.nameFa,
+    nameEn:
+      typeof raw.nameEn === 'string'
+        ? raw.nameEn
+        : typeof localizedName?.en === 'string'
+          ? localizedName.en
+          : fallback.nameEn,
+    includedSeats: num(raw.includedSeats ?? raw.included_seats, fallback.includedSeats),
+    maxSeats: num(raw.maxSeats ?? raw.max_seats, fallback.maxSeats),
+    priceMonthlyIrt: num(
+      raw.monthlyPriceIrt ?? raw.priceMonthlyIrt ?? raw.price_monthly_irt,
+      fallback.priceMonthlyIrt,
+    ),
+    priceAnnualIrt: num(
+      raw.annualPriceIrt ?? raw.priceAnnualIrt ?? raw.price_annual_irt,
+      fallback.priceAnnualIrt,
+    ),
+    extraSeatMonthlyIrt: num(
+      raw.extraSeatMonthlyIrt ?? raw.extra_seat_monthly_irt,
+      fallback.extraSeatMonthlyIrt,
+    ),
+    extraSeatAnnualIrt: num(
+      raw.extraSeatAnnualIrt ?? raw.extra_seat_annual_irt,
+      fallback.extraSeatAnnualIrt,
+    ),
+    priceMonthlyUsdCents: num(
+      raw.monthlyPriceUsdCents ?? raw.priceMonthlyUsdCents ?? raw.price_monthly_usd_cents,
+      fallback.priceMonthlyUsdCents,
+    ),
+    priceAnnualUsdCents: num(
+      raw.annualPriceUsdCents ?? raw.priceAnnualUsdCents ?? raw.price_annual_usd_cents,
+      fallback.priceAnnualUsdCents,
+    ),
+    extraSeatMonthlyUsdCents: num(
+      raw.extraSeatMonthlyUsdCents ?? raw.extra_seat_monthly_usd_cents,
+      fallback.extraSeatMonthlyUsdCents,
+    ),
+    extraSeatAnnualUsdCents: num(
+      raw.extraSeatAnnualUsdCents ?? raw.extra_seat_annual_usd_cents,
+      fallback.extraSeatAnnualUsdCents,
+    ),
+    priceMonthlyEurCents: num(
+      raw.monthlyPriceEurCents ?? raw.priceMonthlyEurCents ?? raw.price_monthly_eur_cents,
+      fallback.priceMonthlyEurCents,
+    ),
+    priceAnnualEurCents: num(
+      raw.annualPriceEurCents ?? raw.priceAnnualEurCents ?? raw.price_annual_eur_cents,
+      fallback.priceAnnualEurCents,
+    ),
+    extraSeatMonthlyEurCents: num(
+      raw.extraSeatMonthlyEurCents ?? raw.extra_seat_monthly_eur_cents,
+      fallback.extraSeatMonthlyEurCents,
+    ),
+    extraSeatAnnualEurCents: num(
+      raw.extraSeatAnnualEurCents ?? raw.extra_seat_annual_eur_cents,
+      fallback.extraSeatAnnualEurCents,
+    ),
+    trialDays: num(raw.trialDays ?? raw.trial_days, fallback.trialDays ?? 0),
+    isPopular:
+      typeof raw.isPopular === 'boolean'
+        ? raw.isPopular
+        : typeof raw.featured === 'boolean'
+          ? raw.featured
+          : fallback.isPopular,
+  };
+}
+
+async function fetchJsonWithTimeout(url: string, timeoutMs = 4500): Promise<unknown> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      method: 'GET',
+      headers: {
+        Accept: 'application/json',
+        'User-Agent': 'Brandyar-Website/1.0',
+      },
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function getLatestRelease(): Promise<ReleaseManifest> {
+  const now = Date.now();
+  if (releaseCache && releaseCache.expiresAt > now) {
+    return releaseCache.data;
+  }
+
+  try {
+    const raw = (await fetchJsonWithTimeout('https://dl.brandyar.com/latest.json')) as Record<
+      string,
+      unknown
+    >;
+    const version = sanitizeVersion(raw?.version);
+    const platformsRaw =
+      raw && typeof raw.platforms === 'object' && raw.platforms !== null
+        ? (raw.platforms as Record<string, ReleasePlatformInfo>)
+        : {};
+
+    const manifest: ReleaseManifest = {
+      version,
+      notes:
+        typeof raw?.notes === 'string' && raw.notes.trim()
+          ? raw.notes.trim()
+          : FALLBACK_RELEASE.notes,
+      pub_date:
+        typeof raw?.pub_date === 'string' && !Number.isNaN(Date.parse(raw.pub_date))
+          ? raw.pub_date
+          : FALLBACK_RELEASE.pub_date,
+      platforms: {
+        'windows-x86_64': {
+          url: `https://dl.brandyar.com/${version}/Brandyar_${version}_x64-setup.exe`,
+          signature: platformsRaw['windows-x86_64']?.signature,
+        },
+        'darwin-aarch64': {
+          url: `https://dl.brandyar.com/${version}/Brandyar_${version}_aarch64.dmg`,
+          signature: platformsRaw['darwin-aarch64']?.signature,
+        },
+        'darwin-x86_64': {
+          url: `https://dl.brandyar.com/${version}/Brandyar_${version}_x64.dmg`,
+          signature: platformsRaw['darwin-x86_64']?.signature,
+        },
+        'linux-x86_64': {
+          url: `https://dl.brandyar.com/${version}/Brandyar_${version}_amd64.AppImage`,
+          signature: platformsRaw['linux-x86_64']?.signature,
+        },
+      },
+      source: 'live',
+      fetchedAt: new Date().toISOString(),
+    };
+
+    releaseCache = { data: manifest, expiresAt: now + CACHE_TTL_MS };
+    return manifest;
+  } catch {
+    const fallback: ReleaseManifest = {
+      ...FALLBACK_RELEASE,
+      fetchedAt: new Date().toISOString(),
+    };
+    releaseCache = { data: fallback, expiresAt: now + 30_000 };
+    return fallback;
+  }
+}
+
+async function getBillingPlans(): Promise<PlansPayload> {
+  const now = Date.now();
+  if (plansCache && plansCache.expiresAt > now) {
+    return plansCache.data;
+  }
+
+  try {
+    const raw = (await fetchJsonWithTimeout(
+      'https://my.brandyar.com/api/public/billing/plans',
+    )) as Record<string, unknown>;
+
+    const rawPlans = Array.isArray(raw?.plans) ? (raw.plans as Record<string, unknown>[]) : [];
+    if (rawPlans.length === 0) {
+      throw new Error('Empty plans array');
+    }
+
+    const findMatch = (code: string) =>
+      rawPlans.find((item) => {
+        const key = String(item.code || item.slug || item.id || '').toLowerCase();
+        return key === code || key.includes(code);
+      });
+
+    const mergedPlans = FALLBACK_PLANS.map((fb) => {
+      const matched = findMatch(fb.code);
+      return matched ? normalizePlan(matched, fb) : fb;
+    });
+
+    const payload: PlansPayload = {
+      plans: mergedPlans,
+      source: 'live',
+      fetchedAt: new Date().toISOString(),
+    };
+
+    plansCache = { data: payload, expiresAt: now + CACHE_TTL_MS };
+    return payload;
+  } catch {
+    const fallback: PlansPayload = {
+      plans: FALLBACK_PLANS,
+      source: 'fallback',
+      fetchedAt: new Date().toISOString(),
+    };
+    plansCache = { data: fallback, expiresAt: now + 30_000 };
+    return fallback;
+  }
+}
+
+function resolveOrigin(req: express.Request): string {
+  const envUrl = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
+  if (envUrl && /^https?:\/\//.test(envUrl)) {
+    return envUrl;
+  }
+  const proto = (req.headers['x-forwarded-proto'] as string)?.split(',')[0]?.trim() || req.protocol || 'https';
+  const host = (req.headers['x-forwarded-host'] as string)?.split(',')[0]?.trim() || req.get('host') || 'brandyar.com';
+  return `${proto}://${host}`;
+}
+
+function injectSeoIntoHtml(
+  template: string,
+  origin: string,
+  locale: SupportedLocale,
+  routeId: ReturnType<typeof parsePathname>['routeId'],
+  releaseVersion?: string,
+): string {
+  const localeCfg = LOCALE_REGISTRY[locale];
+  const headTags = renderSeoHeadTags(origin, locale, routeId, releaseVersion);
+  const crawlerShell = renderCrawlerBodyShell(locale, routeId);
+
+  return template
+    .replace('__HTML_LANG__', localeCfg.code)
+    .replace('__HTML_DIR__', localeCfg.dir)
+    .replace('<!--SEO_HEAD-->', headTags)
+    .replace('<!--SEO_SSR_BODY-->', crawlerShell);
+}
+
+async function startServer() {
+  const app = express();
+  app.set('trust proxy', 1);
+  app.use(express.json({ limit: '100kb' }));
+
+  // Live API Proxy Endpoints
+  app.get('/api/releases/latest', async (_req, res) => {
+    const release = await getLatestRelease();
+    res.setHeader('Cache-Control', 'public, max-age=120');
+    res.json(release);
+  });
+
+  app.get('/api/billing/plans', async (_req, res) => {
+    const plans = await getBillingPlans();
+    res.setHeader('Cache-Control', 'public, max-age=120');
+    res.json(plans);
+  });
+
+  app.post('/api/demo-request', async (req, res) => {
+    const body = (req.body || {}) as Record<string, unknown>;
+    const name = typeof body.name === 'string' ? body.name.trim() : '';
+    const email = typeof body.email === 'string' ? body.email.trim() : '';
+    const company = typeof body.company === 'string' ? body.company.trim() : '';
+    const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
+    const city = typeof body.city === 'string' ? body.city.trim() : '';
+    const notes = typeof body.notes === 'string' ? body.notes.trim() : '';
+
+    if (name.length < 2 || name.length > 120) {
+      res.status(400).json({ ok: false, error: 'invalid_name' });
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email) || email.length > 160) {
+      res.status(400).json({ ok: false, error: 'invalid_email' });
+      return;
+    }
+
+    const payload = {
+      name,
+      email,
+      ...(company ? { company: company.slice(0, 140) } : {}),
+      ...(phone ? { phone: phone.slice(0, 40) } : {}),
+      ...(city ? { city: city.slice(0, 80) } : {}),
+      ...(notes ? { notes: notes.slice(0, 1200) } : {}),
+    };
+
+    const slug = (process.env.LEAD_FORM_SLUG || process.env.VITE_LEAD_FORM_SLUG || '').trim();
+    if (slug && /^[a-zA-Z0-9_-]{2,80}$/.test(slug)) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
+        const upstream = await fetch(
+          `https://my.brandyar.com/api/public/lead-forms/${encodeURIComponent(slug)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(payload),
+            signal: controller.signal,
+          },
+        );
+        clearTimeout(timer);
+
+        if (upstream.ok) {
+          res.json({ ok: true, delivered: 'crm' });
+          return;
+        }
+      } catch {
+        // Fallback confirmation
+      }
+    }
+
+    res.json({ ok: true, delivered: 'accepted' });
+  });
+
+  // Dynamic Multilingual SEO Endpoints
+  app.get('/robots.txt', (req, res) => {
+    const origin = resolveOrigin(req);
+    res.type('text/plain; charset=utf-8');
+    res.send(`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+  });
+
+  app.get('/sitemap.xml', (req, res) => {
+    const origin = resolveOrigin(req);
+    res.type('application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(generateSitemapXml(origin));
+  });
+
+  const distDir = path.resolve(__dirname, 'dist');
+  const isProd = process.env.NODE_ENV === 'production' && fs.existsSync(distDir);
+
+  if (isProd) {
+    app.use(express.static(distDir, { index: false }));
+    const prodTemplate = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+
+    app.get('*', async (req, res) => {
+      const parsed = parsePathname(req.path);
+      if (parsed.redirectPath) {
+        res.redirect(301, parsed.redirectPath);
+        return;
+      }
+
+      const origin = resolveOrigin(req);
+      const release = releaseCache?.data;
+      const html = injectSeoIntoHtml(
+        prodTemplate,
+        origin,
+        parsed.locale,
+        parsed.routeId,
+        release?.version,
+      );
+      res
+        .status(200)
+        .setHeader('Content-Type', 'text/html; charset=utf-8')
+        .setHeader('Content-Language', LOCALE_REGISTRY[parsed.locale].htmlLang)
+        .send(html);
+    });
+  } else {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'custom',
+    });
+    app.use(vite.middlewares);
+
+    app.get('*', async (req, res, next) => {
+      try {
+        const parsed = parsePathname(req.path);
+        if (parsed.redirectPath) {
+          res.redirect(301, parsed.redirectPath);
+          return;
+        }
+
+        const rawTemplate = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf-8');
+        const transformed = await vite.transformIndexHtml(req.originalUrl, rawTemplate);
+        const origin = resolveOrigin(req);
+        const release = releaseCache?.data;
+        const html = injectSeoIntoHtml(
+          transformed,
+          origin,
+          parsed.locale,
+          parsed.routeId,
+          release?.version,
+        );
+        res
+          .status(200)
+          .setHeader('Content-Type', 'text/html; charset=utf-8')
+          .setHeader('Content-Language', LOCALE_REGISTRY[parsed.locale].htmlLang)
+          .send(html);
+      } catch (err) {
+        vite.ssrFixStacktrace(err as Error);
+        next(err);
+      }
+    });
+  }
+
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Brandyar SEO-ready server running on http://0.0.0.0:${PORT}`);
+  });
+}
+
+startServer();

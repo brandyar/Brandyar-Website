@@ -1,0 +1,6 @@
+{
+  "name": "Brandyar | برنديار — سیستم‌عامل یکپارچه کسب‌وکار",
+  "description": "یک سیستم‌عامل یکپارچه برای مدیریت فروش، مشتریان، انبار، پروژه، قرارداد و حسابداری — روی ابر، دسکتاپ آفلاین یا شبکه داخلی دفتر شما.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
