@@ -10,7 +10,7 @@ WORKDIR /app
 
 # Install all dependencies (including devDependencies for Vite, Tailwind v4, esbuild)
 COPY package.json package-lock.json* ./
-RUN npm install --no-audit --no-fund
+RUN npm install --no-audit --no-fund --legacy-peer-deps
 
 # Copy application source
 COPY index.html vite.config.ts tsconfig.json server.ts ./
@@ -34,9 +34,10 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
 
-# Install production runtime dependencies only
-COPY package.json package-lock.json* ./
-RUN npm install --omit=dev --no-audit --no-fund \
+# Install only the minimal runtime server dependencies (express + dotenv)
+RUN npm init -y >/dev/null 2>&1 \
+    && npm pkg set type=module \
+    && npm install --omit=dev --no-audit --no-fund express@^4.21.2 dotenv@^17.2.3 \
     && npm cache clean --force
 
 # Copy built frontend and bundled Express server from builder

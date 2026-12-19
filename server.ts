@@ -17,7 +17,42 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = Number(process.env.PORT || 3000);
+function resolvePort(): number {
+  const portFlagIdx = process.argv.indexOf('--port');
+  if (portFlagIdx !== -1 && process.argv[portFlagIdx + 1]) {
+    const parsed = Number(process.argv[portFlagIdx + 1]);
+    if (Number.isInteger(parsed) && parsed > 0) return parsed;
+  }
+  const eqFlag = process.argv.find((arg) => arg.startsWith('--port='));
+  if (eqFlag) {
+    const parsed = Number(eqFlag.slice('--port='.length));
+    if (Number.isInteger(parsed) && parsed > 0) return parsed;
+  }
+  if (
+    process.env.NODE_ENV !== 'production' &&
+    process.env.PORT &&
+    process.env.NGINX_PORT &&
+    process.env.PORT === process.env.NGINX_PORT
+  ) {
+    return Number(process.env.DEFAULT_APP_PORT || 3000);
+  }
+  return Number(process.env.PORT || 3000);
+}
+
+function resolveHost(): string {
+  const hostFlagIdx = process.argv.indexOf('--host');
+  if (hostFlagIdx !== -1 && process.argv[hostFlagIdx + 1]) {
+    return process.argv[hostFlagIdx + 1];
+  }
+  const eqFlag = process.argv.find((arg) => arg.startsWith('--host='));
+  if (eqFlag) {
+    return eqFlag.slice('--host='.length);
+  }
+  return '0.0.0.0';
+}
+
+const PORT = resolvePort();
+const HOST = resolveHost();
 const CACHE_TTL_MS = 120_000;
 
 interface ReleasePlatformInfo {
@@ -603,22 +638,31 @@ async function startServer() {
     });
   }
 
-  const server = app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Brandyar SEO-ready server running on http://0.0.0.0:${PORT}`);
+  const server = app.listen(PORT, HOST, () => {
+    console.log(`Brandyar SEO-ready server running on http://${HOST}:${PORT}`);
   });
 
   const shutdown = (signal: string) => {
     console.log(`Received ${signal}, shutting down gracefully...`);
+    if (typeof server.closeIdleConnections === 'function') {
+      server.closeIdleConnections();
+    }
     server.close(() => {
       process.exit(0);
     });
+    if (!isProd && typeof server.closeAllConnections === 'function') {
+      server.closeAllConnections();
+    }
     setTimeout(() => {
-      process.exit(1);
-    }, 8_000).unref();
+      process.exit(0);
+    }, 3_000).unref();
   };
 
   process.on('SIGTERM', () => shutdown('SIGTERM'));
   process.on('SIGINT', () => shutdown('SIGINT'));
 }
 
-startServer();
+startServer().catch((err) => {
+  console.error('Failed to start Brandyar server:', err);
+  process.exit(1);
+});
