@@ -84,7 +84,7 @@ export function SitemapView({ locale, onNavigate }: SitemapViewProps) {
     {
       routeId: 'security',
       label: { fa: 'امنیت، تفکیک داده و مالکیت اطلاعات', en: 'Security, Role Privacy & Data Sovereignty' },
-      note: { fa: 'محدودیت «فقط اطلاعات خودش» در سرور و گزارش کامل تغییرات', en: 'Server-enforced Own Data Only privacy & full audit trail' },
+      note: { fa: 'محدوده مشاهده داده ۳ سطحی (فرد، دپارتمان، کل سازمان) و گزارش کامل تغییرات', en: 'Server-enforced 3-level Row-Level Data Scope (own, dept, all) & audit trail' },
     },
   ];
 
@@ -297,13 +297,13 @@ export function SitemapView({ locale, onNavigate }: SitemapViewProps) {
               {item.label[locale]}
             </span>
             {item.note && (
-              <span className="mt-0.5 block text-[13px] text-[#6e6e73] dark:text-[#a1a1aa]">
+              <span className="mt-0.5 block text-[13px] text-[#6e6e73] dark:text-[#b4b4bd]">
                 {item.note[locale]}
               </span>
             )}
             <span
               dir="ltr"
-              className="font-mono-code mt-0.5 block text-[11.5px] text-[#86868b] dark:text-[#71717a]"
+              className="font-mono-code mt-0.5 block text-[11.5px] text-[#86868b] dark:text-[#8e8e98]"
             >
               {buildLocalePath(locale, item.routeId)}
             </span>
@@ -315,7 +315,7 @@ export function SitemapView({ locale, onNavigate }: SitemapViewProps) {
 
   return (
     <div className="bg-white dark:bg-[#09090b]">
-      <section className="py-20 sm:py-28 dark:bg-[radial-gradient(ellipse_75%_45%_at_50%_0%,rgba(255,255,255,0.045),transparent_70%)]">
+      <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
           <div className="max-w-3xl">
             <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
@@ -324,7 +324,7 @@ export function SitemapView({ locale, onNavigate }: SitemapViewProps) {
             <h1 className="mt-3 text-[36px] font-semibold leading-[1.1] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[52px]">
               {isFa ? 'نقشه سایت برندیار' : 'Brandyar Sitemap'}
             </h1>
-            <p className="mt-4 text-[17px] leading-[1.65] text-[#6e6e73] dark:text-[#a1a1aa]">
+            <p className="mt-4 text-[17px] leading-[1.65] text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
                 ? 'دسترسی سریع به صفحات تخصصی امکانات، نسخه‌های رایگان، راهکارهای کسب‌وکار، راهنمای فنی، تعرفه‌ها و فایل XML برای موتورهای جستجو.'
                 : 'Direct access to every Brandyar Core Feature landing page, Free edition, industry solution, guide, pricing plan, and search engine XML sitemap.'}
@@ -393,7 +393,7 @@ export function SitemapView({ locale, onNavigate }: SitemapViewProps) {
                       <span className="text-[15px] font-medium text-[#0066cc] group-hover:underline dark:text-[#4aa8ff]">
                         {t.label[locale]}
                       </span>
-                      <span className="mt-0.5 block text-[12.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                      <span className="mt-0.5 block text-[12.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
                         {t.modulesUsed[locale].slice(0, 3).join(' · ')}
                       </span>
                     </AppLink>
@@ -417,7 +417,7 @@ export function SitemapView({ locale, onNavigate }: SitemapViewProps) {
                       <span className="text-[15px] font-medium text-[#0066cc] group-hover:underline dark:text-[#4aa8ff]">
                         {n.label[locale]}
                       </span>
-                      <span className="mt-0.5 block text-[12.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                      <span className="mt-0.5 block text-[12.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
                         {n.shortDesc[locale]}
                       </span>
                     </AppLink>
@@ -436,7 +436,7 @@ export function SitemapView({ locale, onNavigate }: SitemapViewProps) {
           </div>
 
           {/* Search Engine XML Sitemap & Language Roots */}
-          <div className="mt-16 grid gap-6 rounded-[24px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] md:grid-cols-2 md:items-center">
+          <div className="mt-16 grid gap-6 rounded-[16px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] md:grid-cols-2 md:items-center">
             <div>
               <div className="inline-flex items-center gap-2 text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
                 <FileCode2 className="h-4 w-4" />
@@ -447,7 +447,7 @@ export function SitemapView({ locale, onNavigate }: SitemapViewProps) {
                   ? 'آماده ایندکس موتورهای جستجو با hreflang خودکار'
                   : 'Search-engine ready XML sitemap with hreflang alternates'}
               </h2>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
+              <p className="mt-2 text-[14.5px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
                 {isFa
                   ? 'نسخه XML نقشه سایت به همراه robots.txt به‌صورت پویا تمامی مسیرهای انگلیسی، فارسی و صفحات تخصصی هر بازار را در اختیار گوگل قرار می‌دهد.'
                   : 'Our dynamically generated XML sitemap and robots.txt publish every localized URL, market-specific landing page, and xhtml:link alternate automatically.'}
@@ -480,7 +480,7 @@ export function SitemapView({ locale, onNavigate }: SitemapViewProps) {
           </div>
 
           {/* Language Roots */}
-          <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-black/[0.06] pt-6 text-[13.5px] text-[#6e6e73] dark:border-white/[0.08] dark:text-[#a1a1aa]">
+          <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-black/[0.06] pt-6 text-[13.5px] text-[#6e6e73] dark:border-white/[0.08] dark:text-[#b4b4bd]">
             <span>{isFa ? 'مسیرهای زبان:' : 'Localized URL roots:'}</span>
             {ENABLED_LOCALES.map((loc) => (
               <AppLink
@@ -491,7 +491,7 @@ export function SitemapView({ locale, onNavigate }: SitemapViewProps) {
                 className="inline-flex items-center gap-2 font-medium text-[#1d1d1f] hover:text-[#0071e3] dark:text-[#fafafa] dark:hover:text-[#2997ff]"
               >
                 <span>{loc.nativeLabel}</span>
-                <span dir="ltr" className="font-mono-code text-[12px] text-[#86868b] dark:text-[#71717a]">
+                <span dir="ltr" className="font-mono-code text-[12px] text-[#86868b] dark:text-[#8e8e98]">
                   {loc.pathPrefix || '/'}
                 </span>
               </AppLink>

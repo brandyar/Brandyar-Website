@@ -216,6 +216,15 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
     };
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileOpen]);
+
   const navigateAndClose = (routeId: RouteId, hash?: string, targetLocale?: SupportedLocale) => {
     setOpenMenu(null);
     setMobileOpen(false);
@@ -251,6 +260,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
           locale={locale}
           routeId="home"
           onNavigate={navigateAndClose}
+          aria-current={activeRoute === 'home' ? 'page' : undefined}
           aria-label={isFa ? 'برندیار | صفحه اصلی' : 'Brandyar | Home'}
           className="emil-press-sm inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:opacity-75"
         >
@@ -275,7 +285,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
               className={`emil-press-sm inline-flex shrink-0 items-center gap-1 whitespace-nowrap py-2 text-[13.5px] font-medium hover:text-[#1d1d1f] dark:hover:text-[#fafafa] ${
                 isProductActive || openMenu === 'product'
                   ? 'text-[#1d1d1f] dark:text-[#fafafa]'
-                  : 'text-[#6e6e73] dark:text-[#a1a1aa]'
+                  : 'text-[#6e6e73] dark:text-[#b4b4bd]'
               }`}
             >
               <span>{isFa ? 'محصول' : 'Product'}</span>
@@ -287,10 +297,10 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
             </button>
 
             {openMenu === 'product' && (
-              <div className="emil-popover-start absolute start-0 top-full mt-2 w-[640px] rounded-[22px] border border-black/[0.08] bg-white/98 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.13)] backdrop-blur-2xl dark:border-white/[0.1] dark:bg-[#111114]/98 dark:shadow-[0_24px_64px_rgba(0,0,0,0.75)]">
-                <div className="grid grid-cols-2 gap-6">
+              <div className="emil-popover-start absolute start-0 top-full mt-2 w-[640px] rounded-[14px] border border-black/[0.08] bg-white/98 p-3 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_28px_rgba(0,0,0,0.1)] backdrop-blur-2xl dark:border-white/[0.1] dark:bg-[#111114]/98 dark:shadow-[0_1px_2px_rgba(0,0,0,0.45),0_14px_32px_rgba(0,0,0,0.55)]">
+                <div className="grid grid-cols-2 gap-5">
                   <div>
-                    <p className="px-3 pb-2 text-[12px] font-semibold text-[#86868b] dark:text-[#71717a]">
+                    <p className="px-3 pb-2 text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
                       {isFa ? 'پلتفرم و امکانات' : 'Platform & Capabilities'}
                     </p>
                     <div className="flex flex-col gap-0.5">
@@ -300,7 +310,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                           locale={locale}
                           routeId={child.routeId}
                           onNavigate={navigateAndClose}
-                          className={`block rounded-[13px] px-3 py-2.5 transition-colors ${
+                          className={`block rounded-[8px] px-3 py-2.5 transition-colors ${
                             activeRoute === child.routeId
                               ? 'bg-[#f5f5f7] dark:bg-white/[0.07]'
                               : 'hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]'
@@ -309,7 +319,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                           <span className="block text-[13.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                             {child.label[locale]}
                           </span>
-                          <span className="mt-0.5 block text-[12px] leading-snug text-[#6e6e73] dark:text-[#a1a1aa]">
+                          <span className="mt-0.5 block text-[12px] leading-snug text-[#6e6e73] dark:text-[#b4b4bd]">
                             {child.desc[locale]}
                           </span>
                         </AppLink>
@@ -317,8 +327,8 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                     </div>
                   </div>
 
-                  <div className="border-s border-black/[0.06] ps-5 dark:border-white/[0.08]">
-                    <p className="px-3 pb-2 text-[12px] font-semibold text-[#86868b] dark:text-[#71717a]">
+                  <div className="border-s border-black/[0.06] ps-4 dark:border-white/[0.08]">
+                    <p className="px-3 pb-2 text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
                       {isFa ? 'صفحات تخصصی امکانات' : 'Core Feature Pages'}
                     </p>
                     <div className="flex flex-col gap-0.5">
@@ -328,7 +338,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                           locale={locale}
                           routeId={mod.routeId}
                           onNavigate={navigateAndClose}
-                          className={`block rounded-[13px] px-3 py-2 transition-colors ${
+                          className={`block rounded-[8px] px-3 py-2 transition-colors ${
                             activeRoute === mod.routeId
                               ? 'bg-[#f5f5f7] dark:bg-white/[0.07]'
                               : 'hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]'
@@ -337,7 +347,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                           <span className="block text-[13.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                             {mod.label}
                           </span>
-                          <span className="mt-0.5 line-clamp-1 block text-[12px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                          <span className="mt-0.5 line-clamp-1 block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
                             {mod.desc}
                           </span>
                         </AppLink>
@@ -358,7 +368,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
               className={`emil-press-sm inline-flex shrink-0 items-center gap-1 whitespace-nowrap py-2 text-[13.5px] font-medium hover:text-[#1d1d1f] dark:hover:text-[#fafafa] ${
                 isSolutionsActive || openMenu === 'solutions'
                   ? 'text-[#1d1d1f] dark:text-[#fafafa]'
-                  : 'text-[#6e6e73] dark:text-[#a1a1aa]'
+                  : 'text-[#6e6e73] dark:text-[#b4b4bd]'
               }`}
             >
               <span>{isFa ? 'راهکارها' : 'Solutions'}</span>
@@ -370,15 +380,15 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
             </button>
 
             {openMenu === 'solutions' && (
-              <div className="emil-popover-start absolute start-0 top-full mt-2 w-[640px] rounded-[22px] border border-black/[0.08] bg-white/98 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.13)] backdrop-blur-2xl dark:border-white/[0.1] dark:bg-[#111114]/98 dark:shadow-[0_24px_64px_rgba(0,0,0,0.75)]">
-                <div className="grid grid-cols-2 gap-6">
+              <div className="emil-popover-start absolute start-0 top-full mt-2 w-[640px] rounded-[14px] border border-black/[0.08] bg-white/98 p-3 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_28px_rgba(0,0,0,0.1)] backdrop-blur-2xl dark:border-white/[0.1] dark:bg-[#111114]/98 dark:shadow-[0_1px_2px_rgba(0,0,0,0.45),0_14px_32px_rgba(0,0,0,0.55)]">
+                <div className="grid grid-cols-2 gap-5">
                   {/* Column 1: Dedicated Industry Solution Pages */}
                   <div>
                     <AppLink
                       locale={locale}
                       routeId="solutions-business-type"
                       onNavigate={navigateAndClose}
-                      className="block px-3 pb-2 text-[12px] font-semibold text-[#86868b] transition-colors hover:text-[#0071e3] dark:text-[#71717a] dark:hover:text-[#2997ff]"
+                      className="block px-3 pb-2 text-[12px] font-semibold text-[#86868b] transition-colors hover:text-[#0071e3] dark:text-[#8e8e98] dark:hover:text-[#2997ff]"
                     >
                       {isFa ? 'بر اساس نوع کسب‌وکار' : 'By Business Type'}
                     </AppLink>
@@ -389,7 +399,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                           locale={locale}
                           routeId={ind.routeId}
                           onNavigate={navigateAndClose}
-                          className={`block rounded-[13px] px-3 py-2.5 transition-colors ${
+                          className={`block rounded-[8px] px-3 py-2.5 transition-colors ${
                             activeRoute === ind.routeId
                               ? 'bg-[#f5f5f7] dark:bg-white/[0.07]'
                               : 'hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]'
@@ -398,7 +408,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                           <span className="block text-[13.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                             {ind.label}
                           </span>
-                          <span className="mt-0.5 line-clamp-1 block text-[12px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                          <span className="mt-0.5 line-clamp-1 block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
                             {ind.desc}
                           </span>
                         </AppLink>
@@ -407,12 +417,12 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                   </div>
 
                   {/* Column 2: By Business Need */}
-                  <div className="border-s border-black/[0.06] ps-5 dark:border-white/[0.08]">
+                  <div className="border-s border-black/[0.06] ps-4 dark:border-white/[0.08]">
                     <AppLink
                       locale={locale}
                       routeId="solutions-business-need"
                       onNavigate={navigateAndClose}
-                      className="block px-3 pb-2 text-[12px] font-semibold text-[#86868b] transition-colors hover:text-[#0071e3] dark:text-[#71717a] dark:hover:text-[#2997ff]"
+                      className="block px-3 pb-2 text-[12px] font-semibold text-[#86868b] transition-colors hover:text-[#0071e3] dark:text-[#8e8e98] dark:hover:text-[#2997ff]"
                     >
                       {isFa ? 'بر اساس نیاز کسب‌وکار' : 'By Business Need'}
                     </AppLink>
@@ -424,12 +434,12 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                           routeId="solutions-business-need"
                           hash={needItem.id}
                           onNavigate={navigateAndClose}
-                          className="block rounded-[13px] px-3 py-2 transition-colors hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
+                          className="block rounded-[8px] px-3 py-2 transition-colors hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
                         >
                           <span className="block text-[13.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                             {needItem.label[locale]}
                           </span>
-                          <span className="mt-0.5 line-clamp-1 block text-[12px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                          <span className="mt-0.5 line-clamp-1 block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
                             {needItem.shortDesc[locale]}
                           </span>
                         </AppLink>
@@ -441,7 +451,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                 {/* Compact Comparison Strip */}
                 <div className="mt-3.5 border-t border-black/[0.06] px-3 pt-3 dark:border-white/[0.08]">
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                    <span className="text-[11.5px] font-semibold text-[#86868b] dark:text-[#71717a]">
+                    <span className="text-[11.5px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
                       {isFa ? 'مقایسه‌ها:' : 'Compare:'}
                     </span>
                     {comparisonChildren.map((cmp) => (
@@ -453,7 +463,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                         className={`text-[12.5px] font-medium transition-colors ${
                           activeRoute === cmp.routeId
                             ? 'text-[#0071e3] dark:text-[#2997ff]'
-                            : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                            : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                         }`}
                       >
                         {cmp.label}
@@ -474,7 +484,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
               className={`emil-press-sm inline-flex shrink-0 items-center gap-1 whitespace-nowrap py-2 text-[13.5px] font-medium hover:text-[#1d1d1f] dark:hover:text-[#fafafa] ${
                 isDocsActive || openMenu === 'docs'
                   ? 'text-[#1d1d1f] dark:text-[#fafafa]'
-                  : 'text-[#6e6e73] dark:text-[#a1a1aa]'
+                  : 'text-[#6e6e73] dark:text-[#b4b4bd]'
               }`}
             >
               <span>{isFa ? 'مستندات' : 'Docs'}</span>
@@ -486,7 +496,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
             </button>
 
             {openMenu === 'docs' && (
-              <div className="emil-popover-start absolute start-0 top-full mt-2 w-[340px] rounded-[20px] border border-black/[0.08] bg-white/98 p-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.12)] backdrop-blur-2xl dark:border-white/[0.1] dark:bg-[#111114]/98 dark:shadow-[0_20px_56px_rgba(0,0,0,0.75)]">
+              <div className="emil-popover-start absolute start-0 top-full mt-2 w-[340px] rounded-[14px] border border-black/[0.08] bg-white/98 p-2 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_28px_rgba(0,0,0,0.1)] backdrop-blur-2xl dark:border-white/[0.1] dark:bg-[#111114]/98 dark:shadow-[0_1px_2px_rgba(0,0,0,0.45),0_14px_32px_rgba(0,0,0,0.55)]">
                 <div className="flex flex-col gap-0.5">
                   {DOCS_CHILDREN.map((child) => (
                     <AppLink
@@ -494,7 +504,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                       locale={locale}
                       routeId={child.routeId}
                       onNavigate={navigateAndClose}
-                      className={`block rounded-[14px] px-3.5 py-2.5 transition-colors ${
+                      className={`block rounded-[8px] px-3 py-2.5 transition-colors ${
                         activeRoute === child.routeId
                           ? 'bg-[#f5f5f7] dark:bg-white/[0.07]'
                           : 'hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]'
@@ -503,7 +513,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                       <span className="block text-[14px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                         {child.label[locale]}
                       </span>
-                      <span className="mt-0.5 block text-[12.5px] leading-snug text-[#6e6e73] dark:text-[#a1a1aa]">
+                      <span className="mt-0.5 block text-[12.5px] leading-snug text-[#6e6e73] dark:text-[#b4b4bd]">
                         {child.desc[locale]}
                       </span>
                     </AppLink>
@@ -517,10 +527,11 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
             locale={locale}
             routeId="free"
             onNavigate={navigateAndClose}
+            aria-current={isFreeActive ? 'page' : undefined}
             className={`shrink-0 whitespace-nowrap py-2 text-[13.5px] font-medium transition-colors hover:text-[#1d1d1f] dark:hover:text-[#fafafa] ${
               isFreeActive
                 ? 'text-[#1d1d1f] dark:text-[#fafafa]'
-                : 'text-[#6e6e73] dark:text-[#a1a1aa]'
+                : 'text-[#6e6e73] dark:text-[#b4b4bd]'
             }`}
           >
             {isFa ? 'نسخه رایگان' : 'Free'}
@@ -530,10 +541,11 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
             locale={locale}
             routeId="pricing"
             onNavigate={navigateAndClose}
+            aria-current={activeRoute === 'pricing' ? 'page' : undefined}
             className={`shrink-0 whitespace-nowrap py-2 text-[13.5px] font-medium transition-colors hover:text-[#1d1d1f] dark:hover:text-[#fafafa] ${
               activeRoute === 'pricing'
                 ? 'text-[#1d1d1f] dark:text-[#fafafa]'
-                : 'text-[#6e6e73] dark:text-[#a1a1aa]'
+                : 'text-[#6e6e73] dark:text-[#b4b4bd]'
             }`}
           >
             {isFa ? 'قیمت‌گذاری' : 'Pricing'}
@@ -563,9 +575,13 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                   ? 'حالت تیره'
                   : 'Dark mode'
             }
-            className="emil-press-sm inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#6e6e73] hover:bg-[#f5f5f7] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:bg-white/[0.08] dark:hover:text-[#fafafa]"
+            className="emil-press-sm inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#6e6e73] hover:bg-[#f5f5f7] hover:text-[#1d1d1f] sm:h-9 sm:w-9 dark:text-[#b4b4bd] dark:hover:bg-white/[0.08] dark:hover:text-[#fafafa]"
           >
-            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {isDark ? (
+              <Sun className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Moon className="h-4 w-4" aria-hidden="true" />
+            )}
           </button>
 
           <div className="relative">
@@ -574,28 +590,29 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
               aria-expanded={openMenu === 'lang'}
               aria-label={isFa ? 'انتخاب زبان' : 'Select language'}
               onClick={() => setOpenMenu(openMenu === 'lang' ? null : 'lang')}
-              className="emil-press-sm inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-medium text-[#6e6e73] hover:bg-[#f5f5f7] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:bg-white/[0.08] dark:hover:text-[#fafafa]"
+              className="emil-press-sm inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-medium text-[#6e6e73] hover:bg-[#f5f5f7] hover:text-[#1d1d1f] sm:min-h-[36px] dark:text-[#b4b4bd] dark:hover:bg-white/[0.08] dark:hover:text-[#fafafa]"
             >
-              <Globe className="h-3.5 w-3.5" />
+              <Globe className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{LOCALE_REGISTRY[locale].shortLabel}</span>
             </button>
 
             {openMenu === 'lang' && (
-              <div className="emil-popover-end absolute end-0 top-full mt-2 w-44 rounded-[16px] border border-black/[0.08] bg-white p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.12)] dark:border-white/[0.1] dark:bg-[#111114] dark:shadow-[0_20px_50px_rgba(0,0,0,0.75)]">
+              <div className="emil-popover-end absolute end-0 top-full mt-2 w-44 rounded-[12px] border border-black/[0.08] bg-white p-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_10px_24px_rgba(0,0,0,0.1)] dark:border-white/[0.1] dark:bg-[#111114] dark:shadow-[0_1px_2px_rgba(0,0,0,0.45),0_12px_28px_rgba(0,0,0,0.55)]">
                 {ENABLED_LOCALES.map((loc) => (
                   <AppLink
                     key={loc.code}
                     locale={loc.code}
                     routeId={resolveRouteForLocale(activeRoute, loc.code)}
                     onNavigate={navigateAndClose}
-                    className={`flex items-center justify-between rounded-[11px] px-3 py-2 text-[13.5px] transition-colors ${
+                    aria-current={loc.code === locale ? 'true' : undefined}
+                    className={`flex items-center justify-between rounded-[7px] px-3 py-2 text-[13.5px] transition-colors ${
                       loc.code === locale
                         ? 'bg-[#f5f5f7] font-semibold text-[#1d1d1f] dark:bg-white/[0.08] dark:text-[#fafafa]'
-                        : 'text-[#6e6e73] hover:bg-[#f5f5f7] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:bg-white/[0.06] dark:hover:text-[#fafafa]'
+                        : 'text-[#6e6e73] hover:bg-[#f5f5f7] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:bg-white/[0.06] dark:hover:text-[#fafafa]'
                     }`}
                   >
                     <span>{loc.nativeLabel}</span>
-                    <span className="font-mono-code text-[11px] text-[#86868b] dark:text-[#71717a]">
+                    <span className="font-mono-code text-[11px] text-[#86868b] dark:text-[#8e8e98]">
                       {loc.pathPrefix || '/'}
                     </span>
                   </AppLink>
@@ -620,17 +637,21 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
             aria-label={isFa ? 'منو' : 'Menu'}
             className="emil-press-sm inline-flex h-10 w-10 items-center justify-center rounded-full text-[#1d1d1f] hover:bg-[#f5f5f7] dark:text-[#fafafa] dark:hover:bg-white/[0.08] lg:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
       {/* Clean Mobile Drawer */}
       {mobileOpen && (
-        <div className="emil-drawer max-h-[calc(100vh-56px)] overflow-y-auto border-t border-black/[0.06] bg-white px-5 pb-8 pt-4 dark:border-white/[0.08] dark:bg-[#09090b] lg:hidden">
+        <div className="emil-drawer max-h-[calc(100vh-56px)] overflow-y-auto overscroll-contain border-t border-black/[0.06] bg-white px-5 pb-8 pt-4 dark:border-white/[0.08] dark:bg-[#09090b] lg:hidden">
           <div className="space-y-6">
             <div>
-              <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#71717a]">
+              <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
                 {isFa ? 'محصول' : 'Product'}
               </p>
               <div className="mt-1.5 flex flex-col">
@@ -649,7 +670,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
             </div>
 
             <div>
-              <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#71717a]">
+              <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
                 {isFa ? 'راهکارها · بر اساس نوع کسب‌وکار' : 'Solutions · By Business Type'}
               </p>
               <div className="mt-1.5 flex flex-col">
@@ -668,7 +689,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
             </div>
 
             <div>
-              <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#71717a]">
+              <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
                 {isFa ? 'مقایسه برندیار' : 'Compare Brandyar'}
               </p>
               <div className="mt-1.5 flex flex-col">
@@ -687,7 +708,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
             </div>
 
             <div>
-              <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#71717a]">
+              <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
                 {isFa ? 'راهکارها · بر اساس نیاز کسب‌وکار' : 'Solutions · By Business Need'}
               </p>
               <div className="mt-1.5 flex flex-col">
@@ -707,7 +728,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
             </div>
 
             <div>
-              <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#71717a]">
+              <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
                 {isFa ? 'مستندات' : 'Docs'}
               </p>
               <div className="mt-1.5 flex flex-col">
@@ -726,7 +747,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
             </div>
 
             <div>
-              <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#71717a]">
+              <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
                 {isFa ? 'امکانات اصلی' : 'Core Features'}
               </p>
               <div className="mt-1.5 flex flex-col">

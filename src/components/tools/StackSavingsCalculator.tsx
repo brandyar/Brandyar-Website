@@ -267,7 +267,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
     <div className="grid gap-8 lg:grid-cols-12">
       {/* Left Column: Team Size & Disconnected Tools Checklist */}
       <div className="space-y-6 lg:col-span-7">
-        <div className="rounded-[24px] border border-black/[0.08] bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
+        <div className="rounded-[16px] border border-black/[0.08] bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-[18px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
               {isFa ? 'اندازه تیم و مدل استفاده' : 'Team Size & Billing Preference'}
@@ -275,7 +275,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
             <button
               type="button"
               onClick={resetDefaults}
-              className="emil-press-sm inline-flex items-center gap-1.5 rounded-full bg-[#f5f5f7] px-3 py-1.5 text-[12.5px] font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:bg-white/[0.08] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]"
+              className="emil-press-sm inline-flex items-center gap-1.5 rounded-full bg-[#f5f5f7] px-3 py-1.5 text-[12.5px] font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:bg-white/[0.08] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>{isFa ? 'بازنشانی' : 'Reset'}</span>
@@ -298,7 +298,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
               aria-label={isFa ? 'تعداد کاربران تیم' : 'Team seats'}
               className="brandyar-slider mt-3 w-full cursor-pointer accent-[#0071e3] dark:accent-[#2997ff]"
             />
-            <div className="mt-1.5 flex justify-between text-[11.5px] text-[#86868b] tabular-nums dark:text-[#71717a]">
+            <div className="mt-1.5 flex justify-between text-[11.5px] text-[#86868b] tabular-nums dark:text-[#8e8e98]">
               <span>{isFa ? '۱ کاربر' : '1 seat'}</span>
               <span>{isFa ? '۳ کاربر (سقف دسکتاپ رایگان)' : '3 seats (Free Desktop cap)'}</span>
               <span>{isFa ? '۶۰ کاربر' : '60 seats'}</span>
@@ -309,7 +309,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
             <button
               type="button"
               onClick={() => setAnnualBilling((prev) => !prev)}
-              className={`flex items-center justify-between rounded-[14px] border p-3.5 text-start transition-colors ${
+              className={`flex items-center justify-between rounded-[12px] border p-3.5 text-start transition-colors ${
                 annualBilling
                   ? 'border-[#0071e3] bg-[#0071e3]/[0.05] dark:border-[#2997ff] dark:bg-[#2997ff]/[0.1]'
                   : 'border-black/[0.08] bg-[#f5f5f7] dark:border-white/[0.08] dark:bg-[#18181c]'
@@ -319,7 +319,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
                 <span className="block text-[13.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                   {isFa ? 'پرداخت سالانه برندیار' : 'Annual Billing'}
                 </span>
-                <span className="mt-0.5 block text-[12px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                <span className="mt-0.5 block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
                   {isFa ? '۲ ماه رایگان روی کل کاربران' : '2 months free across all seats'}
                 </span>
               </div>
@@ -330,7 +330,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
                     : 'border border-black/20 bg-white dark:border-white/25 dark:bg-[#111114]'
                 }`}
               >
-                {annualBilling && <Check className="h-3.5 w-3.5" />}
+                {annualBilling && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
               </span>
             </button>
 
@@ -338,7 +338,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
               type="button"
               disabled={seats > 3}
               onClick={() => setPreferOffline((prev) => !prev)}
-              className={`flex items-center justify-between rounded-[14px] border p-3.5 text-start transition-colors disabled:opacity-45 ${
+              className={`flex items-center justify-between rounded-[12px] border p-3.5 text-start transition-colors disabled:opacity-45 ${
                 preferOffline && seats <= 3
                   ? 'border-[#0071e3] bg-[#0071e3]/[0.05] dark:border-[#2997ff] dark:bg-[#2997ff]/[0.1]'
                   : 'border-black/[0.08] bg-[#f5f5f7] dark:border-white/[0.08] dark:bg-[#18181c]'
@@ -348,7 +348,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
                 <span className="block text-[13.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                   {isFa ? 'حالت آفلاین و شبکه دفتر' : 'Offline Desktop / LAN'}
                 </span>
-                <span className="mt-0.5 block text-[12px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                <span className="mt-0.5 block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
                   {isFa ? 'رایگان همیشگی تا ۳ کاربر' : 'Forever free up to 3 seats'}
                 </span>
               </div>
@@ -366,11 +366,11 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
         </div>
 
         {/* Fragmented Tools List */}
-        <div className="rounded-[24px] border border-black/[0.08] bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
+        <div className="rounded-[16px] border border-black/[0.08] bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
           <h3 className="text-[16px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
             {isFa ? 'نرم‌افزارهایی که الان جداگانه پرداخت می‌کنید' : 'Disconnected Tools You Currently Pay For'}
           </h3>
-          <p className="mt-1 text-[13px] text-[#6e6e73] dark:text-[#a1a1aa]">
+          <p className="mt-1 text-[13px] text-[#6e6e73] dark:text-[#b4b4bd]">
             {isFa
               ? 'هر ابزاری را تیک بزنید و در صورت نیاز مبلغ ماهانه واقعی خودتان را ویرایش کنید.'
               : 'Toggle the apps in your current stack and adjust their monthly cost to match your real bills.'}
@@ -380,7 +380,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
             {tools.map((tool) => (
               <div
                 key={tool.id}
-                className={`flex flex-col gap-3 rounded-[16px] border p-4 transition-colors sm:flex-row sm:items-center sm:justify-between ${
+                className={`flex flex-col gap-3 rounded-[12px] border p-4 transition-colors sm:flex-row sm:items-center sm:justify-between ${
                   tool.enabled
                     ? 'border-[#0071e3]/30 bg-[#fbfbfd] dark:border-[#2997ff]/35 dark:bg-[#18181c]'
                     : 'border-black/[0.06] bg-[#f5f5f7]/60 opacity-70 dark:border-white/[0.06] dark:bg-white/[0.03]'
@@ -398,13 +398,13 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
                         : 'border border-black/20 bg-white dark:border-white/25 dark:bg-[#111114]'
                     }`}
                   >
-                    {tool.enabled && <Check className="h-3.5 w-3.5" />}
+                    {tool.enabled && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
                   </span>
                   <span>
                     <span className="block text-[14px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                       {tool.label}
                     </span>
-                    <span className="mt-0.5 block text-[12px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                    <span className="mt-0.5 block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
                       {tool.sublabel}
                     </span>
                   </span>
@@ -413,15 +413,16 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
                 <div className="flex items-center gap-2 sm:shrink-0">
                   <input
                     type="number"
+                    inputMode="numeric"
                     min={0}
                     step={isFa ? 50_000 : 5}
                     disabled={!tool.enabled}
                     value={tool.defaultCost}
                     onChange={(e) => updateCost(tool.id, Number(e.target.value))}
                     aria-label={tool.label}
-                    className="w-32 rounded-[10px] border border-black/[0.12] bg-white px-3 py-1.5 text-[13.5px] font-medium text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:outline-none disabled:bg-transparent dark:border-white/[0.12] dark:bg-[#111114] dark:text-[#fafafa] dark:focus:border-[#2997ff]"
+                    className="w-32 rounded-[8px] border border-black/[0.12] bg-white px-3 py-1.5 text-[16px] font-medium text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:outline-none disabled:bg-transparent sm:text-[13.5px] dark:border-white/[0.12] dark:bg-[#111114] dark:text-[#fafafa] dark:focus:border-[#2997ff]"
                   />
-                  <span className="text-[11.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                  <span className="text-[11.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
                     {tool.billingType === 'per-seat'
                       ? isFa
                         ? 'تومان / کاربر'
@@ -439,16 +440,19 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
 
       {/* Right Column: Live Savings Result */}
       <div className="space-y-6 lg:col-span-5">
-        <div className="rounded-[26px] bg-[#1d1d1f] p-7 text-white sm:p-8 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.12]">
+        <div className="rounded-[16px] bg-[#1d1d1f] p-7 text-white sm:p-8 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.12]">
           <p className="text-[12.5px] font-medium text-[#a1a1a6]">
             {isFa ? 'برآورد صرفه‌جویی سالانه شما با برندیار' : 'Estimated Annual Cash Savings'}
           </p>
-          <p className="mt-3 text-[34px] font-semibold tracking-tight text-[#30d158] tabular-nums sm:text-[42px]">
+          <p
+            aria-live="polite"
+            className="mt-3 text-[34px] font-semibold tracking-tight text-[#30d158] tabular-nums sm:text-[42px]"
+          >
             {formatMoney(calc.annualSavings, locale)}
           </p>
           <p className="mt-1.5 text-[13.5px] text-[#a1a1a6] tabular-nums">
             {isFa
-              ? `معادل ${formatMoney(calc.monthlySavings, locale)} در ماه (${calc.savingsPct}٪ کاهش هزینه)`
+              ? `معادل ${formatMoney(calc.monthlySavings, locale)} در ماه (${new Intl.NumberFormat('fa-IR').format(calc.savingsPct)}٪ کاهش هزینه)`
               : `${formatMoney(calc.monthlySavings, locale)} saved per month (${calc.savingsPct}% lower software spend)`}
           </p>
 
@@ -456,7 +460,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
             <div className="flex items-center justify-between gap-2">
               <dt className="text-[#a1a1a6]">
                 {isFa
-                  ? `جمع سالانه ${calc.activeCount} ابزار جداگانه`
+                  ? `جمع سالانه ${new Intl.NumberFormat('fa-IR').format(calc.activeCount)} ابزار جداگانه`
                   : `Current Annual Stack (${calc.activeCount} apps)`}
               </dt>
               <dd className="font-medium text-white tabular-nums">
@@ -479,7 +483,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
         </div>
 
         {/* Hidden Operational Time Saved */}
-        <div className="rounded-[24px] border border-black/[0.08] bg-[#f5f5f7] p-6 dark:border-white/[0.08] dark:bg-[#111114]">
+        <div className="rounded-[16px] border border-black/[0.08] bg-[#f5f5f7] p-6 dark:border-white/[0.08] dark:bg-[#111114]">
           <p className="text-[12.5px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
             {isFa ? 'فراتر از هزینه اشتراک' : 'Beyond Direct Subscription Spend'}
           </p>
@@ -488,7 +492,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
               ? `حدود ${new Intl.NumberFormat('fa-IR').format(calc.annualHoursSaved)} ساعت صرفه‌جویی در سال`
               : `~${new Intl.NumberFormat('en-US').format(calc.annualHoursSaved)} team hours saved per year`}
           </h3>
-          <p className="mt-2 text-[14px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
+          <p className="mt-2 text-[14px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">
             {isFa
               ? 'با حذف کپی کردن دستی فاکتورها بین CRM و حسابداری، رفع مغایرت موجودی انبار و محاسبه دستی پورسانت در اکسل، زمان قابل توجهی برای فروش و رشد کسب‌وکار آزاد می‌شود.'
               : 'Eliminating manual re-entry between CRM, inventory, storefront, accounting, and month-end commission sheets gives your team back weeks of productive time every year.'}

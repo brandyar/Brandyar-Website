@@ -77,7 +77,7 @@ export function AboutView({ locale, onNavigate }: AboutViewProps) {
   return (
     <div className="bg-white dark:bg-[#09090b]">
       {/* Opening Statement */}
-      <section className="py-20 sm:py-28 dark:bg-[radial-gradient(ellipse_75%_45%_at_50%_0%,rgba(255,255,255,0.045),transparent_70%)]">
+      <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
           <div className="max-w-3xl">
             <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
@@ -88,7 +88,7 @@ export function AboutView({ locale, onNavigate }: AboutViewProps) {
                 ? 'ساخته‌شده برای نظم روزمره کسب‌وکار و مالکیت واقعی اطلاعات.'
                 : 'Built for operational calm and true data ownership.'}
             </h1>
-            <p className="mt-6 text-[18px] leading-[1.68] text-[#6e6e73] dark:text-[#a1a1aa]">
+            <p className="mt-6 text-[18px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
                 ? 'برندیار یک نرم‌افزار یکپارچه مدیریت کسب‌وکار است که فاصله بین CRM، انبارداری، مدیریت پروژه، حقوق و پورسانت، فروشگاه اینترنتی و حسابداری دوبل را از بین می‌برد و به شما آزادی می‌دهد بین نسخه ابری، آفلاین و شبکه داخلی دفتر انتخاب کنید.'
                 : 'Brandyar is a unified modular Business Operating System built to replace disconnected CRMs, stock spreadsheets, task boards, commission sheets, online stores, and legacy accounting, giving teams full freedom across Cloud, Offline Desktop, Office LAN, and Self-Hosted Docker.'}
@@ -101,7 +101,7 @@ export function AboutView({ locale, onNavigate }: AboutViewProps) {
                 <p className="text-[24px] font-semibold text-[#1d1d1f] tabular-nums dark:text-[#fafafa] sm:text-[28px]">
                   {stat.value[locale]}
                 </p>
-                <p className="mt-1 text-[13.5px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
+                <p className="mt-1 text-[13.5px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
                   {stat.label[locale]}
                 </p>
               </div>
@@ -126,14 +126,14 @@ export function AboutView({ locale, onNavigate }: AboutViewProps) {
                 <h3 className="mt-2 text-[22px] font-semibold leading-snug text-[#1d1d1f] dark:text-[#fafafa]">
                   {p.title}
                 </h3>
-                <p className="mt-3 text-[15.5px] leading-[1.68] text-[#6e6e73] dark:text-[#a1a1aa]">
+                <p className="mt-3 text-[15.5px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
                   {p.body}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-16 rounded-[24px] bg-white p-8 sm:p-10 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08]">
+          <div className="mt-16 rounded-[16px] bg-white p-8 sm:p-10 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08]">
             <p className="text-[12.5px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
               {isFa ? 'شفافیت کامل' : 'Product Transparency'}
             </p>
@@ -174,14 +174,14 @@ export function AboutView({ locale, onNavigate }: AboutViewProps) {
                       {item.question[locale]}
                     </span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#6e6e73] transition-transform duration-[200ms] ease-[var(--ease-out)] dark:text-[#a1a1aa] ${
+                      className={`h-5 w-5 shrink-0 text-[#6e6e73] transition-transform duration-[200ms] ease-[var(--ease-out)] dark:text-[#b4b4bd] ${
                         isOpen ? 'rotate-180 text-[#0071e3] dark:text-[#2997ff]' : ''
                       }`}
                     />
                   </button>
                   <div className="emil-accordion" data-open={isOpen}>
                     <div className="emil-accordion-inner">
-                      <p className="pt-3.5 text-[15px] leading-[1.72] text-[#6e6e73] dark:text-[#a1a1aa]">
+                      <p className="pt-3.5 text-[15px] leading-[1.72] text-[#6e6e73] dark:text-[#b4b4bd]">
                         {item.answer[locale]}
                       </p>
                     </div>

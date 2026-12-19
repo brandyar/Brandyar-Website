@@ -123,13 +123,13 @@ export function DownloadView({
               <h2 className="text-[28px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[34px]">
                 {isFa ? 'تمام سیستم‌عامل‌ها' : 'All Official Platforms'}
               </h2>
-              <p className="mt-2 text-[15px] text-[#6e6e73] dark:text-[#a1a1aa]">
+              <p className="mt-2 text-[15px] text-[#6e6e73] dark:text-[#b4b4bd]">
                 {isFa
                   ? 'فایل‌های نصب رسمی و امضاشده مستقیم از سرور dl.brandyar.com'
                   : 'Direct signed installers fetched live from dl.brandyar.com'}
               </p>
             </div>
-            <span dir="ltr" className="font-mono-code text-[12.5px] text-[#86868b] tabular-nums dark:text-[#71717a]">
+            <span dir="ltr" className="font-mono-code text-[12.5px] text-[#86868b] tabular-nums dark:text-[#8e8e98]">
               {releaseLoading ? 'Checking…' : `dl.brandyar.com/${release.version}`}
             </span>
           </div>
@@ -143,7 +143,7 @@ export function DownloadView({
               return (
                 <div
                   key={platformKey}
-                  className={`flex flex-col justify-between rounded-[22px] bg-white p-6 dark:bg-[#111114] ${
+                  className={`flex flex-col justify-between rounded-[16px] bg-white p-6 dark:bg-[#111114] ${
                     isDetected
                       ? 'ring-2 ring-[#0071e3] dark:ring-1 dark:ring-white/35'
                       : 'dark:ring-1 dark:ring-white/[0.08]'
@@ -156,7 +156,7 @@ export function DownloadView({
                         className={`text-[12px] font-medium ${
                           isDetected
                             ? 'text-[#0071e3] dark:text-[#2997ff]'
-                            : 'text-[#86868b] dark:text-[#71717a]'
+                            : 'text-[#86868b] dark:text-[#8e8e98]'
                         }`}
                       >
                         {isDetected ? (isFa ? 'سیستم شما' : 'Detected') : meta.ext}
@@ -165,8 +165,8 @@ export function DownloadView({
                     <h3 className="mt-4 text-[18px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                       {meta.name[locale]}
                     </h3>
-                    <p className="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#a1a1aa]">{meta.arch[locale]}</p>
-                    <p className="mt-3 text-[12px] text-[#86868b] dark:text-[#71717a]">{meta.requirement[locale]}</p>
+                    <p className="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#b4b4bd]">{meta.arch[locale]}</p>
+                    <p className="mt-3 text-[12px] text-[#86868b] dark:text-[#8e8e98]">{meta.requirement[locale]}</p>
                   </div>
 
                   <div className="mt-6">
@@ -191,7 +191,7 @@ export function DownloadView({
 
           {/* Release Notes & Office LAN Info */}
           <div className="mt-10 grid gap-6 lg:grid-cols-12">
-            <div className="rounded-[24px] bg-white p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] lg:col-span-6">
+            <div className="rounded-[16px] bg-white p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] lg:col-span-6">
               <p className="text-[12.5px] font-semibold text-[#0071e3] tabular-nums dark:text-[#2997ff]">
                 {isFa
                   ? `یادداشت‌های انتشار · نسخه ${release.version}`
@@ -220,8 +220,8 @@ export function DownloadView({
               </div>
             </div>
 
-            <div className="rounded-[24px] bg-white p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] lg:col-span-6">
-              <p className="text-[12.5px] font-semibold text-[#6e6e73] dark:text-[#a1a1aa]">
+            <div className="rounded-[16px] bg-white p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] lg:col-span-6">
+              <p className="text-[12.5px] font-semibold text-[#6e6e73] dark:text-[#b4b4bd]">
                 {isFa ? 'کار آفلاین و شبکه داخلی دفتر' : 'Offline & Office LAN'}
               </p>
               <h3 className="mt-2 text-[22px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
@@ -268,7 +268,7 @@ export function DownloadView({
                   locale={locale}
                   routeId="docs-documentation"
                   onNavigate={onNavigate}
-                  className="font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]"
+                  className="font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]"
                 >
                   {isFa ? 'راهنمای اشتراک شبکه دفتر' : 'Read LAN Setup Docs'}
                 </AppLink>

@@ -59,9 +59,10 @@ function formatAmount(amount: number, locale: SupportedLocale, currency: GlobalC
 }
 
 function formatPct(val: number, locale: SupportedLocale): string {
-  return `${new Intl.NumberFormat(locale === 'fa' ? 'fa-IR' : 'en-US', {
-    maximumFractionDigits: 1,
-  }).format(val)}%`;
+  const num = new Intl.NumberFormat(locale === 'fa' ? 'fa-IR' : 'en-US', {
+    maximumFractionDigits: 2,
+  }).format(val);
+  return locale === 'fa' ? `${num}٪` : `${num}%`;
 }
 
 export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
@@ -171,7 +172,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
               `${idx + 1}. ${i.name} (${i.qty} عدد): ${formatAmount(i.qty * i.unitPrice, locale, currency)}`,
           ),
           `مبلغ خالص مشمول مالیات: ${formatAmount(calc.netAmount, locale, currency)}`,
-          `مالیات ارزش‌افزوده (${vatRate}٪): ${formatAmount(calc.vatAmount, locale, currency)}`,
+          `مالیات ارزش‌افزوده (${formatPct(vatRate, locale)}): ${formatAmount(calc.vatAmount, locale, currency)}`,
           `مبلغ قابل پرداخت نهایی: ${formatAmount(calc.grandTotal, locale, currency)}`,
           `سود ناخالص: ${formatAmount(calc.grossProfit, locale, currency)} (حاشیه سود ${formatPct(calc.marginPct, locale)})`,
         ]
@@ -200,7 +201,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
     <div className="grid gap-8 lg:grid-cols-12">
       {/* Left Column: Tax Controls + Line Items */}
       <div className="space-y-6 lg:col-span-7">
-        <div className="rounded-[24px] border border-black/[0.08] bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
+        <div className="rounded-[16px] border border-black/[0.08] bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-[18px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
               {isFa ? 'تنظیمات مالیات ارزش‌افزوده و تخفیف' : 'VAT Mode, Currency & Tax Presets'}
@@ -208,7 +209,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
             <button
               type="button"
               onClick={resetDefaults}
-              className="emil-press-sm inline-flex items-center gap-1.5 rounded-full bg-[#f5f5f7] px-3 py-1.5 text-[12.5px] font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:bg-white/[0.08] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]"
+              className="emil-press-sm inline-flex items-center gap-1.5 rounded-full bg-[#f5f5f7] px-3 py-1.5 text-[12.5px] font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:bg-white/[0.08] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>{isFa ? 'بازنشانی' : 'Reset'}</span>
@@ -217,7 +218,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div>
-              <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#a1a1aa]">
+              <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
                 {isFa ? 'جهت محاسبه مالیات' : 'Calculation Direction'}
               </span>
               <div className="mt-2 grid grid-cols-2 rounded-[12px] bg-[#f5f5f7] p-1 ring-1 ring-black/[0.06] dark:bg-white/[0.06] dark:ring-white/[0.08]">
@@ -227,7 +228,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
                   className={`emil-segment rounded-[9px] px-3 py-2 text-[12.5px] ${
                     vatMode === 'forward'
                       ? 'bg-white font-semibold text-[#1d1d1f] shadow-xs dark:bg-white/[0.15] dark:text-[#fafafa]'
-                      : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                      : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                   }`}
                 >
                   {isFa ? 'مستقیم (افزودن)' : 'Forward (Add VAT)'}
@@ -238,7 +239,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
                   className={`emil-segment rounded-[9px] px-3 py-2 text-[12.5px] ${
                     vatMode === 'reverse'
                       ? 'bg-white font-semibold text-[#1d1d1f] shadow-xs dark:bg-white/[0.15] dark:text-[#fafafa]'
-                      : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                      : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                   }`}
                 >
                   {isFa ? 'معکوس (استخراج)' : 'Reverse (Extract)'}
@@ -248,7 +249,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
 
             {!isFa ? (
               <div>
-                <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#a1a1aa]">
+                <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
                   Invoice Currency
                 </span>
                 <div className="mt-2 grid grid-cols-5 rounded-[12px] bg-[#f5f5f7] p-1 ring-1 ring-black/[0.06] dark:bg-white/[0.06] dark:ring-white/[0.08]">
@@ -260,7 +261,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
                       className={`emil-segment rounded-[9px] py-2 text-[12px] ${
                         currency === cur
                           ? 'bg-white font-semibold text-[#1d1d1f] shadow-xs dark:bg-white/[0.15] dark:text-[#fafafa]'
-                          : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                          : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                       }`}
                     >
                       {cur}
@@ -270,7 +271,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
               </div>
             ) : (
               <div>
-                <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#a1a1aa]">
+                <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
                   واحد پولی فاکتور
                 </span>
                 <div className="mt-2 flex h-[40px] items-center rounded-[12px] bg-[#f5f5f7] px-4 text-[13.5px] font-semibold text-[#1d1d1f] dark:bg-[#18181c] dark:text-[#fafafa] dark:ring-1 dark:ring-white/[0.08]">
@@ -282,7 +283,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
 
           {/* One-Click Presets */}
           <div className="mt-5">
-            <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#a1a1aa]">
+            <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa ? 'نرخ‌های آماده مالیات ارزش‌افزوده' : 'Regional VAT & Tax Presets'}
             </span>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -310,12 +311,13 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
               </span>
               <input
                 type="number"
+                inputMode="decimal"
                 min={0}
                 max={100}
                 step={0.25}
                 value={vatRate}
                 onChange={(e) => setVatRate(Math.max(0, Number(e.target.value) || 0))}
-                className="mt-1.5 w-full rounded-[12px] border border-black/[0.12] bg-[#fbfbfd] px-3.5 py-2 text-[14.5px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/[0.12] dark:bg-[#18181c] dark:text-[#fafafa] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
+                className="mt-1.5 w-full rounded-[10px] border border-black/[0.12] bg-[#fbfbfd] px-3.5 py-2 text-[16px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none sm:text-[14.5px] dark:border-white/[0.12] dark:bg-[#18181c] dark:text-[#fafafa] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
               />
             </label>
             <label className="block">
@@ -324,25 +326,26 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
               </span>
               <input
                 type="number"
+                inputMode="decimal"
                 min={0}
                 max={100}
                 step={1}
                 value={discountPct}
                 onChange={(e) => setDiscountPct(Math.min(100, Math.max(0, Number(e.target.value) || 0)))}
-                className="mt-1.5 w-full rounded-[12px] border border-black/[0.12] bg-[#fbfbfd] px-3.5 py-2 text-[14.5px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/[0.12] dark:bg-[#18181c] dark:text-[#fafafa] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
+                className="mt-1.5 w-full rounded-[10px] border border-black/[0.12] bg-[#fbfbfd] px-3.5 py-2 text-[16px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none sm:text-[14.5px] dark:border-white/[0.12] dark:bg-[#18181c] dark:text-[#fafafa] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
               />
             </label>
           </div>
         </div>
 
         {/* Multi-Line Invoice Builder */}
-        <div className="rounded-[24px] border border-black/[0.08] bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
+        <div className="rounded-[16px] border border-black/[0.08] bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
           <div className="flex items-center justify-between gap-3">
             <div>
               <h3 className="text-[16px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                 {isFa ? 'اقلام فاکتور (کالا و خدمات)' : 'Invoice Line Items'}
               </h3>
-              <p className="mt-0.5 text-[12.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
+              <p className="mt-0.5 text-[12.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
                 {vatMode === 'reverse'
                   ? isFa
                     ? 'قیمت‌های واردشده شامل مالیات فرض می‌شوند و سیستم ارزش‌افزوده را از آن‌ها استخراج می‌کند.'
@@ -366,60 +369,63 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="grid grid-cols-12 items-end gap-2.5 rounded-[16px] bg-[#f5f5f7] p-3.5 dark:bg-[#18181c] dark:ring-1 dark:ring-white/[0.06]"
+                className="grid grid-cols-12 items-end gap-2.5 rounded-[12px] bg-[#f5f5f7] p-3.5 dark:bg-[#18181c] dark:ring-1 dark:ring-white/[0.06]"
               >
                 <label className="col-span-12 sm:col-span-5">
-                  <span className="block text-[11px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                  <span className="block text-[11px] text-[#6e6e73] dark:text-[#b4b4bd]">
                     {isFa ? 'شرح کالا یا خدمت' : 'Description'}
                   </span>
                   <input
                     type="text"
                     value={item.name}
                     onChange={(e) => updateItem(item.id, 'name', e.target.value)}
-                    className="mt-1 w-full rounded-[10px] border border-black/[0.1] bg-white px-3 py-1.5 text-[13.5px] text-[#1d1d1f] focus:border-[#0071e3] focus:outline-none dark:border-white/[0.12] dark:bg-[#111114] dark:text-[#fafafa] dark:focus:border-[#2997ff]"
+                    className="mt-1 w-full rounded-[8px] border border-black/[0.1] bg-white px-3 py-1.5 text-[16px] text-[#1d1d1f] focus:border-[#0071e3] focus:outline-none sm:text-[13.5px] dark:border-white/[0.12] dark:bg-[#111114] dark:text-[#fafafa] dark:focus:border-[#2997ff]"
                   />
                 </label>
                 <label className="col-span-3 sm:col-span-2">
-                  <span className="block text-[11px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                  <span className="block text-[11px] text-[#6e6e73] dark:text-[#b4b4bd]">
                     {isFa ? 'تعداد' : 'Qty'}
                   </span>
                   <input
                     type="number"
+                    inputMode="numeric"
                     min={0}
                     step={1}
                     value={item.qty}
                     onChange={(e) => updateItem(item.id, 'qty', Math.max(0, Number(e.target.value) || 0))}
-                    className="mt-1 w-full rounded-[10px] border border-black/[0.1] bg-white px-2.5 py-1.5 text-[13.5px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:outline-none dark:border-white/[0.12] dark:bg-[#111114] dark:text-[#fafafa] dark:focus:border-[#2997ff]"
+                    className="mt-1 w-full rounded-[8px] border border-black/[0.1] bg-white px-2.5 py-1.5 text-[16px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:outline-none sm:text-[13.5px] dark:border-white/[0.12] dark:bg-[#111114] dark:text-[#fafafa] dark:focus:border-[#2997ff]"
                   />
                 </label>
                 <label className="col-span-4 sm:col-span-2">
-                  <span className="block text-[11px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                  <span className="block text-[11px] text-[#6e6e73] dark:text-[#b4b4bd]">
                     {isFa ? 'قیمت فروش' : 'Unit Price'}
                   </span>
                   <input
                     type="number"
+                    inputMode="numeric"
                     min={0}
                     step={isFa ? 100_000 : 10}
                     value={item.unitPrice}
                     onChange={(e) =>
                       updateItem(item.id, 'unitPrice', Math.max(0, Number(e.target.value) || 0))
                     }
-                    className="mt-1 w-full rounded-[10px] border border-black/[0.1] bg-white px-2.5 py-1.5 text-[13.5px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:outline-none dark:border-white/[0.12] dark:bg-[#111114] dark:text-[#fafafa] dark:focus:border-[#2997ff]"
+                    className="mt-1 w-full rounded-[8px] border border-black/[0.1] bg-white px-2.5 py-1.5 text-[16px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:outline-none sm:text-[13.5px] dark:border-white/[0.12] dark:bg-[#111114] dark:text-[#fafafa] dark:focus:border-[#2997ff]"
                   />
                 </label>
                 <label className="col-span-4 sm:col-span-2">
-                  <span className="block text-[11px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                  <span className="block text-[11px] text-[#6e6e73] dark:text-[#b4b4bd]">
                     {isFa ? 'بهای تمام‌شده' : 'Unit Cost'}
                   </span>
                   <input
                     type="number"
+                    inputMode="numeric"
                     min={0}
                     step={isFa ? 100_000 : 10}
                     value={item.unitCost}
                     onChange={(e) =>
                       updateItem(item.id, 'unitCost', Math.max(0, Number(e.target.value) || 0))
                     }
-                    className="mt-1 w-full rounded-[10px] border border-black/[0.1] bg-white px-2.5 py-1.5 text-[13.5px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:outline-none dark:border-white/[0.12] dark:bg-[#111114] dark:text-[#fafafa] dark:focus:border-[#2997ff]"
+                    className="mt-1 w-full rounded-[8px] border border-black/[0.1] bg-white px-2.5 py-1.5 text-[16px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:outline-none sm:text-[13.5px] dark:border-white/[0.12] dark:bg-[#111114] dark:text-[#fafafa] dark:focus:border-[#2997ff]"
                   />
                 </label>
                 <div className="col-span-1 flex justify-end">
@@ -428,9 +434,9 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
                     onClick={() => removeItem(item.id)}
                     disabled={items.length <= 1}
                     aria-label={isFa ? 'حذف ردیف' : 'Remove item'}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#6e6e73] hover:bg-black/[0.06] hover:text-[#1d1d1f] disabled:opacity-30 dark:text-[#a1a1aa] dark:hover:bg-white/[0.08] dark:hover:text-[#fafafa]"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#6e6e73] hover:bg-black/[0.06] hover:text-[#1d1d1f] disabled:opacity-30 sm:h-9 sm:w-9 dark:text-[#b4b4bd] dark:hover:bg-white/[0.08] dark:hover:text-[#fafafa]"
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -441,7 +447,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
 
       {/* Right Column: Live Invoice Totals & Profit Margin */}
       <div className="space-y-6 lg:col-span-5">
-        <div className="rounded-[26px] bg-[#1d1d1f] p-7 text-white sm:p-8 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.12]">
+        <div className="rounded-[16px] bg-[#1d1d1f] p-7 text-white sm:p-8 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.12]">
           <div className="flex items-center justify-between gap-3">
             <p className="text-[12.5px] font-medium text-[#a1a1a6]">
               {isFa ? 'مبلغ قابل پرداخت نهایی' : 'Grand Total Payable'}
@@ -449,14 +455,22 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
             <button
               type="button"
               onClick={handleCopy}
+              aria-live="polite"
               className="emil-press-sm inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[12px] font-medium text-white hover:bg-white/15"
             >
-              {copied ? <Check className="h-3.5 w-3.5 text-[#30d158]" /> : <Copy className="h-3.5 w-3.5" />}
+              {copied ? (
+                <Check className="h-3.5 w-3.5 text-[#30d158]" aria-hidden="true" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
               <span>{copied ? (isFa ? 'کپی شد' : 'Copied') : isFa ? 'کپی خلاصه' : 'Copy'}</span>
             </button>
           </div>
 
-          <p className="mt-3 text-[34px] font-semibold tracking-tight tabular-nums sm:text-[40px]">
+          <p
+            aria-live="polite"
+            className="mt-3 text-[34px] font-semibold tracking-tight tabular-nums sm:text-[40px]"
+          >
             {formatAmount(calc.grandTotal, locale, currency)}
           </p>
           <p className="mt-1 text-[13px] text-[#a1a1a6]">
@@ -465,7 +479,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
                 ? `شامل ${formatAmount(calc.vatAmount, locale, currency)} ارزش‌افزوده استخراج‌شده`
                 : `Includes ${formatAmount(calc.vatAmount, locale, currency)} extracted VAT`
               : isFa
-                ? `مالیات ارزش‌افزوده ${vatRate}٪ روی مبلغ خالص اعمال شده است`
+                ? `مالیات ارزش‌افزوده ${formatPct(vatRate, locale)} روی مبلغ خالص اعمال شده است`
                 : `${vatRate}% VAT added to net taxable subtotal`}
           </p>
 
@@ -479,7 +493,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
             {calc.discountAmount > 0 && (
               <div className="flex items-center justify-between">
                 <dt className="text-[#a1a1a6]">
-                  {isFa ? `تخفیف (${discountPct}٪)` : `Discount (${discountPct}%)`}
+                  {isFa ? `تخفیف (${formatPct(discountPct, locale)})` : `Discount (${discountPct}%)`}
                 </dt>
                 <dd className="font-medium text-[#ff9f0a] tabular-nums">
                   {formatAmount(calc.discountAmount, locale, currency)}
@@ -494,7 +508,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
             </div>
             <div className="flex items-center justify-between">
               <dt className="text-[#a1a1a6]">
-                {isFa ? `مالیات بر ارزش‌افزوده (${vatRate}٪)` : `VAT / Tax (${vatRate}%)`}
+                {isFa ? `مالیات بر ارزش‌افزوده (${formatPct(vatRate, locale)})` : `VAT / Tax (${vatRate}%)`}
               </dt>
               <dd className="font-semibold text-[#2997ff] tabular-nums">
                 {formatAmount(calc.vatAmount, locale, currency)}
@@ -504,27 +518,27 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
         </div>
 
         {/* Gross Margin & Markup Card */}
-        <div className="rounded-[24px] border border-black/[0.08] bg-[#f5f5f7] p-6 dark:border-white/[0.08] dark:bg-[#111114]">
+        <div className="rounded-[16px] border border-black/[0.08] bg-[#f5f5f7] p-6 dark:border-white/[0.08] dark:bg-[#111114]">
           <h3 className="text-[15px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
             {isFa ? 'تحلیل سود ناخالص و حاشیه سود فاکتور' : 'Profitability & Margin Analysis'}
           </h3>
-          <p className="mt-1 text-[12.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
+          <p className="mt-1 text-[12.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
             {isFa
               ? 'محاسبه‌شده بر اساس فروش خالص (بدون مالیات) منهای بهای تمام‌شده کالاها.'
               : 'Computed strictly on net revenue (excluding VAT) minus total unit cost.'}
           </p>
 
           <div className="mt-4 grid grid-cols-2 gap-3">
-            <div className="rounded-[16px] bg-white p-4 dark:bg-[#18181c] dark:ring-1 dark:ring-white/[0.08]">
-              <span className="block text-[12px] text-[#6e6e73] dark:text-[#a1a1aa]">
+            <div className="rounded-[10px] bg-white p-4 dark:bg-[#18181c] dark:ring-1 dark:ring-white/[0.08]">
+              <span className="block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
                 {isFa ? 'حاشیه سود (Margin)' : 'Gross Margin'}
               </span>
               <span className="mt-1 block text-[24px] font-semibold text-[#1d1d1f] tabular-nums dark:text-[#fafafa]">
                 {formatPct(calc.marginPct, locale)}
               </span>
             </div>
-            <div className="rounded-[16px] bg-white p-4 dark:bg-[#18181c] dark:ring-1 dark:ring-white/[0.08]">
-              <span className="block text-[12px] text-[#6e6e73] dark:text-[#a1a1aa]">
+            <div className="rounded-[10px] bg-white p-4 dark:bg-[#18181c] dark:ring-1 dark:ring-white/[0.08]">
+              <span className="block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
                 {isFa ? 'درصد افزایش قیمت (Markup)' : 'Markup on Cost'}
               </span>
               <span className="mt-1 block text-[24px] font-semibold text-[#1d1d1f] tabular-nums dark:text-[#fafafa]">
@@ -535,7 +549,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
 
           <dl className="mt-4 space-y-2 border-t border-black/[0.08] pt-4 text-[13.5px] dark:border-white/[0.08]">
             <div className="flex items-center justify-between">
-              <dt className="text-[#6e6e73] dark:text-[#a1a1aa]">
+              <dt className="text-[#6e6e73] dark:text-[#b4b4bd]">
                 {isFa ? 'جمع بهای تمام‌شده' : 'Total Cost of Goods'}
               </dt>
               <dd className="font-medium text-[#1d1d1f] tabular-nums dark:text-[#fafafa]">
@@ -543,7 +557,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
               </dd>
             </div>
             <div className="flex items-center justify-between">
-              <dt className="text-[#6e6e73] dark:text-[#a1a1aa]">
+              <dt className="text-[#6e6e73] dark:text-[#b4b4bd]">
                 {isFa ? 'سود ناخالص این فاکتور' : 'Gross Profit'}
               </dt>
               <dd className="font-semibold text-[#0071e3] tabular-nums dark:text-[#2997ff]">

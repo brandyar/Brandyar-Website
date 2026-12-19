@@ -19,8 +19,8 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
         lead: 'Brandyar enforces role and record privacy on the server, logs every critical change in an immutable audit trail, and lets you run 100% offline with zero cloud lock-in.',
         highlights: [
           {
-            value: 'Server-Enforced',
-            label: 'Row-level Own Data Only isolation that cannot be bypassed in the browser',
+            value: '3-Level Scope',
+            label: 'Server-enforced Row-Level Data Scope (Own, HR Department, or All Organization)',
           },
           {
             value: 'Full Audit Trail',
@@ -28,7 +28,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           },
           {
             value: 'Zero Cloud Lock-In',
-            label: 'Run offline on desktop, over office LAN, or on your own private server with full exports',
+            label: 'Run offline on desktop, over office LAN with live sync, or on your own private server',
           },
         ],
         problemsHeading: 'Why growing companies hesitate before adopting business software',
@@ -38,7 +38,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
             before:
               'In shared spreadsheets and weak CRMs, any rep can see every lead, phone number, and deal history across the whole company, risking customer poaching if someone leaves.',
             after:
-              'Brandyar enforces Own Data Only access at the server level. Each rep only sees their assigned leads, orders, and invoices, while managers see the complete company pipeline.',
+              'Brandyar enforces 3-level Row-Level Data Scope (Own, Own HR Department, or All Organization) at the server level. Reps see only their assigned records, department leads see their team, and executives see the full company.',
           },
           {
             title: 'No visibility into who altered prices or deleted records',
@@ -60,9 +60,9 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           'Granular access control, verifiable activity logs, and flexible hosting without requiring a dedicated security team.',
         features: [
           {
-            title: 'Own Data Only vs All Company Data',
+            title: '3-Level Row-Level Data Scope (Own, Department, Organization)',
             description:
-              'Configure every role independently per feature area: view own records only, manage team records, or access full company financials with zero client-side workarounds.',
+              'Go beyond module permissions. Scope any role or teammate to "Own Records", "Own HR Department", or "All Organization", enforced server-side across lists, tasks, search, CSV exports, and AI Copilot, with creator-safe task deletion.',
           },
           {
             title: 'Fine-Grained Role Permissions',
@@ -80,9 +80,9 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
               'Generate API keys limited to specific read/write permissions with optional expiry dates, and verify outgoing webhooks using cryptographic signatures.',
           },
           {
-            title: 'True Offline & Office LAN Isolation',
+            title: 'True Offline & Live Office LAN Sync',
             description:
-              'Keep sensitive customer lists and financial books strictly inside your office Wi-Fi network with zero mandatory external cloud sync.',
+              'Keep sensitive customer lists and financial books strictly inside your office Wi-Fi network with real-time multi-user sync and zero mandatory external cloud sync.',
           },
           {
             title: 'One-Click Local Backups & Clean Exports',
@@ -97,13 +97,13 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
         comparisonColB: 'Typical Cloud SMB Tools',
         freeComparisonRows: [
           {
-            criterion: 'Sales rep record isolation',
-            brandyarFree: 'Server-enforced Own Data Only across leads, orders, and invoices',
-            typicalCompetitor: 'Often only hides UI columns or locked to top enterprise tiers',
+            criterion: 'Row-level data visibility scope',
+            brandyarFree: '3-level server-enforced scope (Own, HR Department, or All) across CRM, tasks, orders, exports & AI',
+            typicalCompetitor: 'Often only hides UI columns, lacks department scope, or locks privacy to top enterprise tiers',
           },
           {
             criterion: 'Offline data residency',
-            brandyarFree: '100% local desktop & office LAN option with zero cloud dependency',
+            brandyarFree: '100% local desktop & real-time Office LAN option with zero cloud dependency',
             typicalCompetitor: 'Mandatory third-party cloud storage only',
           },
           {
@@ -129,13 +129,13 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
             routeId: 'module-offline-lan',
             title: 'Offline Desktop & Office LAN',
             description:
-              'Run Brandyar completely offline on Windows, macOS, or Linux and share over local Wi-Fi.',
+              'Run Brandyar completely offline on Windows, macOS, or Linux and share live over local Wi-Fi.',
           },
           {
             routeId: 'solution-sales-teams',
             title: 'Built for Multi-Rep Sales Teams',
             description:
-              'See how Own Data Only privacy pairs with tiered commission automation for growing sales floors.',
+              'See how 3-level Row-Level Data Scope (own, department, or all) pairs with tiered commission automation.',
           },
           {
             routeId: 'docs-api',
@@ -146,9 +146,9 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
         ],
         faqs: [
           {
-            question: 'Can a sales rep bypass Own Data Only restrictions using browser developer tools?',
+            question: 'Can sales reps and department managers be scoped to their own records or team without browser bypass?',
             answer:
-              'No. Record visibility is enforced directly on the server before any data is returned. Even direct API requests with a rep token only return records assigned to that user.',
+              'Yes. Brandyar enforces 3-level server-side Row-Level Data Visibility Scope (own, department, or all) per role or individual user before any response is returned, isolating customers, deals, orders, invoices, tasks, CSV exports, search, and AI Copilot automatically.',
           },
           {
             question: 'Does the free desktop edition send our company data to external servers?',
@@ -176,8 +176,8 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
         lead: 'برندیار تفکیک دسترسی کارشناسان را در سطح سرور اعمال می‌کند، تمام تغییرات حساس مالی و انبار را در گزارش رویدادها ثبت می‌کند و اجازه می‌دهد بدون وابستگی اجباری به ابر، کاملاً آفلاین یا روی سرور خودتان کار کنید.',
         highlights: [
           {
-            value: 'تفکیک واقعی در سرور',
-            label: 'محدودیت مشاهده «فقط اطلاعات خودش» که از مرورگر قابل دور زدن نیست',
+            value: 'دسترسی ۳ سطحی در سرور',
+            label: 'محدوده مشاهده داده در ۳ سطح (فقط خودش، دپارتمان خودش، کل سازمان) غیرقابل دور زدن',
           },
           {
             value: 'ثبت کامل تاریخچه تغییرات',
@@ -185,7 +185,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           },
           {
             value: 'بدون قفل شدن در ابر',
-            label: 'اجرای ۱۰۰٪ آفلاین روی سیستم دفتر، شبکه داخلی LAN یا سرور اختصاصی شرکت',
+            label: 'اجرای ۱۰۰٪ آفلاین روی سیستم دفتر، همگام‌سازی زنده شبکه LAN یا سرور اختصاصی شرکت',
           },
         ],
         problemsHeading: 'دغدغه‌های امنیتی واقعی مدیران پیش از انتخاب نرم‌افزار',
@@ -195,7 +195,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
             before:
               'در اکسل‌های مشترک و بسیاری از CRMهای ساده، هر کارشناس فروش می‌تواند شماره تماس و سابقه خرید مشتریان سایر کارشناسان را ببیند یا هنگام ترک شرکت کل بانک مشتری را ببرد.',
             after:
-              'در برندیار سطح دسترسی «فقط اطلاعات خودش» روی سرور قفل می‌شود. هر کارشناس فقط سرنخ‌ها، سفارش‌ها و فاکتورهای اختصاص‌یافته به خودش را می‌بیند و مدیر فروش نمای کل شرکت را در اختیار دارد.',
+              'در برندیار محدوده مشاهده داده در ۳ سطح «فقط خودش»، «دپارتمان خودش» و «کل سازمان» روی سرور قفل می‌شود. هر کارشناس فقط پرونده‌های خودش، مدیر دپارتمان تیمش و مدیرعامل کل سازمان را می‌بیند.',
           },
           {
             title: 'مشخص نبودن اینکه چه کسی قیمت یا موجودی را تغییر داده است',
@@ -217,9 +217,9 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           'تفکیک دقیق نقش‌ها، نظارت بر تغییرات و آزادی کامل در محل نگهداری داده‌ها بدون نیاز به تیم امنیت اختصاصی.',
         features: [
           {
-            title: 'تفکیک دسترسی «فقط اطلاعات خودش» در برابر کل شرکت',
+            title: 'محدوده مشاهده داده در ۳ سطح (فرد، دپارتمان، کل سازمان)',
             description:
-              'برای هر نقش و هر بخش به صورت جداگانه مشخص کنید که کاربر فقط رکوردهای خودش را ببیند یا به داده‌های کل تیم و شرکت دسترسی داشته باشد.',
+              'دسترسی کاربران فقط محدود به ماژول‌ها نیست. برای هر نقش یا عضو تعیین کنید که «فقط اطلاعات خودش»، «اطلاعات دپارتمان خودش» (متصل به چارت منابع انسانی) یا «کل سازمان» را ببیند. این محدودیت در سمت سرور روی لیست‌ها، وظایف، جستجو، خروجی اکسل و حتی دستیار هوش مصنوعی اعمال می‌شود.',
           },
           {
             title: 'نقش‌های کاربری دقیق برای هر واحد',
@@ -237,9 +237,9 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
               'برای اتصال به سامانه یا سایت دیگر، کلید API با دسترسی دقیق (فقط خواندنی یا بخش مشخص) بسازید و هر لحظه با یک کلیک آن را باطل کنید.',
           },
           {
-            title: 'اجرای کاملاً آفلاین در شبکه داخلی دفتر (LAN)',
+            title: 'اجرای کاملاً آفلاین با همگام‌سازی زنده در شبکه داخلی (LAN)',
             description:
-              'اطلاعات مشتریان، چک‌ها و اسناد مالی شما بدون نیاز به اینترنت و بدون خروج از شبکه وای‌فای دفتر بین همکاران همگام‌سازی می‌شود.',
+              'اطلاعات مشتریان، وظایف، چک‌ها و اسناد مالی شما بدون نیاز به اینترنت و بدون خروج از شبکه وای‌فای دفتر به‌صورت زنده و بدون رفرش بین همکاران همگام‌سازی می‌شود.',
           },
           {
             title: 'پشتیبان‌گیری یک‌کلیکه و خروجی استاندارد',
@@ -254,13 +254,13 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
         comparisonColB: 'نرم‌افزارهای رایج بازار',
         freeComparisonRows: [
           {
-            criterion: 'تفکیک مشتریان کارشناسان فروش',
-            brandyarFree: 'اعمال مستقیم در سرور با حالت «فقط اطلاعات خودش» در CRM، سفارش و فاکتور',
-            typicalCompetitor: 'معمولاً فقط در پلن‌های بسیار گران یا صرفاً مخفی‌سازی ظاهری در صفحه',
+            criterion: 'محدوده مشاهده داده (Row-Level Scope)',
+            brandyarFree: 'اعمال مستقیم در سرور در ۳ سطح «فقط خودش»، «دپارتمان خودش» و «کل سازمان» در CRM، وظایف، سفارش، اکسل و AI',
+            typicalCompetitor: 'معمولاً فقط در پلن‌های بسیار گران، بدون سطح دپارتمان یا صرفاً مخفی‌سازی ظاهری در صفحه',
           },
           {
             criterion: 'مالکیت و محل نگهداری داده',
-            brandyarFree: 'آفلاین روی سیستم دفتر، شبکه LAN، ابری یا سرور اختصاصی به انتخاب شما',
+            brandyarFree: 'آفلاین روی سیستم دفتر، همگام‌سازی زنده شبکه LAN، ابری یا سرور اختصاصی به انتخاب شما',
             typicalCompetitor: 'محدود به سرور شرکت ارائه‌دهنده بدون گزینه آفلاین یا سرور اختصاصی',
           },
           {
@@ -286,13 +286,13 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
             routeId: 'module-offline-lan',
             title: 'نسخه دسکتاپ آفلاین و شبکه داخلی LAN',
             description:
-              'نصب رایگان روی ویندوز، مک و لینوکس و کار هم‌زمان ۳ نفر روی وای‌فای دفتر بدون اینترنت.',
+              'نصب رایگان روی ویندوز، مک و لینوکس و کار هم‌زمان ۳ نفر با همگام‌سازی زنده روی وای‌فای دفتر.',
           },
           {
             routeId: 'solution-sales-teams',
             title: 'راهکار تیم‌های فروش و پورسانت',
             description:
-              'ببینید تفکیک کارشناسان فروش چگونه در کنار محاسبه خودکار پورسانت پلکانی عمل می‌کند.',
+              'ببینید محدوده مشاهده داده ۳ سطحی چگونه در کنار محاسبه خودکار پورسانت پلکانی عمل می‌کند.',
           },
           {
             routeId: 'docs-api',
@@ -303,9 +303,9 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
         ],
         faqs: [
           {
-            question: 'آیا کارشناس فروش می‌تواند با ابزارهای مرورگر محدودیت «فقط اطلاعات خودش» را دور بزند؟',
+            question: 'آیا می‌توان دسترسی کارشناسان فروش و مدیران دپارتمان‌ها را بدون امکان دور زدن در مرورگر جدا کرد؟',
             answer:
-              'خیر. تفکیک دسترسی مستقیماً در لایه سرور اعمال می‌شود و پیش از ارسال پاسخ، فقط رکوردهای متعلق به همان کاربر برگردانده می‌شود.',
+              'بله. سیستم محدوده مشاهده داده (Row-Level Data Scope) در ۳ سطح «فقط خودش»، «دپارتمان خودش» و «کل سازمان» روی سرور پیاده‌سازی شده است و روی مشتریان، معاملات، فاکتورها، وظایف، جستجو، خروجی اکسل و دستیار هوش مصنوعی اعمال می‌شود.',
           },
           {
             question: 'آیا در نسخه دسکتاپ رایگان اطلاعات شرکت ما به سرور خارجی ارسال می‌شود؟',
@@ -445,7 +445,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
             routeId: 'security',
             title: 'Security, Roles & Audit Trail',
             description:
-              'Review server-enforced Own Data Only privacy, scoped API keys, and audit logs.',
+              'Review server-enforced 3-level Row-Level Data Scope (own, department, or all), scoped API keys, and audit logs.',
           },
           {
             routeId: 'module-offline-lan',
@@ -602,7 +602,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
             routeId: 'security',
             title: 'امنیت، تفکیک داده و گزارش تغییرات',
             description:
-              'جزئیات محدودیت «فقط اطلاعات خودش»، نقش‌های کاربری و ثبت تاریخچه عملیات.',
+              'جزئیات محدوده مشاهده داده ۳ سطحی (فرد، دپارتمان، کل سازمان)، نقش‌های کاربری و ثبت تاریخچه عملیات.',
           },
           {
             routeId: 'module-offline-lan',
@@ -977,9 +977,9 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
               'Draft polished PDF quotes with discounts, tax rules, and validity dates, then convert approved quotes into orders in one click.',
           },
           {
-            title: 'Hybrid Product & Service Line Items',
+            title: 'Hybrid & Direct Manual Invoicing',
             description:
-              'Bill physical inventory items alongside setup fees, maintenance retainers, or delivery services on a single clean invoice.',
+              'Issue direct manual/ad-hoc invoices without pre-entering inventory products, or combine physical SKUs with billable services on one clean invoice.',
           },
           {
             title: 'Instant 5-Way Operational Cascade',
@@ -1107,9 +1107,9 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
               'پیش‌فاکتور چاپی و پی‌دی‌اف تمیز با تخفیف ردیفی، ارزش افزوده و تاریخ شمسی بسازید و پس از تایید مشتری با یک کلیک تبدیل به فاکتور کنید.',
           },
           {
-            title: 'پشتیبانی واقعی از فروش ترکیبی کالا و خدمات',
+            title: 'فروش ترکیبی کالا و خدمات + صدور فاکتور مستقیم بدون انبار',
             description:
-              'اقلام انباری را در کنار خدمات نصب، راه‌اندازی یا پشتیبانی در یک سفارش و یک فاکتور یکپارچه مدیریت کنید.',
+              'صدور فاکتور مستقیم و دستی بدون نیاز به تعریف قبلی کالا در انبار (مناسب کسب‌وکارهای خدماتی)، یا ترکیب اقلام انباری با خدمات نصب و پشتیبانی در یک فاکتور واحد.',
           },
           {
             title: 'زنجیره خودکار پنج‌مرحله‌ای پس از تایید سفارش',
@@ -1338,7 +1338,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             question: 'Can distributed teams collaborate across time zones while keeping strict role privacy?',
             answer:
-              'Yes. Pro Cloud and Self-Hosted editions support remote teams globally with server-enforced Own Data Only privacy per rep, region, or branch.',
+              'Yes. Pro Cloud and Self-Hosted editions support remote teams globally with live multi-user sync and server-enforced 3-level Row-Level Data Scope (own, department, or all) per rep, team, or branch.',
           },
           {
             question: 'Can we try multi-currency invoicing and FX accounting free before subscribing?',

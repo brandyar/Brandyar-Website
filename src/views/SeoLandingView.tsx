@@ -165,7 +165,7 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
                 className={`shrink-0 whitespace-nowrap text-[13px] transition-colors ${
                   routeId === tab.id
                     ? 'font-semibold text-[#0071e3] dark:text-[#2997ff]'
-                    : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                    : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                 }`}
               >
                 {tab.label}
@@ -185,7 +185,7 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
             <h1 className="mt-3 text-[34px] font-semibold leading-[1.12] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[50px]">
               {content.h1}
             </h1>
-            <p className="mt-5 text-[17px] leading-[1.72] text-[#6e6e73] dark:text-[#a1a1aa] sm:text-[18px]">
+            <p className="mt-5 text-[17px] leading-[1.72] text-[#6e6e73] dark:text-[#b4b4bd] sm:text-[18px]">
               {content.lead}
             </p>
 
@@ -242,7 +242,7 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
                 <p className="text-[22px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[25px]">
                   {stat.value}
                 </p>
-                <p className="mt-1 text-[14px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">{stat.label}</p>
+                <p className="mt-1 text-[14px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -274,20 +274,20 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
                 {content.freeComparisonHeading}
               </h2>
               {content.freeComparisonSubheading && (
-                <p className="mt-3 text-[16px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
+                <p className="mt-3 text-[16px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
                   {content.freeComparisonSubheading}
                 </p>
               )}
             </div>
 
-            <div className="mt-10 overflow-hidden rounded-[24px] border border-black/[0.08] bg-white dark:border-white/[0.08] dark:bg-[#111114]">
+            <div className="mt-10 overflow-hidden rounded-[16px] border border-black/[0.08] bg-white dark:border-white/[0.08] dark:bg-[#111114]">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] border-collapse text-start">
                   <thead>
                     <tr className="border-b border-black/[0.08] bg-[#f5f5f7] text-[13px] font-semibold text-[#1d1d1f] dark:border-white/[0.08] dark:bg-[#18181c] dark:text-[#fafafa]">
                       <th className="px-6 py-4 text-start">{isFa ? 'معیار مقایسه' : 'What Matters'}</th>
                       <th className="px-6 py-4 text-start text-[#0071e3] dark:text-[#2997ff]">{colAHeader}</th>
-                      <th className="px-6 py-4 text-start text-[#6e6e73] dark:text-[#a1a1aa]">{colBHeader}</th>
+                      <th className="px-6 py-4 text-start text-[#6e6e73] dark:text-[#b4b4bd]">{colBHeader}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-black/[0.06] text-[14.5px] dark:divide-white/[0.08]">
@@ -300,9 +300,9 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
                             <span>{row.brandyarFree}</span>
                           </span>
                         </td>
-                        <td className="px-6 py-4 text-[#6e6e73] dark:text-[#a1a1aa]">
+                        <td className="px-6 py-4 text-[#6e6e73] dark:text-[#b4b4bd]">
                           <span className="flex items-start gap-2">
-                            <Minus className="mt-1 h-4 w-4 shrink-0 text-[#86868b] dark:text-[#71717a]" />
+                            <Minus className="mt-1 h-4 w-4 shrink-0 text-[#86868b] dark:text-[#8e8e98]" />
                             <span>{row.typicalCompetitor}</span>
                           </span>
                         </td>
@@ -327,16 +327,16 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {content.problems.map((item) => (
-              <div key={item.title} className="flex flex-col justify-between rounded-[24px] bg-white p-7 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08]">
+              <div key={item.title} className="flex flex-col justify-between rounded-[16px] bg-white p-7 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08]">
                 <div>
                   <h3 className="text-[19px] font-semibold leading-snug text-[#1d1d1f] dark:text-[#fafafa]">
                     {item.title}
                   </h3>
                   <div className="mt-5 border-t border-black/[0.06] pt-4 dark:border-white/[0.08]">
-                    <p className="text-[12px] font-semibold text-[#86868b] dark:text-[#71717a]">
+                    <p className="text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
                       {isFa ? 'چالش رایج' : 'Before'}
                     </p>
-                    <p className="mt-1.5 text-[14px] leading-[1.68] text-[#6e6e73] dark:text-[#a1a1aa]">
+                    <p className="mt-1.5 text-[14px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
                       {item.before}
                     </p>
                   </div>
@@ -362,19 +362,19 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
             <h2 className="text-[28px] font-semibold leading-tight tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[38px]">
               {content.featuresHeading}
             </h2>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
+            <p className="mt-3 text-[16px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
               {content.featuresSubheading}
             </p>
           </div>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {content.features.map((feat) => (
-              <div key={feat.title} className="rounded-[22px] bg-[#f5f5f7] p-7 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+              <div key={feat.title} className="rounded-[16px] bg-[#f5f5f7] p-7 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
                 <div className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0071e3]/10 text-[#0071e3] dark:bg-[#2997ff]/15 dark:text-[#2997ff]">
                   <Check className="h-4 w-4" />
                 </div>
                 <h3 className="mt-4 text-[18px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">{feat.title}</h3>
-                <p className="mt-2 text-[14.5px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
+                <p className="mt-2 text-[14.5px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">
                   {feat.description}
                 </p>
               </div>
@@ -399,13 +399,13 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
                 locale={locale}
                 routeId={link.routeId}
                 onNavigate={onNavigate}
-                className="group flex items-start justify-between gap-4 rounded-[22px] bg-white p-7 transition-colors hover:bg-white/80 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08] dark:hover:bg-[#1a1a1f]"
+                className="group flex items-start justify-between gap-4 rounded-[16px] bg-white p-7 transition-colors hover:bg-white/80 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08] dark:hover:bg-[#1a1a1f]"
               >
                 <div>
                   <h3 className="text-[17.5px] font-semibold text-[#1d1d1f] group-hover:text-[#0071e3] dark:text-[#fafafa] dark:group-hover:text-[#2997ff]">
                     {link.title}
                   </h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
+                  <p className="mt-2 text-[14px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
                     {link.description}
                   </p>
                 </div>
@@ -443,14 +443,14 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#6e6e73] transition-transform duration-[200ms] ease-[var(--ease-out)] dark:text-[#a1a1aa] ${
+                      className={`h-4 w-4 shrink-0 text-[#6e6e73] transition-transform duration-[200ms] ease-[var(--ease-out)] dark:text-[#b4b4bd] ${
                         isOpen ? 'rotate-180 text-[#0071e3] dark:text-[#2997ff]' : ''
                       }`}
                     />
                   </button>
                   <div className="emil-accordion" data-open={isOpen ? 'true' : 'false'}>
                     <div>
-                      <p className="pt-3 text-[15px] leading-[1.75] text-[#6e6e73] dark:text-[#a1a1aa]">
+                      <p className="pt-3 text-[15px] leading-[1.75] text-[#6e6e73] dark:text-[#b4b4bd]">
                         {faq.answer}
                       </p>
                     </div>
@@ -467,7 +467,7 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
          ===================================================================== */}
       <section className="bg-white pb-20 dark:bg-[#09090b] sm:pb-28">
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
-          <div className="rounded-[28px] bg-black px-8 py-14 text-white dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.1] sm:px-14 sm:py-16">
+          <div className="rounded-[16px] bg-black px-8 py-14 text-white dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.1] sm:px-14 sm:py-16">
             <div className="max-w-2xl">
               <h2 className="text-[28px] font-semibold leading-tight tracking-tight sm:text-[40px]">
                 {content.closingHeading}

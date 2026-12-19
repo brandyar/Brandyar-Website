@@ -6,19 +6,20 @@
 
 ---
 
-## 1. Directory Map (9 Structured Reference Files)
+## 1. Directory Map (10 Structured Reference Files)
 
 | File | Scope & Primary Use |
 | :--- | :--- |
 | **`README.md`** | Master index, usage guide for external AI / dev projects, recommended screenshot list, and ready-to-use kickoff prompt. |
 | **`01-brand-identity-and-positioning.md`** | Brand identity, bilingual taglines (FA/EN), Hybrid Business OS positioning, 6 core differentiators, target audiences, voice & tone rules, and strict "Do Not Claim" guardrails. |
-| **`02-deployment-editions-and-lan.md`** | Deep breakdown of Brandyar's 3 real deployment models: **Desktop Offline + Office LAN**, **Pro Cloud (`my.brandyar.com`)**, and **Enterprise Self-Hosted**, including Cloud ↔ Local migration and full comparison matrix. |
-| **`03-modules-deep-dive.md`** | Exhaustive module-by-module and tab-by-tab specification of every shipped module (CRM, Hybrid Sales, Finance & Treasury & Checks, Inventory & Procurement, Projects & Contracts, HR & Commission Payroll, Storefront & Customer Portal, Marketing, Automation, File Vault, AI Copilot, MCP Server, Governance & Translation Studio). |
+| **`02-deployment-editions-and-lan.md`** | Deep breakdown of Brandyar's 3 real deployment models: **Desktop Offline + Office LAN**, **Pro Cloud (`my.brandyar.com`)**, and **Enterprise Self-Hosted**, including Cloud ↔ Local migration, real-time multi-user sync, and full comparison matrix. |
+| **`03-modules-deep-dive.md`** | Exhaustive module-by-module and tab-by-tab specification of every shipped module (Overview, **Central Tasks & Calendar**, CRM, Hybrid Sales, Finance & Treasury & Checks & Manual Invoicing, Inventory & Procurement, Projects & Contracts, HR & Commission Payroll, Storefront & Customer Portal, Marketing, Automation, File Vault, AI Copilot, MCP Server, Governance & Translation Studio). |
 | **`04-workflows-and-use-cases.md`** | The flagship 5-step connected transaction cascade, 4 real industry playbooks (Multi-Rep Sales Teams, Agencies/Services, Retail/Wholesale Commerce, International Multi-Currency Teams), and the 5 onboarding workspace templates. |
-| **`05-dual-market-global-and-security.md`** | Dual-market architecture (14 preconfigured country profiles, 9 currencies, live FX & gain/loss, Jalali/Gregorian, RTL/LTR), International E-Invoicing (Iran Moadian Verhoeff 22-char TaxID, EU PEPPOL BIS 3.0 UBL 2.1, KSA ZATCA TLV QR), Security, RBAC, and **Row-Level Data Visibility Scope (`all` vs `own`)**. |
+| **`05-dual-market-global-and-security.md`** | Dual-market architecture (14 preconfigured country profiles, 9 currencies, live FX & gain/loss, Jalali/Gregorian, RTL/LTR), International E-Invoicing (Iran Moadian Verhoeff 22-char TaxID, EU PEPPOL BIS 3.0 UBL 2.1, KSA ZATCA TLV QR), Security, RBAC, **3-Level Row-Level Data Visibility Scope (`all` / `department` / `own`)**, and Real-Time SSE Multi-User Sync. |
 | **`06-pricing-plans-and-live-apis.md`** | Exact pricing plans (`Free Offline`, `Pro Cloud`, `Enterprise`), IRT/USD/EUR seat calculator formula, payment gateways, and live integration contracts (`dl.brandyar.com/latest.json`, `my.brandyar.com/api/public/billing/plans`, `my.brandyar.com/api/public/lead-forms/:slug`). |
-| **`07-pages-sitemap-and-bilingual-copy.md`** | Complete website sitemap, section-by-section page blueprints, ready-to-publish Persian (`FA`) & English (`EN`) marketing copy (Hero, Bento Grid, Deployment, Audience Tabs, Download Center, Module Pages), and 12 authentic FAQs. |
+| **`07-pages-sitemap-and-bilingual-copy.md`** | Complete website sitemap, section-by-section page blueprints, ready-to-publish Persian (`FA`) & English (`EN`) marketing copy (Hero, Bento Grid, Deployment, Audience Tabs, Download Center, Module Pages), and 13 authentic FAQs. |
 | **`08-design-system-and-ui-guide.md`** | Apple-minimal visual language distilled from `docs/DESIGN.md` & `docs/AGENTS.md`: exact color tokens, FA/EN typography, `tabular-nums`, radius scale, mandatory segmented-tab pattern, dark/light chapter cadence, RTL/LTR logical CSS rules, and interactive product-showcase rules. |
+| **`update-v1.0.9.md`** | **Standalone Incremental Update Brief** — hand ONLY this file to an already-built `brandyar.com` project to cleanly add Central Tasks & Calendar, 3-Level Department Data Scope, Manual Invoicing, and Live Multi-User Sync without altering existing page layouts. |
 
 ---
 
@@ -40,6 +41,7 @@ Capture at `1440 × 900` (2x retina) in both Persian (`fa`) and English (`en`) w
 6. `desktop-lan-mode.png` — Settings / Desktop Edition panel showing Offline PGlite & Office LAN Host/Client controls.
 7. `storefront-builder.png` — Website & Online Storefront Builder showing live theme switcher and section blocks.
 8. `ai-copilot-drawer.png` — AI Copilot drawer answering a real workspace query or creating a record.
+9. `tasks-calendar-hub.png` — Central Tasks & Calendar hub showing color-coded tasks on the active calendar with the full task detail agenda panel open and "My Tasks / Delegated / Department / All Org" scope tabs.
 
 ---
 

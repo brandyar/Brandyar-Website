@@ -53,7 +53,7 @@ export function ToolsView({ locale, routeId, plans, onNavigate }: ToolsViewProps
                 className={`shrink-0 whitespace-nowrap text-[13px] transition-colors ${
                   routeId === item.routeId
                     ? 'font-semibold text-[#0071e3] dark:text-[#2997ff]'
-                    : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                    : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                 }`}
               >
                 {item.label[locale]}
@@ -64,14 +64,14 @@ export function ToolsView({ locale, routeId, plans, onNavigate }: ToolsViewProps
       </div>
 
       {/* Hero Header */}
-      <section className="pt-14 pb-10 sm:pt-20 sm:pb-12 dark:bg-[radial-gradient(ellipse_75%_45%_at_50%_0%,rgba(255,255,255,0.045),transparent_70%)]">
+      <section className="pt-14 pb-10 sm:pt-20 sm:pb-12">
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
           <div className="max-w-3xl">
             <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">{copy.kicker}</p>
             <h1 className="mt-3 text-[32px] font-semibold leading-[1.15] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[46px]">
               {copy.h1}
             </h1>
-            <p className="mt-4 text-[17px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">{copy.lead}</p>
+            <p className="mt-4 text-[17px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">{copy.lead}</p>
           </div>
         </div>
       </section>
@@ -84,14 +84,14 @@ export function ToolsView({ locale, routeId, plans, onNavigate }: ToolsViewProps
               {hubCards.map((card) => (
                 <article
                   key={card.routeId}
-                  className="flex flex-col justify-between rounded-[26px] border border-black/[0.08] bg-[#f5f5f7] p-7 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]"
+                  className="flex flex-col justify-between rounded-[16px] border border-black/[0.08] bg-[#f5f5f7] p-7 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]"
                 >
                   <div>
                     <p className="text-[12.5px] font-semibold text-[#0071e3] dark:text-[#2997ff]">{card.kicker}</p>
                     <h2 className="mt-2.5 text-[22px] font-semibold leading-snug tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
                       {card.title}
                     </h2>
-                    <p className="mt-3 text-[14.5px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
+                    <p className="mt-3 text-[14.5px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">
                       {card.description}
                     </p>
                     <ul className="mt-5 space-y-2.5 border-t border-black/[0.07] pt-5 text-[13.5px] text-[#1d1d1f] dark:border-white/[0.08] dark:text-[#e4e4e7]">
@@ -127,7 +127,7 @@ export function ToolsView({ locale, routeId, plans, onNavigate }: ToolsViewProps
           )}
 
           {/* Contextual Internal Links Strip (Hub & Spoke SEO Rule) */}
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-[22px] border border-black/[0.07] bg-[#f5f5f7] px-6 py-5 dark:border-white/[0.08] dark:bg-[#111114]">
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-[16px] border border-black/[0.07] bg-[#f5f5f7] px-6 py-5 dark:border-white/[0.08] dark:bg-[#111114]">
             <AppLink
               locale={locale}
               routeId={copy.relatedModuleRoute}
@@ -171,13 +171,13 @@ export function ToolsView({ locale, routeId, plans, onNavigate }: ToolsViewProps
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#6e6e73] transition-transform duration-[180ms] ease-[var(--ease-out)] dark:text-[#a1a1aa] ${
+                      className={`h-4 w-4 shrink-0 text-[#6e6e73] transition-transform duration-[180ms] ease-[var(--ease-out)] dark:text-[#b4b4bd] ${
                         isOpen ? 'rotate-180 text-[#0071e3] dark:text-[#2997ff]' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <p className="emil-swap mt-3 text-[15px] leading-[1.72] text-[#6e6e73] dark:text-[#a1a1aa]">
+                    <p className="emil-swap mt-3 text-[15px] leading-[1.72] text-[#6e6e73] dark:text-[#b4b4bd]">
                       {faq.answer}
                     </p>
                   )}

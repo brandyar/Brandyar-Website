@@ -59,12 +59,13 @@
 | **Internet Required** | **No** (100% Offline) | Yes (Web + Desktop Client) | Private Network / On-Prem / Cloud |
 | **Office LAN Sharing** | **Yes** (Host & Client over Wi-Fi/LAN) | N/A (Global Cloud Access) | Both Cloud & Intranet Supported |
 | **Included / Max Seats** | **3 seats free** (Max 3) | **3 included** (Up to 50 seats) | **10 included** (Up to 500 seats) |
-| **Core ERP Modules (CRM, Sales, Inventory, Finance, Projects, Contracts, HR)** | Full Access | Full Access | Full Access |
-| **Row-Level Sales Data Scope (`all` / `own`)** | Included | Included | Included |
+| **Core ERP Modules (CRM, Tasks & Calendar, Sales, Inventory, Finance, Projects, Contracts, HR)** | Full Access | Full Access | Full Access |
+| **3-Level Row-Level Data Scope (`all` / `department` / `own`)** | Included | Included | Included |
+| **Real-Time Multi-User Sync (Live SSE — No Manual Refresh)** | Included (Office LAN) | Included | Included |
 | **Public Online Storefront & Custom Domain** | — (Requires Web Host) | Included | Included + Multi-Workspace Governance |
 | **Public Customer Portal & Payment Links** | — | Included | Included |
 | **AI Copilot (18 Tools) & MCP Server** | — (Optional via Cloud) | Included | Included + Custom API Integrations |
-| **Cloud ↔ Offline Migration** | One-Click Snapshot Export/Import | One-Click Snapshot Export/Import | Full DB Backup & Snapshot Control |
+| **Cloud ↔ Offline Migration (Includes Tasks & Full Ledger)** | One-Click Snapshot Export/Import | One-Click Snapshot Export/Import | Full DB Backup & Snapshot Control |
 | **Supported Platforms** | Windows, macOS (Apple Silicon & Intel), Linux | Any Modern Browser + Desktop App | Docker / Linux Server + Browser / Desktop |
 
 ---

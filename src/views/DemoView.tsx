@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react';
-import { Check } from 'lucide-react';
+import { useRef, useState, type FormEvent } from 'react';
+import { AlertCircle, Check } from 'lucide-react';
 import { AppLink } from '../components/AppLink';
 import { CLOUD_APP_URL } from '../data/content';
 import type { RouteId, SupportedLocale } from '../i18n/config';
@@ -21,6 +21,8 @@ interface FormState {
 
 export function DemoView({ locale, onNavigate }: DemoViewProps) {
   const isFa = locale === 'fa';
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
 
   const [form, setForm] = useState<FormState>({
     name: '',
@@ -34,30 +36,44 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [invalidField, setInvalidField] = useState<'name' | 'email' | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError('');
+    setInvalidField(null);
 
     const trimmedName = form.name.trim();
     const trimmedEmail = form.email.trim();
 
+    const toLatinDigits = (value: string) =>
+      value
+        .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+        .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+
+    const normalizedEmail = toLatinDigits(trimmedEmail);
+    const normalizedPhone = form.phone.trim() ? toLatinDigits(form.phone.trim()) : undefined;
+
     if (trimmedName.length < 2) {
+      setInvalidField('name');
       setError(
         isFa
-          ? 'لطفاً نام و نام خانوادگی خود را (حداقل ۲ حرف) وارد کنید.'
-          : 'Please enter your full name (at least 2 characters).',
+          ? 'نام و نام خانوادگی خود را (حداقل ۲ حرف) وارد کنید تا بتوانیم زمان جلسه را هماهنگ کنیم.'
+          : 'Enter your full name (at least 2 characters) so we can address your walkthrough invite.',
       );
+      nameRef.current?.focus();
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      setInvalidField('email');
       setError(
         isFa
-          ? 'لطفاً یک نشانی ایمیل معتبر وارد کنید.'
-          : 'Please enter a valid work email address.',
+          ? 'نشانی ایمیل معتبر نیست. یک ایمیل کاری مانند name@company.com وارد کنید.'
+          : 'Enter a valid work email address such as name@company.com so we can send your invite.',
       );
+      emailRef.current?.focus();
       return;
     }
 
@@ -80,8 +96,8 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
         body: JSON.stringify({
           name: trimmedName,
           company: form.company.trim() || undefined,
-          email: trimmedEmail,
-          phone: form.phone.trim() || undefined,
+          email: normalizedEmail,
+          phone: normalizedPhone,
           city: form.city.trim() || undefined,
           notes: composedNotes,
         }),
@@ -90,8 +106,8 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
       if (!res.ok) {
         setError(
           isFa
-            ? 'ارسال درخواست با خطا مواجه شد. لطفاً اطلاعات را بررسی کرده و دوباره تلاش کنید.'
-            : 'Could not submit your request. Please check your details and try again.',
+            ? 'ثبت درخواست انجام نشد. اطلاعات واردشده را بررسی کنید و دوباره دکمه ارسال را بزنید.'
+            : 'Your request could not be saved. Review your email and try submitting again.',
         );
         return;
       }
@@ -100,13 +116,16 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
     } catch {
       setError(
         isFa
-          ? 'ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.'
-          : 'Network error while sending request. Please try again.',
+          ? 'اتصال به سرور برقرار نشد. اتصال اینترنت خود را بررسی کرده و دوباره تلاش کنید.'
+          : 'Could not reach the server. Check your internet connection and try submitting again.',
       );
     } finally {
       setSubmitting(false);
     }
   };
+
+  const inputBase =
+    'mt-1.5 w-full rounded-[10px] border border-[#d2d2d7] bg-[#f5f5f7]/70 px-3.5 py-2.5 text-[16px] sm:text-[14.5px] text-[#1d1d1f] placeholder:text-[#6e6e73] focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/[0.14] dark:bg-[#18181c] dark:text-[#fafafa] dark:placeholder:text-[#8e8e98] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]';
 
   return (
     <section className="bg-[#f5f5f7] py-20 dark:bg-[#09090b] sm:py-28">
@@ -122,7 +141,7 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                 ? 'برندیار را دقیقاً مطابق روند کاری تیم خودتان ببینید.'
                 : 'See Brandyar mapped directly to your workflow.'}
             </h1>
-            <p className="mt-4 text-[16px] leading-[1.68] text-[#6e6e73] dark:text-[#a1a1aa]">
+            <p className="mt-4 text-[16px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
                 ? 'چه قصد شروع با نسخه ابری را داشته باشید، چه کار آفلاین روی شبکه داخلی دفتر یا نصب اختصاصی روی سرور شرکت، جلسه معرفی دقیقاً بر اساس نیاز تیم شما برگزار می‌شود.'
                 : 'Whether launching Pro Cloud, setting up Office LAN, or deploying self-hosted Docker containers, we tailor the walkthrough to your team.'}
@@ -132,19 +151,19 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
               {(isFa
                 ? [
                     'فروش هم‌زمان کالا و خدمات با کسر خودکار انبار و ثبت سند حسابداری دوبل',
-                    'نمایش تفکیک مشتریان هر کارشناس فروش و محاسبه خودکار پورسانت پلکانی',
+                    'نمایش محدوده مشاهده داده ۳ سطحی (فرد، دپارتمان، کل سازمان)، کارتابل وظایف و محاسبه خودکار پورسانت پلکانی',
                     'راهنمای انتقال اطلاعات و جابه‌جایی دوطرفه بین نسخه آفلاین و ابری',
                     'تنظیم مالیات ارزش‌افزوده، سامانه مؤدیان، چک صیادی، تقویم شمسی و درگاه زیبال',
                   ]
                 : [
                     'Hybrid order cascade into Inventory, Projects & Double-Entry Ledger',
-                    'Live demonstration of server-enforced "Own Data Only" sales privacy',
+                    'Live demonstration of 3-level Row-Level Data Scope (own, department, or all) & Central Tasks Calendar',
                     'Guidance on data migration and bidirectional Cloud ↔ Offline transfer',
                     'Multi-currency FX, EU VAT, UAE TRN, KSA ZATCA & Stripe/PayPal setup',
                   ]
               ).map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#2997ff]" />
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#2997ff]" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -163,7 +182,7 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                 href={CLOUD_APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]"
+                className="font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]"
               >
                 {isFa ? 'ورود به نسخه ابری' : 'Open Pro Cloud'}
               </a>
@@ -172,16 +191,16 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
 
           {/* Right Form Surface */}
           <div className="lg:col-span-7">
-            <div className="rounded-[26px] bg-white p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] sm:p-10">
+            <div className="rounded-[16px] border border-black/[0.08] bg-white p-8 dark:border-white/[0.08] dark:bg-[#111114] sm:p-10">
               {submitted ? (
-                <div className="py-10 text-center">
+                <div className="py-10 text-center" role="status" aria-live="polite">
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#0071e3]/10 text-[#0071e3] dark:bg-[#2997ff]/15 dark:text-[#2997ff]">
-                    <Check className="h-6 w-6" />
+                    <Check className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <h2 className="mt-5 text-[26px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                     {isFa ? 'درخواست شما ثبت شد' : 'Your request is confirmed'}
                   </h2>
-                  <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
+                  <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
                     {isFa
                       ? 'تیم برندیار جزئیات درخواست شما را بررسی می‌کند و برای هماهنگی زمان جلسه با شما تماس می‌گیرد.'
                       : 'The Brandyar team will review your requirements and reach out to schedule your live walkthrough.'}
@@ -203,7 +222,7 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                     <h2 className="text-[22px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                       {isFa ? 'ثبت درخواست دمو' : 'Schedule a Walkthrough'}
                     </h2>
-                    <p className="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                    <p className="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
                       {isFa ? 'فیلدهای ستاره‌دار الزامی هستند.' : 'Fields marked with * are required.'}
                     </p>
                   </div>
@@ -212,7 +231,7 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                     <span className="block text-[13px] font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">
                       {isFa ? 'روش استفاده مورد نظر' : 'Preferred Deployment'}
                     </span>
-                    <div className="mt-2 inline-flex w-full rounded-full bg-[#e8e8ed]/85 p-1 dark:bg-white/[0.07] dark:ring-1 dark:ring-white/[0.08]">
+                    <div className="mt-2 inline-flex w-full rounded-[10px] bg-[#e8e8ed]/85 p-1 dark:bg-white/[0.06] dark:ring-1 dark:ring-white/[0.08]">
                       {(
                         [
                           { id: 'cloud', label: isFa ? 'نسخه ابری' : 'Pro Cloud' },
@@ -224,10 +243,10 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                           key={opt.id}
                           type="button"
                           onClick={() => setForm((prev) => ({ ...prev, deployment: opt.id }))}
-                          className={`emil-segment flex-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium ${
+                          className={`emil-segment flex-1 whitespace-nowrap rounded-[7px] px-3 py-2 text-[13px] font-medium ${
                             form.deployment === opt.id
                               ? 'bg-white text-[#1d1d1f] shadow-xs dark:bg-white/[0.15] dark:text-[#fafafa]'
-                              : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                              : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                           }`}
                         >
                           {opt.label}
@@ -242,13 +261,20 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                         {isFa ? 'نام و نام خانوادگی *' : 'Full Name *'}
                       </label>
                       <input
+                        ref={nameRef}
                         id="demo-name"
+                        name="name"
                         type="text"
+                        autoComplete="name"
                         required
+                        aria-invalid={invalidField === 'name'}
                         value={form.name}
-                        onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
-                        placeholder={isFa ? 'مثال: سارا رضایی' : 'e.g. Alex Morgan'}
-                        className="mt-1.5 w-full rounded-full border border-[#d2d2d7] bg-[#f5f5f7]/70 px-4 py-2.5 text-[14.5px] text-[#1d1d1f] placeholder:text-[#86868b] focus:border-[#0071e3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20 dark:border-white/[0.12] dark:bg-[#18181c] dark:text-[#fafafa] dark:placeholder:text-[#71717a] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
+                        onChange={(e) => {
+                          setForm((prev) => ({ ...prev, name: e.target.value }));
+                          if (invalidField === 'name') setInvalidField(null);
+                        }}
+                        placeholder={isFa ? 'مثال: سارا رضایی…' : 'Alex Morgan…'}
+                        className={`${inputBase} ${invalidField === 'name' ? 'border-red-500 dark:border-red-400' : ''}`}
                       />
                     </div>
 
@@ -258,11 +284,13 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                       </label>
                       <input
                         id="demo-company"
+                        name="organization"
                         type="text"
+                        autoComplete="organization"
                         value={form.company}
                         onChange={(e) => setForm((prev) => ({ ...prev, company: e.target.value }))}
-                        placeholder={isFa ? 'مثال: سپهر نوین' : 'e.g. Nordic House Studio'}
-                        className="mt-1.5 w-full rounded-full border border-[#d2d2d7] bg-[#f5f5f7]/70 px-4 py-2.5 text-[14.5px] text-[#1d1d1f] placeholder:text-[#86868b] focus:border-[#0071e3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20 dark:border-white/[0.12] dark:bg-[#18181c] dark:text-[#fafafa] dark:placeholder:text-[#71717a] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
+                        placeholder={isFa ? 'مثال: سپهر نوین…' : 'Nordic House Studio…'}
+                        className={inputBase}
                       />
                     </div>
                   </div>
@@ -273,14 +301,22 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                         {isFa ? 'ایمیل کاری *' : 'Work Email *'}
                       </label>
                       <input
+                        ref={emailRef}
                         id="demo-email"
+                        name="email"
                         type="email"
                         dir="ltr"
+                        autoComplete="email"
+                        spellCheck={false}
                         required
+                        aria-invalid={invalidField === 'email'}
                         value={form.email}
-                        onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
-                        placeholder="name@company.com"
-                        className="mt-1.5 w-full rounded-full border border-[#d2d2d7] bg-[#f5f5f7]/70 px-4 py-2.5 text-[14.5px] text-[#1d1d1f] placeholder:text-[#86868b] focus:border-[#0071e3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20 dark:border-white/[0.12] dark:bg-[#18181c] dark:text-[#fafafa] dark:placeholder:text-[#71717a] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
+                        onChange={(e) => {
+                          setForm((prev) => ({ ...prev, email: e.target.value }));
+                          if (invalidField === 'email') setInvalidField(null);
+                        }}
+                        placeholder="name@company.com…"
+                        className={`${inputBase} ${invalidField === 'email' ? 'border-red-500 dark:border-red-400' : ''}`}
                       />
                     </div>
 
@@ -290,12 +326,15 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                       </label>
                       <input
                         id="demo-phone"
+                        name="tel"
                         type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
                         dir="ltr"
                         value={form.phone}
                         onChange={(e) => setForm((prev) => ({ ...prev, phone: e.target.value }))}
-                        placeholder={isFa ? '0912...' : '+1 / +44 / +971...'}
-                        className="mt-1.5 w-full rounded-full border border-[#d2d2d7] bg-[#f5f5f7]/70 px-4 py-2.5 text-[14.5px] text-[#1d1d1f] placeholder:text-[#86868b] focus:border-[#0071e3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20 dark:border-white/[0.12] dark:bg-[#18181c] dark:text-[#fafafa] dark:placeholder:text-[#71717a] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
+                        placeholder={isFa ? '0912…' : '+1 / +44 / +971…'}
+                        className={inputBase}
                       />
                     </div>
                   </div>
@@ -306,11 +345,13 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                     </label>
                     <input
                       id="demo-city"
+                      name="city"
                       type="text"
+                      autoComplete="address-level2"
                       value={form.city}
                       onChange={(e) => setForm((prev) => ({ ...prev, city: e.target.value }))}
-                      placeholder={isFa ? 'تهران، اصفهان، مشهد...' : 'London, Berlin, Dubai...'}
-                      className="mt-1.5 w-full rounded-full border border-[#d2d2d7] bg-[#f5f5f7]/70 px-4 py-2.5 text-[14.5px] text-[#1d1d1f] placeholder:text-[#86868b] focus:border-[#0071e3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20 dark:border-white/[0.12] dark:bg-[#18181c] dark:text-[#fafafa] dark:placeholder:text-[#71717a] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
+                      placeholder={isFa ? 'تهران، اصفهان، مشهد…' : 'London, Berlin, Dubai…'}
+                      className={inputBase}
                     />
                   </div>
 
@@ -320,19 +361,22 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                     </label>
                     <textarea
                       id="demo-notes"
+                      name="notes"
                       rows={4}
                       value={form.notes}
                       onChange={(e) => setForm((prev) => ({ ...prev, notes: e.target.value }))}
-                      className="mt-1.5 w-full rounded-[18px] border border-[#d2d2d7] bg-[#f5f5f7]/70 px-4 py-3 text-[14.5px] text-[#1d1d1f] placeholder:text-[#86868b] focus:border-[#0071e3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20 dark:border-white/[0.12] dark:bg-[#18181c] dark:text-[#fafafa] dark:placeholder:text-[#71717a] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
+                      className="mt-1.5 w-full rounded-[10px] border border-[#d2d2d7] bg-[#f5f5f7]/70 px-3.5 py-2.5 text-[16px] sm:text-[14.5px] text-[#1d1d1f] placeholder:text-[#6e6e73] focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/[0.14] dark:bg-[#18181c] dark:text-[#fafafa] dark:placeholder:text-[#8e8e98] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
                     />
                   </div>
 
                   {error && (
                     <div
                       role="alert"
-                      className="rounded-[14px] border border-red-200 bg-red-50 px-4 py-3 text-[13.5px] font-medium text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
+                      aria-live="polite"
+                      className="flex items-start gap-2.5 rounded-[10px] border border-red-300 bg-red-50 px-4 py-3 text-[13.5px] font-medium text-red-800 dark:border-red-500/35 dark:bg-red-500/10 dark:text-red-200"
                     >
-                      {error}
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>{error}</span>
                     </div>
                   )}
 
@@ -343,8 +387,8 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                   >
                     {submitting
                       ? isFa
-                        ? 'در حال ثبت...'
-                        : 'Submitting...'
+                        ? 'در حال ثبت…'
+                        : 'Submitting…'
                       : isFa
                         ? 'ارسال درخواست دمو'
                         : 'Submit Request'}

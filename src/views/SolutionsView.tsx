@@ -48,13 +48,13 @@ export function SolutionsView({
         {
           id: 'sales-privacy',
           index: '۰۱.',
-          kicker: 'مدیریت تیم فروش و پورسانت',
-          title: 'تفکیک کامل مشتریان هر کارشناس فروش',
+          kicker: 'مدیریت تیم فروش، دپارتمان‌ها و پورسانت',
+          title: 'محدوده مشاهده داده در ۳ سطح (فرد، دپارتمان، کل سازمان)',
           summary:
-            'وقتی چند فروشنده هم‌زمان روی یک سیستم کار می‌کنند، نباید شماره مشتریان، پیش‌فاکتورها و مبالغ فروش یکدیگر را ببینند. در برندیار می‌توانید برای هر نقش یا کارشناس تنظیم کنید که «فقط اطلاعات خودش» را ببیند؛ این محدودیت روی لیست‌ها، پرونده مشتری، جستجو، خروجی اکسل و حتی دستیار هوشمند اعمال می‌شود.',
+            'دسترسی کاربران فقط محدود به ماژول‌ها نیست. برای هر نقش یا عضو تعیین کنید که «فقط اطلاعات خودش»، «اطلاعات دپارتمان خودش» (متصل به چارت منابع انسانی) یا «کل سازمان» را ببیند. این محدودیت در سمت سرور روی لیست‌ها، وظایف، جستجو، خروجی اکسل و حتی دستیار هوش مصنوعی اعمال می‌شود.',
           points: [
-            'اعمال کامل در سمت سرور تا هیچ فروشنده‌ای به لیست مشتریان و فاکتورهای همکارانش دسترسی نداشته باشد',
-            'فیلتر همه گزارش‌ها بر اساس کارشناس، پیش‌بینی فروش ماهانه و جابه‌جایی مشتری بین فروشندگان توسط مدیر',
+            'اعمال ۳ سطح دسترسی (فقط خودش، دپارتمان خودش، کل سازمان) روی سرور با حذف امن وظایف',
+            'فیلتر همه گزارش‌ها بر اساس کارشناس یا دپارتمان، پیش‌بینی فروش ماهانه و کارتابل پیگیری‌ها',
             'اتصال مستقیم فروش‌های تأییدشده هر کارشناس به محاسبه خودکار پورسانت پلکانی در فیش حقوقی',
           ],
           ctaRoute: 'module-crm' as RouteId,
@@ -64,12 +64,12 @@ export function SolutionsView({
           id: 'offline-lan',
           index: '۰۲.',
           kicker: 'ادامه کار بدون نیاز به اینترنت',
-          title: 'کار صددرصد آفلاین و همکاری تیمی روی شبکه داخلی دفتر',
+          title: 'کار صددرصد آفلاین و همگام‌سازی لحظه‌ای شبکه داخلی دفتر',
           summary:
-            'قطع اینترنت نباید فروش، صدور فاکتور، انبار و حسابداری شرکت را متوقف کند. نسخه دسکتاپ برندیار بدون نیاز به اینترنت و بدون نصب هیچ سرور جداگانه‌ای کار می‌کند و با یک کلیک روی وای‌فای یا شبکه داخلی دفتر به اشتراک گذاشته می‌شود تا همکاران هم‌زمان روی همان اطلاعات کار کنند.',
+            'قطع اینترنت نباید فروش، صدور فاکتور، انبار و حسابداری شرکت را متوقف کند. نسخه دسکتاپ برندیار بدون نیاز به اینترنت و بدون نصب هیچ سرور جداگانه‌ای کار می‌کند و روی شبکه داخلی دفتر (LAN) تغییرات همکاران به‌صورت زنده و بدون نیاز به رفرش صفحه نمایش داده می‌شود.',
           points: [
+            'همگام‌سازی لحظه‌ای چندکاربره: تغییرات همکاران روی شبکه داخلی دفتر (LAN) و نسخه ابری بدون رفرش صفحه نمایش داده می‌شود',
             'رایگان همیشگی تا ۳ کاربر فعال، بدون اینکه اطلاعات مالی و مشتریان از دفتر خارج شود',
-            'بکاپ کامل و آماده بازیابی در هر لحظه روی کامپیوتر خودتان',
             'انتقال کامل و دوطرفه اطلاعات هر زمان قصد مهاجرت به نسخه ابری (یا برگشت به آفلاین) را داشتید',
           ],
           ctaRoute: 'download' as RouteId,
@@ -78,14 +78,14 @@ export function SolutionsView({
         {
           id: 'double-entry',
           index: '۰۳.',
-          kicker: 'شفافیت مالی، چک صیادی و مالیات',
-          title: 'جایگزینی اکسل با ۱۲ بخش حسابداری دوبل واقعی و سامانه مؤدیان',
+          kicker: 'شفافیت مالی، فاکتور دستی مستقیم و مالیات',
+          title: 'جایگزینی اکسل با ۱۲ بخش حسابداری دوبل واقعی، فاکتور مستقیم و سامانه مؤدیان',
           summary:
-            'برندیار ۱۲ بخش کامل مالی از فاکتور تومانی، خزانه‌داری (بانک، صندوق، کارت‌خوان و تنخواه) و ۶ وضعیت چک صیادی تا کدینگ حساب‌ها، دفتر کل با تراز خودکار (بدهکار = بستانکار)، سود و زیان، ترازنامه، جریان نقد و شناسه ۲۲ کاراکتری سامانه مؤدیان را یکجا در اختیار شما می‌گذارد.',
+            'برندیار ۱۲ بخش کامل مالی از فاکتور تومانی (شامل صدور فاکتور مستقیم و دستی بدون نیاز به تعریف کالا در انبار)، خزانه‌داری و ۶ وضعیت چک صیادی تا کدینگ حساب‌ها، دفتر کل تراز (بدهکار = بستانکار)، سود و زیان، ترازنامه و شناسه ۲۲ کاراکتری سامانه مؤدیان را یکجا در اختیار شما می‌گذارد.',
           points: [
+            'صدور فاکتور مستقیم و دستی بدون نیاز به تعریف قبلی کالا در انبار + امکان ویرایش ارزش مشتری (مناسب کسب‌وکارهای خدماتی)',
             'ثبت خودکار اسناد حسابداری دوبل به‌محض تأیید سفارش، دریافت پول، مرجوعی یا ثبت هزینه',
-            'پیگیری ۶ وضعیت چک‌های دریافتی و پرداختی (ثبت‌شده، در بانک، پاس‌شده، برگشتی، خرج‌شده و ابطال)',
-            'محاسبه دقیق ریالی و تومانی بدون خطای گرد کردن + تقویم کامل شمسی و درگاه پرداخت آنلاین زیبال',
+            'پیگیری ۶ وضعیت چک‌های صیادی + تقویم کامل شمسی و درگاه پرداخت آنلاین زیبال',
           ],
           ctaRoute: 'product-modules' as RouteId,
           ctaLabel: 'بررسی ۱۲ بخش مالی',
@@ -125,13 +125,13 @@ export function SolutionsView({
         {
           id: 'sales-privacy',
           index: '01.',
-          kicker: 'Sales Privacy & Commission Payroll',
-          title: 'Server-Enforced Sales Rep Privacy ("Own Data Only")',
+          kicker: '3-Level Data Scope & Commission Payroll',
+          title: '3-Level Row-Level Data Scope (Own, Department, Organization)',
           summary:
-            'In multi-rep sales organizations, individual salespeople must never view colleagues’ client lists, deals, or invoices. Brandyar enforces "Own Data Only" strictly on the server across lists, 360° profiles, direct record links, global search, CSV exports, and AI Copilot.',
+            'Go beyond module permissions. Scope any role or teammate to "Own Records", "Own HR Department", or "All Organization", enforced server-side across lists, tasks, search, CSV exports, and AI Copilot, with creator-safe task deletion.',
           points: [
-            'Zero-leakage server enforcement that cannot be bypassed via browser links or AI prompts',
-            'Managers keep full team visibility, filter every view by rep, and reassign record owners',
+            'Server-enforced Own, HR Department, or All Organization visibility that cannot be bypassed via browser or AI prompts',
+            'Department managers see their team records cleanly while executives keep full organization-wide visibility',
             'Confirmed rep orders feed directly into flat, marginal, or non-marginal payroll commission tiers',
           ],
           ctaRoute: 'product-modules' as RouteId,
@@ -141,12 +141,12 @@ export function SolutionsView({
           id: 'offline-lan',
           index: '02.',
           kicker: 'Zero-Internet Business Continuity',
-          title: '100% Offline Execution & One-Click Office LAN Sharing',
+          title: '100% Offline Execution & Real-Time Multi-User Office LAN Sync',
           summary:
-            'Internet downtime should never halt invoicing, inventory, or accounting. Brandyar’s Desktop app runs 100% offline with zero manual server setup and activates Host Mode over office Wi-Fi/Ethernet so teammates connect from desktop apps or browsers free up to 3 seats.',
+            'Internet downtime should never halt invoicing, inventory, or accounting. Brandyar’s Desktop app runs 100% offline with zero manual server setup and activates Host Mode over office Wi-Fi/Ethernet so teammate changes appear live with zero manual page refreshes.',
           points: [
+            'Real-Time Multi-User Sync: Changes made by teammates appear live across Office LAN and Pro Cloud with zero manual page refreshes',
             'Forever free up to 3 seats with zero business data leaving your physical premises',
-            'Full Workspace Backup export available anytime on your own computer',
             'Confirmed bidirectional Cloud ↔ Offline transfer whenever your team expands remotely',
           ],
           ctaRoute: 'download' as RouteId,
@@ -155,13 +155,13 @@ export function SolutionsView({
         {
           id: 'double-entry',
           index: '03.',
-          kicker: 'Financial Rigor & Regional Tax',
+          kicker: 'Financial Rigor, Direct Invoicing & Regional Tax',
           title: 'Replace Fragile Spreadsheets with 12-Part Double-Entry Finance',
           summary:
-            'Brandyar delivers 12 complete Finance tools, from Invoices, Bank/Cash/POS Treasury, and 6-state Checks to Chart of Accounts, immutable General Ledger (Debit === Credit), live P&L, Balance Sheet, Cash Flow, and multi-currency FX gain/loss.',
+            'Brandyar delivers 12 complete Finance tools, including direct manual/ad-hoc invoicing without pre-entering inventory products, Bank/Cash/POS Treasury, 6-state Checks, Chart of Accounts, immutable General Ledger (Debit === Credit), live P&L, Balance Sheet, and multi-currency FX.',
           points: [
+            'Issue direct manual/ad-hoc invoices without pre-entering inventory products, plus editable customer value (LTV), ideal for service teams',
             'Automatic balanced journal postings on order confirmation, settlements, returns, and vendor bills',
-            'Exact-cent storage preventing rounding drift across USD, EUR, GBP, AED, SAR & more',
             'Server-side PEPPOL BIS 3.0 UBL 2.1 XML, EU Reverse Charge, UAE TRN & KSA ZATCA TLV QR',
           ],
           ctaRoute: 'product-modules' as RouteId,
@@ -216,7 +216,7 @@ export function SolutionsView({
               className={`shrink-0 whitespace-nowrap text-[13px] transition-colors ${
                 routeId === 'solutions-business-type'
                   ? 'font-semibold text-[#0071e3] dark:text-[#2997ff]'
-                  : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                  : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
               }`}
             >
               {isFa ? 'بر اساس نوع کسب‌وکار' : 'By Business Type'}
@@ -228,7 +228,7 @@ export function SolutionsView({
               className={`shrink-0 whitespace-nowrap text-[13px] transition-colors ${
                 routeId === 'solutions-business-need'
                   ? 'font-semibold text-[#0071e3] dark:text-[#2997ff]'
-                  : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                  : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
               }`}
             >
               {isFa ? 'بر اساس نیاز کسب‌وکار' : 'By Business Need'}
@@ -276,7 +276,7 @@ export function SolutionsView({
                         className={`emil-segment shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-[13px] ${
                           selected
                             ? 'bg-white font-semibold text-[#1d1d1f] shadow-[0_1px_3px_rgba(0,0,0,0.08)] dark:bg-white/[0.15] dark:text-[#fafafa] dark:shadow-[0_1px_3px_rgba(0,0,0,0.45)]'
-                            : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                            : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                         }`}
                       >
                         {tab.label[locale]}
@@ -296,7 +296,7 @@ export function SolutionsView({
                   </h2>
 
                   <div className="mt-5 rounded-[18px] bg-[#f5f5f7] p-5 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
-                    <p className="text-[12px] font-semibold text-[#6e6e73] dark:text-[#a1a1aa]">
+                    <p className="text-[12px] font-semibold text-[#6e6e73] dark:text-[#b4b4bd]">
                       {isFa ? 'دغدغه رایج این کسب‌وکارها' : 'The Operational Bottleneck'}
                     </p>
                     <p className="mt-1.5 text-[14px] leading-[1.68] text-[#1d1d1f] dark:text-[#e4e4e7]">
@@ -304,7 +304,7 @@ export function SolutionsView({
                     </p>
                   </div>
 
-                  <p className="mt-5 text-[15.5px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
+                  <p className="mt-5 text-[15.5px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">
                     {activeAudience.description[locale]}
                   </p>
 
@@ -318,7 +318,7 @@ export function SolutionsView({
                   </ul>
 
                   <div className="mt-7 border-t border-black/[0.08] pt-5 dark:border-white/[0.08]">
-                    <p className="text-[12px] font-medium text-[#86868b] dark:text-[#71717a]">
+                    <p className="text-[12px] font-medium text-[#86868b] dark:text-[#8e8e98]">
                       {isFa ? 'امکانات متصل در این راهکار' : 'Connected Features in This Playbook'}
                     </p>
                     <p className="mt-1 text-[13.5px] font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">
@@ -378,11 +378,11 @@ export function SolutionsView({
 
               <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
                 {ONBOARDING_TEMPLATES.map((tpl) => (
-                  <div key={tpl.id} className="rounded-[20px] bg-white p-6 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08]">
+                  <div key={tpl.id} className="rounded-[16px] bg-white p-6 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08]">
                     <h3 className="text-[15.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                       {tpl.name[locale]}
                     </h3>
-                    <p className="mt-2 text-[13px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
+                    <p className="mt-2 text-[13px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
                       {tpl.audience[locale]}
                     </p>
                     <p className="mt-3 border-t border-black/[0.06] pt-3 text-[12px] leading-relaxed text-[#1d1d1f] dark:border-white/[0.08] dark:text-[#d4d4d8]">
@@ -430,7 +430,7 @@ export function SolutionsView({
                   </div>
 
                   <div className="lg:col-span-8">
-                    <p className="text-[16px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">{need.summary}</p>
+                    <p className="text-[16px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">{need.summary}</p>
                     <ul className="mt-5 space-y-2.5 text-[14.5px] text-[#1d1d1f] dark:text-[#e4e4e7]">
                       {need.points.map((pt) => (
                         <li key={pt} className="flex items-start gap-2.5">

@@ -347,7 +347,7 @@ export const SEO_FREE_PAGES: Record<
         highlights: [
           { value: 'Unlimited Leads', label: 'No contact, company, or deal limits' },
           { value: 'Up to 3 Users', label: 'Share one live CRM over Office Wi-Fi / LAN' },
-          { value: 'Sales Privacy', label: 'Reps only see their own leads and customers' },
+          { value: '3-Level Scope', label: 'Own, HR Department, or All Organization enforced on server' },
         ],
         freeComparisonHeading: 'How Brandyar Free CRM compares to typical "free" CRMs.',
         freeComparisonSubheading:
@@ -364,13 +364,13 @@ export const SEO_FREE_PAGES: Record<
             typicalCompetitor: 'Requires paid "Sales Hub" or third-party billing add-on',
           },
           {
-            criterion: 'Sales Rep Privacy (Own Data Only)',
-            brandyarFree: 'Included free, prevent reps from viewing each other’s clients',
+            criterion: '3-Level Row-Level Data Scope (Own / Dept / All)',
+            brandyarFree: 'Included free: scope users to Own Records, Own HR Department, or All Organization',
             typicalCompetitor: 'Locked behind expensive Enterprise tiers ($90+/user)',
           },
           {
             criterion: 'Offline & Local Control',
-            brandyarFree: 'Runs locally on Windows, macOS, and Linux with instant speed',
+            brandyarFree: 'Runs locally on Windows, macOS, and Linux with live multi-user LAN sync',
             typicalCompetitor: 'Browser-only; requires constant internet and cloud storage',
           },
         ],
@@ -379,12 +379,12 @@ export const SEO_FREE_PAGES: Record<
           {
             title: 'Zero forgotten follow-ups',
             before: 'Hot prospects slip through the cracks because callbacks live in sticky notes or WhatsApp.',
-            after: 'Every lead sits in a clear Kanban stage with next-action dates, call notes, and probability forecasts.',
+            after: 'Every follow-up lands in your Central Tasks & color-coded Calendar with one-step "Complete & Schedule Next Follow-up".',
           },
           {
             title: 'Protect your client list from leaks',
             before: 'Sharing one Excel sheet means every junior sales rep can export your entire customer database.',
-            after: 'Assign "Own Customers Only" permissions so each rep works only on their assigned pipeline while managers see everything.',
+            after: 'Assign 3-level Row-Level Data Scope (Own, Own HR Department, or All) so reps see their own pipeline, leads oversee their department, and founders see everything.',
           },
           {
             title: 'Win a deal and invoice in one click',
@@ -404,8 +404,8 @@ export const SEO_FREE_PAGES: Record<
             description: 'See every call note, quote, order, unpaid invoice, and project in one unified customer profile.',
           },
           {
-            title: 'Server-Enforced Sales Privacy',
-            description: 'Keep each salesperson focused strictly on their own leads, quotes, and accounts.',
+            title: '3-Level Row-Level Data Scope',
+            description: 'Scope every user to Own Records, Own HR Department, or All Organization across lists, tasks, search, and exports.',
           },
           {
             title: 'One-Click Quote to Order',
@@ -453,8 +453,8 @@ export const SEO_FREE_PAGES: Record<
             answer: 'Yes. Turn on Office LAN Host Mode on one computer and up to 2 teammates can connect from their desks over your local Wi-Fi or Ethernet at zero cost.',
           },
           {
-            question: 'Does the free CRM include sales rep privacy?',
-            answer: 'Yes. You can restrict each rep to see only their own leads, customers, and quotes while managers view the whole team pipeline.',
+            question: 'Does the free CRM include 3-level Row-Level Data Scope?',
+            answer: 'Yes. You can scope every user to Own Records, Own HR Department (linked to HR departments), or All Organization on the server.',
           },
           {
             question: 'When should we upgrade from Free CRM to Pro Cloud?',
@@ -470,8 +470,8 @@ export const SEO_FREE_PAGES: Record<
         lead: 'دیگر پیگیری مشتریان را در واتساپ و فایل‌های اکسل گم نکنید. نسخه دسکتاپ رایگان برندیار تا ۳ کارشناس فروش را روی شبکه دفتر به هم وصل می‌کند، با برد کانبان فروش، پرونده کامل مشتری، صدور پیش‌فاکتور و تفکیک مشتریان هر فروشنده، کاملاً رایگان.',
         highlights: [
           { value: 'ثبت نامحدود مشتری', label: 'بدون محدودیت در تعداد سرنخ، شرکت و فرصت فروش' },
-          { value: 'تا ۳ کاربر رایگان', label: 'اشتراک‌گذاری هم‌زمان CRM روی شبکه داخلی دفتر' },
-          { value: 'حفظ حریم فروشندگان', label: 'هر فروشنده فقط مشتریان خودش را می‌بیند' },
+          { value: 'تا ۳ کاربر رایگان', label: 'همگام‌سازی زنده CRM روی شبکه داخلی دفتر بدون رفرش' },
+          { value: 'دسترسی ۳ سطحی', label: 'فقط خودش، دپارتمان خودش یا کل سازمان در سرور' },
         ],
         freeComparisonHeading: 'تفاوت CRM رایگان برندیار با CRMهای به‌ظاهر رایگان',
         freeComparisonSubheading:
@@ -488,13 +488,13 @@ export const SEO_FREE_PAGES: Record<
             typicalCompetitor: 'نیازمند خرید پکیج فروش یا بسته جداگانه',
           },
           {
-            criterion: 'تفکیک مشتریان هر کارشناس فروش',
-            brandyarFree: 'رایگان در همین نسخه؛ جلوگیری از خروج بانک مشتری',
+            criterion: 'محدوده مشاهده داده ۳ سطحی (فرد، دپارتمان، سازمان)',
+            brandyarFree: 'رایگان در همین نسخه؛ کنترل کامل روی سرور برای کارشناسان و مدیران دپارتمان',
             typicalCompetitor: 'مخصوص پلن‌های گران سازمانی',
           },
           {
             criterion: 'سرعت و دسترسی بدون اینترنت',
-            brandyarFree: 'اجرای صددرصد آفلاین و سریع در محیط دفتر',
+            brandyarFree: 'اجرای صددرصد آفلاین و همگام‌سازی زنده شبکه دفتر',
             typicalCompetitor: 'توقف فروش در زمان کندی یا قطعی اینترنت',
           },
         ],
@@ -503,12 +503,12 @@ export const SEO_FREE_PAGES: Record<
           {
             title: 'هیچ پیگیری فروشی فراموش نمی‌شود',
             before: 'سرنخ‌های ارزشمند میان چت‌ها و یادداشت‌های کاغذی گم می‌شوند و مشتری سراغ رقیب می‌رود.',
-            after: 'هر فرصت فروش روی برد کانبان مرحله‌به‌مرحله با تاریخ پیگیری و یادداشت تماس ثبت می‌شود.',
+            after: 'کارتابل مرکزی وظایف و تقویم رنگی شمسی با زنجیره «تکمیل و پیگیری بعدی» تمام تماس‌ها را زنده نگه می‌دارد.',
           },
           {
             title: 'امنیت بانک مشتریان کسب‌وکار شما',
             before: 'در اکسل مشترک، هر کارشناس فروش به کل شماره تماس‌ها و قیمت‌های مشتریان بقیه دسترسی دارد.',
-            after: 'با فعال کردن محدودیت «فقط مشتریان خودش»، هر فروشنده فقط سرنخ‌ها و فاکتورهای خودش را می‌بیند.',
+            after: 'با محدوده مشاهده داده ۳ سطحی (فقط خودش، دپارتمان خودش یا کل سازمان)، هر کاربر فقط رکوردهای مجاز خودش را می‌بیند.',
           },
           {
             title: 'تبدیل معامله به پیش‌فاکتور و فاکتور بدون دوباره‌کاری',
@@ -528,8 +528,8 @@ export const SEO_FREE_PAGES: Record<
             description: 'تمام تماس‌ها، یادداشت‌ها، پیش‌فاکتورها، سفارش‌ها و مانده حساب مشتری در یک نگاه.',
           },
           {
-            title: 'تفکیک قطعی کارشناسان فروش',
-            description: 'محدودسازی دسترسی هر فروشنده فقط به مشتریان خودش در حالی که مدیر کل تصویر کامل تیم را دارد.',
+            title: 'محدوده مشاهده داده در ۳ سطح',
+            description: 'تعیین دسترسی هر کاربر روی سطح «فقط خودش»، «دپارتمان خودش» یا «کل سازمان» در کل سیستم و خروجی‌ها.',
           },
           {
             title: 'پیش‌فاکتور چاپی با تقویم شمسی',
@@ -577,8 +577,8 @@ export const SEO_FREE_PAGES: Record<
             answer: 'بله؛ با فعال کردن حالت میزبان شبکه داخلی (LAN) روی یک کامپیوتر، دو همکار دیگر از طریق وای‌فای دفتر رایگان و هم‌زمان متصل می‌شوند.',
           },
           {
-            question: 'تفکیک مشتریان هر فروشنده در نسخه رایگان هم فعال است؟',
-            answer: 'بله؛ محدودیت دسترسی هر فروشنده به مشتریان خودش در نسخه رایگان هم کامل و دقیق کار می‌کند.',
+            question: 'آیا محدوده مشاهده داده در ۳ سطح در نسخه رایگان هم فعال است؟',
+            answer: 'بله؛ کنترل دسترسی در سطوح «فقط خودش»، «دپارتمان خودش» و «کل سازمان» در نسخه رایگان دسکتاپ هم به شکل سمت سرور و دقیق کار می‌کند.',
           },
           {
             question: 'چه زمانی بهتر است سراغ نسخه ابری برویم؟',

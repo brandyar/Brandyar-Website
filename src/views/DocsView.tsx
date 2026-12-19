@@ -48,7 +48,7 @@ export function DocsView({ locale, routeId, release, onNavigate }: DocsViewProps
                 className={`shrink-0 whitespace-nowrap text-[13px] transition-colors ${
                   routeId === tab.id
                     ? 'font-semibold text-[#0071e3] dark:text-[#2997ff]'
-                    : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                    : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                 }`}
               >
                 {tab.label[locale]}
@@ -73,7 +73,7 @@ export function DocsView({ locale, routeId, release, onNavigate }: DocsViewProps
                   ? 'آدرس‌های عمومی API، کلیدهای دسترسی، وب‌هوک‌ها و سرور MCP.'
                   : 'Live public APIs, Scoped API Keys, Webhooks & JSON-RPC MCP.'}
               </h1>
-              <p className="mt-5 text-[17px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
+              <p className="mt-5 text-[17px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">
                 {isFa
                   ? 'مرجع فنی برای دریافت آخرین نسخه دسکتاپ، لیست پلن‌ها، ثبت مستقیم فرم‌های سایت در CRM، ۵ رویداد وب‌هوک اتوماسیون و ۶ ابزار سرور MCP.'
                   : 'Official contracts for Desktop releases, live billing plans, CRM lead capture, 5 outbound automation webhooks, Scoped API Keys, and 6 JSON-RPC MCP Server tools.'}
@@ -82,7 +82,7 @@ export function DocsView({ locale, routeId, release, onNavigate }: DocsViewProps
 
             <div className="mt-14 space-y-8">
               {/* Endpoint 1: Releases */}
-              <div className="rounded-[24px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+              <div className="rounded-[16px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h2 className="text-[20px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                     {isFa ? '۱. اطلاعات آخرین نسخه دسکتاپ' : '1. Live Desktop Releases Manifest'}
@@ -91,7 +91,7 @@ export function DocsView({ locale, routeId, release, onNavigate }: DocsViewProps
                     GET https://dl.brandyar.com/latest.json
                   </span>
                 </div>
-                <p className="mt-2.5 text-[14.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                <p className="mt-2.5 text-[14.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
                   {isFa
                     ? `آخرین نسخه منتشرشده: v${release.version}. لینک فایل‌های نصب ویندوز، مک (Apple Silicon و Intel) و لینوکس مستقیم از همین خروجی ساخته می‌شوند.`
                     : `Current live version: v${release.version}. Signed installers for Windows, macOS (Apple Silicon & Intel), and Linux are resolved dynamically from the live version field.`}
@@ -114,7 +114,7 @@ export function DocsView({ locale, routeId, release, onNavigate }: DocsViewProps
               </div>
 
               {/* Endpoint 2: Billing Plans */}
-              <div className="rounded-[24px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+              <div className="rounded-[16px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h2 className="text-[20px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                     {isFa ? '۲. لیست پلن‌ها و فرمول محاسبه هزینه کاربران' : '2. Public Billing Plans & Deterministic Seat Formula'}
@@ -123,7 +123,7 @@ export function DocsView({ locale, routeId, release, onNavigate }: DocsViewProps
                     GET https://my.brandyar.com/api/public/billing/plans
                   </span>
                 </div>
-                <p className="mt-2.5 text-[14.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                <p className="mt-2.5 text-[14.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
                   {isFa
                     ? 'مبلغ پایه هر پلن و هزینه هر کاربر اضافه به‌صورت تومان (IRT) برای دوره‌های ماهانه و سالانه (۲ ماه رایگان در خرید سالانه) در این آدرس در دسترس است.'
                     : 'USD and EUR base plans and extra-seat unit prices are returned in integer cents (divide by 100) for monthly and annual billing (10x monthly = 2 months free).'}
@@ -139,7 +139,7 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
               </div>
 
               {/* Endpoint 3: Lead Capture */}
-              <div className="rounded-[24px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+              <div className="rounded-[16px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h2 className="text-[20px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                     {isFa ? '۳. ثبت مستقیم فرم سایت در CRM' : '3. Public CRM Lead Capture (Fires lead.captured)'}
@@ -148,7 +148,7 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                     POST https://my.brandyar.com/api/public/lead-forms/:slug
                   </span>
                 </div>
-                <p className="mt-2.5 text-[14.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                <p className="mt-2.5 text-[14.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
                   {isFa
                     ? 'هر درخواست معتبر بلافاصله یک سرنخ جدید در CRM می‌سازد، قوانین اتوماسیون lead.captured را اجرا می‌کند و پاسخ HTTP 201 برمی‌گرداند.'
                     : 'Creates a CRM contact inside your workspace immediately, triggers any lead.captured automation rule, and responds with HTTP 201 Created.'}
@@ -169,7 +169,7 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
               </div>
 
               {/* Section 4: 6 Live MCP Tools */}
-              <div className="rounded-[24px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+              <div className="rounded-[16px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h2 className="text-[20px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                     {isFa ? '۴. ابزارهای سرور JSON-RPC MCP (نسخه سازمانی)' : '4. Native JSON-RPC MCP Server Tools (Enterprise)'}
@@ -178,7 +178,7 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                     Scoped API Key Auth · Audit Logged
                   </span>
                 </div>
-                <p className="mt-2.5 text-[14.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                <p className="mt-2.5 text-[14.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
                   {isFa
                     ? 'ابزارهایی مثل Claude Desktop، Cursor یا عامل‌های هوشمند شرکت با کلید API دارای مجوز محدود به ۶ ابزار زیر وصل می‌شوند:'
                     : 'Connect Claude Desktop, Cursor, or internal AI agents using Scoped API Keys across 6 live workspace tools:'}
@@ -190,7 +190,7 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                       <code dir="ltr" className="font-mono-code text-[13px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
                         {tool.name}
                       </code>
-                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
+                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
                         {tool.purpose[locale]}
                       </p>
                     </div>
@@ -199,7 +199,7 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
               </div>
 
               {/* Section 5: 5 Automation Webhook Events */}
-              <div className="rounded-[24px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+              <div className="rounded-[16px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
                 <h2 className="text-[20px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                   {isFa ? '۵. رویدادهای وب‌هوک خروجی (n8n و سرویس‌های بیرونی)' : '5. Outbound Automation Webhook Events (n8n / Zapier)'}
                 </h2>
@@ -212,7 +212,7 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                       <span className="text-[14px] font-medium text-[#1d1d1f] dark:text-[#fafafa] md:col-span-3">
                         {tr.title[locale]}
                       </span>
-                      <span className="text-[13.5px] text-[#6e6e73] dark:text-[#a1a1aa] md:col-span-6">
+                      <span className="text-[13.5px] text-[#6e6e73] dark:text-[#b4b4bd] md:col-span-6">
                         {tr.description[locale]}
                       </span>
                     </div>
@@ -274,11 +274,11 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                     },
                     {
                       num: '۰۴.',
-                      title: 'تنظیم تفکیک مشتریان کارشناسان فروش و پورسانت',
-                      body: 'در بخش منابع انسانی (نقش‌ها و دسترسی‌ها) می‌توانید نقش‌های دلخواه بسازید و گزینه «فقط اطلاعات خودم» را برای هر نقش یا کارشناس روشن کنید. در همین بخش مدل حقوقی و پله‌های پورسانت فروش را هم تعریف نمایید.',
+                      title: 'تنظیم محدوده مشاهده داده ۳ سطحی و پورسانت فروش',
+                      body: 'در بخش منابع انسانی (نقش‌ها و دسترسی‌ها) می‌توانید نقش‌های دلخواه بسازید و محدوده مشاهده داده هر نقش یا عضو را در ۳ سطح «فقط خودش»، «دپارتمان خودش» (متصل به چارت منابع انسانی) یا «کل سازمان» تنظیم کنید. در همین بخش مدل حقوقی و پله‌های پورسانت فروش را هم تعریف نمایید.',
                       points: [
-                        'اعمال قطعی در لیست‌ها، پرونده مشتری، جستجو، خروجی اکسل و دستیار هوشمند',
-                        'مدیران فروش همچنان دید کامل به کل تیم، فیلتر کارشناس و امکان انتقال مشتری دارند',
+                        'اعمال قطعی ۳ سطح دسترسی روی سرور در لیست‌ها، وظایف، پرونده مشتری، جستجو، خروجی اکسل و دستیار هوشمند',
+                        'مدیران دپارتمان‌ها نمای کامل تیم خود را دارند و مدیرعامل دید کامل کل سازمان و امکان انتقال مشتری دارد',
                       ],
                     },
                     {
@@ -305,10 +305,10 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                     {
                       num: '02.',
                       title: 'Configure Office LAN Sharing',
-                      body: 'Enable Host Mode on one office workstation. Brandyar serves a local network URL over your office Wi-Fi or Ethernet so up to 2 teammates connect in real time from their desktop app or web browser.',
+                      body: 'Enable Host Mode on one office workstation. Brandyar serves a local network URL over your office Wi-Fi or Ethernet so up to 2 teammates connect with real-time multi-user sync and zero manual page refreshes.',
                       points: [
                         'Zero operational data ever leaves your physical building',
-                        'Low-latency local sync across sales, warehouse, and accounting workstations',
+                        'Real-time multi-user sync across sales, tasks, warehouse, and accounting workstations',
                       ],
                     },
                     {
@@ -322,11 +322,11 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                     },
                     {
                       num: '04.',
-                      title: 'Configure Sales Rep Privacy & Commission Payroll',
-                      body: 'Under HR → Roles & Permissions, create custom workspace roles and assign "Own Data Only" per role or per team member, while pairing reps with flat, marginal, or non-marginal sales commission plans.',
+                      title: 'Configure 3-Level Data Scope & Commission Payroll',
+                      body: 'Under HR → Roles & Permissions, create custom workspace roles and assign 3-level Row-Level Data Scope (Own Records, Own HR Department, or All Organization) per role or team member, while pairing reps with flat, marginal, or non-marginal sales commission plans.',
                       points: [
-                        'Server-side isolation across lists, 360° profiles, search, CSV & AI Copilot',
-                        'Managers retain team-wide visibility, rep filters, and record reassignment',
+                        'Server-side isolation across lists, 360° profiles, tasks, search, CSV exports & AI Copilot',
+                        'Department managers see their team records cleanly while executives retain organization-wide visibility',
                       ],
                     },
                     {
@@ -350,7 +350,7 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                     </h2>
                   </div>
                   <div className="lg:col-span-8">
-                    <p className="text-[15.5px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">{guide.body}</p>
+                    <p className="text-[15.5px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">{guide.body}</p>
                     <ul className="mt-4 space-y-2 text-[14px] text-[#1d1d1f] dark:text-[#e4e4e7]">
                       {guide.points.map((pt) => (
                         <li key={pt} className="flex items-start gap-2.5">
@@ -369,10 +369,10 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
               <h2 className="text-[26px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
                 {isFa ? 'مقایسه کامل روش‌های استفاده از برندیار' : 'Complete Deployment Comparison Matrix'}
               </h2>
-              <div className="mt-6 overflow-x-auto rounded-[22px] bg-[#f5f5f7] p-2 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] sm:p-4">
+              <div className="mt-6 overflow-x-auto rounded-[16px] bg-[#f5f5f7] p-2 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] sm:p-4">
                 <table className="w-full min-w-[700px] text-start text-[13.5px]">
                   <thead>
-                    <tr className="border-b border-black/[0.08] text-[#6e6e73] dark:border-white/[0.08] dark:text-[#a1a1aa]">
+                    <tr className="border-b border-black/[0.08] text-[#6e6e73] dark:border-white/[0.08] dark:text-[#b4b4bd]">
                       <th className="px-4 py-3.5 text-start font-medium">{isFa ? 'ویژگی' : 'Specification'}</th>
                       <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">{isFa ? 'دسکتاپ آفلاین و شبکه دفتر' : 'Desktop + LAN'}</th>
                       <th className="px-4 py-3.5 text-start font-semibold text-[#0071e3] dark:text-[#2997ff]">{isFa ? 'نسخه ابری حرفه‌ای (Pro)' : 'Pro Cloud'}</th>
@@ -383,9 +383,9 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                     {DEPLOYMENT_MATRIX.map((row) => (
                       <tr key={row.id}>
                         <td className="px-4 py-3.5 font-medium text-[#1d1d1f] dark:text-[#fafafa]">{row.attribute[locale]}</td>
-                        <td className="px-4 py-3.5 text-[#6e6e73] dark:text-[#a1a1aa]">{row.desktop[locale]}</td>
+                        <td className="px-4 py-3.5 text-[#6e6e73] dark:text-[#b4b4bd]">{row.desktop[locale]}</td>
                         <td className="px-4 py-3.5 font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">{row.cloud[locale]}</td>
-                        <td className="px-4 py-3.5 text-[#6e6e73] dark:text-[#a1a1aa]">{row.enterprise[locale]}</td>
+                        <td className="px-4 py-3.5 text-[#6e6e73] dark:text-[#b4b4bd]">{row.enterprise[locale]}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -488,11 +488,11 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                     },
                   ]
               ).map((item) => (
-                <div key={item.title} className="rounded-[22px] bg-[#f5f5f7] p-7 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+                <div key={item.title} className="rounded-[16px] bg-[#f5f5f7] p-7 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
                   <h2 className="text-[19px] font-semibold leading-snug text-[#1d1d1f] dark:text-[#fafafa]">
                     {item.title}
                   </h2>
-                  <p className="mt-3 text-[14.5px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">{item.body}</p>
+                  <p className="mt-3 text-[14.5px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">{item.body}</p>
                 </div>
               ))}
             </div>
@@ -504,11 +504,11 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
               </h2>
               <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
                 {STOREFRONT_THEMES.map((theme) => (
-                  <div key={theme.id} className="rounded-[20px] bg-[#f5f5f7] p-6 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+                  <div key={theme.id} className="rounded-[16px] bg-[#f5f5f7] p-6 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
                     <h3 className="text-[15.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                       {theme.name[locale]}
                     </h3>
-                    <p className="mt-2 text-[13px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
+                    <p className="mt-2 text-[13px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
                       {theme.style[locale]}
                     </p>
                     <p className="mt-3 border-t border-black/[0.06] pt-3 text-[12px] leading-relaxed text-[#1d1d1f] dark:border-white/[0.08] dark:text-[#d4d4d8]">

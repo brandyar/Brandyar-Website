@@ -36,7 +36,7 @@ export function PricingView({
               ? 'با دسکتاپ رایگان یا ۳۰ روز تست ابری شروع کنید.'
               : 'Start free on Desktop or try Pro Cloud free for 30 days.'}
           </h1>
-          <p className="mt-5 text-[17px] leading-[1.68] text-[#6e6e73] dark:text-[#a1a1aa]">
+          <p className="mt-5 text-[17px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
             {isFa
               ? 'مدل قیمت‌گذاری شفاف «پایه + کاربر اضافه»: دوره ماهانه یا سالانه (با حدود ۱۶.۷٪ صرفه‌جویی) و تعداد کاربران فعال تیم را انتخاب کنید تا جمع دقیق تومانی بلافاصله محاسبه شود.'
               : 'Simple Base Plan + Extra Seats formula: pick your currency (USD or EUR), monthly or annual billing (~16.7% savings), and active team seats to see exact pricing instantly.'}
@@ -64,7 +64,7 @@ export function PricingView({
                 ? 'چه زمانی تیم‌ها به‌صورت طبیعی از نسخه رایگان به ابری ارتقا می‌دهند؟'
                 : 'Four natural moments when teams upgrade from Free Desktop.'}
             </h2>
-            <p className="mt-3 text-[15.5px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
+            <p className="mt-3 text-[15.5px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
                 ? 'نسخه دسکتاپ تا ۳ کاربر هیچ تاریخ انقضایی ندارد. اما وقتی کسب‌وکار رشد می‌کند، کل داده‌های شما با یک کلیک به نسخه ابری منتقل می‌شود.'
                 : 'Brandyar Desktop stays free forever up to 3 seats. When your team hits any of these four milestones, transfer your entire workspace to Cloud in one click.'}
@@ -109,7 +109,7 @@ export function PricingView({
                   {
                     step: '03',
                     title: 'Scaling multi-rep sales & branches',
-                    body: 'When sales leaders manage distributed reps with strict own-data privacy and automated tiered commission payroll.',
+                    body: 'When sales leaders manage distributed reps with 3-level Row-Level Data Scope (own, department, or all) and automated tiered commission payroll.',
                   },
                   {
                     step: '04',
@@ -118,14 +118,14 @@ export function PricingView({
                   },
                 ]
             ).map((trigger) => (
-              <div key={trigger.step} className="rounded-[22px] bg-[#f5f5f7] p-6 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+              <div key={trigger.step} className="rounded-[16px] bg-[#f5f5f7] p-6 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
                 <span className="text-[12.5px] font-semibold text-[#0071e3] tabular-nums dark:text-[#2997ff]">
                   {trigger.step}
                 </span>
                 <h3 className="mt-2.5 text-[16px] font-semibold leading-snug text-[#1d1d1f] dark:text-[#fafafa]">
                   {trigger.title}
                 </h3>
-                <p className="mt-2 text-[13.5px] leading-[1.68] text-[#6e6e73] dark:text-[#a1a1aa]">{trigger.body}</p>
+                <p className="mt-2 text-[13.5px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">{trigger.body}</p>
               </div>
             ))}
           </div>
@@ -139,17 +139,17 @@ export function PricingView({
             <h2 className="text-[28px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[36px]">
               {isFa ? 'مقایسه کامل پلن‌ها و روش‌های استفاده' : 'Compare editions & deployment modes'}
             </h2>
-            <p className="mt-2.5 text-[15.5px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
+            <p className="mt-2.5 text-[15.5px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
                 ? 'هر سه نسخه دقیقاً همان امکانات یکپارچه و هسته حسابداری دوبل را دارند؛ تفاوت فقط در محل نگهداری اطلاعات، تعداد کاربران و امکانات آنلاین است.'
                 : 'All three editions share the exact same unified platform and 14 toggleable features, differing only in hosting model, seat capacity, and cloud features.'}
             </p>
           </div>
 
-          <div className="mt-8 overflow-x-auto rounded-[22px] bg-white p-2 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08] sm:p-4">
+          <div className="mt-8 overflow-x-auto rounded-[16px] bg-white p-2 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08] sm:p-4">
             <table className="w-full min-w-[700px] text-start text-[14px]">
               <thead>
-                <tr className="border-b border-black/[0.08] text-[#6e6e73] dark:border-white/[0.08] dark:text-[#a1a1aa]">
+                <tr className="border-b border-black/[0.08] text-[#6e6e73] dark:border-white/[0.08] dark:text-[#b4b4bd]">
                   <th className="px-4 py-4 text-start font-medium">{isFa ? 'ویژگی و قابلیت' : 'Capability'}</th>
                   <th className="px-4 py-4 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                     {isFa ? 'دسکتاپ آفلاین و شبکه دفتر' : 'Free Desktop + LAN'}
@@ -166,9 +166,9 @@ export function PricingView({
                 {DEPLOYMENT_MATRIX.map((row) => (
                   <tr key={row.id}>
                     <td className="px-4 py-4 font-medium text-[#1d1d1f] dark:text-[#fafafa]">{row.attribute[locale]}</td>
-                    <td className="px-4 py-4 text-[#6e6e73] dark:text-[#a1a1aa]">{row.desktop[locale]}</td>
+                    <td className="px-4 py-4 text-[#6e6e73] dark:text-[#b4b4bd]">{row.desktop[locale]}</td>
                     <td className="px-4 py-4 font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">{row.cloud[locale]}</td>
-                    <td className="px-4 py-4 text-[#6e6e73] dark:text-[#a1a1aa]">{row.enterprise[locale]}</td>
+                    <td className="px-4 py-4 text-[#6e6e73] dark:text-[#b4b4bd]">{row.enterprise[locale]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -204,14 +204,14 @@ export function PricingView({
                       {item.question[locale]}
                     </span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#6e6e73] transition-transform duration-[200ms] ease-[var(--ease-out)] dark:text-[#a1a1aa] ${
+                      className={`h-5 w-5 shrink-0 text-[#6e6e73] transition-transform duration-[200ms] ease-[var(--ease-out)] dark:text-[#b4b4bd] ${
                         isOpen ? 'rotate-180 text-[#0071e3] dark:text-[#2997ff]' : ''
                       }`}
                     />
                   </button>
                   <div className="emil-accordion" data-open={isOpen}>
                     <div className="emil-accordion-inner">
-                      <p className="pt-3.5 text-[15px] leading-[1.72] text-[#6e6e73] dark:text-[#a1a1aa]">
+                      <p className="pt-3.5 text-[15px] leading-[1.72] text-[#6e6e73] dark:text-[#b4b4bd]">
                         {item.answer[locale]}
                       </p>
                     </div>

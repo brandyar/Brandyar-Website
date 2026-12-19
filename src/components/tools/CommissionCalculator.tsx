@@ -249,7 +249,7 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
     <div className="grid gap-8 lg:grid-cols-12">
       {/* Left Column: Inputs & Tier Editor */}
       <div className="space-y-6 lg:col-span-7">
-        <div className="rounded-[24px] border border-black/[0.08] bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
+        <div className="rounded-[16px] border border-black/[0.08] bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-[18px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
               {isFa ? 'تنظیمات فروش و مدل پرداخت' : 'Compensation & Sales Inputs'}
@@ -257,7 +257,7 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
             <button
               type="button"
               onClick={resetDefaults}
-              className="emil-press-sm inline-flex items-center gap-1.5 rounded-full bg-[#f5f5f7] px-3 py-1.5 text-[12.5px] font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:bg-white/[0.08] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]"
+              className="emil-press-sm inline-flex items-center gap-1.5 rounded-full bg-[#f5f5f7] px-3 py-1.5 text-[12.5px] font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:bg-white/[0.08] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>{isFa ? 'بازنشانی' : 'Reset'}</span>
@@ -267,7 +267,7 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
           {/* Compensation Model Segmented Control */}
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <div>
-              <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#a1a1aa]">
+              <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
                 {isFa ? 'ساختار حقوقی' : 'Compensation Model'}
               </span>
               <div className="mt-2 grid grid-cols-2 rounded-[12px] bg-[#f5f5f7] p-1 ring-1 ring-black/[0.06] dark:bg-white/[0.06] dark:ring-white/[0.08]">
@@ -277,7 +277,7 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                   className={`emil-segment rounded-[9px] px-3 py-2 text-[12.5px] ${
                     compModel === 'base-plus'
                       ? 'bg-white font-semibold text-[#1d1d1f] shadow-xs dark:bg-white/[0.15] dark:text-[#fafafa]'
-                      : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                      : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                   }`}
                 >
                   {isFa ? 'ثابت + پورسانت' : 'Base + Comm.'}
@@ -288,7 +288,7 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                   className={`emil-segment rounded-[9px] px-3 py-2 text-[12.5px] ${
                     compModel === 'pure-commission'
                       ? 'bg-white font-semibold text-[#1d1d1f] shadow-xs dark:bg-white/[0.15] dark:text-[#fafafa]'
-                      : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                      : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                   }`}
                 >
                   {isFa ? 'فقط پورسانت' : 'Pure Comm.'}
@@ -297,7 +297,7 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
             </div>
 
             <div>
-              <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#a1a1aa]">
+              <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
                 {isFa ? 'روش محاسبه پورسانت' : 'Commission Engine'}
               </span>
               <div className="mt-2 grid grid-cols-3 rounded-[12px] bg-[#f5f5f7] p-1 ring-1 ring-black/[0.06] dark:bg-white/[0.06] dark:ring-white/[0.08]">
@@ -315,7 +315,7 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                     className={`emil-segment rounded-[9px] px-2 py-2 text-[12px] ${
                       engineMode === opt.id
                         ? 'bg-white font-semibold text-[#1d1d1f] shadow-xs dark:bg-white/[0.15] dark:text-[#fafafa]'
-                        : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                        : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                     }`}
                   >
                     {isFa ? opt.fa : opt.en}
@@ -336,11 +336,12 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
               </div>
               <input
                 type="number"
+                inputMode="numeric"
                 min={0}
                 step={isFa ? 10_000_000 : 1000}
                 value={monthlySales}
                 onChange={(e) => setMonthlySales(Math.max(0, Number(e.target.value) || 0))}
-                className="mt-2 w-full rounded-[12px] border border-black/[0.12] bg-[#fbfbfd] px-4 py-2.5 text-[15px] font-medium text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/[0.12] dark:bg-[#18181c] dark:text-[#fafafa] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
+                className="mt-2 w-full rounded-[10px] border border-black/[0.12] bg-[#fbfbfd] px-4 py-2.5 text-[16px] font-medium text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none sm:text-[15px] dark:border-white/[0.12] dark:bg-[#18181c] dark:text-[#fafafa] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
               />
               <input
                 type="range"
@@ -361,11 +362,12 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                 </span>
                 <input
                   type="number"
+                  inputMode="numeric"
                   min={0}
                   step={isFa ? 1_000_000 : 250}
                   value={baseSalary}
                   onChange={(e) => setBaseSalary(Math.max(0, Number(e.target.value) || 0))}
-                  className="mt-2 w-full rounded-[12px] border border-black/[0.12] bg-[#fbfbfd] px-4 py-2.5 text-[15px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/[0.12] dark:bg-[#18181c] dark:text-[#fafafa] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
+                  className="mt-2 w-full rounded-[10px] border border-black/[0.12] bg-[#fbfbfd] px-4 py-2.5 text-[16px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none sm:text-[15px] dark:border-white/[0.12] dark:bg-[#18181c] dark:text-[#fafafa] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
                 />
               </label>
             )}
@@ -376,24 +378,25 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
               </span>
               <input
                 type="number"
+                inputMode="numeric"
                 min={0}
                 step={isFa ? 500_000 : 100}
                 value={advances}
                 onChange={(e) => setAdvances(Math.max(0, Number(e.target.value) || 0))}
-                className="mt-2 w-full rounded-[12px] border border-black/[0.12] bg-[#fbfbfd] px-4 py-2.5 text-[15px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/[0.12] dark:bg-[#18181c] dark:text-[#fafafa] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
+                className="mt-2 w-full rounded-[10px] border border-black/[0.12] bg-[#fbfbfd] px-4 py-2.5 text-[16px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none sm:text-[15px] dark:border-white/[0.12] dark:bg-[#18181c] dark:text-[#fafafa] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
               />
             </label>
           </div>
         </div>
 
         {/* Tiered Brackets or Flat Rate Card */}
-        <div className="rounded-[24px] border border-black/[0.08] bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
+        <div className="rounded-[16px] border border-black/[0.08] bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
           {engineMode === 'flat' ? (
             <div>
               <h3 className="text-[16px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                 {isFa ? 'درصد پورسانت ثابت روی کل فروش' : 'Flat Commission Rate on Total Sales'}
               </h3>
-              <p className="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
+              <p className="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
                 {isFa
                   ? 'تمام فروش ماهانه کارشناس بدون پله‌بندی در این درصد ضرب می‌شود.'
                   : 'All confirmed monthly sales earn this single flat percentage.'}
@@ -408,7 +411,7 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                   onChange={(e) => setFlatRate(Math.max(0, Number(e.target.value) || 0))}
                   className="w-32 rounded-[12px] border border-black/[0.12] bg-[#fbfbfd] px-4 py-2.5 text-[16px] font-semibold text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/[0.12] dark:bg-[#18181c] dark:text-[#fafafa] dark:focus:border-[#2997ff] dark:focus:bg-[#1d1d22]"
                 />
-                <span className="text-[15px] font-medium text-[#6e6e73] dark:text-[#a1a1aa]">%</span>
+                <span className="text-[15px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">%</span>
               </div>
             </div>
           ) : (
@@ -418,7 +421,7 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                   <h3 className="text-[16px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                     {isFa ? 'پله‌های پورسانت فروش' : 'Commission Brackets'}
                   </h3>
-                  <p className="mt-0.5 text-[13px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                  <p className="mt-0.5 text-[13px] text-[#6e6e73] dark:text-[#b4b4bd]">
                     {engineMode === 'marginal'
                       ? isFa
                         ? 'در حالت پلکانی تصاعدی، فقط سهم فروش هر پله با درصد آن پله محاسبه می‌شود.'
@@ -442,38 +445,40 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                 {tiers.map((tier, idx) => (
                   <div
                     key={tier.id}
-                    className="grid grid-cols-12 items-center gap-3 rounded-[14px] bg-[#f5f5f7] p-3 dark:bg-[#18181c] dark:ring-1 dark:ring-white/[0.06]"
+                    className="grid grid-cols-12 items-center gap-3 rounded-[12px] bg-[#f5f5f7] p-3 dark:bg-[#18181c] dark:ring-1 dark:ring-white/[0.06]"
                   >
                     <div className="col-span-12 sm:col-span-2">
-                      <span className="text-[12.5px] font-semibold text-[#6e6e73] tabular-nums dark:text-[#a1a1aa]">
-                        {isFa ? `پله ${idx + 1}` : `Tier ${idx + 1}`}
+                      <span className="text-[12.5px] font-semibold text-[#6e6e73] tabular-nums dark:text-[#b4b4bd]">
+                        {isFa ? `پله ${formatNumber(idx + 1, locale)}` : `Tier ${idx + 1}`}
                       </span>
                     </div>
                     <label className="col-span-7 sm:col-span-5">
-                      <span className="block text-[11px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                      <span className="block text-[11px] text-[#6e6e73] dark:text-[#b4b4bd]">
                         {isFa ? 'از مبلغ فروش (تومان)' : 'From Sales (USD)'}
                       </span>
                       <input
                         type="number"
+                        inputMode="numeric"
                         min={0}
                         step={isFa ? 10_000_000 : 1000}
                         value={tier.minSales}
                         onChange={(e) => updateTier(tier.id, 'minSales', Number(e.target.value))}
-                        className="mt-1 w-full rounded-[10px] border border-black/[0.1] bg-white px-3 py-1.5 text-[13.5px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:outline-none dark:border-white/[0.12] dark:bg-[#111114] dark:text-[#fafafa] dark:focus:border-[#2997ff]"
+                        className="mt-1 w-full rounded-[8px] border border-black/[0.1] bg-white px-3 py-1.5 text-[16px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:outline-none sm:text-[13.5px] dark:border-white/[0.12] dark:bg-[#111114] dark:text-[#fafafa] dark:focus:border-[#2997ff]"
                       />
                     </label>
                     <label className="col-span-3 sm:col-span-3">
-                      <span className="block text-[11px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                      <span className="block text-[11px] text-[#6e6e73] dark:text-[#b4b4bd]">
                         {isFa ? 'درصد پورسانت' : 'Rate (%)'}
                       </span>
                       <input
                         type="number"
+                        inputMode="decimal"
                         min={0}
                         max={100}
                         step={0.5}
                         value={tier.rate}
                         onChange={(e) => updateTier(tier.id, 'rate', Number(e.target.value))}
-                        className="mt-1 w-full rounded-[10px] border border-black/[0.1] bg-white px-3 py-1.5 text-[13.5px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:outline-none dark:border-white/[0.12] dark:bg-[#111114] dark:text-[#fafafa] dark:focus:border-[#2997ff]"
+                        className="mt-1 w-full rounded-[8px] border border-black/[0.1] bg-white px-3 py-1.5 text-[16px] text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:outline-none sm:text-[13.5px] dark:border-white/[0.12] dark:bg-[#111114] dark:text-[#fafafa] dark:focus:border-[#2997ff]"
                       />
                     </label>
                     <div className="col-span-2 flex justify-end pt-4">
@@ -482,9 +487,9 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                         onClick={() => removeTier(tier.id)}
                         disabled={tiers.length <= 1}
                         aria-label={isFa ? 'حذف پله' : 'Remove tier'}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#6e6e73] hover:bg-black/[0.06] hover:text-[#1d1d1f] disabled:opacity-30 dark:text-[#a1a1aa] dark:hover:bg-white/[0.08] dark:hover:text-[#fafafa]"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#6e6e73] hover:bg-black/[0.06] hover:text-[#1d1d1f] disabled:opacity-30 sm:h-9 sm:w-9 dark:text-[#b4b4bd] dark:hover:bg-white/[0.08] dark:hover:text-[#fafafa]"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -497,7 +502,7 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
 
       {/* Right Column: Live Payslip Preview & Tier Breakdown */}
       <div className="space-y-6 lg:col-span-5">
-        <div className="rounded-[26px] bg-[#1d1d1f] p-7 text-white sm:p-8 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.12]">
+        <div className="rounded-[16px] bg-[#1d1d1f] p-7 text-white sm:p-8 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.12]">
           <div className="flex items-center justify-between gap-3">
             <p className="text-[12.5px] font-medium text-[#a1a1a6]">
               {isFa ? 'خالص پرداختی فیش حقوقی' : 'Estimated Net Payslip'}
@@ -505,14 +510,22 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
             <button
               type="button"
               onClick={handleCopySummary}
+              aria-live="polite"
               className="emil-press-sm inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[12px] font-medium text-white hover:bg-white/15"
             >
-              {copied ? <Check className="h-3.5 w-3.5 text-[#30d158]" /> : <Copy className="h-3.5 w-3.5" />}
+              {copied ? (
+                <Check className="h-3.5 w-3.5 text-[#30d158]" aria-hidden="true" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
               <span>{copied ? (isFa ? 'کپی شد' : 'Copied') : isFa ? 'کپی خلاصه' : 'Copy'}</span>
             </button>
           </div>
 
-          <p className="mt-3 text-[34px] font-semibold tracking-tight tabular-nums sm:text-[40px]">
+          <p
+            aria-live="polite"
+            className="mt-3 text-[34px] font-semibold tracking-tight tabular-nums sm:text-[40px]"
+          >
             {formatMoney(netPay, locale)}
           </p>
           <p className="mt-1 text-[13px] text-[#a1a1a6] tabular-nums">
@@ -548,7 +561,7 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
         </div>
 
         {/* Tier Breakdown Table */}
-        <div className="rounded-[24px] border border-black/[0.08] bg-[#f5f5f7] p-6 dark:border-white/[0.08] dark:bg-[#111114]">
+        <div className="rounded-[16px] border border-black/[0.08] bg-[#f5f5f7] p-6 dark:border-white/[0.08] dark:bg-[#111114]">
           <h3 className="text-[15px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
             {isFa ? 'تفکیک محاسبه در هر پله' : 'Bracket-by-Bracket Breakdown'}
           </h3>
@@ -556,10 +569,10 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
             {activeResult.rows.map((row) => (
               <div
                 key={row.id}
-                className={`rounded-[14px] p-3.5 text-[13px] ${
+                className={`rounded-[10px] p-3.5 text-[13px] ${
                   row.active
                     ? 'bg-white ring-1 ring-black/[0.06] dark:bg-[#18181c] dark:ring-white/[0.08]'
-                    : 'bg-white/50 text-[#86868b] dark:bg-white/[0.03] dark:text-[#71717a]'
+                    : 'bg-white/50 text-[#86868b] dark:bg-white/[0.03] dark:text-[#8e8e98]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -576,7 +589,7 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                     {formatNumber(row.rate, locale)}%
                   </span>
                 </div>
-                <div className="mt-1.5 flex items-center justify-between text-[12.5px] text-[#6e6e73] tabular-nums dark:text-[#a1a1aa]">
+                <div className="mt-1.5 flex items-center justify-between text-[12.5px] text-[#6e6e73] tabular-nums dark:text-[#b4b4bd]">
                   <span>
                     {isFa ? 'سهم فروش:' : 'Sales slice:'} {formatMoney(row.salesInBracket, locale)}
                   </span>
@@ -590,7 +603,7 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
 
           {/* Instant 3-Model Comparison */}
           <div className="mt-5 border-t border-black/[0.08] pt-4 dark:border-white/[0.08]">
-            <p className="text-[12px] font-semibold text-[#6e6e73] dark:text-[#a1a1aa]">
+            <p className="text-[12px] font-semibold text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa ? 'مقایسه سریع هر ۳ مدل روی همین رقم فروش:' : 'Compare all 3 models on this sales volume:'}
             </p>
             <div className="mt-2.5 grid grid-cols-3 gap-2 text-center">

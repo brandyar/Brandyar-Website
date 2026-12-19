@@ -32,7 +32,7 @@ export function Footer({
   const linkClass = 'transition-colors hover:text-[#1d1d1f] dark:hover:text-[#fafafa]';
 
   return (
-    <footer className="border-t border-black/[0.06] bg-[#f5f5f7] text-[#6e6e73] dark:border-white/[0.08] dark:bg-[#09090b] dark:text-[#a1a1aa]">
+    <footer className="border-t border-black/[0.06] bg-[#f5f5f7] text-[#6e6e73] dark:border-white/[0.08] dark:bg-[#09090b] dark:text-[#b4b4bd]">
       <div className="mx-auto max-w-[1160px] px-5 py-16 sm:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-6">
           {/* Brand Column */}
@@ -50,12 +50,12 @@ export function Footer({
               />
               <span>{isFa ? 'برندیار' : 'Brandyar'}</span>
             </AppLink>
-            <p className="mt-3 max-w-xs text-[13.5px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
+            <p className="mt-3 max-w-xs text-[13.5px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
                 ? 'نرم‌افزار یکپارچه مدیریت کسب‌وکار برای فروش، مشتریان، انبار، پروژه و حسابداری دوبل؛ در نسخه ابری، آفلاین و تحت شبکه دفتر.'
                 : 'One calm business platform for CRM, Sales, Inventory, Projects, and Double-Entry Finance across Cloud, Desktop Offline, or Office LAN.'}
             </p>
-            <p className="mt-4 text-[12px] text-[#86868b] tabular-nums dark:text-[#71717a]">
+            <p className="mt-4 text-[12px] text-[#86868b] tabular-nums dark:text-[#8e8e98]">
               {isFa ? 'دسکتاپ' : 'Desktop'}{' '}
               <span dir="ltr" className="font-mono-code text-[#1d1d1f] dark:text-[#fafafa]">
                 v{release.version}
@@ -319,7 +319,7 @@ export function Footer({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="inline-flex items-center gap-1.5 text-[#6e6e73] transition-colors hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]"
+              className="inline-flex items-center gap-1.5 text-[#6e6e73] transition-colors hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]"
             >
               {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
               <span>
@@ -342,7 +342,7 @@ export function Footer({
                 className={
                   loc.code === locale
                     ? 'font-semibold text-[#1d1d1f] dark:text-[#fafafa]'
-                    : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                    : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                 }
               >
                 {loc.nativeLabel}

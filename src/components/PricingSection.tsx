@@ -49,17 +49,17 @@ export function PricingSection({
     <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
       {/* Clean Configurator Bar */}
       <div
-        className={`rounded-[24px] p-6 sm:p-8 ${
+        className={`rounded-[16px] p-6 sm:p-8 ${
           isGray
-            ? 'bg-white dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]'
-            : 'bg-[#f5f5f7] dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]'
+            ? 'bg-white ring-1 ring-black/[0.06] dark:bg-[#111114] dark:ring-white/[0.08]'
+            : 'bg-[#f5f5f7] ring-1 ring-black/[0.06] dark:bg-[#111114] dark:ring-white/[0.08]'
         }`}
       >
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           {/* Currency switcher ONLY for Global English (USD / EUR); FA is cleanly Toman-native */}
           {!isFa && (
             <div className="lg:col-span-3">
-              <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#a1a1aa]">
+              <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
                 Currency
               </span>
               <div className="mt-2.5 inline-flex w-full rounded-full bg-[#e8e8ed]/85 p-1 dark:bg-white/[0.07] dark:ring-1 dark:ring-white/[0.08]">
@@ -71,7 +71,7 @@ export function PricingSection({
                     className={`emil-segment flex-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium ${
                       globalCurrency === code
                         ? 'bg-white text-[#1d1d1f] shadow-xs dark:bg-white/[0.15] dark:text-[#fafafa] dark:shadow-[0_1px_3px_rgba(0,0,0,0.45)]'
-                        : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                        : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                     }`}
                   >
                     {code === 'USD' ? 'USD ($)' : 'EUR (€)'}
@@ -83,7 +83,7 @@ export function PricingSection({
 
           {/* Billing Cycle */}
           <div className={isFa ? 'lg:col-span-4' : 'lg:col-span-3'}>
-            <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#a1a1aa]">
+            <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa ? 'دوره صورتحساب (تومان)' : 'Billing Cycle'}
             </span>
             <div className="mt-2.5 inline-flex w-full rounded-full bg-[#e8e8ed]/85 p-1 dark:bg-white/[0.07] dark:ring-1 dark:ring-white/[0.08]">
@@ -100,7 +100,7 @@ export function PricingSection({
                   className={`emil-segment flex-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium ${
                     cycle === item.id
                       ? 'bg-white text-[#1d1d1f] shadow-xs dark:bg-white/[0.15] dark:text-[#fafafa] dark:shadow-[0_1px_3px_rgba(0,0,0,0.45)]'
-                      : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                      : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                   }`}
                 >
                   {item.label}
@@ -114,7 +114,7 @@ export function PricingSection({
             <div className="flex items-center justify-between gap-4">
               <label
                 htmlFor="brandyar-seat-range"
-                className="text-[12.5px] font-medium text-[#6e6e73] dark:text-[#a1a1aa]"
+                className="text-[12.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]"
               >
                 {isFa ? 'تعداد کاربران فعال تیم' : 'Active Team Seats'}
               </label>
@@ -124,9 +124,9 @@ export function PricingSection({
                   onClick={() => handleSeatChange(seats - 1)}
                   disabled={seats <= 1}
                   aria-label={isFa ? 'کاهش کاربر' : 'Decrease seats'}
-                  className="emil-press-sm inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#1d1d1f] ring-1 ring-black/10 hover:bg-[#f5f5f7] disabled:opacity-40 dark:bg-white/[0.08] dark:text-[#fafafa] dark:ring-white/[0.12] dark:hover:bg-white/[0.14]"
+                  className="emil-press-sm inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#1d1d1f] ring-1 ring-black/10 hover:bg-[#f5f5f7] disabled:opacity-40 sm:h-8 sm:w-8 dark:bg-white/[0.08] dark:text-[#fafafa] dark:ring-white/[0.12] dark:hover:bg-white/[0.14]"
                 >
-                  <Minus className="h-3.5 w-3.5" />
+                  <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
                 <span className="min-w-[72px] text-center text-[14.5px] font-semibold text-[#1d1d1f] tabular-nums dark:text-[#fafafa]">
                   {formatLocalizedNumber(seats, locale)}{' '}
@@ -137,9 +137,9 @@ export function PricingSection({
                   onClick={() => handleSeatChange(seats + 1)}
                   disabled={seats >= 100}
                   aria-label={isFa ? 'افزایش کاربر' : 'Increase seats'}
-                  className="emil-press-sm inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#1d1d1f] ring-1 ring-black/10 hover:bg-[#f5f5f7] disabled:opacity-40 dark:bg-white/[0.08] dark:text-[#fafafa] dark:ring-white/[0.12] dark:hover:bg-white/[0.14]"
+                  className="emil-press-sm inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#1d1d1f] ring-1 ring-black/10 hover:bg-[#f5f5f7] disabled:opacity-40 sm:h-8 sm:w-8 dark:bg-white/[0.08] dark:text-[#fafafa] dark:ring-white/[0.12] dark:hover:bg-white/[0.14]"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -185,12 +185,12 @@ export function PricingSection({
           return (
             <div
               key={plan.code}
-              className={`flex flex-col justify-between rounded-[24px] p-8 ${
+              className={`flex flex-col justify-between rounded-[16px] p-8 ${
                 isPro
-                  ? 'bg-white ring-2 ring-[#0071e3] shadow-[0_18px_48px_rgba(0,113,227,0.08)] dark:bg-[#141418] dark:ring-1 dark:ring-white/30 dark:shadow-[0_24px_64px_rgba(0,0,0,0.65)]'
+                  ? 'bg-white ring-2 ring-[#0071e3] dark:bg-[#16161b] dark:ring-1 dark:ring-white/35'
                   : isGray
-                    ? 'bg-white dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]'
-                    : 'bg-[#f5f5f7] dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]'
+                    ? 'bg-white ring-1 ring-black/[0.07] dark:bg-[#111114] dark:ring-white/[0.08]'
+                    : 'bg-[#f5f5f7] ring-1 ring-black/[0.07] dark:bg-[#111114] dark:ring-white/[0.08]'
               }`}
             >
               <div>
@@ -198,7 +198,7 @@ export function PricingSection({
                   className={`text-[12.5px] font-medium ${
                     isPro
                       ? 'text-[#0071e3] dark:text-[#2997ff]'
-                      : 'text-[#6e6e73] dark:text-[#a1a1aa]'
+                      : 'text-[#6e6e73] dark:text-[#b4b4bd]'
                   }`}
                 >
                   {isPro
@@ -218,9 +218,16 @@ export function PricingSection({
                   {title}
                 </h3>
 
-                <div className="mt-6 border-y border-black/[0.06] py-5 dark:border-white/[0.08]">
+                <div
+                  aria-live="polite"
+                  aria-atomic="true"
+                  className="mt-6 border-y border-black/[0.06] py-5 dark:border-white/[0.08]"
+                >
                   {plansLoading ? (
-                    <div className="h-9 w-36 animate-pulse rounded-lg bg-black/5 dark:bg-white/10" />
+                    <div
+                      aria-busy="true"
+                      className="h-9 w-36 rounded-[8px] bg-black/[0.06] dark:bg-white/[0.08]"
+                    />
                   ) : (
                     <>
                       <div className="flex flex-wrap items-baseline gap-2">
@@ -228,12 +235,12 @@ export function PricingSection({
                           {formatMoney(calc.total, activeCurrency, locale)}
                         </span>
                         {!isFree && (
-                          <span className="text-[13.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                          <span className="text-[13.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
                             / {cycle === 'monthly' ? (isFa ? 'ماه' : 'month') : isFa ? 'سال' : 'year'}
                           </span>
                         )}
                       </div>
-                      <p className="mt-2 text-[12.5px] leading-relaxed text-[#6e6e73] tabular-nums dark:text-[#a1a1aa]">
+                      <p className="mt-2 text-[12.5px] leading-relaxed text-[#6e6e73] tabular-nums dark:text-[#b4b4bd]">
                         {isFree
                           ? isFa
                             ? 'دسکتاپ آفلاین + شبکه داخلی دفتر (۱ تا ۳ کاربر)'
@@ -261,7 +268,7 @@ export function PricingSection({
                         className={`mt-1 h-4 w-4 shrink-0 ${
                           isPro
                             ? 'text-[#0071e3] dark:text-[#2997ff]'
-                            : 'text-[#86868b] dark:text-[#71717a]'
+                            : 'text-[#86868b] dark:text-[#8e8e98]'
                         }`}
                       />
                       <span>{item}</span>

@@ -86,8 +86,8 @@ export const REPLACED_TOOLS: ReplacedToolItem[] = [
       en: 'Scattered CRM tools, personal spreadsheets, and zero server-side isolation between reps.',
     },
     unifiedAfter: {
-      fa: 'پرونده کامل هر مشتری در یک جا، ادغام رکوردهای تکراری و محدودیت قطعی تا هر فروشنده فقط مشتریان خودش را ببیند.',
-      en: 'Unified Customer Directory, 360° profile, duplicate merge, and strict server-side "Own Data Only" visibility.',
+      fa: 'پرونده کامل هر مشتری با ارزش مشتری قابل ویرایش (LTV)، ادغام رکوردهای تکراری و محدوده مشاهده داده در ۳ سطح (فقط خودش، دپارتمان خودش، کل سازمان).',
+      en: 'Unified Customer Directory, 360° profile with editable Customer Value (LTV), duplicate merge, and 3-level server-side Row-Level Data Scope (own, department, or all).',
     },
   },
   {
@@ -221,14 +221,14 @@ export const CONNECTED_FLOW_STEPS: FlowStepItem[] = [
     },
     highlights: {
       fa: [
-        'لیست یکپارچه سرنخ‌ها، مشتریان، تأمین‌کنندگان و همکاران با تشخیص و ادغام موارد تکراری',
-        'پرونده کامل مشتری در یک نگاه: تمام تماس‌ها، سفارش‌ها، قراردادها، چک‌ها و مانده‌حساب',
-        'حفظ حریم مشتریان هر فروشنده در کل سیستم، جستجو، خروجی اکسل و حتی دستیار هوشمند',
+        'لیست یکپارچه سرنخ‌ها، مشتریان، تأمین‌کنندگان و همکاران با ارزش مشتری قابل ویرایش (LTV) و ادغام موارد تکراری',
+        'پرونده کامل مشتری با ثبت سریع پیگیری و تماس، سفارش‌ها، قراردادها، چک‌ها و مانده‌حساب در یک نگاه',
+        'محدوده مشاهده داده در ۳ سطح (فرد، دپارتمان، کل سازمان) در کل سیستم، وظایف، جستجو، خروجی اکسل و دستیار هوشمند',
       ],
       en: [
-        'Multi-role directory (Lead, Customer, Vendor, Partner) with safe duplicate merging',
-        'Complete 360° Profile Drawer uniting deals, quotes, orders, contracts, invoices, checks & notes',
-        'Server-enforced "Own Data Only" isolation across lists, global search, exports, and AI Copilot',
+        'Multi-role directory (Lead, Customer, Vendor, Partner) with editable Customer Value (LTV) and safe duplicate merging',
+        'Complete 360° Profile Drawer with contextual quick follow-ups, deals, orders, contracts, invoices, checks & notes',
+        '3-level server-enforced Data Scope (own, department, or all) across lists, tasks, global search, CSV exports, and AI Copilot',
       ],
     },
     screenshot: 'pipeline',
@@ -249,12 +249,12 @@ export const CONNECTED_FLOW_STEPS: FlowStepItem[] = [
     },
     highlights: {
       fa: [
-        'برد پیگیری فروش (کانبان) با پیش‌بینی درآمد ماهانه و تبدیل یک‌کلیک به پیش‌فاکتور، سفارش یا قرارداد',
+        'برد پیگیری فروش (کانبان) با پیش‌بینی درآمد ماهانه و تبدیل یک‌کلیک معامله برنده به پیش‌فاکتور، سفارش یا قرارداد',
         'امکان ثبت هم‌زمان کالای انبار، خدمات اجرایی و ردیف‌های سفارشی در یک سفارش واحد',
         'مدیریت لغو سفارش و مرجوعی با برگشت خودکار کالا به انبار و صدور اعلامیه بستانکار',
       ],
       en: [
-        'Kanban pipeline with probability-weighted forecasting and one-click Quote/Order/Contract conversion',
+        'Kanban pipeline with probability-weighted forecasting and direct Won Deal to Quote, Sales Order, or Contract conversion',
         'Native hybrid line items uniting physical SKUs, service deliverables, and custom rows',
         'Structured order cancellation and sales returns generating automatic Credit Notes & stock reversal',
       ],
@@ -306,12 +306,12 @@ export const CONNECTED_FLOW_STEPS: FlowStepItem[] = [
     },
     highlights: {
       fa: [
-        '۱۲ بخش کامل مالی: فاکتورها، خزانه‌داری (بانک، صندوق، کارت‌خوان، تنخواه)، چک صیادی، هزینه‌ها و فاکتور خرید',
+        '۱۲ بخش کامل مالی: فاکتورها (شامل صدور فاکتور مستقیم و دستی بدون نیاز به تعریف کالا در انبار)، خزانه‌داری، چک صیادی، هزینه‌ها و فاکتور خرید',
         'ساخت شناسه مالیاتی ۲۲ کاراکتری استاندارد سامانه مؤدیان و پیگیری مرحله‌به‌مرحله وضعیت ارسال',
         'ثبت خودکار اسناد حسابداری دوبل در دفتر کل و صورت‌های مالی زنده بدون دوباره‌کاری حسابدار',
       ],
       en: [
-        '12 Finance tools: Invoices, Treasury (Bank/Cash/POS/Petty Cash), 6-state Checks, Expenses & Vendor Bills',
+        '12 Finance tools: Direct manual/ad-hoc or catalog Invoices, Treasury (Bank/Cash/POS/Petty Cash), 6-state Checks, Expenses & Vendor Bills',
         'PEPPOL BIS 3.0 UBL 2.1 XML, EU Reverse Charge, UAE TRN, KSA ZATCA TLV QR & automatic FX gain/loss',
         'Immutable balanced double-entry journal postings updating P&L, Balance Sheet & Trial Balance live',
       ],
@@ -365,13 +365,13 @@ export const DEPLOYMENT_MODES: DeploymentModeItem[] = [
     points: {
       fa: [
         'ذخیره‌سازی امن و سریع روی کامپیوتر خودتان، بدون نیاز به اینترنت یا سرور جداگانه',
-        'اشتراک‌گذاری آسان روی شبکه داخلی دفتر برای همکاری هم‌زمان تیم از اپ یا مرورگر',
-        'دسترسی کامل به CRM، فروش، انبار، پروژه، منابع انسانی و حسابداری دوبل + انتقال بعدی به نسخه ابری',
+        'همگام‌سازی لحظه‌ای چندکاربره: تغییرات همکاران روی شبکه داخلی دفتر (LAN) به‌صورت زنده و بدون نیاز به رفرش صفحه نمایش داده می‌شود',
+        'دسترسی کامل به CRM، کارتابل وظایف و تقویم، فروش، انبار، پروژه، منابع انسانی و حسابداری دوبل + انتقال بعدی به نسخه ابری',
       ],
       en: [
         'Fast built-in local storage on your own machine with zero manual server setup',
-        'Office LAN Host/Client sharing accessible via desktop app or any browser on your local network',
-        'Full CRM, Sales, Inventory, Projects, HR & Double-Entry Finance + full export to Cloud anytime',
+        'Real-Time Multi-User Sync: Changes made by teammates appear live across Office LAN with zero manual page refreshes',
+        'Full CRM, Central Tasks & Calendar, Sales, Inventory, Projects, HR & Double-Entry Finance + full export to Cloud anytime',
       ],
     },
     ctaLabel: { fa: 'دانلود رایگان نسخه دسکتاپ', en: 'Download Free Desktop' },
@@ -383,19 +383,19 @@ export const DEPLOYMENT_MODES: DeploymentModeItem[] = [
     title: { fa: 'نسخه ابری حرفه‌ای (Pro Cloud)', en: 'Pro Cloud Edition' },
     subtitle: { fa: 'my.brandyar.com · آماده کار در کمتر از یک دقیقه', en: 'my.brandyar.com · Ready in 30 seconds' },
     description: {
-      fa: 'با ۳۰ روز تست رایگان و بدون محدودیت شروع کنید. دسترسی از همه‌جا، سایت‌ساز و فروشگاه اینترنتی با ۵ قالب آماده، پنل مشتریان، لینک پرداخت آنلاین زیبال، دستیار هوشمند با ۱۸ ابزار و امکان انتقال دوطرفه اطلاعات با نسخه دسکتاپ.',
-      en: 'Start with a full 30-day free trial on managed Brandyar Cloud. Unlocks 5-theme Online Storefront & Website Builder, Customer Portal, Stripe/PayPal payment links, 18-tool AI Copilot, and bidirectional Desktop transfer.',
+      fa: 'با ۳۰ روز تست رایگان و بدون محدودیت شروع کنید. دسترسی از همه‌جا با همگام‌سازی زنده چندکاربره، سایت‌ساز و فروشگاه اینترنتی با ۵ قالب آماده، پنل مشتریان، لینک پرداخت آنلاین زیبال، دستیار هوشمند با ۱۸ ابزار و امکان انتقال دوطرفه اطلاعات با نسخه دسکتاپ.',
+      en: 'Start with a full 30-day free trial on managed Brandyar Cloud with live multi-user sync. Unlocks 5-theme Online Storefront & Website Builder, Customer Portal, Stripe/PayPal payment links, 18-tool AI Copilot, and bidirectional Desktop transfer.',
     },
     points: {
       fa: [
         '۳۰ روز تست رایگان کامل + ۳ کاربر پایه (قابل افزایش تا ۵۰ کاربر فعال)',
-        'فروشگاه اینترنتی متصل به انبار، دامنه اختصاصی، پنل مشتری و لینک پرداخت آنلاین زیبال',
-        'دستیار هوشمند (۱۸ ابزار با رعایت سطح دسترسی) و انتقال کامل اطلاعات بین نسخه ابری و آفلاین',
+        'همگام‌سازی لحظه‌ای چندکاربره: تغییرات همکاران در نسخه ابری بدون نیاز به رفرش صفحه به‌صورت زنده نمایش داده می‌شود',
+        'فروشگاه اینترنتی متصل به انبار، دامنه اختصاصی، پنل مشتری، دستیار هوشمند (۱۸ ابزار) و انتقال دوطرفه ابری و آفلاین',
       ],
       en: [
         'Full 30-day free trial + 3 included seats (scales cleanly up to 50 seats)',
-        '5-theme Storefront synced live to stock, custom domain, Client Portal & Stripe/PayPal links',
-        '18-tool RBAC AI Copilot + confirmed bidirectional Cloud ↔ Offline workspace transfers',
+        'Real-Time Multi-User Sync: Teammate updates appear live across Pro Cloud with zero manual page refreshes',
+        '5-theme Storefront synced live to stock, Client Portal, 18-tool RBAC AI Copilot & Cloud ↔ Offline transfers',
       ],
     },
     ctaLabel: { fa: 'شروع ۳۰ روز تست رایگان ابری', en: 'Start 30-Day Free Trial' },
@@ -469,10 +469,10 @@ export const DEPLOYMENT_MATRIX: DeploymentMatrixRow[] = [
   },
   {
     id: 'lan',
-    attribute: { fa: 'کار تیمی هم‌زمان', en: 'Multi-User Team Sync' },
-    desktop: { fa: 'روی شبکه داخلی دفتر (اپ و مرورگر)', en: 'Office LAN (Desktop + Browser)' },
-    cloud: { fa: 'همگام‌سازی زنده روی اینترنت', en: 'Live Cloud Sync' },
-    enterprise: { fa: 'همگام‌سازی روی شبکه داخلی یا ابری', en: 'Private Network / Cloud Sync' },
+    attribute: { fa: 'همگام‌سازی لحظه‌ای چندکاربره (بدون رفرش)', en: 'Real-Time Multi-User Sync (Zero Refresh)' },
+    desktop: { fa: 'زنده روی شبکه داخلی دفتر (LAN)', en: 'Live over Office LAN (Desktop + Browser)' },
+    cloud: { fa: 'زنده و آنی روی نسخه ابری', en: 'Live Real-Time Cloud Sync' },
+    enterprise: { fa: 'زنده روی شبکه داخلی یا سرور اختصاصی', en: 'Live Private Network / Cloud Sync' },
   },
   {
     id: 'storefront',
@@ -516,34 +516,34 @@ export const AUDIENCE_TABS: AudienceTabItem[] = [
     id: 'sales-teams',
     label: { fa: 'تیم‌های فروش چندنفره', en: 'Multi-Rep Sales' },
     headline: {
-      fa: 'هر کارشناس فقط مشتریان خودش را می‌بیند؛ پورسانتش پایان ماه خودکار حساب می‌شود.',
-      en: 'Each rep sees only their own accounts; tiered commissions calculate automatically.',
+      fa: 'دسترسی در ۳ سطح (فرد، دپارتمان، کل سازمان)؛ پورسانت پایان ماه خودکار حساب می‌شود.',
+      en: '3-level visibility (own, department, or all); tiered commissions calculate automatically.',
     },
     painPoint: {
-      fa: 'وقتی چند فروشنده هم‌زمان روی یک نرم‌افزار کار می‌کنند، لو رفتن شماره مشتریان بین همکاران و حساب کردن دستی پورسانت پلکانی در اکسل بزرگ‌ترین دردسر مدیر فروش است.',
-      en: 'When multiple reps share a pipeline, client poaching between reps and brittle end-of-month commission spreadsheets drain leadership time.',
+      fa: 'وقتی چند فروشنده و سرپرست تیم هم‌زمان روی یک نرم‌افزار کار می‌کنند، لو رفتن شماره مشتریان بین همکاران، مدیریت نکردن دپارتمان‌ها و حساب کردن دستی پورسانت پلکانی در اکسل بزرگ‌ترین دردسر مدیر فروش است.',
+      en: 'When multiple reps and team leads share a pipeline, client poaching between reps, lack of department boundaries, and brittle end-of-month commission spreadsheets drain leadership time.',
     },
     description: {
-      fa: 'در برندیار هر فروشنده دقیقاً و فقط مشتریان، پیش‌فاکتورها، سفارش‌ها و پرونده‌های خودش را می‌بیند، حتی در جستجوی سراسری، خروجی اکسل و دستیار هوشمند. پایان ماه هم پورسانت ثابت یا پلکانی او مستقیم از فروش‌های تأییدشده وارد فیش حقوقی‌اش می‌شود.',
-      en: 'Brandyar enforces "Own Data Only" strictly on the server across lists, 360° drawers, global search, CSV exports, and AI Copilot, while feeding confirmed sales straight into flat, marginal, or non-marginal payroll tiers.',
+      fa: 'در برندیار محدوده مشاهده داده در ۳ سطح «فقط خودش»، «دپارتمان خودش» (متصل به چارت منابع انسانی) و «کل سازمان» روی سرور اعمال می‌شود: در لیست‌ها، وظایف و تقویم پیگیری، جستجو، خروجی اکسل و دستیار هوشمند. پایان ماه هم پورسانت ثابت یا پلکانی مستقیم از فروش‌های تأییدشده وارد فیش حقوقی می‌شود.',
+      en: 'Brandyar enforces 3-level Row-Level Data Scope ("Own Records", "Own HR Department", or "All Organization") strictly on the server across lists, 360° drawers, tasks, global search, CSV exports, and AI Copilot, while feeding confirmed sales straight into flat, marginal, or non-marginal payroll tiers.',
     },
     capabilities: {
       fa: [
-        'تفکیک کامل مشتریان هر کارشناس فروش در سطح نقش یا فرد، بدون امکان مشاهده اطلاعات همکاران',
-        'فیلتر همه گزارش‌ها بر اساس نام کارشناس، پیش‌بینی فروش ماهانه و جابه‌جایی مشتری بین کارشناسان توسط مدیر',
+        'محدوده مشاهده داده در ۳ سطح (فقط خودش، دپارتمان خودش، کل سازمان) برای هر نقش یا عضو روی سرور',
+        'کارتابل مرکزی پیگیری‌ها و تقویم رنگی با زنجیره «تکمیل و پیگیری بعدی» و تب «سپرده‌شده توسط من»',
         'محاسبه خودکار پورسانت درصدی ثابت یا پلکانی (روی مازاد فروش یا کل فروش) مستقیم در فیش حقوقی',
-        'ارسال خودکار اعلان برای تیم و ساخت کار پیگیری به‌محض نهایی شدن هر معامله',
+        'فیلتر همه گزارش‌ها بر اساس نام کارشناس، پیش‌بینی فروش ماهانه و تبدیل مستقیم معامله برنده به پیش‌فاکتور یا سفارش',
       ],
       en: [
-        'Server-enforced "Own Data Only" visibility per role or user across every screen and export',
-        'Manager rep-filtering, probability-weighted revenue forecast, and one-click owner reassignment',
+        'Server-enforced 3-level Data Scope (own, HR department, or all) per role or user across every screen, task & export',
+        'Central follow-up Tasks & color-coded Calendar with one-step "Complete & Schedule Next Follow-up" and "Delegated by Me"',
         'Automated flat, marginal, and non-marginal commission tiers flowing straight into monthly payslips',
-        'Event-driven deal-won automation rules firing team notifications, tasks, and webhooks',
+        'Manager rep-filtering, probability-weighted forecast, and direct Won Deal to Quote or Sales Order conversion',
       ],
     },
     modulesUsed: {
-      fa: ['CRM و مشتریان', 'سفارش‌های فروش', 'حقوق و پورسانت فروش', 'مدیریت دسترسی‌ها'],
-      en: ['CRM & Customers', 'Sales Orders', 'HR Commission Payroll', 'Sales Privacy Controls'],
+      fa: ['CRM و مشتریان', 'کارتابل وظایف و تقویم', 'سفارش‌های فروش', 'حقوق و پورسانت فروش'],
+      en: ['CRM & Customers', 'Tasks & Smart Calendar', 'Sales Orders', 'HR Commission Payroll'],
     },
     screenshot: 'pipeline',
   },
@@ -599,16 +599,16 @@ export const AUDIENCE_TABS: AudienceTabItem[] = [
     },
     capabilities: {
       fa: [
+        'صدور فاکتور مستقیم و دستی بدون نیاز به تعریف قبلی کالا در انبار + امکان ویرایش ارزش مشتری (مناسب کسب‌وکارهای خدماتی)',
         'مدیریت کامل قراردادها از پیش‌نویس تا تمدید، با جدول مراحل پرداخت و صدور فاکتور هر مرحله با یک کلیک',
         'ساخت خودکار پروژه از سفارش با نمای کانبان، لیست، تایم‌لاین و ثبت ساعات قابل صورتحساب تیم',
-        'پنل اختصاصی مشتری برای دیدن پیشرفت پروژه، تأیید پیش‌فاکتور و پرداخت آنلاین با درگاه زیبال',
-        'آرشیو فایل‌ها متصل به هر مشتری، قرارداد و پروژه + صدور خودکار فاکتورهای دوره‌ای ماهانه و سالانه',
+        'پنل اختصاصی مشتری، آرشیو فایل‌ها متصل به پرونده و صدور خودکار فاکتورهای دوره‌ای ماهانه و سالانه',
       ],
       en: [
+        'Issue direct manual/ad-hoc invoices without pre-entering inventory products, plus editable customer value (LTV), ideal for service teams',
         'Full Contract lifecycle (draft to renewal) with structured Payment Milestones → 1-click Invoice',
         'Auto-spawned delivery projects with Kanban, List, Timeline, and billable/non-billable Timesheets',
-        'Customer Portal for live project progress, quote approval, and Stripe/PayPal online invoice pay',
-        'Central File Vault attached to every client, contract & project + automated Recurring Invoices',
+        'Customer Portal for live project progress, central File Vault & automated Recurring Invoices',
       ],
     },
     modulesUsed: {
@@ -661,18 +661,18 @@ export const BUSINESS_NEEDS_MENU: {
 }[] = [
   {
     id: 'sales-privacy',
-    label: { fa: 'تفکیک مشتریان هر کارشناس فروش', en: 'Row-Level Sales Privacy' },
+    label: { fa: 'محدوده مشاهده داده در ۳ سطح (فرد، دپارتمان، سازمان)', en: '3-Level Row-Level Data Scope' },
     shortDesc: {
-      fa: 'هر فروشنده فقط مشتریان، سفارش‌ها و فاکتورهای خودش را می‌بیند',
-      en: 'Server-enforced "Own Data Only" visibility across UI & AI',
+      fa: 'تنظیم دسترسی در ۳ سطح «فقط خودش»، «دپارتمان خودش» یا «کل سازمان» روی سرور',
+      en: 'Server-enforced Own, HR Department, or All Organization scope across UI, tasks & AI',
     },
   },
   {
     id: 'offline-lan',
-    label: { fa: 'کار آفلاین و تحت شبکه داخلی دفتر', en: 'Offline Desktop & Office LAN' },
+    label: { fa: 'کار آفلاین و همگام‌سازی زنده شبکه دفتر', en: 'Offline Desktop & Live Office LAN' },
     shortDesc: {
-      fa: 'بدون نیاز به اینترنت با اشتراک‌گذاری سریع روی شبکه دفتر',
-      en: 'Runs 100% offline with built-in Office LAN team sharing',
+      fa: 'بدون نیاز به اینترنت با همگام‌سازی لحظه‌ای چندکاربره روی شبکه دفتر بدون رفرش',
+      en: 'Runs 100% offline with real-time multi-user sync over Office LAN and zero page refresh',
     },
   },
   {
@@ -832,13 +832,13 @@ export const MODULES_INVENTORY: ModuleDetailItem[] = [
       fa: [
         'نمایش لحظه‌ای فروش ماه، مطالبات سررسید گذشته، ارزش معاملات باز و مانده بانک و صندوق',
         'هشدار یکجا برای چک‌های نزدیک سررسید، قراردادهای رو به اتمام و کالاهای زیر نقطه سفارش',
-        'تطبیق خودکار آمار با سطح دسترسی (مدیر کل شرکت را می‌بیند؛ کارشناس فروش عملکرد خودش را)',
+        'تطبیق خودکار آمار با محدوده مشاهده داده ۳ سطحی (فرد، دپارتمان یا کل سازمان)',
         'شروع سریع با ۵ الگوی آماده (خدماتی، فروشگاهی، اجرایی، کامل یا دلخواه)',
       ],
       en: [
         'Real-time revenue, overdue receivables, weighted pipeline value, and treasury liquidity pulse',
         'Unified alerts for maturing checks, expiring contracts, and low-stock SKUs across warehouses',
-        'Automatic visibility awareness: founders see full org metrics; restricted reps see only their own',
+        'Automatic 3-level visibility awareness: founders see full org metrics, managers see their HR department, reps see their own',
         '5 built-in onboarding templates (Service, Commerce, Operations, Full, Custom) with instant feature toggles',
       ],
     },
@@ -850,34 +850,69 @@ export const MODULES_INVENTORY: ModuleDetailItem[] = [
     name: { fa: 'مدیریت مشتریان (CRM) و پیگیری فروش', en: 'CRM, Pipeline & Customer 360°' },
     shortName: { fa: 'CRM و پرونده مشتری', en: 'CRM & Customer 360°' },
     tagline: {
-      fa: 'پرونده کامل مشتریان در یک جا، برد فروش و تفکیک کارشناسان',
-      en: 'Unified Customer Directory, Kanban deals & server-enforced rep ownership',
+      fa: 'پرونده کامل مشتریان با ارزش مشتری قابل ویرایش، برد فروش و دسترسی ۳ سطحی',
+      en: 'Unified Customer Directory, editable LTV, Kanban deals & 3-level data scope',
     },
     description: {
-      fa: 'تمام سرنخ‌ها، مشتریان، تأمین‌کنندگان و همکاران در یک دفترچه یکپارچه ثبت می‌شوند. با باز کردن پرونده هر مشتری، همه تماس‌ها، سفارش‌ها، قراردادها، چک‌ها و مانده‌حسابش را یکجا می‌بینید.',
-      en: 'Every lead, customer, vendor, and partner lives in one unified directory, eliminating duplicate contact lists, with a 360° drawer uniting orders, contracts, invoices, checks, and notes.',
+      fa: 'تمام سرنخ‌ها، مشتریان، تأمین‌کنندگان و همکاران در یک دفترچه یکپارچه ثبت می‌شوند. با باز کردن پرونده هر مشتری، همه تماس‌ها، پیگیری‌ها، سفارش‌ها، قراردادها، چک‌ها و ارزش مشتری (قابل محاسبه خودکار یا ویرایش دستی) را یکجا می‌بینید.',
+      en: 'Every lead, customer, vendor, and partner lives in one unified directory, with a 360° drawer uniting quick follow-ups, orders, contracts, invoices, checks, notes, and editable Customer Value (LTV).',
     },
     subSections: {
-      fa: ['دفترچه مشتریان و اشخاص', 'برد فروش (کانبان)', 'پرونده کامل مشتری', 'ادغام موارد تکراری'],
-      en: ['Unified Directory', 'Kanban Pipeline', '360° Customer Drawer', 'Duplicate Merge'],
+      fa: ['دفترچه مشتریان و اشخاص', 'برد فروش (کانبان)', 'پرونده کامل و ارزش مشتری (LTV)', 'ثبت سریع پیگیری و ادغام تکراری‌ها'],
+      en: ['Unified Directory', 'Kanban Pipeline', '360° Drawer & Editable LTV', 'Quick Follow-Ups & Merge'],
     },
     capabilities: {
       fa: [
-        'برد فروش کانبان با کشیدن و رها کردن کارت‌ها، پیش‌بینی درآمد ماهانه و نرخ تبدیل فروش',
-        'تبدیل یک‌کلیک فرصت فروش به پیش‌فاکتور، سفارش، قرارداد یا پروژه اجرا',
-        'پرونده کامل مشتری با چند شماره تماس، شناسه ملی و کد اقتصادی، یادداشت تماس‌ها و امتیاز سرنخ',
+        'برد فروش کانبان با پیش‌بینی درآمد ماهانه و تبدیل مستقیم معامله برنده به پیش‌فاکتور، سفارش، قرارداد یا پروژه',
+        'ارزش مشتری (LTV) قابل ویرایش: هم محاسبه خودکار از فاکتورها و هم امکان ثبت یا ویرایش دستی ارزش پایه برای تیم‌های خدماتی',
+        'پرونده کامل مشتری با چند شماره تماس، ثبت سریع پیگیری مستقیم از پرونده و یادداشت تماس‌ها',
         'تشخیص و ادغام مشتریان تکراری بدون حذف سوابق مالی + ورود و خروج ساده فایل CSV',
-        'ثبت خودکار مسئول هر مشتری و جلوگیری کامل از دسترسی کارشناسان به مشتریان یکدیگر',
+        'محدوده مشاهده داده در ۳ سطح (فقط خودش، دپارتمان خودش، کل سازمان) با اعمال کامل روی سرور',
       ],
       en: [
-        'Drag-and-drop Sales Pipeline Kanban with deal probability, weighted revenue forecast & Win Rate KPIs',
-        'One-click deal conversions straight into Quote, Sales Order, Contract, or Project',
-        '360° Customer Drawer: multi-contact phones with roles, VAT/tax profile, timeline & lead scoring',
+        'Drag-and-drop Sales Pipeline Kanban with deal probability, weighted revenue forecast & direct Won Deal to Quote/Order conversion',
+        'Editable Customer Value (LTV): keep automatic invoice-calculated LTV or set and edit manual baseline value for advisory and B2B teams',
+        '360° Customer Drawer: multi-contact phones, contextual quick follow-ups, VAT/tax profile, timeline & lead scoring',
         'Duplicate customer detection & safe merging without losing accounting history + CSV import/export',
-        'Automatic rep ownership & server-enforced visibility isolation with one-click manager reassignment',
+        '3-level server-enforced Data Visibility Scope (own, HR department, or all) with one-click manager reassignment',
       ],
     },
     screenshot: 'pipeline',
+  },
+  {
+    id: 'tasks',
+    group: 'commercial',
+    name: { fa: 'کارتابل مرکزی وظایف، پیگیری‌ها و تقویم', en: 'Central Tasks, Follow-ups & Smart Calendar' },
+    shortName: { fa: 'کارتابل وظایف و تقویم', en: 'Tasks & Calendar' },
+    tagline: {
+      fa: 'لیست، کانبان و تقویم رنگی (شمسی/میلادی) با تب «سپرده‌شده توسط من» و تکمیل با پیگیری بعدی',
+      en: 'List, Kanban & color-coded Calendar with "Delegated by Me" and next follow-up chaining',
+    },
+    description: {
+      fa: 'تمام کارهای روزمره، پیگیری مشتریان، معاملات، قراردادها، فاکتورها و وظایف پروژه‌ها در یک نمای لیست، کانبان و تقویم رنگی (شمسی/میلادی). با تب «سپرده‌شده توسط من»، ثبت پیگیری مستقیم از هر بخش و زنجیره «تکمیل و پیگیری بعدی» هیچ قولی فراموش نمی‌شود.',
+      en: 'Unify daily to-dos, customer & deal follow-ups, contracts, invoices, and project tasks across List, Kanban, and a color-coded Calendar. Track handed-off work in "Delegated by Me" and close calls with one-step "Complete & Schedule Next Follow-up".',
+    },
+    subSections: {
+      fa: ['نمای لیست (باز، معوق، امروز، آینده، انجام‌شده)', 'برد کانبان وظایف', 'تقویم رنگی شمسی و میلادی + پنل جزئیات', 'تب «سپرده‌شده توسط من»', 'تکمیل و پیگیری بعدی'],
+      en: ['List View (Open, Overdue, Today, Upcoming, Done)', 'Kanban Board', 'Color-Coded Calendar & Inspector', '"Delegated by Me" Tab', 'Complete & Schedule Next'],
+    },
+    capabilities: {
+      fa: [
+        'سه نمای همگام (لیست، کانبان و تقویم رنگی شمسی یا میلادی) با تفکیک رنگی کار، پیگیری، تماس، جلسه، پیام، معوق و انجام‌شده همراه با پنل کامل جزئیات در کنار تقویم',
+        'ثبت سریع پیگیری و وظیفه مستقیم از پرونده مشتری، معامله، قرارداد، فاکتور یا سفارش بدون خروج از صفحه فعلی',
+        'زنجیره یک‌مرحله‌ای «تکمیل و پیگیری بعدی»: ثبت نتیجه تماس در تایم‌لاین مشتری و زمان‌بندی خودکار پیگیری بعدی',
+        'تب اختصاصی «سپرده‌شده توسط من» برای رصد شفاف کارهای واگذارشده به همکاران + همگام‌سازی لحظه‌ای چندکاربره بدون نیاز به رفرش',
+        'حذف امن وظایف روی سرور (محدود به سازنده، مدیر دپارتمان یا ادمین) همراه با رعایت کامل محدوده مشاهده داده ۳ سطحی',
+      ],
+      en: [
+        '3 synchronized views (List, Kanban, and color-coded Jalali/Gregorian Calendar) with clear type colors (Task, Follow-up, Call, Meeting, Message, Overdue, Done) and a full Calendar Task Inspector',
+        'Contextual quick task & follow-up creation straight from any Customer Profile, Deal, Contract, Invoice, or Sales Order',
+        'One-step "Complete & Schedule Next Follow-up" loop that auto-logs call outcomes on the customer timeline and opens the next follow-up immediately',
+        'Dedicated "Delegated by Me" tab to track work assigned to teammates, backed by real-time multi-user sync with zero manual page refreshes',
+        'Server-enforced creator/department-manager/admin safe task deletion honoring 3-level Row-Level Data Scope (own, department, or all)',
+      ],
+    },
+    screenshot: 'projects',
   },
   {
     id: 'sales',
@@ -957,18 +992,18 @@ export const MODULES_INVENTORY: ModuleDetailItem[] = [
     },
     capabilities: {
       fa: [
+        'صدور فاکتور مستقیم و دستی بدون نیاز به تعریف قبلی کالا در انبار (مناسب تیم‌های خدماتی، آژانس‌ها و مشاوران) کنار فاکتورهای متصل به کاتالوگ',
         'مدیریت کامل حساب‌های بانکی، صندوق، دستگاه کارت‌خوان (POS) و تنخواه با ثبت واریز، برداشت و جابه‌جایی بین‌حسابی',
         'پیگیری چک‌های دریافتی و پرداختی با شناسه صیادی در ۶ وضعیت: ثبت‌شده، در بانک، پاس‌شده، برگشتی، خرج‌شده و ابطال',
-        'تولید شناسه مالیاتی ۲۲ کاراکتری استاندارد سامانه مؤدیان (الگوریتم Verhoeff) و رصد وضعیت ارسال فاکتورها',
-        'امکان پرداخت جزئی یا کامل فاکتور با لینک پرداخت آنلاین زیبال، اعلامیه بستانکار، فاکتور دوره‌ای و فاکتور خرید',
+        'تولید شناسه مالیاتی ۲۲ کاراکتری استاندارد سامانه مؤدیان (الگوریتم Verhoeff)، لینک پرداخت آنلاین زیبال، اعلامیه بستانکار و فاکتور دوره‌ای',
         'ثبت خودکار اسناد حسابداری دوبل (بدهکار = بستانکار) با محاسبه دقیق ریالی و تومانی بدون خطای گرد کردن',
       ],
       en: [
+        'Issue direct manual/ad-hoc invoices without pre-entering inventory products (ideal for service businesses and agencies), alongside catalog-backed billing',
         'Multi-account Treasury supporting Bank, Cash, POS, and Petty Cash inflows, outflows & internal transfers',
         'Complete 6-state Check Portfolio: registered, in_bank, cleared, bounced, endorsed, and cancelled',
-        'Server-side PEPPOL BIS 3.0 UBL 2.1 XML, EU Reverse Charge, UAE TRN & KSA ZATCA TLV Base64 QR',
-        'Partial/full Stripe & PayPal invoice pay links, exact-cent FX engine & automatic realized FX gain/loss journals',
-        'Immutable balanced General Ledger (Debit === Credit) driving live P&L, Balance Sheet, Trial Balance & Cash Flow',
+        'Server-side PEPPOL BIS 3.0 UBL 2.1 XML, EU Reverse Charge, UAE TRN, KSA ZATCA TLV QR & Stripe/PayPal payment links',
+        'Immutable balanced General Ledger (Debit === Credit) with exact-cent FX gain/loss driving live P&L, Balance Sheet & Cash Flow',
       ],
     },
     screenshot: 'finance',
@@ -1093,13 +1128,13 @@ export const MODULES_INVENTORY: ModuleDetailItem[] = [
         '۳ مدل پرداختی: حقوق ثابت، ثابت + پورسانت یا پورسانتی کامل متصل به سفارش‌های فروش تأییدشده',
         'محاسبه خودکار پورسانت ثابت یا پلکانی (روی مازاد فروش هر پله یا روی کل فروش ماه)',
         'صدور فیش حقوقی آماده چاپ، ثبت مرخصی‌ها (استحقاقی، استعلاجی، دورکاری، بدون حقوق) و کسر خودکار مساعده‌ها',
-        'ساخت نقش‌های سفارشی نامحدود با تعیین دقیق دسترسی هر بخش و محدودیت مشاهده مشتریان خود کارشناس',
+        'ساخت نقش‌های سفارشی با محدوده مشاهده داده ۳ سطحی (فقط خودش، دپارتمان خودش متصل به چارت منابع انسانی، یا کل سازمان)',
       ],
       en: [
         '3 compensation models: Fixed, Fixed + Commission, and Commission-Only fed from confirmed sales orders',
         '3 commission engines: Flat %, progressive Marginal tiers, and retroactive Non-Marginal tiers',
         'Printable itemized payslips, Leave tracking (annual, sick, remote, unpaid) & auto-deducted salary advances',
-        'Unlimited custom roles mapped to granular feature permissions and sales rep visibility',
+        'Unlimited custom roles mapped to granular feature permissions and 3-level Data Scope (own, HR department, or all)',
       ],
     },
   },
@@ -1248,13 +1283,13 @@ export const MODULES_INVENTORY: ModuleDetailItem[] = [
       fa: [
         '۱۰ ابزار گزارش‌گیری زنده برای داشبورد، مشتریان، فرصت‌های فروش، سفارش‌ها، انبار، پروژه‌ها، مالی و قراردادها',
         '۸ ابزار اجرایی برای ثبت مشتری، فرصت فروش، یادداشت، کار پروژه، پیش‌فاکتور، هزینه و سفارش فروش',
-        'تضمین امنیت دسترسی‌ها: کارشناسی که فقط مشتریان خودش را می‌بیند، از طریق هوش مصنوعی هم به اطلاعات بقیه دسترسی ندارد',
+        'تضمین امنیت دسترسی‌ها: محدوده مشاهده داده ۳ سطحی (فرد، دپارتمان یا کل سازمان) به‌صورت کامل در دستیار هوش مصنوعی هم اعمال می‌شود',
         'سرور بومی MCP با ۶ ابزار عملیاتی برای اتصال امن به Claude Desktop، Cursor و ابزارهای هوشمند سازمانی',
       ],
       en: [
         '10 live read/analytics tools spanning overview, customers, deals, orders, stock, projects, finance, treasury & contracts',
         '8 action tools to create customers, deals, notes, tasks, quotes, expenses, sales orders & navigate views',
-        'Zero permission bypass: restricted reps cannot query colleagues’ records via AI; every call is logged',
+        'Zero permission bypass: 3-level Data Scope (own, department, or all) is strictly enforced in AI Copilot; every call is logged',
         'Native 6-tool JSON-RPC MCP Server authenticated by Scoped API Keys for Claude Desktop, Cursor & enterprise agents',
       ],
     },
@@ -1341,12 +1376,23 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'row-level-privacy',
     question: {
-      fa: 'آیا می‌توانم دسترسی هر کارشناس فروش را فقط به مشتریان خودش محدود کنم؟',
-      en: 'Can sales reps be restricted to seeing only their own customers and deals?',
+      fa: 'آیا می‌توان دسترسی کارشناسان فروش و مدیران دپارتمان‌ها را از هم جدا کرد؟',
+      en: 'Can sales reps and department managers be scoped to their own records or team?',
     },
     answer: {
-      fa: 'بله. مدیر می‌تواند برای هر نقش یا کارشناس تنظیم کند که «فقط اطلاعات خودش» را ببیند. در این حالت در لیست مشتریان، جستجو، خروجی اکسل، پیش‌فاکتورها، سفارش‌ها، فاکتورها و حتی دستیار هوشمند، هر فروشنده فقط رکوردهای خودش را می‌بیند.',
-      en: 'Yes. Managers can set "Own Data Only" visibility per role or individual user, enforced strictly on the server across lists, 360° profiles, direct links, global search, CSV exports, orders, invoices, and AI Copilot queries.',
+      fa: 'بله. سیستم محدوده مشاهده داده (Row-Level Data Scope) در ۳ سطح «فقط خودش»، «دپارتمان خودش» و «کل سازمان» روی سرور پیاده‌سازی شده است و روی مشتریان، معاملات، فاکتورها، وظایف، جستجو، خروجی اکسل و دستیار هوش مصنوعی اعمال می‌شود.',
+      en: 'Yes. Brandyar enforces 3-level server-side Row-Level Data Visibility Scope (own, department, or all) per role or individual user, isolating customers, deals, orders, invoices, tasks, CSV exports, search, and AI Copilot automatically.',
+    },
+  },
+  {
+    id: 'tasks-calendar',
+    question: {
+      fa: 'آیا برندیار برای پیگیری مشتریان و کارهای روزمره تقویم و کارتابل وظایف دارد؟',
+      en: 'Does Brandyar include a central tasks hub and calendar for customer follow-ups?',
+    },
+    answer: {
+      fa: 'بله. بخش «وظایف» تمام کارهای روزمره، پیگیری مشتریان، معاملات، قراردادها، فاکتورها و وظایف پروژه‌ها را در سه نمای لیست، کانبان و تقویم (شمسی یا میلادی با تفکیک رنگی انواع کارها) یکپارچه می‌کند. همچنین تب «سپرده‌شده توسط من» پیگیری کارهای واگذارشده به همکاران را شفاف نگه می‌دارد و تغییرات همه کاربران به‌صورت زنده بدون نیاز به رفرش نمایش داده می‌شود.',
+      en: 'Yes. The central Tasks hub unifies daily to-dos, customer & deal follow-ups, contracts, invoices, and project deliverables across List, Kanban, and a color-coded Calendar, complete with "Delegated by Me" tracking, one-step "Complete & Schedule Next Follow-up", and real-time multi-user sync.',
     },
   },
   {
@@ -1411,8 +1457,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       en: 'Can the AI Copilot bypass permissions or read restricted records?',
     },
     answer: {
-      fa: 'هرگز. تمام ۱۸ ابزار دستیار هوشمند دقیقاً با همان مجوزها و محدودیت مشاهده همان کاربری که وارد سیستم شده اجرا می‌شوند و هر کاری که هوش مصنوعی انجام دهد در گزارش تاریخچه ثبت می‌گردد.',
-      en: 'Never. All 18 AI Copilot tools enforce the logged-in user’s exact server-side permissions and sales-rep visibility scope, and every AI action is recorded in the immutable Audit Log.',
+      fa: 'هرگز. تمام ۱۸ ابزار دستیار هوشمند دقیقاً با همان مجوزها و محدوده مشاهده داده ۳ سطحی (فرد، دپارتمان یا کل سازمان) همان کاربری که وارد سیستم شده اجرا می‌شوند و هر کاری که هوش مصنوعی انجام دهد در گزارش تاریخچه ثبت می‌گردد.',
+      en: 'Never. All 18 AI Copilot tools enforce the logged-in user’s exact server-side permissions and 3-level Data Visibility Scope (own, department, or all), and every AI action is recorded in the immutable Audit Log.',
     },
   },
   {
@@ -1431,31 +1477,31 @@ export const FAQ_ITEMS: FaqItem[] = [
 export const PLAN_HIGHLIGHTS: Record<string, { fa: string[]; en: string[] }> = {
   free: {
     fa: [
-      'رایگان همیشگی تا ۳ کاربر (دسکتاپ آفلاین + شبکه داخلی دفتر)',
+      'رایگان همیشگی تا ۳ کاربر (دسکتاپ آفلاین + همگام‌سازی زنده شبکه داخلی دفتر بدون رفرش)',
       'ذخیره‌سازی امن روی کامپیوتر خودتان بدون نیاز به اینترنت یا سرور',
-      'تمام بخش‌های اصلی: CRM، فروش، انبار، پروژه‌ها، قرارداد، منابع انسانی و حسابداری دوبل',
+      'تمام بخش‌های اصلی: CRM، کارتابل وظایف و تقویم، فروش، انبار، پروژه‌ها، قرارداد، منابع انسانی و حسابداری دوبل',
       'بکاپ کامل و امکان انتقال بعدی اطلاعات به نسخه ابری',
     ],
     en: [
-      'Forever free up to 3 seats (Offline Desktop + Office LAN mode)',
+      'Forever free up to 3 seats (Offline Desktop + real-time Office LAN sync with zero refresh)',
       'Built-in local storage with zero internet or server setup required',
-      'All core features: CRM, Hybrid Sales, Inventory, Projects, Contracts, HR & Double-Entry Finance',
+      'All core features: CRM, Central Tasks & Calendar, Hybrid Sales, Inventory, Projects, Contracts, HR & Double-Entry Finance',
       'Full workspace backup export for local safety or later Cloud transfer',
     ],
   },
   pro: {
     fa: [
       '۳۰ روز تست رایگان کامل + ۳ کاربر پایه (قابل افزایش تا ۵۰ کاربر فعال)',
-      'نسخه ابری آماده و امن + انتقال دوطرفه اطلاعات با نسخه دسکتاپ',
+      'نسخه ابری با همگام‌سازی لحظه‌ای چندکاربره + انتقال دوطرفه اطلاعات با نسخه دسکتاپ',
       'فروشگاه اینترنتی ۵ قالبه متصل به انبار، دامنه اختصاصی و پنل مشتریان',
-      'دستیار هوشمند (۱۸ ابزار با رعایت سطح دسترسی) و لینک پرداخت آنلاین زیبال',
+      'دستیار هوشمند (۱۸ ابزار با رعایت سطح دسترسی ۳ سطحی) و لینک پرداخت آنلاین زیبال',
       '۲ ماه رایگان در خرید سالانه (حدود ۱۷٪ صرفه‌جویی) + پشتیبانی اولویت‌دار',
     ],
     en: [
       'Full 30-day free cloud trial + 3 included seats (scales up to 50 seats)',
-      'Managed Brandyar Cloud + confirmed Cloud ↔ Offline workspace transfers',
+      'Managed Brandyar Cloud with real-time multi-user sync + Cloud ↔ Offline workspace transfers',
       '5-theme Storefront Builder synced to stock, custom domain & Customer Portal',
-      '18-tool permission-aware AI Copilot and online Stripe & PayPal payment links',
+      '18-tool permission-aware AI Copilot (3-level scope) and online Stripe & PayPal payment links',
       '2 months free on annual billing (~16.7% savings) + priority support',
     ],
   },

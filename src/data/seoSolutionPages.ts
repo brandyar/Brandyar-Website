@@ -12,18 +12,18 @@ export const SEO_SOLUTION_PAGES: Record<
       en: {
         eyebrow: 'Solutions · Multi-Rep Sales Teams',
         h1: 'Software for multi-rep sales teams with rep privacy and tiered commissions.',
-        lead: 'Give every account executive a fast pipeline without exposing your whole customer list. Brandyar combines Kanban deal tracking, Own-Data-Only rep privacy, instant PDF quotes, and automatic tiered sales commission payroll in one workspace.',
+        lead: 'Give every account executive a fast pipeline without exposing your whole customer list. Brandyar combines Kanban deal tracking, 3-level Row-Level Data Scope (own, department, all), Central Tasks & Calendar, instant PDF quotes, and automatic tiered sales commission payroll in one workspace.',
         highlights: [
-          { value: 'Zero Client Poaching', label: 'Own-Data-Only privacy enforced across search, lists & AI' },
+          { value: '3-Level Data Scope', label: 'Own, HR Department, or All enforced across search, tasks & AI' },
           { value: 'Auto Commissions', label: 'Flat, marginal & non-marginal tiers tied to closed deals' },
-          { value: 'Up to 500 Reps', label: 'Start free with 3 reps on LAN or scale on Pro Cloud' },
+          { value: 'Up to 500 Reps', label: 'Start free with 3 reps on live LAN or scale on Pro Cloud' },
         ],
         problemsHeading: 'Built around the real bottlenecks of growing sales floors.',
         problems: [
           {
             title: 'Reps seeing or exporting the full customer book',
             before: 'Shared spreadsheets and basic CRMs let any departing rep download every lead and price quote.',
-            after: 'Assign Own-Data-Only scope so each salesperson accesses strictly their own accounts while managers see the full board.',
+            after: 'Assign 3-level Row-Level Data Scope (Own, Own HR Department, or All) so reps see their own accounts, sales managers oversee their department, and executives see the full board.',
           },
           {
             title: 'Slow quote turnaround while waiting on finance',
@@ -89,8 +89,8 @@ export const SEO_SOLUTION_PAGES: Record<
         ],
         faqs: [
           {
-            question: 'Can managers see all deals while reps only see their own?',
-            answer: 'Yes. Managers get full team visibility and forecasts while each rep can be restricted strictly to their own leads, customers, quotes, and invoices.',
+            question: 'Can sales reps and department managers be scoped to their own records or team?',
+            answer: 'Yes. Brandyar enforces 3-level server-side Row-Level Data Visibility Scope (own, department, or all) so reps see only their own records, department managers see their HR department, and executives see the full organization.',
           },
           {
             question: 'Does commission calculation work with progressive sales brackets?',
@@ -111,9 +111,9 @@ export const SEO_SOLUTION_PAGES: Record<
       fa: {
         eyebrow: 'راهکار تخصصی · تیم‌های فروش چندنفره و مراکز فروش',
         h1: 'نرم‌افزار مدیریت تیم فروش با تفکیک مشتریان فروشندگان و پورسانت پلکانی.',
-        lead: 'به کارشناسان فروش سرعت و نظم بدهید بدون آنکه امنیت بانک مشتریان شرکت به خطر بیفتد. برندیار برد کانبان فروش، محدودیت دسترسی «فقط مشتریان خودش»، صدور سریع پیش‌فاکتور و محاسبه خودکار پورسانت پلکانی را در یک محیط یکپارچه کنار هم قرار می‌دهد.',
+        lead: 'به کارشناسان فروش سرعت و نظم بدهید بدون آنکه امنیت بانک مشتریان شرکت به خطر بیفتد. برندیار برد کانبان فروش، محدوده مشاهده داده ۳ سطحی (فقط خودش، دپارتمان خودش، کل سازمان)، کارتابل پیگیری و تقویم رنگی و محاسبه خودکار پورسانت پلکانی را در یک محیط یکپارچه کنار هم قرار می‌دهد.',
         highlights: [
-          { value: 'حفظ بانک مشتری', label: 'هر کارشناس فروش فقط مشتریان و معاملات خودش را می‌بیند' },
+          { value: 'دسترسی ۳ سطحی', label: 'فقط خودش، دپارتمان خودش (متصل به HR) یا کل سازمان' },
           { value: 'پورسانت پلکانی خودکار', label: 'محاسبه دقیق سهم فروشندگان بدون خطای اکسل' },
           { value: 'از ۳ تا ۵۰۰ کاربر', label: 'شروع رایگان تا ۳ نفر در دفتر یا رشد در نسخه ابری' },
         ],
@@ -122,7 +122,7 @@ export const SEO_SOLUTION_PAGES: Record<
           {
             title: 'نگرانی از تداخل فروشنده‌ها و خروج شماره مشتریان',
             before: 'در اکسل مشترک یا نرم‌افزارهای ساده، هر کارشناس به کل لیست مشتریان و قیمت‌های شرکت دسترسی دارد.',
-            after: 'با فعال کردن تفکیک کارشناسان فروش در سرور، هر فروشنده صرفاً پرونده‌های خودش را می‌بیند و مدیر کل نمای تیم را دارد.',
+            after: 'با محدوده مشاهده داده ۳ سطحی در سرور، کارشناس فقط پرونده‌های خودش، سرپرست فقط دپارتمان خودش و مدیرعامل کل سازمان را می‌بیند.',
           },
           {
             title: 'تأخیر در ارسال پیش‌فاکتور و استعلام موجودی',
@@ -188,8 +188,8 @@ export const SEO_SOLUTION_PAGES: Record<
         ],
         faqs: [
           {
-            question: 'آیا مدیر فروش کل معاملات را می‌بیند ولی فروشنده‌ها فقط مشتریان خودشان را ببینند؟',
-            answer: 'بله؛ سطح دسترسی مدیر کل تیم را به‌صورت کامل نمایش می‌دهد، در حالی که هر کارشناس فروش فقط سرنخ‌ها، مشتریان، پیش‌فاکتورها و فاکتورهای خودش را می‌بیند.',
+            question: 'آیا می‌توان دسترسی کارشناسان فروش و مدیران دپارتمان‌ها را از هم جدا کرد؟',
+            answer: 'بله. سیستم محدوده مشاهده داده (Row-Level Data Scope) در ۳ سطح «فقط خودش»، «دپارتمان خودش» و «کل سازمان» روی سرور پیاده‌سازی شده است و روی مشتریان، معاملات، فاکتورها، وظایف، جستجو، خروجی اکسل و دستیار هوش مصنوعی اعمال می‌شود.',
           },
           {
             question: 'پورسانت پلکانی برای فروشندگانی که از سقف فروش رد می‌شوند دقیق حساب می‌شود؟',

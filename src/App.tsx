@@ -96,6 +96,12 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-[#1d1d1f] dark:bg-[#09090b] dark:text-[#fafafa]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-[#0071e3] focus:px-4 focus:py-2 focus:text-[13.5px] focus:font-medium focus:text-white dark:focus:bg-white dark:focus:text-[#09090b]"
+      >
+        {locale === 'fa' ? 'پرش به محتوای اصلی' : 'Skip to main content'}
+      </a>
       <Navbar
         locale={locale}
         activeRoute={routeId}
@@ -104,7 +110,7 @@ export default function App() {
         onNavigate={handleNavigate}
       />
 
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         {routeId === 'home' && (
           <HomeView
             locale={locale}

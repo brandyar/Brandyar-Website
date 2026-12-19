@@ -34,8 +34,8 @@ export const SEO_COMPARE_PAGES: Record<
             typicalCompetitor: 'Manual copy-pasting across 3 to 5 separate tabs and files',
           },
           {
-            criterion: 'Sales Rep Privacy',
-            brandyarFree: 'Strict Own-Data-Only permissions enforced per user',
+            criterion: '3-Level Row-Level Data Scope',
+            brandyarFree: 'Server-enforced 3-level scope per role/user: Own, Own HR Department, or All',
             typicalCompetitor: 'Anyone with file access can view or export your whole client list',
           },
           {
@@ -364,8 +364,8 @@ export const SEO_COMPARE_PAGES: Record<
         featuresSubheading: 'You never have to relearn the interface when moving from Desktop to Cloud.',
         features: [
           {
-            title: 'Full Customer 360° CRM & Rep Privacy',
-            description: 'Visual pipeline, quotes, customer history, and Own-Data-Only sales rep permissions.',
+            title: 'Full Customer 360° CRM & 3-Level Data Scope',
+            description: 'Visual pipeline, editable customer value (LTV), quotes, and 3-level Row-Level Data Scope (own, department, all).',
           },
           {
             title: '12-Part Double-Entry Accounting',
@@ -899,8 +899,8 @@ export const SEO_COMPARE_PAGES: Record<
             typicalCompetitor: 'Requires custom studio work or third-party marketplace modules',
           },
           {
-            criterion: 'Sales Rep Privacy (Own Data Only)',
-            brandyarFree: 'Built-in server-enforced rep isolation across CRM, reports & AI Copilot',
+            criterion: '3-Level Row-Level Data Scope (Own / Dept / All)',
+            brandyarFree: 'Built-in server-enforced Own, HR Department, or All scope across CRM, tasks, exports & AI Copilot',
             typicalCompetitor: 'Requires technical record-rule configuration per model',
           },
           {
@@ -1075,8 +1075,8 @@ export const SEO_COMPARE_PAGES: Record<
         featuresSubheading: 'Simple enough for a 2-person studio, structured enough for a 500-seat enterprise.',
         features: [
           {
-            title: 'Customer 360° CRM with Rep Privacy',
-            description: 'Visual pipeline, public web lead forms, and strict Own-Data-Only sales permissions.',
+            title: 'Customer 360° CRM with 3-Level Data Scope',
+            description: 'Visual pipeline, public web lead forms, editable LTV, and server-enforced 3-level Data Scope (own, department, all).',
           },
           {
             title: '12-Part Double-Entry Accounting',

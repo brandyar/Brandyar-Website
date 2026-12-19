@@ -21,6 +21,33 @@ interface ReleaseEntry {
 
 const RELEASE_HISTORY: ReleaseEntry[] = [
   {
+    version: '1.0.9',
+    date: { en: 'April 2026', fa: 'فروردین ۱۴۰۵' },
+    tag: { en: 'Tasks, Calendar, 3-Level Scope & Live Sync', fa: 'کارتابل وظایف، دسترسی ۳ سطحی و همگام‌سازی زنده' },
+    title: {
+      en: 'Central Tasks & Smart Calendar, 3-Level Row-Level Data Scope, Real-Time Sync & Direct Manual Invoicing',
+      fa: 'کارتابل مرکزی وظایف و تقویم رنگی، محدوده مشاهده داده ۳ سطحی، همگام‌سازی زنده و فاکتور دستی مستقیم',
+    },
+    summary: {
+      en: 'Brandyar v1.0.9 unifies daily work and customer follow-ups in a dedicated Tasks & Calendar hub, upgrades Row-Level Data Scope to 3 server-enforced levels (own, department, or all), introduces real-time multi-user sync with zero page refresh, and adds direct manual invoicing plus editable Customer Value (LTV).',
+      fa: 'نسخه ۱.۰.۹ برندیار کارتابل مرکزی وظایف و تقویم رنگی (شمسی و میلادی) را معرفی می‌کند، محدوده مشاهده داده را به ۳ سطح (فرد، دپارتمان، کل سازمان) ارتقا می‌دهد و همگام‌سازی لحظه‌ای چندکاربره، صدور فاکتور مستقیم بدون انبار و ویرایش ارزش مشتری (LTV) را در اختیار تیم‌ها قرار می‌دهد.',
+    },
+    highlights: {
+      en: [
+        'Central Tasks, Follow-ups & Smart Calendar: List, Kanban, and color-coded Jalali/Gregorian Calendar with Task Inspector, contextual quick follow-ups, "Delegated by Me", and one-step "Complete & Schedule Next Follow-up"',
+        '3-Level Row-Level Data Scope (Own, HR Department, All Organization) enforced server-side across lists, tasks, global search, CSV exports, and AI Copilot, with creator-safe task deletion',
+        'Real-Time Multi-User Sync: Changes made by teammates appear live across Pro Cloud and Office LAN with zero manual page refreshes',
+        'Direct Manual / Ad-Hoc Invoicing (no Inventory catalog required), Editable Customer Value (LTV), and direct Won Deal to Quote / Sales Order conversion',
+      ],
+      fa: [
+        'کارتابل مرکزی وظایف، پیگیری‌ها و تقویم رنگی (شمسی/میلادی) در سه نمای لیست، کانبان و تقویم با تب «سپرده‌شده توسط من»، ثبت سریع پیگیری و زنجیره «تکمیل و پیگیری بعدی»',
+        'محدوده مشاهده داده در ۳ سطح (فقط خودش، دپارتمان خودش متصل به منابع انسانی، کل سازمان) با اعمال روی سرور در لیست‌ها، وظایف، جستجو، اکسل و دستیار هوش مصنوعی',
+        'همگام‌سازی لحظه‌ای چندکاربره: تغییرات همکاران هم در نسخه ابری و هم روی شبکه داخلی دفتر (LAN) به‌صورت زنده و بدون نیاز به رفرش صفحه نمایش داده می‌شود',
+        'صدور فاکتور مستقیم و دستی بدون نیاز به تعریف قبلی کالا در انبار + امکان ویرایش ارزش مشتری (LTV) و تبدیل مستقیم معامله برنده به پیش‌فاکتور یا سفارش',
+      ],
+    },
+  },
+  {
     version: '1.0.7',
     date: { en: 'December 2026', fa: 'آذر ۱۴۰۵' },
     tag: { en: 'Desktop, LAN & Sync', fa: 'دسکتاپ، شبکه دفتر و انتقال' },
@@ -35,7 +62,7 @@ const RELEASE_HISTORY: ReleaseEntry[] = [
     highlights: {
       en: [
         'One-click Office LAN Host/Client reconnection when office Wi-Fi refreshes',
-        'Stricter server-side enforcement of Own-Data-Only sales rep privacy across search and AI tools',
+        'Stricter server-side enforcement of row-level data privacy across search and AI tools',
         'Improved Cloud ↔ Offline workspace snapshot transfers with clear progress feedback',
         'Updated signed desktop installers for Windows, macOS (Apple Silicon & Intel), and Linux',
       ],
@@ -146,7 +173,7 @@ export function ChangelogView({ locale, release, onNavigate }: ChangelogViewProp
 
   return (
     <div className="bg-white dark:bg-[#09090b]">
-      <section className="py-16 sm:py-24 dark:bg-[radial-gradient(ellipse_75%_45%_at_50%_0%,rgba(255,255,255,0.045),transparent_70%)]">
+      <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-[920px] px-5 sm:px-8">
           <div className="max-w-2xl">
             <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
@@ -155,7 +182,7 @@ export function ChangelogView({ locale, release, onNavigate }: ChangelogViewProp
             <h1 className="mt-3 text-[36px] font-semibold leading-[1.12] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[52px]">
               {isFa ? 'تازه‌های برندیار در هر نسخه.' : 'What is new in Brandyar.'}
             </h1>
-            <p className="mt-4 text-[17px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
+            <p className="mt-4 text-[17px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
                 ? 'فهرست شفاف به‌روزرسانی‌های نسخه دسکتاپ آفلاین، شبکه دفتر و نسخه ابری برندیار. آخرین نسخه رسمی به‌صورت زنده از سرور انتشار دریافت می‌شود.'
                 : 'A transparent log of improvements across Brandyar Offline Desktop, Office LAN, Pro Cloud, and Enterprise. Latest desktop release details sync live from dl.brandyar.com.'}
@@ -163,7 +190,7 @@ export function ChangelogView({ locale, release, onNavigate }: ChangelogViewProp
           </div>
 
           {/* Live Latest Release Spotlight */}
-          <div className="mt-12 rounded-[26px] bg-[#f5f5f7] p-8 sm:p-10 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+          <div className="mt-12 rounded-[16px] bg-[#f5f5f7] p-8 sm:p-10 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <span className="inline-flex items-center rounded-full bg-[#0071e3]/10 px-3 py-1 text-[12px] font-semibold text-[#0071e3] dark:bg-[#2997ff]/15 dark:text-[#4aa8ff]">
@@ -176,7 +203,7 @@ export function ChangelogView({ locale, release, onNavigate }: ChangelogViewProp
                   </span>
                 </h2>
                 {formattedPubDate && (
-                  <p className="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                  <p className="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
                     {isFa ? `تاریخ انتشار: ${formattedPubDate}` : `Published ${formattedPubDate}`}
                   </p>
                 )}
@@ -221,7 +248,7 @@ export function ChangelogView({ locale, release, onNavigate }: ChangelogViewProp
                   >
                     v{entry.version}
                   </span>
-                  <p className="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                  <p className="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
                     {entry.date[locale]}
                   </p>
                   <p className="mt-2 text-[12px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
@@ -233,7 +260,7 @@ export function ChangelogView({ locale, release, onNavigate }: ChangelogViewProp
                   <h2 className="text-[22px] font-semibold leading-snug tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
                     {entry.title[locale]}
                   </h2>
-                  <p className="mt-3 text-[15.5px] leading-[1.72] text-[#6e6e73] dark:text-[#a1a1aa]">
+                  <p className="mt-3 text-[15.5px] leading-[1.72] text-[#6e6e73] dark:text-[#b4b4bd]">
                     {entry.summary[locale]}
                   </p>
                   <ul className="mt-5 space-y-2.5 text-[14.5px] leading-[1.68] text-[#1d1d1f] dark:text-[#e4e4e7]">

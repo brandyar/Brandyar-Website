@@ -3,17 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/assets/aistudio/brandyar-icon-black_9e0c191b.png" />
-    <link rel="apple-touch-icon" href="/assets/aistudio/brandyar-icon-black_9e0c191b.png" />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/brandyar-icon_0e82e893.png" />
+    <link rel="shortcut icon" type="image/png" href="/assets/aistudio/brandyar-icon_0e82e893.png" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/brandyar-icon_0e82e893.png" />
     <script>
       (function () {
         try {
           var saved = localStorage.getItem('brandyar-theme');
-          if (saved === 'light') {
+          var isLight = saved === 'light';
+          if (isLight) {
             document.documentElement.classList.remove('dark');
           } else {
             document.documentElement.classList.add('dark');
           }
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isLight ? '#ffffff' : '#09090b');
         } catch (e) {
           document.documentElement.classList.add('dark');
         }
@@ -23,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>

@@ -12,7 +12,7 @@
 | **`/features` + `/features/[slug]`** | Deep-dive pages for core pillar groups: `crm-sales`, `finance-accounting`, `inventory-procurement`, `projects-contracts`, `hr-payroll`, `storefront-portal`, `ai-automation` | Tabbed UI previews, feature checklists, real workflow diagrams |
 | **`/download`** | Official Desktop Download Center | Live fetch from `https://dl.brandyar.com/latest.json`, OS auto-detection, 4 platform cards, changelog notes, Office LAN setup overview |
 | **`/pricing`** | Transparent Plans & Interactive Seat Calculator | Live fetch from `https://my.brandyar.com/api/public/billing/plans`, Currency toggle (`IRT`/`USD`/`EUR`), Monthly/Annual toggle, Team Seat slider (`1–500`), Full comparison matrix |
-| **`/security` (or `/enterprise`)** | Governance, Row-Level Data Scope, Tax Compliance & Self-Hosting | Data Scope (`all`/`own`) visual explainer, E-Invoicing compliance strip (Moadian / PEPPOL / ZATCA), Enterprise Demo Form |
+| **`/security` (or `/enterprise`)** | Governance, 3-Level Row-Level Data Scope, Tax Compliance & Self-Hosting | 3-Level Data Scope (`all` / `department` / `own`) visual explainer, E-Invoicing compliance strip (Moadian / PEPPOL / ZATCA), Enterprise Demo Form |
 | **`/contact`** | Demo Request & Enterprise Consultation | Live form wired to `POST https://my.brandyar.com/api/public/lead-forms/:slug` |
 
 ### Global Navigation Header (Minimal, Apple-Style Translucent Bar)
@@ -77,12 +77,12 @@
 ### Section 3: Modular Platform Bento Grid (White `#ffffff` Chapter)
 - **Layout:** Clean architectural Bento grid (6 cards: 2 wide spotlight cards + 4 balanced cards) highlighting Brandyar's 14 toggleable modules. Every card links to its deep-dive section.
 - **Cards (FA / EN):**
-  1. **CRM & Row-Level Sales Governance** (`CRM و تفکیک مشتریان کارشناسان`): Kanban pipeline, 360° customer drawer, duplicate merge, and strict server-side `own` vs `all` sales visibility so reps only see their own accounts.
-  2. **Finance, Treasury, Checks & Double-Entry** (`مالی، خزانه‌داری، چک‌ها و حسابداری دوبل`): 12 finance modules including Bank/Cash/POS accounts, Sayadi check lifecycle, vendor bills, recurring invoices, P&L, Balance Sheet, and multi-currency FX gain/loss.
-  3. **Multi-Warehouse Inventory & Procurement** (`انبارداری چندانباره و تدارکات`): SKUs, variants, inter-warehouse transfers, stock Kardex, low-stock alerts, and Purchase Orders → Vendor Bills.
-  4. **Projects, Timesheets & Milestone Contracts** (`پروژه‌ها، تایم‌شیت و قراردادها`): Kanban/List/Timeline views, billable hours, and contract milestones that convert into invoices in one click.
-  5. **Storefront Builder & Customer Portal** (`فروشگاه آنلاین و پورتال مشتری`): 5 Apple-inspired themes, drag-free modular sections, live inventory sync, blog, SEO, custom domains, and client quote/invoice portal.
-  6. **HR, Commission Payroll, Automation & AI Copilot** (`منابع انسانی، اتوماسیون و دستیار هوشمند`): Marginal/flat commission tiers, printable payslips, 5-event automation & webhooks, 18-tool RBAC AI Copilot, and MCP Server.
+  1. **CRM, Follow-ups & 3-Level Sales Governance** (`CRM، پیگیری مشتریان و دسترسی سه‌سطحی`): Kanban pipeline, 360° customer drawer with editable LTV, duplicate merge, and strict server-side `own` / `department` / `all` visibility so reps, department leads, and executives each see exactly what they should.
+  2. **Central Tasks, Delegation & Smart Calendar** (`کارتابل مرکزی وظایف، ارجاع و تقویم`): Unified List, Kanban, and color-coded Jalali/Gregorian Calendar connected directly to customers, deals, contracts, invoices, orders, and projects—with "Delegated by Me" tracking and one-step "Complete & Schedule Next Follow-up".
+  3. **Finance, Treasury, Checks & Double-Entry** (`مالی، خزانه‌داری، چک‌ها و حسابداری دوبل`): 12 finance modules including direct manual/ad-hoc invoicing, Bank/Cash/POS accounts, Sayadi check lifecycle, vendor bills, recurring invoices, P&L, Balance Sheet, and multi-currency FX gain/loss.
+  4. **Multi-Warehouse Inventory & Procurement** (`انبارداری چندانباره و تدارکات`): SKUs, variants, inter-warehouse transfers, stock Kardex, low-stock alerts, and Purchase Orders → Vendor Bills.
+  5. **Projects, Timesheets & Milestone Contracts** (`پروژه‌ها، تایم‌شیت و قراردادها`): Kanban/List/Timeline views, billable hours, and contract milestones with linked follow-up tasks that convert into invoices in one click.
+  6. **Storefront Builder, Customer Portal, HR Payroll & AI Copilot** (`فروشگاه آنلاین، منابع انسانی و دستیار هوشمند`): 5 Apple-inspired themes, live inventory sync, client portal, marginal/flat sales commission payroll, 5-event automation & webhooks, 18-tool RBAC AI Copilot, and MCP Server.
 
 ---
 
@@ -134,7 +134,7 @@
 - **Layout:** Split layout — left side explains RBAC-safe AI & MCP; right side shows a realistic conversational preview (e.g., *"Show overdue invoices this month"* or *"Create a quote for Pars Tech"*) plus MCP tool list.
 - **Key Proof Points:**
   - **18 Real Workspace Tools** inside Brandyar AI Copilot (read analytics + create parties, deals, quotes, orders, tasks, expenses).
-  - **Zero Permission Bypass:** AI Copilot enforces the exact same RBAC and `own`/`all` Row-Level Data Scope as the UI, and logs every action to the Audit Log.
+  - **Zero Permission Bypass:** AI Copilot enforces the exact same RBAC and 3-level (`own` / `department` / `all`) Row-Level Data Scope as the UI, and logs every action to the Audit Log.
   - **Native JSON-RPC MCP Server + Scoped API Keys + Webhooks:** Connect Claude Desktop, Cursor, n8n, or internal enterprise scripts cleanly.
 
 ---
@@ -162,10 +162,10 @@
    - **FA Answer:** بله. ابزار مهاجرت دوطرفه (Cloud ↔ Offline Migration) به صورت بومی در تنظیمات برندیار وجود دارد و کل فضای کاری (مشتریان، سفارش‌ها، اسناد حسابداری، انبار و فایل‌ها) را بدون از دست رفتن اطلاعات منتقل می‌کند.
    - **EN Answer:** Yes. Brandyar includes a native bidirectional Workspace Snapshot migration engine so you can move cleanly from Offline Desktop to `my.brandyar.com`—or pull a full local backup back to Desktop anytime.
 
-4. **FA:** آیا کارشناسان فروش می‌توانند فقط مشتری‌های خودشان را ببینند؟
-   **EN:** Can sales reps be restricted to seeing only their own customers?
-   - **FA Answer:** بله. سیستم «محدوده مشاهده داده» (Row-Level Data Scope) در سطح سرور پیاده‌سازی شده است. مدیر می‌تواند برای نقش یا هر عضو مشخص کند که «فقط اطلاعات خودش» را ببیند؛ در این حالت لیست‌ها، جستجوی سراسری، پروفایل مشتری، پیش‌فاکتورها، سفارش‌ها و حتی دستیار هوش مصنوعی فقط رکوردهای همان کارشناس را نشان می‌دهند.
-   - **EN Answer:** Yes. Brandyar enforces server-side Record Ownership and Row-Level Data Visibility Scope (`all` vs `own`) per role or individual user—isolating customer lists, deals, quotes, orders, global search, and AI Copilot results automatically.
+4. **FA:** آیا می‌توان دسترسی کارشناسان فروش و مدیران دپارتمان‌ها را از هم جدا کرد؟
+   **EN:** Can sales reps and department managers be scoped to their own records or team?
+   - **FA Answer:** بله. سیستم «محدوده مشاهده داده» (Row-Level Data Scope) در ۳ سطح روی سرور پیاده‌سازی شده است: «فقط خودش»، «دپارتمان خودش» (متصل به دپارتمان‌های منابع انسانی) و «کل سازمان». این محدودیت روی لیست‌ها، وظایف، جستجوی سراسری، خروجی اکسل، پروفایل مشتری و حتی دستیار هوش مصنوعی اعمال می‌شود.
+   - **EN Answer:** Yes. Brandyar enforces 3-level server-side Row-Level Data Visibility Scope (`own`, `department`, or `all`) per role or individual user—isolating customer lists, deals, quotes, orders, tasks, CSV exports, global search, and AI Copilot results automatically.
 
 5. **FA:** آیا برندیار حسابداری واقعی دارد یا فقط فاکتور صادر می‌کند؟
    **EN:** Does Brandyar have real double-entry accounting or just invoicing?
@@ -194,8 +194,8 @@
 
 10. **FA:** دستیار هوش مصنوعی (AI Copilot) آیا امنیت اطلاعات را به خطر نمی‌اندازد؟
     **EN:** Can the AI Copilot bypass permissions or access restricted records?
-    - **FA Answer:** خیر. تمام ۱۸ ابزار دستیار هوشمند دقیقاً تحت سطح دسترسی RBAC و محدوده داده (`own` / `all`) همان کاربر اجرا می‌شوند و هر عملیاتی که هوش مصنوعی انجام دهد در Audit Log ثبت می‌شود.
-    - **EN Answer:** Never. All 18 AI Copilot tools enforce the logged-in user's exact RBAC permissions and Row-Level Data Scope (`own` / `all`), and every AI action is written to the workspace Audit Log.
+    - **FA Answer:** خیر. تمام ۱۸ ابزار دستیار هوشمند دقیقاً تحت سطح دسترسی RBAC و محدوده داده سه‌سطحی (`own` / `department` / `all`) همان کاربر اجرا می‌شوند و هر عملیاتی که هوش مصنوعی انجام دهد در Audit Log ثبت می‌شود.
+    - **EN Answer:** Never. All 18 AI Copilot tools enforce the logged-in user's exact RBAC permissions and 3-level Row-Level Data Scope (`own` / `department` / `all`), and every AI action is written to the workspace Audit Log.
 
 11. **FA:** آیا امکان اتصال برندیار به ابزارهای بیرونی و ایجنت‌های هوش مصنوعی وجود دارد؟
     **EN:** Can we integrate Brandyar with external tools or AI agents?
@@ -206,3 +206,8 @@
     **EN:** How is Cloud pricing calculated and which payment gateways are supported?
     - **FA Answer:** پلن ابری شامل یک قیمت پایه (با ۳ کاربر در Pro و ۱۰ کاربر در Enterprise) به‌علاوه هزینه شفاف برای هر کاربر اضافه است (در خرید سالانه ۲ ماه رایگان). پرداخت به تومان (زیبال/شتاب)، دلار و یورو (Stripe و PayPal) پشتیبانی می‌شود.
     - **EN Answer:** Cloud plans include a transparent base subscription (3 seats in Pro, 10 in Enterprise) plus a predictable per-seat add-on, with 2 months free on annual billing. Pay in IRT (Zibal), USD, or EUR (Stripe & PayPal).
+
+13. **FA:** آیا برندیار برای پیگیری مشتریان و کارهای روزمره تقویم و کارتابل وظایف دارد؟
+    **EN:** Does Brandyar include a central tasks hub and calendar for customer follow-ups?
+    - **FA Answer:** بله. بخش «وظایف» تمام کارهای روزمره، پیگیری مشتریان، معاملات، قراردادها، فاکتورها و وظایف پروژه‌ها را در سه نمای لیست، کانبان و تقویم (شمسی یا میلادی با تفکیک رنگی انواع کارها) یکپارچه می‌کند. همچنین تب «سپرده‌شده توسط من» پیگیری کارهای واگذارشده به همکاران را شفاف نگه می‌دارد و تغییرات همه کاربران به‌صورت زنده بدون نیاز به رفرش صفحه نمایش داده می‌شود.
+    - **EN Answer:** Yes. The central Tasks hub unifies daily to-dos, customer & deal follow-ups, contracts, invoices, and project deliverables across List, Kanban, and a color-coded Jalali/Gregorian Calendar—complete with "Delegated by Me" tracking, one-step "Complete & Schedule Next Follow-up", and real-time multi-user sync.

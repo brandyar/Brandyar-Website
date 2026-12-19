@@ -21,8 +21,8 @@ export const SEO_MODULE_PAGES: Record<
         h1: 'CRM software built to protect your pipeline and close deals faster.',
         lead: 'Turn scattered inquiries into predictable revenue. Brandyar CRM combines a visual Kanban pipeline, complete Customer 360° timelines, server-enforced sales rep privacy, public website lead forms, and one-click conversion to orders, inventory, and double-entry invoices.',
         highlights: [
-          { value: 'Zero Leaks', label: 'Own-Data-Only privacy enforced across API & AI' },
-          { value: '1-Click Flow', label: 'Deal → Quote → Order → Invoice & Stock' },
+          { value: '3-Level Scope', label: 'Own, HR Department, or All enforced across API, tasks & AI' },
+          { value: '1-Click Flow', label: 'Won Deal → Quote → Order → Invoice & Stock' },
           { value: 'Up to 500 Seats', label: 'Scales from 1 rep to multi-branch sales floors' },
         ],
         problemsHeading: 'Why growing sales teams outgrow standalone CRMs.',
@@ -35,7 +35,7 @@ export const SEO_MODULE_PAGES: Record<
           {
             title: 'Client poaching between sales reps',
             before: 'Every rep can search the full customer directory and contact leads belonging to another teammate.',
-            after: 'Strict server-side access rules limit each rep strictly to their own leads, quotes, and invoices.',
+            after: '3-level server-side Row-Level Data Scope (own, department, or all) keeps reps on their own leads while department managers oversee their team.',
           },
           {
             title: 'Manual commission spreadsheets at month-end',
@@ -48,19 +48,19 @@ export const SEO_MODULE_PAGES: Record<
         features: [
           {
             title: 'Kanban Pipeline & Weighted Forecast',
-            description: 'Customize deal stages, assign win probabilities, and inspect live expected revenue by rep or month.',
+            description: 'Customize deal stages, assign win probabilities, and convert won deals directly to Quotes or Sales Orders.',
           },
           {
-            title: 'Complete Customer 360° Profile',
-            description: 'View contacts, companies, call logs, quotes, orders, unpaid balances, and active projects in one drawer.',
+            title: 'Customer 360° Profile & Editable LTV',
+            description: 'View contacts, quick follow-ups, quotes, orders, unpaid balances, and auto-calculated or manually editable Customer Value (LTV) in one drawer.',
           },
           {
-            title: 'Public Website Lead Capture Forms',
-            description: 'Embed public lead forms on your website so every inquiry lands straight in your CRM pipeline and triggers alerts.',
+            title: 'Central Tasks, Follow-ups & Smart Calendar',
+            description: 'Track customer & deal follow-ups in List, Kanban, or color-coded Calendar with one-step "Complete & Schedule Next Follow-up".',
           },
           {
-            title: 'Strict Sales Rep Privacy',
-            description: 'Assign "Own Data Only" scope so reps never see teammates’ accounts, even when querying AI Copilot.',
+            title: '3-Level Row-Level Data Scope',
+            description: 'Scope any role or user to Own Records, Own HR Department, or All Organization across lists, tasks, CSV exports, and AI Copilot.',
           },
           {
             title: 'Combined Product & Service Quotes',
@@ -96,8 +96,8 @@ export const SEO_MODULE_PAGES: Record<
         ],
         faqs: [
           {
-            question: 'Can we prevent sales reps from seeing each other’s customers and deals?',
-            answer: 'Yes. Brandyar enforces "Own Data Only" permissions at the server level, across every CRM list, search, report, and AI Copilot query.',
+            question: 'Can sales reps and department managers be scoped to their own records or team?',
+            answer: 'Yes. Brandyar enforces 3-level server-side Row-Level Data Visibility Scope (own, department, or all) per role or individual user, isolating customers, deals, orders, invoices, tasks, CSV exports, search, and AI Copilot automatically.',
           },
           {
             question: 'Does Brandyar CRM connect to website contact forms?',
@@ -120,8 +120,8 @@ export const SEO_MODULE_PAGES: Record<
         h1: 'نرم‌افزار CRM فارسی برای نظم‌دهی به تیم فروش و حفظ کامل مشتریان.',
         lead: 'از اولین تماس مشتری تا صدور پیش‌فاکتور، فاکتور و محاسبه پورسانت در یک مسیر یکپارچه. CRM برندیار با برد کانبان فروش، پرونده ۳۶۰ درجه مشتری، تفکیک قطعی کارشناسان فروش و فرم جذب سرنخ وب‌سایت، فروش شما را قابل پیش‌بینی می‌کند.',
         highlights: [
-          { value: 'تفکیک فروشندگان', label: 'هر کارشناس فقط مشتریان خودش را می‌بیند' },
-          { value: 'یک کلیک تا فاکتور', label: 'سرنخ ← پیش‌فاکتور ← سفارش، انبار و مالی' },
+          { value: 'دسترسی ۳ سطحی', label: 'فقط خودش، دپارتمان خودش یا کل سازمان در سرور' },
+          { value: 'یک کلیک تا فاکتور', label: 'معامله برنده ← پیش‌فاکتور ← سفارش، انبار و مالی' },
           { value: 'تا ۵۰۰ کاربر', label: 'مناسب از تیم‌های ۲ نفره تا مراکز تماس بزرگ' },
         ],
         problemsHeading: 'چرا تیم‌های فروش حرفه‌ای از CRMهای جدا از انبار و مالی خسته می‌شوند؟',
@@ -129,12 +129,12 @@ export const SEO_MODULE_PAGES: Record<
           {
             title: 'قطع ارتباط فروش با انبار و حسابداری',
             before: 'فروشنده در CRM معامله را می‌بندد و بعد باید تلفنی از انبار موجودی بگیرد و به حسابدار پیام بدهد فاکتور بزند.',
-            after: 'در برندیار هنگام صدور پیش‌فاکتور موجودی انبار دیده می‌شود و با تأیید سفارش، انبار و حسابداری خودکار به‌روز می‌شوند.',
+            after: 'در برندیار هنگام صدور پیش‌فاکتور موجودی انبار دیده می‌شود و معامله برنده مستقیم به پیش‌فاکتور یا سفارش تبدیل می‌گردد.',
           },
           {
             title: 'نگرانی از تداخل یا خروج بانک مشتریان',
             before: 'کارشناسان فروش به شماره و سابقه مشتریان همکارانشان دسترسی دارند و با رفتن یک نیرو اطلاعات خارج می‌شود.',
-            after: 'محدودیت «فقط مشتریان خودش» در سرور اعمال می‌شود تا هر فروشنده فقط معاملات و سرنخ‌های خودش را ببیند.',
+            after: 'محدوده مشاهده داده در ۳ سطح (فقط خودش، دپارتمان خودش، کل سازمان) روی سرور اعمال می‌شود تا کارشناس فقط رکوردهای خودش و مدیر دپارتمان تیمش را ببیند.',
           },
           {
             title: 'دردسر محاسبه پورسانت فروش در پایان ماه',
@@ -146,20 +146,20 @@ export const SEO_MODULE_PAGES: Record<
         featuresSubheading: 'ساده و سریع برای کارشناس فروش، دقیق و شفاف برای مدیر فروش و مدیرعامل.',
         features: [
           {
-            title: 'برد کانبان فروش و پیش‌بینی درآمد',
-            description: 'چیدمان مراحل فروش دلخواه با نمایش ارزش معاملات باز، نرخ تبدیل و پیش‌بینی فروش ماهانه.',
+            title: 'برد کانبان فروش و تبدیل مستقیم معامله برنده',
+            description: 'چیدمان مراحل فروش دلخواه با نمایش ارزش معاملات باز، پیش‌بینی فروش ماهانه و تبدیل مستقیم معامله برنده به پیش‌فاکتور یا سفارش.',
           },
           {
-            title: 'پرونده کامل ۳۶۰ درجه مشتری',
-            description: 'دسترسی سریع به تاریخچه تماس‌ها، یادداشت‌ها، پیش‌فاکتورها، سفارش‌ها، چک‌ها و مانده حساب هر مشتری.',
+            title: 'پرونده ۳۶۰ درجه و ارزش مشتری قابل ویرایش (LTV)',
+            description: 'تاریخچه تماس‌ها، پیگیری سریع، پیش‌فاکتورها، چک‌ها و ارزش مشتری (محاسبه خودکار از فاکتورها یا ویرایش دستی پایه) در یک نگاه.',
           },
           {
-            title: 'فرم عمومی جذب سرنخ روی سایت شما',
-            description: 'اتصال فرم‌های وب‌سایت به CRM تا هر درخواست مشتری مستقیم وارد قیف فروش شود و به کارشناس ارجاع گردد.',
+            title: 'کارتابل مرکزی پیگیری‌ها و تقویم رنگی شمسی',
+            description: 'مدیریت پیگیری مشتریان در لیست، کانبان و تقویم رنگی همراه با زنجیره «تکمیل و پیگیری بعدی» و تب «سپرده‌شده توسط من».',
           },
           {
-            title: 'حفظ حریم فروشندگان در کل سیستم و هوش مصنوعی',
-            description: 'حتی هنگام پرسش از دستیار هوشمند، هر فروشنده صرفاً اطلاعات مشتریان مجاز خودش را می‌بیند.',
+            title: 'محدوده مشاهده داده ۳ سطحی در کل سیستم و هوش مصنوعی',
+            description: 'تنظیم سطح دسترسی «فقط خودش»، «دپارتمان خودش» یا «کل سازمان» روی سرور، حتی هنگام پرسش از دستیار هوشمند.',
           },
           {
             title: 'صدور پیش‌فاکتور هم‌زمان کالا و خدمات',
@@ -195,8 +195,8 @@ export const SEO_MODULE_PAGES: Record<
         ],
         faqs: [
           {
-            question: 'آیا می‌توان کاری کرد که فروشنده‌ها مشتریان همدیگر را نبینند؟',
-            answer: 'بله؛ تفکیک دسترسی «فقط مشتریان خودش» در سطح سرور اعمال می‌شود و در تمام فهرست‌ها، جستجوها، گزارش‌ها و حتی دستیار هوشمند رعایت می‌گردد.',
+            question: 'آیا می‌توان دسترسی کارشناسان فروش و مدیران دپارتمان‌ها را از هم جدا کرد؟',
+            answer: 'بله. سیستم محدوده مشاهده داده (Row-Level Data Scope) در ۳ سطح «فقط خودش»، «دپارتمان خودش» و «کل سازمان» روی سرور پیاده‌سازی شده است و روی مشتریان، معاملات، فاکتورها، وظایف، جستجو، خروجی اکسل و دستیار هوش مصنوعی اعمال می‌شود.',
           },
           {
             question: 'آیا سرنخ‌های فرم وب‌سایت مستقیم وارد CRM می‌شوند؟',
@@ -1081,8 +1081,8 @@ export const SEO_MODULE_PAGES: Record<
             description: 'Signed direct installers for Windows, macOS (Apple Silicon & Intel), and Linux, no database setup required.',
           },
           {
-            title: 'One-Click Office LAN Host & Client',
-            description: 'Turn any office PC into the local host so teammates share live CRM, stock, and accounting over Wi-Fi.',
+            title: 'Real-Time Multi-User Office LAN Sync',
+            description: 'Turn any office PC into the local host so changes made by teammates appear live across Office LAN and Pro Cloud with zero manual page refreshes.',
           },
           {
             title: 'Forever Free Up to 3 Seats',
@@ -1180,8 +1180,8 @@ export const SEO_MODULE_PAGES: Record<
             description: 'نصاب مستقیم و امضاشده برای ویندوز، مک (Apple Silicon و Intel) و لینوکس؛ بدون نیاز به نصب دیتابیس جداگانه.',
           },
           {
-            title: 'حالت میزبان و کلاینت شبکه داخلی (LAN)',
-            description: 'یک سیستم را میزبان کنید تا فروش، انبار و حسابداری هم‌زمان روی کامپیوترهای دفتر همگام باشند.',
+            title: 'همگام‌سازی لحظه‌ای چندکاربره در شبکه داخلی (LAN)',
+            description: 'یک سیستم را میزبان کنید تا تغییرات همکاران در CRM، وظایف، انبار و حسابداری به‌صورت زنده و بدون نیاز به رفرش صفحه نمایش داده شود.',
           },
           {
             title: 'رایگان همیشگی تا ۳ کاربر',

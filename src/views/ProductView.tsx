@@ -67,7 +67,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                 className={`shrink-0 whitespace-nowrap text-[13px] transition-colors ${
                   routeId === tab.id
                     ? 'font-semibold text-[#0071e3] dark:text-[#2997ff]'
-                    : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                    : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                 }`}
               >
                 {tab.label[locale]}
@@ -93,7 +93,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                     ? 'یک نرم‌افزار یکپارچه با ۱۴ بخش متصل برای تمام نیازهای کسب‌وکار.'
                     : 'One unified platform with 14 toggleable features for your whole business.'}
                 </h1>
-                <p className="mt-5 text-[17.5px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
+                <p className="mt-5 text-[17.5px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">
                   {isFa
                     ? 'برندیار از روز اول طوری ساخته شده که فروش کالا و خدمات، انبارداری چندانباره، اجرای پروژه، حسابداری دوبل و پورسانت کارشناسان فروش به هم وصل باشند، چه از نسخه ابری استفاده کنید، چه آفلاین روی کامپیوتر و شبکه داخلی دفتر.'
                     : 'Brandyar is built from day one to connect physical goods, delivery projects, multi-warehouse stock, double-entry accounting, and tiered sales commissions in one cohesive platform, whether running on Cloud, Offline Desktop, or Office LAN.'}
@@ -106,7 +106,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                     <p className="text-[24px] font-semibold text-[#1d1d1f] tabular-nums dark:text-[#fafafa]">
                       {stat.value[locale]}
                     </p>
-                    <p className="mt-1 text-[13.5px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
+                    <p className="mt-1 text-[13.5px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
                       {stat.label[locale]}
                     </p>
                   </div>
@@ -142,7 +142,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                       </h3>
                     </div>
                     <div className="md:col-span-8">
-                      <p className="text-[15.5px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
+                      <p className="text-[15.5px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">
                         {step.summary[locale]}
                       </p>
                       <ul className="mt-4 space-y-2 text-[14px] text-[#1d1d1f] dark:text-[#e4e4e7]">
@@ -165,7 +165,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                     ? '۵ الگوی آماده شروع کار (بدون شلوغی اضافی)'
                     : '5 Built-In Onboarding Templates (Zero Interface Bloat)'}
                 </h2>
-                <p className="mt-2.5 max-w-2xl text-[15.5px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
+                <p className="mt-2.5 max-w-2xl text-[15.5px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
                   {isFa
                     ? 'هر کدام از ۱۴ بخش امکانات را می‌توانید هر زمان خواستید روشن یا خاموش کنید، بدون اینکه هیچ سابقه‌ای پاک شود. از یکی از الگوهای زیر شروع کنید و همراه رشد کسب‌وکارتان بخش‌های جدید را فعال نمایید.'
                     : 'Every one of the 14 feature areas can be toggled on or off anytime without deleting underlying data. Pick a template during onboarding and evolve smoothly.'}
@@ -173,11 +173,11 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
 
                 <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
                   {ONBOARDING_TEMPLATES.map((tpl) => (
-                    <div key={tpl.id} className="rounded-[20px] bg-white p-6 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08]">
+                    <div key={tpl.id} className="rounded-[16px] bg-white p-6 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08]">
                       <h3 className="text-[15.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                         {tpl.name[locale]}
                       </h3>
-                      <p className="mt-2 text-[13px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
+                      <p className="mt-2 text-[13px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
                         {tpl.audience[locale]}
                       </p>
                       <p className="mt-3 border-t border-black/[0.06] pt-3 text-[12px] leading-relaxed text-[#1d1d1f] dark:border-white/[0.08] dark:text-[#d4d4d8]">
@@ -225,13 +225,13 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                 </p>
                 <h1 className="mt-3 text-[36px] font-semibold leading-[1.12] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[52px]">
                   {isFa
-                    ? 'تمام امکانات کسب‌وکار در ۱۴ بخش متصل و قابل انتخاب.'
-                    : 'Fourteen connected feature areas inside one calm workspace.'}
+                    ? 'تمام امکانات کسب‌وکار در بخش‌های متصل و قابل انتخاب.'
+                    : 'Every connected feature area inside one calm workspace.'}
                 </h1>
-                <p className="mt-5 text-[17px] leading-[1.68] text-[#6e6e73] dark:text-[#a1a1aa]">
+                <p className="mt-5 text-[17px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
                   {isFa
-                    ? 'روی هر کدام از ۱۴ بخش زیر کلیک کنید تا امکانات، زیربخش‌ها و نمای واقعی محیط کار آن را ببینید. هر بخشی را می‌توانید هر زمان خواستید بدون حذف اطلاعات روشن یا خاموش کنید.'
-                    : 'Select any of the 14 feature areas below to inspect its exact sub-tabs, capabilities, and real workspace interface. Every section toggles cleanly without losing data.'}
+                    ? 'روی هر کدام از بخش‌های زیر (از جمله کارتابل مرکزی وظایف و تقویم، CRM، مالی و انبار) کلیک کنید تا امکانات، زیربخش‌ها و نمای واقعی محیط کار آن را ببینید. هر بخشی را می‌توانید هر زمان خواستید بدون حذف اطلاعات روشن یا خاموش کنید.'
+                    : 'Select any feature area below, including Central Tasks & Smart Calendar, CRM, Finance, and Inventory, to inspect its exact sub-tabs, capabilities, and real workspace interface. Every section toggles cleanly without losing data.'}
                 </p>
               </div>
 
@@ -255,7 +255,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                             className={`text-[12px] font-semibold tabular-nums ${
                               active
                                 ? 'text-[#0071e3] dark:text-[#2997ff]'
-                                : 'text-[#86868b] dark:text-[#71717a]'
+                                : 'text-[#86868b] dark:text-[#8e8e98]'
                             }`}
                           >
                             {num}.
@@ -264,7 +264,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                             className={`text-[14.5px] font-semibold leading-snug ${
                               active
                                 ? 'text-[#1d1d1f] dark:text-[#fafafa]'
-                                : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
+                                : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                             }`}
                           >
                             {mod.shortName[locale]}
@@ -277,7 +277,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
 
                 {/* Clean Right Detail Canvas */}
                 <div className="lg:col-span-8">
-                  <div key={selectedModule.id} className="emil-swap rounded-[26px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] sm:p-10">
+                  <div key={selectedModule.id} className="emil-swap rounded-[16px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] sm:p-10">
                     {selectedModule.editionNote && (
                       <p className="text-[12.5px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
                         {selectedModule.editionNote[locale]}
@@ -289,12 +289,12 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                     <p className="mt-1.5 text-[14.5px] font-medium text-[#1d1d1f]/80 dark:text-[#e4e4e7]">
                       {selectedModule.tagline[locale]}
                     </p>
-                    <p className="mt-3.5 text-[15.5px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
+                    <p className="mt-3.5 text-[15.5px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">
                       {selectedModule.description[locale]}
                     </p>
 
                     <div className="mt-8 border-t border-black/[0.07] pt-7 dark:border-white/[0.08]">
-                      <h3 className="text-[12.5px] font-semibold text-[#6e6e73] dark:text-[#a1a1aa]">
+                      <h3 className="text-[12.5px] font-semibold text-[#6e6e73] dark:text-[#b4b4bd]">
                         {isFa ? 'زیربخش‌های این قابلیت' : 'Sub-Sections & Views'}
                       </h3>
                       <p className="mt-2.5 text-[14.5px] leading-[1.9] text-[#1d1d1f] dark:text-[#e4e4e7]">
@@ -303,7 +303,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                     </div>
 
                     <div className="mt-7 border-t border-black/[0.07] pt-7 dark:border-white/[0.08]">
-                      <h3 className="text-[12.5px] font-semibold text-[#6e6e73] dark:text-[#a1a1aa]">
+                      <h3 className="text-[12.5px] font-semibold text-[#6e6e73] dark:text-[#b4b4bd]">
                         {isFa ? 'امکانات کلیدی' : 'Key Capabilities'}
                       </h3>
                       <ul className="mt-4 space-y-3 text-[14.5px] leading-[1.7] text-[#1d1d1f] dark:text-[#e4e4e7]">
@@ -387,11 +387,11 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
 
               <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
                 {STOREFRONT_THEMES.map((theme) => (
-                  <div key={theme.id} className="rounded-[20px] bg-white p-6 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08]">
+                  <div key={theme.id} className="rounded-[16px] bg-white p-6 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08]">
                     <h3 className="text-[15.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                       {theme.name[locale]}
                     </h3>
-                    <p className="mt-2 text-[13px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
+                    <p className="mt-2 text-[13px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
                       {theme.style[locale]}
                     </p>
                     <p className="mt-3 border-t border-black/[0.06] pt-3 text-[12px] leading-relaxed text-[#1d1d1f] dark:border-white/[0.08] dark:text-[#d4d4d8]">
@@ -421,7 +421,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                     ? 'کارهای تکراری را به قوانین هوشمند و وب‌هوک‌ها بسپارید.'
                     : 'Automated order workflows paired with 5 real event triggers.'}
                 </h1>
-                <p className="mt-5 text-[17.5px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
+                <p className="mt-5 text-[17.5px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">
                   {isFa
                     ? 'در برندیار علاوه بر به‌روزرسانی خودکار انبار، پروژه و حسابداری هنگام تأیید سفارش، می‌توانید با ۵ رویداد کلیدی و ۳ اقدام خودکار برای تیم اعلان بفرستید، کار بسازید یا به n8n و پنل پیامکی وب‌هوک ارسال کنید.'
                     : 'Brandyar pairs automatic stock, project, and double-entry updates on order confirmation with configurable event-driven rules featuring 1-click Test Run, Run History, and outbound webhooks to n8n or Zapier.'}
@@ -435,14 +435,14 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                 </h2>
                 <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {AUTOMATION_TRIGGERS.map((trigger) => (
-                    <div key={trigger.event} className="rounded-[22px] bg-[#f5f5f7] p-7 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+                    <div key={trigger.event} className="rounded-[16px] bg-[#f5f5f7] p-7 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
                       <code dir="ltr" className="font-mono-code text-[13px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
                         {trigger.event}
                       </code>
                       <h3 className="mt-2.5 text-[19px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                         {trigger.title[locale]}
                       </h3>
-                      <p className="mt-2 text-[14.5px] leading-[1.68] text-[#6e6e73] dark:text-[#a1a1aa]">
+                      <p className="mt-2 text-[14.5px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
                         {trigger.description[locale]}
                       </p>
                     </div>
@@ -464,7 +464,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                       <h3 className="mt-2 text-[20px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                         {act.title[locale]}
                       </h3>
-                      <p className="mt-2.5 text-[15px] leading-[1.68] text-[#6e6e73] dark:text-[#a1a1aa]">
+                      <p className="mt-2.5 text-[15px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
                         {act.description[locale]}
                       </p>
                     </div>
@@ -511,8 +511,8 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                       {
                         icon: Lock,
                         label: 'حفظ حریم اطلاعات',
-                        title: 'رعایت کامل سطح دسترسی هر کاربر',
-                        body: 'اگر فروشنده‌ای فقط مجاز به دیدن مشتریان خودش باشد، از طریق دستیار هوشمند هم هرگز به مشتریان یا فاکتورهای همکارانش دسترسی نخواهد داشت.',
+                        title: 'رعایت کامل محدوده مشاهده داده ۳ سطحی',
+                        body: 'اگر نقش یا کاربری روی «فقط خودش» یا «دپارتمان خودش» تنظیم شده باشد، از طریق دستیار هوشمند هم دقیقاً همان محدودیت ۳ سطحی روی سرور اعمال می‌شود و به اطلاعات سایر دپارتمان‌ها دسترسی نخواهد داشت.',
                       },
                       {
                         icon: Terminal,
@@ -531,8 +531,8 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                       {
                         icon: Lock,
                         label: 'Zero Permission Bypass',
-                        title: 'Strict Role & Rep Privacy Enforcement',
-                        body: 'When a sales rep is scoped to "Own Data Only", even conversational AI Copilot queries are server-filtered to their own records and logged in Audit Trail.',
+                        title: '3-Level Data Scope Enforcement',
+                        body: 'Whether a user is scoped to "Own Records", "Own HR Department", or "All Organization", every conversational AI Copilot query is strictly server-filtered and logged in the Audit Trail.',
                       },
                       {
                         icon: Terminal,
@@ -550,7 +550,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                 ).map((card) => {
                   const Icon = card.icon;
                   return (
-                    <div key={card.title} className="rounded-[24px] bg-[#161617] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+                    <div key={card.title} className="rounded-[16px] bg-[#161617] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
                       <Icon className="h-5 w-5 text-[#2997ff]" />
                       <p className="mt-4 text-[12px] font-medium text-[#2997ff]">{card.label}</p>
                       <h2 className="mt-1.5 text-[21px] font-semibold text-white">{card.title}</h2>
@@ -579,7 +579,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                         <code dir="ltr" className="font-mono-code text-[13px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
                           {tool.name}
                         </code>
-                        <p className="mt-1 text-[14px] text-[#6e6e73] dark:text-[#a1a1aa]">{tool.description[locale]}</p>
+                        <p className="mt-1 text-[14px] text-[#6e6e73] dark:text-[#b4b4bd]">{tool.description[locale]}</p>
                       </li>
                     ))}
                   </ul>
@@ -598,7 +598,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                         <code dir="ltr" className="font-mono-code text-[13px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
                           {tool.name}
                         </code>
-                        <p className="mt-1 text-[14px] text-[#6e6e73] dark:text-[#a1a1aa]">{tool.description[locale]}</p>
+                        <p className="mt-1 text-[14px] text-[#6e6e73] dark:text-[#b4b4bd]">{tool.description[locale]}</p>
                       </li>
                     ))}
                   </ul>
@@ -606,7 +606,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
               </div>
 
               {/* 6 Live MCP Tools */}
-              <div className="mt-16 rounded-[26px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] sm:p-10">
+              <div className="mt-16 rounded-[16px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] sm:p-10">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <p className="text-[12.5px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
@@ -635,7 +635,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                       <code dir="ltr" className="font-mono-code text-[13px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
                         {tool.name}
                       </code>
-                      <p className="mt-2 text-[13.5px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
+                      <p className="mt-2 text-[13.5px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
                         {tool.purpose[locale]}
                       </p>
                     </div>
@@ -662,7 +662,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                   ? 'متصل به درگاه زیبال، سامانه مؤدیان، وب‌هوک‌ها و زیرساخت شرکت شما.'
                   : 'Native global gateways, PEPPOL & ZATCA tax compliance, webhooks & MCP.'}
               </h1>
-              <p className="mt-5 text-[17px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
+              <p className="mt-5 text-[17px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">
                 {isFa
                   ? 'بدون نیاز به افزونه‌های متفرقه؛ درگاه پرداخت آنلاین، سامانه مؤدیان، دفتر چک صیادی و ابزارهای اتصال به نرم‌افزارهای دیگر به‌صورت داخلی در برندیار آماده هستند.'
                   : 'Zero patchwork plugins. Global payment rails, server-side e-invoicing generators, exact-cent FX accounting, and open developer interfaces are built natively into Brandyar.'}
@@ -748,7 +748,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                     },
                   ]
               ).map((group) => (
-                <div key={group.title} className="rounded-[24px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+                <div key={group.title} className="rounded-[16px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
                   <p className="text-[12.5px] font-medium text-[#0071e3] dark:text-[#2997ff]">{group.kicker}</p>
                   <h2 className="mt-2 text-[22px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">{group.title}</h2>
                   <ul className="mt-5 space-y-3 text-[14.5px] leading-[1.7] text-[#1d1d1f] dark:text-[#e4e4e7]">

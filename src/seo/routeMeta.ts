@@ -223,8 +223,8 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'راه‌حل چالش‌های روزمره کسب‌وکار: تفکیک کامل مشتریان هر کارشناس فروش، کار صددرصد آفلاین و تحت شبکه داخلی دفتر، ۱۲ بخش حسابداری دوبل و چک صیادی، فروش هم‌زمان کالا و خدمات و فروشگاه‌ساز ۵قالبه.',
     },
     keywords: {
-      en: 'Sales Rep Data Privacy CRM, Own Customers Only Permissions, Offline Desktop Business Software, Office LAN ERP, True Double-Entry Accounting, Synced Online Storefront',
-      fa: 'محدودیت دسترسی کارشناس فروش به مشتریان خودش, نرم‌افزار حسابداری و CRM آفلاین بدون اینترنت, نرم‌افزار تحت شبکه داخلی دفتر, حسابداری دوبل و دفتر چک صیادی, فروشگاه آنلاین متصل به انبار',
+      en: '3-Level Row-Level Data Scope CRM, Own Department All Permissions, Offline Desktop Business Software, Real-Time Office LAN ERP, True Double-Entry Accounting, Synced Online Storefront',
+      fa: 'محدوده مشاهده داده در ۳ سطح, دسترسی دپارتمان و کارشناس فروش CRM, نرم‌افزار حسابداری و CRM آفلاین بدون اینترنت, همگام‌سازی زنده شبکه داخلی دفتر, حسابداری دوبل و دفتر چک صیادی, فروشگاه آنلاین متصل به انبار',
     },
     h1: {
       en: 'Practical answers to five everyday operational needs.',
@@ -1039,20 +1039,20 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'امنیت، تفکیک داده کارشناسان و مالکیت اطلاعات | برندیار',
     },
     description: {
-      en: 'Server-enforced Own Data Only sales rep privacy, full audit trail, scoped API keys, and 100% offline desktop or self-hosted data sovereignty with zero cloud lock-in.',
-      fa: 'تفکیک دسترسی «فقط اطلاعات خودش» در سطح سرور، گزارش کامل تاریخچه تغییرات، کلیدهای API محدود و مالکیت ۱۰۰ درصدی داده با اجرای آفلاین، شبکه داخلی یا سرور اختصاصی.',
+      en: 'Server-enforced 3-level Row-Level Data Scope (own, department, or all), full audit trail, scoped API keys, and 100% offline desktop or self-hosted data sovereignty with zero cloud lock-in.',
+      fa: 'محدوده مشاهده داده ۳ سطحی (فقط خودش، دپارتمان خودش، کل سازمان) در سطح سرور، گزارش کامل تاریخچه تغییرات، کلیدهای API محدود و مالکیت ۱۰۰ درصدی داده با اجرای آفلاین، شبکه داخلی یا سرور اختصاصی.',
     },
     keywords: {
-      en: 'Business Software Security, Row Level Sales Rep Privacy, Own Data Only CRM, Offline Data Sovereignty, ERP Audit Trail, Scoped API Keys, Zero Cloud Lock-in',
-      fa: 'امنیت نرم‌افزار CRM, تفکیک مشتریان کارشناسان فروش, دسترسی فقط اطلاعات خودش, گزارش تغییرات حسابداری و انبار, مالکیت داده کسب‌وکار, نرم‌افزار آفلاین امن',
+      en: 'Business Software Security, 3-Level Row Level Data Scope, Department Scoped CRM, Offline Data Sovereignty, ERP Audit Trail, Scoped API Keys, Zero Cloud Lock-in',
+      fa: 'امنیت نرم‌افزار CRM, محدوده مشاهده داده ۳ سطحی, تفکیک دسترسی دپارتمان و فروشنده, گزارش تغییرات حسابداری و انبار, مالکیت داده کسب‌وکار, نرم‌افزار آفلاین امن',
     },
     h1: {
       en: 'Your business data stays under your lock, on your desk or your server',
       fa: 'اطلاعات کسب‌وکار شما فقط در اختیار خودتان می‌ماند؛ روی میز کار یا سرور اختصاصی',
     },
     summary: {
-      en: 'Server-enforced Own Data Only privacy, complete audit logging, and true offline or self-hosted ownership for growing teams.',
-      fa: 'تفکیک واقعی مشتریان کارشناسان در سرور، تاریخچه کامل عملیات و اختیار کامل در نگهداری داده‌ها روی سیستم دفتر یا سرور اختصاصی.',
+      en: 'Server-enforced 3-level Row-Level Data Scope (own, department, or all), complete audit logging, and true offline or self-hosted ownership for growing teams.',
+      fa: 'محدوده مشاهده داده ۳ سطحی (فرد، دپارتمان، کل سازمان) روی سرور، تاریخچه کامل عملیات و اختیار کامل در نگهداری داده‌ها روی سیستم دفتر یا سرور اختصاصی.',
     },
     breadcrumb: { en: 'Security & Privacy', fa: 'امنیت و مالکیت داده' },
     parent: 'product-overview',
@@ -1281,7 +1281,7 @@ export function buildStructuredData(
   const seo = ROUTE_SEO[routeId];
   const canonicalUrl = `${origin}${buildLocalePath(locale, routeId)}`;
   const homeUrl = `${origin}${buildLocalePath(locale, 'home')}`;
-  const logoUrl = `${origin}/assets/aistudio/brandyar-icon-black_9e0c191b.png`;
+  const logoUrl = `${origin}/assets/aistudio/brandyar-icon_0e82e893.png`;
   const siteName = locale === 'fa' ? 'برندیار' : 'Brandyar';
 
   const orgSchema: Record<string, unknown> = {
@@ -1329,26 +1329,26 @@ export function buildStructuredData(
     featureList:
       locale === 'fa'
         ? [
-            '۱۴ بخش امکانات یکپارچه و قابل انتخاب به همراه ۵ قالب آماده برای شروع سریع',
-            'CRM با پرونده کامل مشتری و تفکیک قطعی مشتریان هر کارشناس فروش در سطح سرور',
-            'فروش هم‌زمان کالا و خدمات با به‌روزرسانی خودکار انبار، پروژه تحویل و دفتر کل',
+            'کارتابل مرکزی وظایف، پیگیری‌ها و تقویم رنگی (شمسی/میلادی) با تب «سپرده‌شده توسط من» و همگام‌سازی زنده چندکاربره',
+            'CRM با پرونده کامل مشتری، ارزش مشتری قابل ویرایش (LTV) و محدوده مشاهده داده ۳ سطحی (فرد، دپارتمان، کل سازمان)',
+            'فروش هم‌زمان کالا و خدمات، صدور فاکتور مستقیم بدون انبار و به‌روزرسانی خودکار انبار، پروژه و دفتر کل',
             '۱۲ بخش حسابداری دوبل، خزانه‌داری، مدیریت ۶ مرحله‌ای چک صیادی، درگاه زیبال و شناسه ۲۲ کاراکتری سامانه مؤدیان',
             'انبارداری چندانباره، کاردکس گردش کالا، انتقال بین انبارها و سفارش خرید',
             'منابع انسانی با ۳ مدل پرداخت و محاسبه خودکار پورسانت پلکانی فروش و فیش حقوقی قابل چاپ',
             'فروشگاه‌ساز بومی با ۵ قالب آماده متصل به انبار و پورتال اختصاصی مشتریان',
-            '۱۸ ابزار عملیاتی دستیار هوشمند با رعایت کامل سطح دسترسی، سرور MCP با ۶ ابزار و ۵ رویداد وب‌هوک',
-            'اپلیکیشن دسکتاپ آفلاین و شبکه داخلی دفتر (LAN) رایگان همیشگی تا ۳ کاربر + ۳۰ روز تست رایگان نسخه ابری',
+            '۱۸ ابزار عملیاتی دستیار هوشمند با رعایت کامل دسترسی ۳ سطحی، سرور MCP با ۶ ابزار و ۵ رویداد وب‌هوک',
+            'اپلیکیشن دسکتاپ آفلاین و همگام‌سازی زنده شبکه داخلی دفتر (LAN) رایگان تا ۳ کاربر + ۳۰ روز تست رایگان نسخه ابری',
           ]
         : [
-            '14 toggleable workspace features with 5 ready-to-use business templates',
-            'Customer 360° CRM with server-enforced sales rep privacy (own vs all records)',
-            'Combined product and service orders updating stock, projects, and double-entry books together',
+            'Central Tasks, Follow-ups & color-coded Smart Calendar (List, Kanban, Calendar) with real-time multi-user sync',
+            'Customer 360° CRM with editable Customer Value (LTV) and server-enforced 3-level Row-Level Data Scope (own, department, or all)',
+            'Combined product & service orders, direct manual invoicing without catalog setup, and automatic stock, project & ledger updates',
             '12-part double-entry accounting, Bank/Cash/POS Treasury, 6-state Checks, FX Gain/Loss, PEPPOL BIS 3.0 UBL XML, ZATCA TLV QR, Stripe & PayPal',
             'Multi-warehouse inventory Kardex, inter-warehouse transfers, low-stock alerts, and Purchase Orders',
             'HR Commission Payroll with flat, marginal, and non-marginal sales tiers and printable payslips',
             'Zero-plugin 5-theme Storefront Builder synced live to inventory plus Customer Portal',
             '18 audited permission-aware AI Copilot tools, 6-tool JSON-RPC MCP Server, and 5 automation webhook triggers',
-            'Forever-free Offline Desktop & Office LAN up to 3 seats + 30-day free Pro Cloud trial',
+            'Forever-free Offline Desktop & live Office LAN up to 3 seats + 30-day free Pro Cloud trial',
           ],
     offers:
       locale === 'fa'
@@ -1641,7 +1641,7 @@ function renderRouteSpecificCrawlerSections(locale: SupportedLocale, routeId: Ro
       ).join('')}</ol></section>`,
     );
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? '۱۴ بخش امکانات یکپارچه در یک فضای کاری' : '14 Toggleable Features in One Workspace')}</h2><ul>${MODULES_INVENTORY.map(
+      `<section><h2>${escapeHtml(isFa ? `${MODULES_INVENTORY.length} بخش امکانات یکپارچه در یک فضای کاری` : `${MODULES_INVENTORY.length} Toggleable Features in One Workspace`)}</h2><ul>${MODULES_INVENTORY.map(
         (m) =>
           `<li><strong>${escapeHtml(m.name[locale])}:</strong> ${escapeHtml(m.tagline[locale])}</li>`,
       ).join('')}</ul></section>`,
@@ -1678,7 +1678,7 @@ function renderRouteSpecificCrawlerSections(locale: SupportedLocale, routeId: Ro
     );
   } else if (routeId === 'product-modules') {
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? 'فهرست کامل ۱۴ بخش امکانات برندیار' : 'Complete Directory of 14 Production Features')}</h2>${MODULES_INVENTORY.map(
+      `<section><h2>${escapeHtml(isFa ? `فهرست کامل ${MODULES_INVENTORY.length} بخش امکانات برندیار` : `Complete Directory of ${MODULES_INVENTORY.length} Production Features`)}</h2>${MODULES_INVENTORY.map(
         (m) =>
           `<article><h3>${escapeHtml(m.name[locale])}</h3><p>${escapeHtml(m.description[locale])}</p><ul>${m.capabilities[locale]
             .map((c) => `<li>${escapeHtml(c)}</li>`)
@@ -1726,7 +1726,7 @@ function renderRouteSpecificCrawlerSections(locale: SupportedLocale, routeId: Ro
     );
   } else if (routeId === 'pricing' || routeId === 'about') {
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? '۱۲ پرسش و پاسخ واقعی درباره برندیار' : '12 Frequently Asked Questions')}</h2><dl>${FAQ_ITEMS.map(
+      `<section><h2>${escapeHtml(isFa ? `${FAQ_ITEMS.length} پرسش و پاسخ واقعی درباره برندیار` : `${FAQ_ITEMS.length} Frequently Asked Questions`)}</h2><dl>${FAQ_ITEMS.map(
         (f) =>
           `<dt>${escapeHtml(f.question[locale])}</dt><dd>${escapeHtml(f.answer[locale])}</dd>`,
       ).join('')}</dl></section>`,
@@ -1739,7 +1739,7 @@ function renderRouteSpecificCrawlerSections(locale: SupportedLocale, routeId: Ro
     );
   } else if (routeId === 'changelog') {
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? 'انتشارهای رسمی و تغییرات برندیار' : 'Official Brandyar Releases & Updates')}</h2><ul><li><strong>v1.0.7:</strong> ${escapeHtml(isFa ? 'ثبات بیشتر شبکه داخلی دفتر، انتقال دوطرفه ابری و ۱۴ بخش امکانات یکپارچه' : 'Office LAN stability, bidirectional Cloud transfer, and 14 toggleable features')}</li><li><strong>v1.0.6:</strong> ${escapeHtml(isFa ? '۱۸ ابزار دستیار هوشمند با رعایت دسترسی، ۶ ابزار سرور MCP و ۵ قالب فروشگاه‌ساز' : '18 permission-aware AI Copilot tools, 6 MCP server tools, and 5-theme Storefront Builder')}</li><li><strong>v1.0.5:</strong> ${escapeHtml(isFa ? 'تکمیل ۱۲ بخش حسابداری دوبل، چک صیادی، سامانه مؤدیان و پورسانت پلکانی' : 'Complete 12-part double-entry accounting, PEPPOL UBL XML, ZATCA QR, and tiered commission payroll')}</li></ul></section>`,
+      `<section><h2>${escapeHtml(isFa ? 'انتشارهای رسمی و تغییرات برندیار' : 'Official Brandyar Releases & Updates')}</h2><ul><li><strong>v1.0.9:</strong> ${escapeHtml(isFa ? 'کارتابل مرکزی وظایف و تقویم هوشمند، محدوده مشاهده داده در ۳ سطح (خودش، دپارتمان، کل سازمان)، همگام‌سازی زنده چندکاربره، صدور فاکتور دستی و ارزش مشتری قابل ویرایش' : 'Central Tasks & Smart Calendar, 3-level Row-Level Data Scope (own/department/all), real-time multi-user sync (Cloud & Office LAN), direct manual invoicing, and editable customer value (LTV)')}</li><li><strong>v1.0.7:</strong> ${escapeHtml(isFa ? 'ثبات بیشتر شبکه داخلی دفتر، انتقال دوطرفه ابری و بخش‌های امکانات یکپارچه' : 'Office LAN stability, bidirectional Cloud transfer, and modular toggleable features')}</li><li><strong>v1.0.6:</strong> ${escapeHtml(isFa ? '۱۸ ابزار دستیار هوشمند با رعایت دسترسی، ۶ ابزار سرور MCP و ۵ قالب فروشگاه‌ساز' : '18 permission-aware AI Copilot tools, 6 MCP server tools, and 5-theme Storefront Builder')}</li><li><strong>v1.0.5:</strong> ${escapeHtml(isFa ? 'تکمیل ۱۲ بخش حسابداری دوبل، چک صیادی، سامانه مؤدیان و پورسانت پلکانی' : 'Complete 12-part double-entry accounting, PEPPOL UBL XML, ZATCA QR, and tiered commission payroll')}</li></ul></section>`,
     );
   }
 
