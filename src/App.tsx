@@ -3,6 +3,7 @@ import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { useBrandyarData } from './hooks/useBrandyarData';
 import { useDocumentSeo } from './hooks/useDocumentSeo';
+import { useTheme } from './hooks/useTheme';
 import {
   buildLocalePath,
   isSeoLandingRoute,
@@ -39,6 +40,7 @@ function readCurrentLocation(): { route: ParsedRoute; hash: string } {
 export default function App() {
   const [loc, setLoc] = useState(readCurrentLocation);
   const { release, releaseLoading, plans, plansLoading, detectedOS } = useBrandyarData();
+  const { theme, toggleTheme } = useTheme();
 
   const { route, hash } = loc;
 
@@ -93,8 +95,14 @@ export default function App() {
   const { locale, routeId } = route;
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#1d1d1f]">
-      <Navbar locale={locale} activeRoute={routeId} onNavigate={handleNavigate} />
+    <div className="flex min-h-screen flex-col bg-white text-[#1d1d1f] dark:bg-[#09090b] dark:text-[#fafafa]">
+      <Navbar
+        locale={locale}
+        activeRoute={routeId}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onNavigate={handleNavigate}
+      />
 
       <main className="flex-1">
         {routeId === 'home' && (
@@ -178,6 +186,8 @@ export default function App() {
       <Footer
         locale={locale}
         activeRoute={routeId}
+        theme={theme}
+        onToggleTheme={toggleTheme}
         onNavigate={handleNavigate}
         release={release}
       />

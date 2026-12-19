@@ -186,24 +186,24 @@ export function HomeView({
   return (
     <div>
       {/* =====================================================================
-          1. HERO: Serene Apple Presentation Stage (#ffffff)
+          1. HERO: Serene Presentation Stage (#ffffff / dark obsidian)
          ===================================================================== */}
-      <section className="bg-white pb-20 pt-16 sm:pb-28 sm:pt-24">
+      <section className="bg-white pb-20 pt-16 dark:bg-[#09090b] dark:bg-[radial-gradient(ellipse_75%_45%_at_50%_0%,rgba(255,255,255,0.055),transparent_70%)] sm:pb-28 sm:pt-24">
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
           <div className="mx-auto max-w-[820px] text-center">
-            <p className="emil-hero-stagger emil-stagger-1 text-[13.5px] font-medium text-[#6e6e73]">
+            <p className="emil-hero-stagger emil-stagger-1 text-[13.5px] font-medium text-[#6e6e73] dark:text-[#a1a1aa]">
               {isFa
                 ? 'سیستم‌عامل یکپارچه با امکانات قابل انتخاب · دسکتاپ آفلاین رایگان، شبکه داخلی دفتر و ابر'
                 : 'Local-First Business OS · Free Offline Desktop, Office LAN & Cloud'}
             </p>
 
-            <h1 className="emil-hero-stagger emil-stagger-2 mt-4 text-[38px] font-semibold leading-[1.1] tracking-tight text-[#1d1d1f] sm:text-[56px]">
+            <h1 className="emil-hero-stagger emil-stagger-2 mt-4 text-[38px] font-semibold leading-[1.1] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[56px]">
               {isFa
                 ? 'با همان بخشی شروع کنید که امروز بیشترین درد را دارد.'
                 : 'Start with the one bottleneck hurting today. Turn on the rest anytime.'}
             </h1>
 
-            <p className="emil-hero-stagger emil-stagger-3 mx-auto mt-6 max-w-[700px] text-[17.5px] leading-[1.72] text-[#6e6e73]">
+            <p className="emil-hero-stagger emil-stagger-3 mx-auto mt-6 max-w-[700px] text-[17.5px] leading-[1.72] text-[#6e6e73] dark:text-[#a1a1aa]">
               {isFa
                 ? 'فروش، انبار یا حسابداری را همین امروز رایگان و آفلاین روی کامپیوترتان نصب کنید، روی وای‌فای دفتر بین ۳ نفر به اشتراک بگذارید و هر وقت آماده بودید بقیه بخش‌ها را بدون اکسل و دوباره‌کاری روشن کنید.'
                 : 'Start with CRM, Inventory, or Double-Entry Accounting on a single calm core. Install Desktop free and offline for up to 3 seats over Office LAN with zero signup, and move to Cloud with one click whenever you grow.'}
@@ -215,7 +215,7 @@ export function HomeView({
                 locale={locale}
                 routeId="download"
                 onNavigate={onNavigate}
-                className="emil-press inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#0071e3] px-7 py-3 text-[15px] font-medium text-white hover:bg-[#0077ed]"
+                className="emil-press inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#0071e3] px-7 py-3 text-[15px] font-medium text-white hover:bg-[#0077ed] dark:bg-white dark:text-[#09090b] dark:hover:bg-[#e4e4e7]"
               >
                 <Download className="h-4 w-4 shrink-0" />
                 <span className="whitespace-nowrap tabular-nums">
@@ -229,7 +229,7 @@ export function HomeView({
                 href={CLOUD_APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[48px] items-center gap-1.5 text-[15.5px] font-medium text-[#0066cc] hover:underline"
+                className="group inline-flex min-h-[48px] items-center gap-1.5 text-[15.5px] font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
               >
                 <span className="whitespace-nowrap">
                   {isFa ? 'شروع ۳۰ روز تست رایگان ابری' : 'Start 30-Day Free Cloud Trial'}
@@ -238,7 +238,7 @@ export function HomeView({
               </a>
             </div>
 
-            <p className="emil-hero-stagger emil-stagger-4 mt-4 text-[12.5px] text-[#86868b] tabular-nums">
+            <p className="emil-hero-stagger emil-stagger-4 mt-4 text-[12.5px] text-[#86868b] tabular-nums dark:text-[#71717a]">
               {isFa
                 ? `${osMeta.name.fa} · بدون کارت بانکی و بدون تاریخ انقضا تا ۳ کاربر روی شبکه دفتر · مهاجرت یک‌کلیک به ابر`
                 : `${osMeta.name.en} · Zero signup, no expiration up to 3 seats on Office LAN · One-click Cloud migration`}
@@ -247,7 +247,7 @@ export function HomeView({
 
           {/* Pain-Point Entry Shortcuts (Single crisp row on desktop) */}
           <div className="emil-hero-stagger emil-stagger-4 mt-7 flex flex-wrap items-center justify-center gap-2 text-[12.5px] lg:flex-nowrap">
-            <span className="whitespace-nowrap text-[#86868b]">
+            <span className="whitespace-nowrap text-[#86868b] dark:text-[#71717a]">
               {isFa ? 'ورود مستقیم از نیاز امروز:' : 'Enter from your priority:'}
             </span>
             {(
@@ -264,7 +264,7 @@ export function HomeView({
                 locale={locale}
                 routeId={entry.routeId}
                 onNavigate={onNavigate}
-                className="emil-press-sm inline-flex items-center whitespace-nowrap rounded-full bg-[#f5f5f7] px-3.5 py-1.5 font-medium text-[#1d1d1f] ring-1 ring-black/[0.05] hover:bg-[#e8e8ed]"
+                className="emil-press-sm inline-flex items-center whitespace-nowrap rounded-full bg-[#f5f5f7] px-3.5 py-1.5 font-medium text-[#1d1d1f] ring-1 ring-black/[0.05] hover:bg-[#e8e8ed] dark:bg-white/[0.06] dark:text-[#e4e4e7] dark:ring-white/[0.08] dark:hover:bg-white/[0.12] dark:hover:text-[#fafafa]"
               >
                 {isFa ? entry.fa : entry.en}
               </AppLink>
@@ -276,7 +276,7 @@ export function HomeView({
             <div
               role="tablist"
               aria-label={isFa ? 'پیش‌نمایش بخش‌های برندیار' : 'Brandyar feature previews'}
-              className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-[#e8e8ed]/85 p-1"
+              className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-[#e8e8ed]/85 p-1 dark:bg-white/[0.07] dark:ring-1 dark:ring-white/[0.08]"
             >
               {HERO_PREVIEW_TABS.map((tab) => {
                 const active = heroPreview === tab.key;
@@ -289,8 +289,8 @@ export function HomeView({
                     onClick={() => setHeroPreview(tab.key)}
                     className={`emil-segment shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-[13px] ${
                       active
-                        ? 'bg-white font-semibold text-[#1d1d1f] shadow-[0_1px_3px_rgba(0,0,0,0.08)]'
-                        : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f]'
+                        ? 'bg-white font-semibold text-[#1d1d1f] shadow-[0_1px_3px_rgba(0,0,0,0.08)] dark:bg-white/[0.15] dark:text-[#fafafa] dark:shadow-[0_1px_3px_rgba(0,0,0,0.45)]'
+                        : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
                     }`}
                   >
                     {isFa ? tab.fa : tab.en}
@@ -306,47 +306,47 @@ export function HomeView({
           </div>
 
           {/* Three Rare Brandyar Differentiators */}
-          <div className="mt-14 grid gap-6 border-t border-black/[0.07] pt-10 md:grid-cols-3">
-            <div className="rounded-[20px] bg-[#f5f5f7] p-6">
-              <p className="text-[12px] font-semibold text-[#0071e3]">
+          <div className="mt-14 grid gap-6 border-t border-black/[0.07] pt-10 dark:border-white/[0.08] md:grid-cols-3">
+            <div className="rounded-[20px] bg-[#f5f5f7] p-6 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+              <p className="text-[12px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
                 {isFa ? '۰۱. آزادی استقرار' : '01. Deployment Freedom'}
               </p>
-              <h2 className="mt-2 text-[18px] font-semibold tracking-tight text-[#1d1d1f]">
+              <h2 className="mt-2 text-[18px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
                 {isFa
                   ? 'آفلاین دسکتاپ + شبکه داخلی دفتر + ابر'
                   : 'Offline Desktop, Office LAN, or Cloud'}
               </h2>
-              <p className="mt-2 text-[14px] leading-[1.68] text-[#6e6e73]">
+              <p className="mt-2 text-[14px] leading-[1.68] text-[#6e6e73] dark:text-[#a1a1aa]">
                 {isFa
                   ? 'همین امروز روی ویندوز، مک یا لینوکس بدون اینترنت نصب کنید، روی وای‌فای دفتر تا ۳ نفر رایگان کار کنید و هر زمان خواستید به ابر منتقل شوید.'
                   : 'Install free on Windows, macOS, or Linux with zero internet needed, share over Office LAN up to 3 seats, and transfer to Pro Cloud anytime.'}
               </p>
             </div>
 
-            <div className="rounded-[20px] bg-[#f5f5f7] p-6">
-              <p className="text-[12px] font-semibold text-[#0071e3]">
+            <div className="rounded-[20px] bg-[#f5f5f7] p-6 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+              <p className="text-[12px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
                 {isFa ? '۰۲. حذف کامل دوباره‌کاری' : '02. Zero Double Entry'}
               </p>
-              <h2 className="mt-2 text-[18px] font-semibold tracking-tight text-[#1d1d1f]">
+              <h2 className="mt-2 text-[18px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
                 {isFa ? 'یک ثبت = پنج خروجی خودکار' : 'One Entry = Five Automatic Outcomes'}
               </h2>
-              <p className="mt-2 text-[14px] leading-[1.68] text-[#6e6e73]">
+              <p className="mt-2 text-[14px] leading-[1.68] text-[#6e6e73] dark:text-[#a1a1aa]">
                 {isFa
                   ? 'تأیید یک سفارش هم‌زمان موجودی انبار را کم می‌کند، پروژه می‌سازد، فاکتور مالیاتی می‌زند، سند حسابداری دوبل تراز ثبت می‌کند و پورسانت فروشنده را حساب می‌کند.'
                   : 'Confirming one order deducts warehouse stock, spawns the delivery project, issues the invoice, posts balanced double-entry books, and calculates rep commission.'}
               </p>
             </div>
 
-            <div className="rounded-[20px] bg-[#f5f5f7] p-6">
-              <p className="text-[12px] font-semibold text-[#0071e3]">
+            <div className="rounded-[20px] bg-[#f5f5f7] p-6 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+              <p className="text-[12px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
                 {isFa ? '۰۳. طراحی مدرن + واقع‌گرایی بومی' : '03. Local-First + Global Precision'}
               </p>
-              <h2 className="mt-2 text-[18px] font-semibold tracking-tight text-[#1d1d1f]">
+              <h2 className="mt-2 text-[18px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
                 {isFa
                   ? 'دقیق برای بازار ایران، با سرعت و کیفیت جهانی'
                   : 'Modern desktop speed with global compliance'}
               </h2>
-              <p className="mt-2 text-[14px] leading-[1.68] text-[#6e6e73]">
+              <p className="mt-2 text-[14px] leading-[1.68] text-[#6e6e73] dark:text-[#a1a1aa]">
                 {isFa
                   ? 'تقویم شمسی، تومان بدون خطای گرد کردن، چک صیادی، سامانه مؤدیان و درگاه زیبال، همراه با رابط کاربری تمیز و اجرای روان روی ویندوز، مک و لینوکس.'
                   : 'Multi-currency FX gain/loss, PEPPOL BIS 3.0 UBL XML, UAE TRN, KSA ZATCA TLV QR, Stripe & PayPal, plus permission-aware AI Copilot and native MCP.'}
@@ -355,13 +355,13 @@ export function HomeView({
           </div>
 
           {/* Real Product Proof Strip */}
-          <div className="mt-10 grid grid-cols-2 gap-6 border-t border-black/[0.07] pt-8 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-6 border-t border-black/[0.07] pt-8 dark:border-white/[0.08] lg:grid-cols-4">
             {ARCHITECTURE_STATS.map((stat) => (
               <div key={stat.value.en}>
-                <p className="text-[22px] font-semibold tracking-tight text-[#1d1d1f] tabular-nums sm:text-[26px]">
+                <p className="text-[22px] font-semibold tracking-tight text-[#1d1d1f] tabular-nums dark:text-[#fafafa] sm:text-[26px]">
                   {stat.value[locale]}
                 </p>
-                <p className="mt-1 text-[13px] leading-relaxed text-[#6e6e73]">
+                <p className="mt-1 text-[13px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
                   {stat.label[locale]}
                 </p>
               </div>
@@ -373,45 +373,45 @@ export function HomeView({
       {/* =====================================================================
           2. WHAT BRANDYAR REPLACES: Problem vs Unified OS (#f5f5f7)
          ===================================================================== */}
-      <section className="bg-[#f5f5f7] py-24 sm:py-32">
+      <section className="bg-[#f5f5f7] py-24 dark:border-y dark:border-white/[0.06] dark:bg-[#0f0f11] sm:py-32">
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
           <div className="max-w-3xl">
-            <p className="text-[13px] font-medium text-[#0071e3]">
+            <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
               {isFa ? 'خداحافظی با نرم‌افزارهای پراکنده و اکسل' : 'End Tool Fragmentation'}
             </p>
-            <h2 className="mt-3 text-[32px] font-semibold leading-[1.14] tracking-tight text-[#1d1d1f] sm:text-[44px]">
+            <h2 className="mt-3 text-[32px] font-semibold leading-[1.14] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[44px]">
               {isFa
                 ? 'جایگزین ۶ ابزار جداگانه که هیچ‌وقت آمارشان با هم نمی‌خواند.'
                 : 'Replaces six disconnected tools that never stay in sync.'}
             </h2>
-            <p className="mt-4 text-[16.5px] leading-[1.7] text-[#6e6e73]">
+            <p className="mt-4 text-[16.5px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
               {isFa
                 ? 'دیگر نیازی نیست هر شب فاکتورها را از CRM توی نرم‌افزار حسابداری دوباره بزنید، موجودی انبار را دستی کم کنید یا آخر ماه برای پورسانت فروشندگان اکسل بنویسید. همه تیم روی یک سیستم واحد کار می‌کنند.'
                 : 'Stop manually re-typing orders from CRM into spreadsheets, legacy accounting, task boards, and commission sheets. Every department reads and writes the same live source of truth.'}
             </p>
           </div>
 
-          <div className="mt-12 divide-y divide-black/[0.08] border-y border-black/[0.08]">
+          <div className="mt-12 divide-y divide-black/[0.08] border-y border-black/[0.08] dark:divide-white/[0.08] dark:border-white/[0.08]">
             {REPLACED_TOOLS.map((row) => (
               <div key={row.id} className="grid gap-5 py-6 md:grid-cols-12 md:items-start">
                 <div className="md:col-span-3">
-                  <h3 className="text-[16px] font-semibold text-[#1d1d1f]">
+                  <h3 className="text-[16px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                     {row.category[locale]}
                   </h3>
                 </div>
                 <div className="md:col-span-4">
-                  <p className="text-[12px] font-medium text-[#86868b]">
+                  <p className="text-[12px] font-medium text-[#86868b] dark:text-[#71717a]">
                     {isFa ? 'قبل از برندیار' : 'Fragmented Stack'}
                   </p>
-                  <p className="mt-1 text-[14.5px] leading-[1.68] text-[#6e6e73]">
+                  <p className="mt-1 text-[14.5px] leading-[1.68] text-[#6e6e73] dark:text-[#a1a1aa]">
                     {row.fragmentedBefore[locale]}
                   </p>
                 </div>
                 <div className="md:col-span-5">
-                  <p className="text-[12px] font-semibold text-[#0071e3]">
+                  <p className="text-[12px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
                     {isFa ? 'در برندیار' : 'Unified in Brandyar'}
                   </p>
-                  <p className="mt-1 text-[14.5px] leading-[1.68] text-[#1d1d1f]">
+                  <p className="mt-1 text-[14.5px] leading-[1.68] text-[#1d1d1f] dark:text-[#e4e4e7]">
                     {row.unifiedAfter[locale]}
                   </p>
                 </div>
@@ -424,13 +424,13 @@ export function HomeView({
       {/* =====================================================================
           3. CONNECTED FLOW: Confirm Once, Five Modules Update (#ffffff)
          ===================================================================== */}
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-white py-24 dark:bg-[#09090b] sm:py-32">
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
           <div className="max-w-2xl">
-            <p className="text-[13px] font-medium text-[#0071e3]">
+            <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
               {isFa ? 'یک ثبت = پنج خروجی خودکار' : 'One Entry = Five Automatic Outcomes'}
             </p>
-            <h2 className="mt-3 text-[34px] font-semibold leading-[1.14] tracking-tight text-[#1d1d1f] sm:text-[46px]">
+            <h2 className="mt-3 text-[34px] font-semibold leading-[1.14] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[46px]">
               {isFa
                 ? 'یک سفارش را تأیید کنید؛ انبار، پروژه، فاکتور، سند دوبل و پورسانت هم‌زمان ثبت می‌شوند.'
                 : 'Confirm one order: stock, project, invoice, ledger, and commission update together.'}
@@ -438,7 +438,7 @@ export function HomeView({
           </div>
 
           <div className="mt-14 grid items-start gap-12 lg:grid-cols-12">
-            <div className="divide-y divide-black/[0.08] border-y border-black/[0.08] lg:col-span-5">
+            <div className="divide-y divide-black/[0.08] border-y border-black/[0.08] dark:divide-white/[0.08] dark:border-white/[0.08] lg:col-span-5">
               {CONNECTED_FLOW_STEPS.map((step, index) => {
                 const isActive = index === activeStepIdx;
                 return (
@@ -451,14 +451,18 @@ export function HomeView({
                     >
                       <span
                         className={`text-[13px] font-semibold tabular-nums ${
-                          isActive ? 'text-[#0071e3]' : 'text-[#86868b]'
+                          isActive
+                            ? 'text-[#0071e3] dark:text-[#2997ff]'
+                            : 'text-[#86868b] dark:text-[#71717a]'
                         }`}
                       >
                         {isFa ? `${step.indexFa}.` : `${step.indexEn}.`}
                       </span>
                       <span
                         className={`text-[17px] font-semibold transition-colors ${
-                          isActive ? 'text-[#1d1d1f]' : 'text-[#6e6e73] hover:text-[#1d1d1f]'
+                          isActive
+                            ? 'text-[#1d1d1f] dark:text-[#fafafa]'
+                            : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
                         }`}
                       >
                         {step.shortLabel[locale]}
@@ -468,13 +472,13 @@ export function HomeView({
                     <div className="emil-accordion" data-open={isActive}>
                       <div className="emil-accordion-inner">
                         <div className="ps-8 pt-3">
-                          <p className="text-[15px] leading-[1.7] text-[#6e6e73]">
+                          <p className="text-[15px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
                             {step.summary[locale]}
                           </p>
-                          <ul className="mt-3 space-y-1.5 text-[13.5px] leading-relaxed text-[#1d1d1f]">
+                          <ul className="mt-3 space-y-1.5 text-[13.5px] leading-relaxed text-[#1d1d1f] dark:text-[#e4e4e7]">
                             {step.highlights[locale].slice(0, 2).map((h) => (
                               <li key={h} className="flex items-start gap-2">
-                                <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[#0071e3]" />
+                                <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[#0071e3] dark:text-[#2997ff]" />
                                 <span>{h}</span>
                               </li>
                             ))}
@@ -491,7 +495,7 @@ export function HomeView({
                   locale={locale}
                   routeId="product-overview"
                   onNavigate={onNavigate}
-                  className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#0066cc] hover:underline"
+                  className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
                 >
                   <span>
                     {isFa ? 'ببینید همه بخش‌ها چطور به هم وصل‌اند' : 'Explore full product overview'}
@@ -514,14 +518,14 @@ export function HomeView({
       {/* =====================================================================
           4. 14 MODULES BENTO GRID (#f5f5f7)
          ===================================================================== */}
-      <section className="bg-[#f5f5f7] py-24 sm:py-32">
+      <section className="bg-[#f5f5f7] py-24 dark:border-y dark:border-white/[0.06] dark:bg-[#0f0f11] sm:py-32">
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="text-[13px] font-medium text-[#0071e3]">
+              <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
                 {isFa ? 'یک هسته واحد؛ ورود از دردِ مشخص' : 'One Unified Core, Modular By Design'}
               </p>
-              <h2 className="mt-3 text-[34px] font-semibold leading-[1.14] tracking-tight text-[#1d1d1f] sm:text-[46px]">
+              <h2 className="mt-3 text-[34px] font-semibold leading-[1.14] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[46px]">
                 {isFa
                   ? 'فقط بخشی که امروز لازم دارید را روشن کنید؛ بقیه منتظر رشد شما می‌مانند.'
                   : 'Turn on only what you need today. Activate more with zero rework.'}
@@ -532,7 +536,7 @@ export function HomeView({
               locale={locale}
               routeId="product-modules"
               onNavigate={onNavigate}
-              className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#0066cc] hover:underline"
+              className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
             >
               <span>{isFa ? 'مشاهده فهرست تمام امکانات' : 'Explore all features'}</span>
               <ArrowIcon className="emil-arrow emil-arrow-end h-4 w-4" />
@@ -543,18 +547,18 @@ export function HomeView({
             {bentoPillars.map((card) => (
               <div
                 key={card.title}
-                className="flex flex-col justify-between rounded-[24px] bg-white p-8 sm:p-9"
+                className="flex flex-col justify-between rounded-[24px] bg-white p-8 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08] sm:p-9"
               >
                 <div>
-                  <p className="text-[12.5px] font-medium text-[#0071e3]">{card.kicker}</p>
-                  <h3 className="mt-2.5 text-[23px] font-semibold leading-snug tracking-tight text-[#1d1d1f]">
+                  <p className="text-[12.5px] font-medium text-[#0071e3] dark:text-[#2997ff]">{card.kicker}</p>
+                  <h3 className="mt-2.5 text-[23px] font-semibold leading-snug tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
                     {card.title}
                   </h3>
-                  <p className="mt-3 text-[15px] leading-[1.7] text-[#6e6e73]">{card.body}</p>
-                  <ul className="mt-5 space-y-2 border-t border-black/[0.06] pt-5 text-[13.5px] text-[#1d1d1f]">
+                  <p className="mt-3 text-[15px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">{card.body}</p>
+                  <ul className="mt-5 space-y-2 border-t border-black/[0.06] pt-5 text-[13.5px] text-[#1d1d1f] dark:border-white/[0.08] dark:text-[#e4e4e7]">
                     {card.specs.map((spec) => (
                       <li key={spec} className="flex items-start gap-2.5">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0071e3]" />
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#2997ff]" />
                         <span>{spec}</span>
                       </li>
                     ))}
@@ -566,7 +570,7 @@ export function HomeView({
                     locale={locale}
                     routeId={card.routeId}
                     onNavigate={onNavigate}
-                    className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0066cc] hover:underline"
+                    className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
                   >
                     <span>{card.linkLabel}</span>
                     <ArrowIcon className="emil-arrow emil-arrow-end h-4 w-4" />
@@ -581,7 +585,7 @@ export function HomeView({
       {/* =====================================================================
           5. DARK CINEMA CHAPTER: Triple Deployment Freedom (#000000)
          ===================================================================== */}
-      <section className="bg-black py-24 text-white sm:py-32">
+      <section className="bg-black py-24 text-white dark:border-y dark:border-white/[0.08] dark:bg-[#050507] sm:py-32">
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
           <div className="max-w-3xl">
             <p className="text-[13px] font-medium tracking-wide text-[#2997ff]">
@@ -603,7 +607,7 @@ export function HomeView({
             {DEPLOYMENT_MODES.map((mode) => (
               <div
                 key={mode.id}
-                className="flex flex-col justify-between rounded-[24px] bg-[#161617] p-8"
+                className="flex flex-col justify-between rounded-[24px] bg-[#161617] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]"
               >
                 <div>
                   <p className="text-[12.5px] font-medium text-[#2997ff]">
@@ -658,13 +662,13 @@ export function HomeView({
       {/* =====================================================================
           6. BUILT FOR YOUR TEAM: Segmented Industry Playbooks (#ffffff)
          ===================================================================== */}
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-white py-24 dark:bg-[#09090b] sm:py-32">
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-[13px] font-medium text-[#0071e3]">
+            <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
               {isFa ? 'مناسب انواع مدل‌های کسب‌وکار' : 'Built For How Your Team Operates'}
             </p>
-            <h2 className="mt-3 text-[34px] font-semibold leading-[1.14] tracking-tight text-[#1d1d1f] sm:text-[46px]">
+            <h2 className="mt-3 text-[34px] font-semibold leading-[1.14] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[46px]">
               {isFa
                 ? 'یک نرم‌افزار؛ هماهنگ با روش کار کسب‌وکار شما.'
                 : 'One unified platform. Tailored to your industry.'}
@@ -676,7 +680,7 @@ export function HomeView({
             <div
               role="tablist"
               aria-label={isFa ? 'انتخاب نوع کسب‌وکار' : 'Select business type'}
-              className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-[#e8e8ed]/85 p-1"
+              className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-[#e8e8ed]/85 p-1 dark:bg-white/[0.07] dark:ring-1 dark:ring-white/[0.08]"
             >
               {AUDIENCE_TABS.map((tab) => {
                 const selected = tab.id === activeAudience.id;
@@ -689,8 +693,8 @@ export function HomeView({
                     onClick={() => setActiveAudienceId(tab.id)}
                     className={`emil-segment shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-[13px] ${
                       selected
-                        ? 'bg-white font-semibold text-[#1d1d1f] shadow-[0_1px_3px_rgba(0,0,0,0.08)]'
-                        : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f]'
+                        ? 'bg-white font-semibold text-[#1d1d1f] shadow-[0_1px_3px_rgba(0,0,0,0.08)] dark:bg-white/[0.15] dark:text-[#fafafa] dark:shadow-[0_1px_3px_rgba(0,0,0,0.45)]'
+                        : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
                     }`}
                   >
                     {tab.label[locale]}
@@ -702,20 +706,20 @@ export function HomeView({
 
           <div className="mt-14 grid items-start gap-12 lg:grid-cols-12">
             <div key={activeAudience.id} className="emil-swap lg:col-span-5">
-              <p className="text-[12.5px] font-semibold text-[#0071e3]">
+              <p className="text-[12.5px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
                 {activeAudience.label[locale]}
               </p>
-              <h3 className="mt-2.5 text-[26px] font-semibold leading-snug tracking-tight text-[#1d1d1f]">
+              <h3 className="mt-2.5 text-[26px] font-semibold leading-snug tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
                 {activeAudience.headline[locale]}
               </h3>
-              <p className="mt-4 text-[15px] leading-[1.72] text-[#6e6e73]">
+              <p className="mt-4 text-[15px] leading-[1.72] text-[#6e6e73] dark:text-[#a1a1aa]">
                 {activeAudience.description[locale]}
               </p>
 
-              <ul className="mt-6 space-y-2.5 border-t border-black/[0.08] pt-6 text-[14px] leading-relaxed text-[#1d1d1f]">
+              <ul className="mt-6 space-y-2.5 border-t border-black/[0.08] pt-6 text-[14px] leading-relaxed text-[#1d1d1f] dark:border-white/[0.08] dark:text-[#e4e4e7]">
                 {activeAudience.capabilities[locale].map((cap) => (
                   <li key={cap} className="flex items-start gap-2.5">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#0071e3]" />
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#2997ff]" />
                     <span>{cap}</span>
                   </li>
                 ))}
@@ -727,7 +731,7 @@ export function HomeView({
                   routeId="solutions-business-type"
                   hash={activeAudience.id}
                   onNavigate={onNavigate}
-                  className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#0066cc] hover:underline"
+                  className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
                 >
                   <span>{isFa ? 'مشاهده کامل این راهکار' : 'Read full industry playbook'}</span>
                   <ArrowIcon className="emil-arrow emil-arrow-end h-4 w-4" />
@@ -741,12 +745,12 @@ export function HomeView({
           </div>
 
           {/* 5 Built-in Onboarding Templates */}
-          <div className="mt-20 border-t border-black/[0.08] pt-14">
+          <div className="mt-20 border-t border-black/[0.08] pt-14 dark:border-white/[0.08]">
             <div className="max-w-2xl">
-              <p className="text-[12.5px] font-medium text-[#6e6e73]">
+              <p className="text-[12.5px] font-medium text-[#6e6e73] dark:text-[#a1a1aa]">
                 {isFa ? '۵ الگوی آماده شروع سریع' : '5 Built-In Onboarding Templates'}
               </p>
-              <h3 className="mt-2 text-[24px] font-semibold tracking-tight text-[#1d1d1f]">
+              <h3 className="mt-2 text-[24px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
                 {isFa
                   ? 'در کمتر از یک دقیقه، دقیقاً با بخش‌های مورد نیازتان شروع کنید.'
                   : 'Start clean with only the features your workflow requires.'}
@@ -755,14 +759,14 @@ export function HomeView({
 
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
               {ONBOARDING_TEMPLATES.map((tpl) => (
-                <div key={tpl.id} className="rounded-[20px] bg-[#f5f5f7] p-6">
-                  <h4 className="text-[15.5px] font-semibold text-[#1d1d1f]">
+                <div key={tpl.id} className="rounded-[20px] bg-[#f5f5f7] p-6 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+                  <h4 className="text-[15.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                     {tpl.name[locale]}
                   </h4>
-                  <p className="mt-2 text-[13px] leading-relaxed text-[#6e6e73]">
+                  <p className="mt-2 text-[13px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
                     {tpl.audience[locale]}
                   </p>
-                  <p className="mt-3 border-t border-black/[0.06] pt-3 text-[12px] leading-relaxed text-[#1d1d1f]">
+                  <p className="mt-3 border-t border-black/[0.06] pt-3 text-[12px] leading-relaxed text-[#1d1d1f] dark:border-white/[0.08] dark:text-[#d4d4d8]">
                     {tpl.includedModules[locale]}
                   </p>
                 </div>
@@ -775,19 +779,19 @@ export function HomeView({
       {/* =====================================================================
           7. SECURITY, PRIVACY & REGIONAL COMPLIANCE (#f5f5f7)
          ===================================================================== */}
-      <section className="bg-[#f5f5f7] py-24 sm:py-32">
+      <section className="bg-[#f5f5f7] py-24 dark:border-y dark:border-white/[0.06] dark:bg-[#0f0f11] sm:py-32">
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="text-[13px] font-medium text-[#0071e3]">
+              <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
                 {isFa ? 'امنیت اطلاعات و تطابق با بازار ایران' : 'Security & Regional Compliance'}
               </p>
-              <h2 className="mt-3 text-[32px] font-semibold leading-[1.14] tracking-tight text-[#1d1d1f] sm:text-[42px]">
+              <h2 className="mt-3 text-[32px] font-semibold leading-[1.14] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[42px]">
                 {isFa
                   ? 'خیالتان از امنیت داده‌ها و قوانین مالی ایران راحت باشد.'
                   : 'Server-authoritative privacy and native global compliance.'}
               </h2>
-              <p className="mt-4 text-[16px] leading-[1.7] text-[#6e6e73]">
+              <p className="mt-4 text-[16px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
                 {isFa
                   ? 'اطلاعات هر شرکت و شعبه کاملاً جداست، محدودیت دسترسی کارشناسان فروش در کل نرم‌افزار اعمال می‌شود و هر تغییر حساس در گزارش تاریخچه تغییرات ثبت می‌گردد.'
                   : 'Every workspace is strictly isolated, sales rep visibility rules are enforced server-side across every screen and export, and all sensitive actions are captured in an immutable Audit Trail.'}
@@ -798,7 +802,7 @@ export function HomeView({
                   routeId="solutions-business-need"
                   hash="sales-privacy"
                   onNavigate={onNavigate}
-                  className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#0066cc] hover:underline"
+                  className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
                 >
                   <span>{isFa ? 'بیشتر درباره امنیت و دسترسی‌ها' : 'Explore security & privacy'}</span>
                   <ArrowIcon className="emil-arrow emil-arrow-end h-4 w-4" />
@@ -855,12 +859,12 @@ export function HomeView({
               ).map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.title} className="rounded-[22px] bg-white p-7">
-                    <Icon className="h-5 w-5 text-[#0071e3]" />
-                    <h3 className="mt-4 text-[18px] font-semibold leading-snug text-[#1d1d1f]">
+                  <div key={item.title} className="rounded-[22px] bg-white p-7 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08]">
+                    <Icon className="h-5 w-5 text-[#0071e3] dark:text-[#2997ff]" />
+                    <h3 className="mt-4 text-[18px] font-semibold leading-snug text-[#1d1d1f] dark:text-[#fafafa]">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-[14px] leading-[1.7] text-[#6e6e73]">{item.body}</p>
+                    <p className="mt-2.5 text-[14px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">{item.body}</p>
                   </div>
                 );
               })}
@@ -872,46 +876,46 @@ export function HomeView({
       {/* =====================================================================
           8. AI COPILOT (18 TOOLS), AUTOMATION & OPEN MCP (#ffffff)
          ===================================================================== */}
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-white py-24 dark:bg-[#09090b] sm:py-32">
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
           <div className="grid items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="text-[13px] font-medium text-[#0071e3]">
+              <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
                 {isFa ? 'دستیار هوشمند و اتصال به ابزارهای بیرونی' : 'Permission-Safe AI Copilot & Open MCP'}
               </p>
-              <h2 className="mt-3 text-[32px] font-semibold leading-[1.14] tracking-tight text-[#1d1d1f] sm:text-[42px]">
+              <h2 className="mt-3 text-[32px] font-semibold leading-[1.14] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[42px]">
                 {isFa
                   ? 'دستیار هوشمند با ۱۸ ابزار، ۶ ابزار سرور MCP و ۵ رویداد وب‌هوک.'
                   : '18 live AI Copilot tools, 6 MCP tools, and event webhooks.'}
               </h2>
-              <p className="mt-4 text-[16px] leading-[1.7] text-[#6e6e73]">
+              <p className="mt-4 text-[16px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
                 {isFa
                   ? 'در نسخه ابری حرفه‌ای، از دستیار هوشمند به زبان فارسی گزارش فروش، چک‌ها و بدهکاران را بخواهید یا مستقیم پیش‌فاکتور، کار و هزینه ثبت کنید، دقیقاً در چارچوب دسترسی خودتان. در نسخه سازمانی هم Claude Desktop، Cursor و n8n را به برندیار وصل کنید.'
                   : 'In Pro Cloud, ask Brandyar AI Copilot to analyze overdue receivables or draft quotes, deals, tasks, and orders, enforcing exact user permissions. On Enterprise, connect Claude Desktop, Cursor, or n8n via JSON-RPC MCP and webhooks.'}
               </p>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-[20px] bg-[#f5f5f7] p-6">
-                  <p className="text-[26px] font-semibold text-[#1d1d1f] tabular-nums">
+                <div className="rounded-[20px] bg-[#f5f5f7] p-6 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+                  <p className="text-[26px] font-semibold text-[#1d1d1f] tabular-nums dark:text-[#fafafa]">
                     {isFa ? '۱۰ + ۸' : '10 + 8'}
                   </p>
-                  <p className="mt-1 text-[13.5px] font-medium text-[#1d1d1f]">
+                  <p className="mt-1 text-[13.5px] font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">
                     {isFa ? 'ابزار گزارش‌گیری و اقدام هوشمند' : 'Read & Action AI Tools'}
                   </p>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#6e6e73]">
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
                     {isFa
                       ? 'با رعایت کامل سطح دسترسی هر کاربر و ثبت همه اقدامات در تاریخچه.'
                       : 'Strictly scoped to user permissions with full audit logging.'}
                   </p>
                 </div>
-                <div className="rounded-[20px] bg-[#f5f5f7] p-6">
-                  <p className="text-[26px] font-semibold text-[#1d1d1f] tabular-nums">
+                <div className="rounded-[20px] bg-[#f5f5f7] p-6 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+                  <p className="text-[26px] font-semibold text-[#1d1d1f] tabular-nums dark:text-[#fafafa]">
                     {isFa ? '۶ ابزار + ۵ رویداد' : '6 MCP + 5 Events'}
                   </p>
-                  <p className="mt-1 text-[13.5px] font-medium text-[#1d1d1f]">
+                  <p className="mt-1 text-[13.5px] font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">
                     {isFa ? 'سرور MCP و وب‌هوک‌های اتوماسیون' : 'JSON-RPC MCP & Webhooks'}
                   </p>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#6e6e73]">
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
                     {isFa
                       ? 'کلیدهای API، وب‌هوک برای n8n و پنل پیامکی با تست یک‌کلیک.'
                       : 'Scoped API Keys, n8n/Zapier JSON webhooks & 1-click Test Run.'}
@@ -924,7 +928,7 @@ export function HomeView({
                   locale={locale}
                   routeId="product-ai"
                   onNavigate={onNavigate}
-                  className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#0066cc] hover:underline"
+                  className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
                 >
                   <span>{isFa ? 'مشاهده کامل ۱۸ ابزار هوشمند و MCP' : 'Inspect all 18 AI & 6 MCP tools'}</span>
                   <ArrowIcon className="emil-arrow emil-arrow-end h-4 w-4" />
@@ -933,7 +937,7 @@ export function HomeView({
                   locale={locale}
                   routeId="docs-api"
                   onNavigate={onNavigate}
-                  className="text-[14.5px] font-medium text-[#6e6e73] hover:text-[#1d1d1f]"
+                  className="text-[14.5px] font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]"
                 >
                   {isFa ? 'مرجع API' : 'API Reference'}
                 </AppLink>
@@ -941,7 +945,7 @@ export function HomeView({
             </div>
 
             {/* Clean Real Tool Manifest Card */}
-            <div className="rounded-[26px] bg-[#161617] p-7 text-white sm:p-8 lg:col-span-6">
+            <div className="rounded-[26px] bg-[#161617] p-7 text-white dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.1] sm:p-8 lg:col-span-6">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="flex items-center gap-2.5">
                   <Terminal className="h-4 w-4 text-[#2997ff]" />
@@ -1001,12 +1005,12 @@ export function HomeView({
       {/* =====================================================================
           9. PRICING: Interactive Live Seat Calculator (#f5f5f7)
          ===================================================================== */}
-      <section className="bg-[#f5f5f7] py-24 sm:py-32">
+      <section className="bg-[#f5f5f7] py-24 dark:border-y dark:border-white/[0.06] dark:bg-[#0f0f11] sm:py-32">
         <div className="mx-auto mb-12 max-w-[760px] px-5 text-center sm:px-8">
-          <p className="text-[13px] font-medium text-[#6e6e73]">
+          <p className="text-[13px] font-medium text-[#6e6e73] dark:text-[#a1a1aa]">
             {isFa ? 'قیمت‌گذاری شفاف تومانی · ۲ ماه رایگان در خرید سالانه' : 'Transparent Pricing · 2 Months Free Annually'}
           </p>
-          <h2 className="mt-3 text-[34px] font-semibold leading-[1.14] tracking-tight text-[#1d1d1f] sm:text-[46px]">
+          <h2 className="mt-3 text-[34px] font-semibold leading-[1.14] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[46px]">
             {isFa
               ? 'با دسکتاپ رایگان یا ۳۰ روز تست ابری شروع کنید.'
               : 'Start free on Desktop or try Pro Cloud free for 30 days.'}
@@ -1025,18 +1029,18 @@ export function HomeView({
       {/* =====================================================================
           10. AUTHENTIC BUYER FAQS (#ffffff)
          ===================================================================== */}
-      <section className="bg-white py-24 sm:py-28">
+      <section className="bg-white py-24 dark:bg-[#09090b] sm:py-28">
         <div className="mx-auto max-w-[840px] px-5 sm:px-8">
           <div className="text-center">
-            <p className="text-[13px] font-medium text-[#0071e3]">
+            <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
               {isFa ? 'پاسخ شفاف و کوتاه' : 'Clear, Honest Answers'}
             </p>
-            <h2 className="mt-2.5 text-[30px] font-semibold tracking-tight text-[#1d1d1f] sm:text-[40px]">
+            <h2 className="mt-2.5 text-[30px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[40px]">
               {isFa ? 'سوالات پرتکرار درباره برندیار' : 'Frequently Asked Questions'}
             </h2>
           </div>
 
-          <div className="mt-12 divide-y divide-black/[0.08] border-y border-black/[0.08]">
+          <div className="mt-12 divide-y divide-black/[0.08] border-y border-black/[0.08] dark:divide-white/[0.08] dark:border-white/[0.08]">
             {homeFaqs.map((item) => {
               const isOpen = openFaqId === item.id;
               return (
@@ -1047,18 +1051,18 @@ export function HomeView({
                     onClick={() => setOpenFaqId(isOpen ? '' : item.id)}
                     className="flex w-full items-center justify-between gap-4 text-start"
                   >
-                    <span className="text-[16.5px] font-semibold text-[#1d1d1f]">
+                    <span className="text-[16.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                       {item.question[locale]}
                     </span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#6e6e73] transition-transform duration-[200ms] ease-[var(--ease-out)] ${
-                        isOpen ? 'rotate-180 text-[#0071e3]' : ''
+                      className={`h-5 w-5 shrink-0 text-[#6e6e73] transition-transform duration-[200ms] ease-[var(--ease-out)] dark:text-[#a1a1aa] ${
+                        isOpen ? 'rotate-180 text-[#0071e3] dark:text-[#2997ff]' : ''
                       }`}
                     />
                   </button>
                   <div className="emil-accordion" data-open={isOpen}>
                     <div className="emil-accordion-inner">
-                      <p className="pt-3.5 text-[15px] leading-[1.72] text-[#6e6e73]">
+                      <p className="pt-3.5 text-[15px] leading-[1.72] text-[#6e6e73] dark:text-[#a1a1aa]">
                         {item.answer[locale]}
                       </p>
                     </div>
@@ -1073,7 +1077,7 @@ export function HomeView({
               locale={locale}
               routeId="pricing"
               onNavigate={onNavigate}
-              className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#0066cc] hover:underline"
+              className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
             >
               <span>
                 {isFa
@@ -1089,7 +1093,7 @@ export function HomeView({
       {/* =====================================================================
           11. FINAL CTA: Quiet Dark Finish (#000000)
          ===================================================================== */}
-      <section className="bg-black py-24 text-white">
+      <section className="bg-black py-24 text-white dark:border-t dark:border-white/[0.08] dark:bg-[#050507]">
         <div className="mx-auto max-w-[780px] px-5 text-center sm:px-8">
           <h2 className="text-[32px] font-semibold leading-[1.16] tracking-tight sm:text-[44px]">
             {isFa
@@ -1106,7 +1110,7 @@ export function HomeView({
               href={CLOUD_APP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="emil-press inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#0071e3] px-7 text-[15px] font-medium text-white hover:bg-[#0077ed]"
+              className="emil-press inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#0071e3] px-7 text-[15px] font-medium text-white hover:bg-[#0077ed] dark:bg-white dark:text-[#09090b] dark:hover:bg-[#e4e4e7]"
             >
               {isFa ? 'شروع ۳۰ روز تست رایگان ابری' : 'Start 30-Day Free Cloud Trial'}
             </a>
@@ -1114,7 +1118,7 @@ export function HomeView({
               locale={locale}
               routeId="download"
               onNavigate={onNavigate}
-              className="emil-press inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#272729] px-7 text-[15px] font-medium text-white hover:bg-[#333336]"
+              className="emil-press inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#272729] px-7 text-[15px] font-medium text-white hover:bg-[#333336] dark:bg-white/[0.08] dark:ring-1 dark:ring-white/[0.12] dark:hover:bg-white/[0.14]"
             >
               {isFa ? `دانلود رایگان دسکتاپ (${release.version})` : `Download Desktop v${release.version}`}
             </AppLink>

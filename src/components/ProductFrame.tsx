@@ -43,16 +43,16 @@ export function ProductFrame({
         className={`group relative overflow-hidden rounded-[20px] ${
           isDark
             ? 'bg-[#1d1d1f] ring-1 ring-white/12 shadow-[0_32px_80px_rgba(0,0,0,0.55)]'
-            : 'bg-white ring-1 ring-black/[0.07] shadow-[0_24px_64px_rgba(0,0,0,0.07)]'
+            : 'bg-white ring-1 ring-black/[0.07] shadow-[0_24px_64px_rgba(0,0,0,0.07)] dark:bg-[#111114] dark:ring-white/[0.12] dark:shadow-[0_32px_90px_rgba(0,0,0,0.75)]'
         } ${className}`}
       >
         {/* Ultra-quiet frameless-feel hardware display with blur-masked crossfade */}
-        <div className="relative bg-[#f5f5f7]">
+        <div className="relative bg-[#f5f5f7] dark:bg-[#111114]">
           {!imgError ? (
             <button
               type="button"
               onClick={() => allowZoom && setZoomOpen(true)}
-              className={`block w-full text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071e3] ${
+              className={`block w-full text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071e3] dark:focus-visible:outline-[#2997ff] ${
                 allowZoom ? 'cursor-zoom-in' : 'cursor-default'
               }`}
               aria-label={asset.title[locale]}
@@ -67,9 +67,13 @@ export function ProductFrame({
               />
             </button>
           ) : (
-            <div className="flex aspect-[16/9] w-full flex-col items-center justify-center bg-[#f5f5f7] p-8 text-center">
-              <p className="text-base font-semibold text-[#1d1d1f]">{asset.title[locale]}</p>
-              <p className="font-mono-code mt-1 text-xs text-[#6e6e73]">{asset.pathLabel}</p>
+            <div className="flex aspect-[16/9] w-full flex-col items-center justify-center bg-[#f5f5f7] p-8 text-center dark:bg-[#111114]">
+              <p className="text-base font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
+                {asset.title[locale]}
+              </p>
+              <p className="font-mono-code mt-1 text-xs text-[#6e6e73] dark:text-[#a1a1aa]">
+                {asset.pathLabel}
+              </p>
             </div>
           )}
 
@@ -110,7 +114,7 @@ export function ProductFrame({
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="max-h-[calc(92vh-56px)] overflow-auto bg-white">
+            <div className="max-h-[calc(92vh-56px)] overflow-auto bg-white dark:bg-[#09090b]">
               <img
                 src={asset.src}
                 alt={asset.alt[locale]}

@@ -1,10 +1,24 @@
 <!doctype html>
-<html lang="__HTML_LANG__" dir="__HTML_DIR__">
+<html lang="__HTML_LANG__" dir="__HTML_DIR__" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/assets/aistudio/brandyar-icon-black_9e0c191b.png" />
     <link rel="apple-touch-icon" href="/assets/aistudio/brandyar-icon-black_9e0c191b.png" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('brandyar-theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
     <!--SEO_HEAD-->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,7 +27,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-white text-[#1d1d1f] antialiased selection:bg-[#0071e3]/15 selection:text-[#0071e3]">
+  <body class="bg-white text-[#1d1d1f] antialiased selection:bg-[#0071e3]/15 selection:text-[#0071e3] dark:bg-[#09090b] dark:text-[#fafafa] dark:selection:bg-[#2997ff]/25 dark:selection:text-[#60a5fa]">
     <div id="root"><!--SEO_SSR_BODY--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

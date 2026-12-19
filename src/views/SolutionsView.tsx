@@ -200,14 +200,14 @@ export function SolutionsView({
       ];
 
   return (
-    <div className="bg-white">
+    <div className="bg-white dark:bg-[#09090b]">
       {/* Quiet Apple Sub-Navigation Bar */}
-      <div className="border-b border-black/[0.06] bg-[#f5f5f7]/75">
+      <div className="border-b border-black/[0.06] bg-[#f5f5f7]/75 dark:border-white/[0.08] dark:bg-[#0f0f11]/85">
         <div className="mx-auto flex max-w-[1120px] items-center gap-6 overflow-x-auto px-5 py-3 sm:px-8">
-          <span className="shrink-0 text-[12.5px] font-semibold text-[#1d1d1f]">
+          <span className="shrink-0 text-[12.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
             {isFa ? 'راهکارها' : 'Solutions'}
           </span>
-          <span className="h-3.5 w-px shrink-0 bg-black/15" aria-hidden="true" />
+          <span className="h-3.5 w-px shrink-0 bg-black/15 dark:bg-white/15" aria-hidden="true" />
           <nav aria-label="Solutions sections" className="flex items-center gap-6">
             <AppLink
               locale={locale}
@@ -215,8 +215,8 @@ export function SolutionsView({
               onNavigate={onNavigate}
               className={`shrink-0 whitespace-nowrap text-[13px] transition-colors ${
                 routeId === 'solutions-business-type'
-                  ? 'font-semibold text-[#0071e3]'
-                  : 'text-[#6e6e73] hover:text-[#1d1d1f]'
+                  ? 'font-semibold text-[#0071e3] dark:text-[#2997ff]'
+                  : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
               }`}
             >
               {isFa ? 'بر اساس نوع کسب‌وکار' : 'By Business Type'}
@@ -227,8 +227,8 @@ export function SolutionsView({
               onNavigate={onNavigate}
               className={`shrink-0 whitespace-nowrap text-[13px] transition-colors ${
                 routeId === 'solutions-business-need'
-                  ? 'font-semibold text-[#0071e3]'
-                  : 'text-[#6e6e73] hover:text-[#1d1d1f]'
+                  ? 'font-semibold text-[#0071e3] dark:text-[#2997ff]'
+                  : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
               }`}
             >
               {isFa ? 'بر اساس نیاز کسب‌وکار' : 'By Business Need'}
@@ -245,10 +245,10 @@ export function SolutionsView({
           <section className="py-20 sm:py-28">
             <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
               <div className="mx-auto max-w-3xl text-center">
-                <p className="text-[13px] font-medium text-[#0071e3]">
+                <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
                   {isFa ? 'راهکارها · بر اساس نوع کسب‌وکار' : 'Solutions · By Business Type'}
                 </p>
-                <h1 className="mt-3 text-[36px] font-semibold leading-[1.12] tracking-tight text-[#1d1d1f] sm:text-[52px]">
+                <h1 className="mt-3 text-[36px] font-semibold leading-[1.12] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[52px]">
                   {isFa
                     ? 'ساخته‌شده بر اساس روش واقعی کار کسب‌وکار شما.'
                     : 'Shaped around how your industry actually runs.'}
@@ -259,7 +259,7 @@ export function SolutionsView({
               <div className="mt-9 flex justify-center">
                 <div
                   role="tablist"
-                  className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-[#e8e8ed]/85 p-1"
+                  className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-[#e8e8ed]/85 p-1 dark:bg-white/[0.07] dark:ring-1 dark:ring-white/[0.08]"
                 >
                   {AUDIENCE_TABS.map((tab) => {
                     const selected = tab.id === activeAudience.id;
@@ -275,8 +275,8 @@ export function SolutionsView({
                         }}
                         className={`emil-segment shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-[13px] ${
                           selected
-                            ? 'bg-white font-semibold text-[#1d1d1f] shadow-[0_1px_3px_rgba(0,0,0,0.08)]'
-                            : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f]'
+                            ? 'bg-white font-semibold text-[#1d1d1f] shadow-[0_1px_3px_rgba(0,0,0,0.08)] dark:bg-white/[0.15] dark:text-[#fafafa] dark:shadow-[0_1px_3px_rgba(0,0,0,0.45)]'
+                            : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
                         }`}
                       >
                         {tab.label[locale]}
@@ -288,40 +288,40 @@ export function SolutionsView({
 
               <div className="mt-14 grid items-start gap-12 lg:grid-cols-12">
                 <div key={activeAudience.id} className="emil-swap lg:col-span-5">
-                  <p className="text-[12.5px] font-semibold text-[#0071e3]">
+                  <p className="text-[12.5px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
                     {activeAudience.label[locale]}
                   </p>
-                  <h2 className="mt-2.5 text-[28px] font-semibold leading-snug tracking-tight text-[#1d1d1f]">
+                  <h2 className="mt-2.5 text-[28px] font-semibold leading-snug tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
                     {activeAudience.headline[locale]}
                   </h2>
 
-                  <div className="mt-5 rounded-[18px] bg-[#f5f5f7] p-5">
-                    <p className="text-[12px] font-semibold text-[#6e6e73]">
+                  <div className="mt-5 rounded-[18px] bg-[#f5f5f7] p-5 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+                    <p className="text-[12px] font-semibold text-[#6e6e73] dark:text-[#a1a1aa]">
                       {isFa ? 'دغدغه رایج این کسب‌وکارها' : 'The Operational Bottleneck'}
                     </p>
-                    <p className="mt-1.5 text-[14px] leading-[1.68] text-[#1d1d1f]">
+                    <p className="mt-1.5 text-[14px] leading-[1.68] text-[#1d1d1f] dark:text-[#e4e4e7]">
                       {activeAudience.painPoint[locale]}
                     </p>
                   </div>
 
-                  <p className="mt-5 text-[15.5px] leading-[1.7] text-[#6e6e73]">
+                  <p className="mt-5 text-[15.5px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
                     {activeAudience.description[locale]}
                   </p>
 
-                  <ul className="mt-7 space-y-3 border-t border-black/[0.08] pt-7 text-[14.5px] leading-relaxed text-[#1d1d1f]">
+                  <ul className="mt-7 space-y-3 border-t border-black/[0.08] pt-7 text-[14.5px] leading-relaxed text-[#1d1d1f] dark:border-white/[0.08] dark:text-[#e4e4e7]">
                     {activeAudience.capabilities[locale].map((cap) => (
                       <li key={cap} className="flex items-start gap-2.5">
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-[#0071e3]" />
+                        <Check className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#2997ff]" />
                         <span>{cap}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <div className="mt-7 border-t border-black/[0.08] pt-5">
-                    <p className="text-[12px] font-medium text-[#86868b]">
+                  <div className="mt-7 border-t border-black/[0.08] pt-5 dark:border-white/[0.08]">
+                    <p className="text-[12px] font-medium text-[#86868b] dark:text-[#71717a]">
                       {isFa ? 'امکانات متصل در این راهکار' : 'Connected Features in This Playbook'}
                     </p>
-                    <p className="mt-1 text-[13.5px] font-medium text-[#1d1d1f]">
+                    <p className="mt-1 text-[13.5px] font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">
                       {activeAudience.modulesUsed[locale].join(' · ')}
                     </p>
                   </div>
@@ -339,7 +339,7 @@ export function SolutionsView({
                               : 'solution-wholesale'
                       }
                       onNavigate={onNavigate}
-                      className="emil-press inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#0071e3] px-5 text-[14px] font-medium text-white hover:bg-[#0077ed]"
+                      className="emil-press inline-flex min-h-[42px] items-center justify-center rounded-full bg-[#0071e3] px-5 text-[14px] font-medium text-white hover:bg-[#0077ed] dark:bg-white dark:text-[#09090b] dark:hover:bg-[#e4e4e7]"
                     >
                       {isFa ? 'مشاهده صفحه تخصصی این صنف' : 'Explore dedicated industry page'}
                     </AppLink>
@@ -347,7 +347,7 @@ export function SolutionsView({
                       locale={locale}
                       routeId="demo"
                       onNavigate={onNavigate}
-                      className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0066cc] hover:underline"
+                      className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
                     >
                       <span>{isFa ? 'درخواست جلسه معرفی' : 'Book a walkthrough'}</span>
                       <ArrowIcon className="emil-arrow emil-arrow-end h-4 w-4" />
@@ -363,13 +363,13 @@ export function SolutionsView({
           </section>
 
           {/* 5 Onboarding Workspace Templates */}
-          <section className="bg-[#f5f5f7] py-20 sm:py-24">
+          <section className="bg-[#f5f5f7] py-20 dark:border-y dark:border-white/[0.06] dark:bg-[#0f0f11] sm:py-24">
             <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
               <div className="max-w-2xl">
-                <p className="text-[13px] font-medium text-[#0071e3]">
+                <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
                   {isFa ? 'شروع سریع متناسب با کسب‌وکار شما' : 'Onboarding Workspace Templates'}
                 </p>
-                <h2 className="mt-2.5 text-[28px] font-semibold tracking-tight text-[#1d1d1f] sm:text-[36px]">
+                <h2 className="mt-2.5 text-[28px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[36px]">
                   {isFa
                     ? '۵ الگوی آماده برای شروع بدون پیچیدگی.'
                     : '5 built-in presets tailored to your business model.'}
@@ -378,14 +378,14 @@ export function SolutionsView({
 
               <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
                 {ONBOARDING_TEMPLATES.map((tpl) => (
-                  <div key={tpl.id} className="rounded-[20px] bg-white p-6">
-                    <h3 className="text-[15.5px] font-semibold text-[#1d1d1f]">
+                  <div key={tpl.id} className="rounded-[20px] bg-white p-6 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08]">
+                    <h3 className="text-[15.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                       {tpl.name[locale]}
                     </h3>
-                    <p className="mt-2 text-[13px] leading-relaxed text-[#6e6e73]">
+                    <p className="mt-2 text-[13px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
                       {tpl.audience[locale]}
                     </p>
-                    <p className="mt-3 border-t border-black/[0.06] pt-3 text-[12px] leading-relaxed text-[#1d1d1f]">
+                    <p className="mt-3 border-t border-black/[0.06] pt-3 text-[12px] leading-relaxed text-[#1d1d1f] dark:border-white/[0.08] dark:text-[#d4d4d8]">
                       {tpl.includedModules[locale]}
                     </p>
                   </div>
@@ -403,17 +403,17 @@ export function SolutionsView({
         <section className="py-20 sm:py-28">
           <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
             <div className="max-w-3xl">
-              <p className="text-[13px] font-medium text-[#0071e3]">
+              <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
                 {isFa ? 'راهکارها · بر اساس نیاز کسب‌وکار' : 'Solutions · By Business Need'}
               </p>
-              <h1 className="mt-3 text-[36px] font-semibold leading-[1.12] tracking-tight text-[#1d1d1f] sm:text-[52px]">
+              <h1 className="mt-3 text-[36px] font-semibold leading-[1.12] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[52px]">
                 {isFa
                   ? 'راه‌حل عملی برای پنج دغدغه اصلی مدیریت، فروش و مالی.'
                   : 'Practical answers to five critical operational needs.'}
               </h1>
             </div>
 
-            <div className="mt-16 divide-y divide-black/[0.08] border-y border-black/[0.08]">
+            <div className="mt-16 divide-y divide-black/[0.08] border-y border-black/[0.08] dark:divide-white/[0.08] dark:border-white/[0.08]">
               {businessNeeds.map((need) => (
                 <div
                   key={need.id}
@@ -421,20 +421,20 @@ export function SolutionsView({
                   className="grid scroll-mt-24 gap-8 py-12 lg:grid-cols-12"
                 >
                   <div className="lg:col-span-4">
-                    <p className="text-[12.5px] font-semibold text-[#0071e3] tabular-nums">
+                    <p className="text-[12.5px] font-semibold text-[#0071e3] tabular-nums dark:text-[#2997ff]">
                       {need.index} {need.kicker}
                     </p>
-                    <h2 className="mt-2.5 text-[24px] font-semibold leading-snug tracking-tight text-[#1d1d1f]">
+                    <h2 className="mt-2.5 text-[24px] font-semibold leading-snug tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
                       {need.title}
                     </h2>
                   </div>
 
                   <div className="lg:col-span-8">
-                    <p className="text-[16px] leading-[1.7] text-[#6e6e73]">{need.summary}</p>
-                    <ul className="mt-5 space-y-2.5 text-[14.5px] text-[#1d1d1f]">
+                    <p className="text-[16px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">{need.summary}</p>
+                    <ul className="mt-5 space-y-2.5 text-[14.5px] text-[#1d1d1f] dark:text-[#e4e4e7]">
                       {need.points.map((pt) => (
                         <li key={pt} className="flex items-start gap-2.5">
-                          <Check className="mt-1 h-4 w-4 shrink-0 text-[#0071e3]" />
+                          <Check className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#2997ff]" />
                           <span>{pt}</span>
                         </li>
                       ))}
@@ -443,7 +443,7 @@ export function SolutionsView({
                       locale={locale}
                       routeId={need.ctaRoute}
                       onNavigate={onNavigate}
-                      className="group mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0066cc] hover:underline"
+                      className="group mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
                     >
                       <span>{need.ctaLabel}</span>
                       <ArrowIcon className="emil-arrow emil-arrow-end h-4 w-4" />

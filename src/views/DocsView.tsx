@@ -30,14 +30,14 @@ export function DocsView({ locale, routeId, release, onNavigate }: DocsViewProps
   const ArrowIcon = isFa ? ArrowLeft : ArrowRight;
 
   return (
-    <div className="bg-white">
+    <div className="bg-white dark:bg-[#09090b]">
       {/* Quiet Sub-Nav */}
-      <div className="border-b border-black/[0.06] bg-[#f5f5f7]/75">
+      <div className="border-b border-black/[0.06] bg-[#f5f5f7]/75 dark:border-white/[0.08] dark:bg-[#0f0f11]/85">
         <div className="mx-auto flex max-w-[1120px] items-center gap-6 overflow-x-auto px-5 py-3 sm:px-8">
-          <span className="shrink-0 text-[12.5px] font-semibold text-[#1d1d1f]">
+          <span className="shrink-0 text-[12.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
             {isFa ? 'مستندات' : 'Docs'}
           </span>
-          <span className="h-3.5 w-px shrink-0 bg-black/15" aria-hidden="true" />
+          <span className="h-3.5 w-px shrink-0 bg-black/15 dark:bg-white/15" aria-hidden="true" />
           <nav aria-label="Docs sections" className="flex items-center gap-6">
             {DOCS_TABS.map((tab) => (
               <AppLink
@@ -47,8 +47,8 @@ export function DocsView({ locale, routeId, release, onNavigate }: DocsViewProps
                 onNavigate={onNavigate}
                 className={`shrink-0 whitespace-nowrap text-[13px] transition-colors ${
                   routeId === tab.id
-                    ? 'font-semibold text-[#0071e3]'
-                    : 'text-[#6e6e73] hover:text-[#1d1d1f]'
+                    ? 'font-semibold text-[#0071e3] dark:text-[#2997ff]'
+                    : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]'
                 }`}
               >
                 {tab.label[locale]}
@@ -65,15 +65,15 @@ export function DocsView({ locale, routeId, release, onNavigate }: DocsViewProps
         <section className="py-20 sm:py-28">
           <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
             <div className="max-w-3xl">
-              <p className="text-[13px] font-medium text-[#0071e3]">
+              <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
                 {isFa ? 'مستندات · مرجع API، وب‌هوک و MCP' : 'Docs · API, Webhooks & MCP Reference'}
               </p>
-              <h1 className="mt-3 text-[36px] font-semibold leading-[1.12] tracking-tight text-[#1d1d1f] sm:text-[50px]">
+              <h1 className="mt-3 text-[36px] font-semibold leading-[1.12] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[50px]">
                 {isFa
                   ? 'آدرس‌های عمومی API، کلیدهای دسترسی، وب‌هوک‌ها و سرور MCP.'
                   : 'Live public APIs, Scoped API Keys, Webhooks & JSON-RPC MCP.'}
               </h1>
-              <p className="mt-5 text-[17px] leading-[1.7] text-[#6e6e73]">
+              <p className="mt-5 text-[17px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
                 {isFa
                   ? 'مرجع فنی برای دریافت آخرین نسخه دسکتاپ، لیست پلن‌ها، ثبت مستقیم فرم‌های سایت در CRM، ۵ رویداد وب‌هوک اتوماسیون و ۶ ابزار سرور MCP.'
                   : 'Official contracts for Desktop releases, live billing plans, CRM lead capture, 5 outbound automation webhooks, Scoped API Keys, and 6 JSON-RPC MCP Server tools.'}
@@ -82,23 +82,23 @@ export function DocsView({ locale, routeId, release, onNavigate }: DocsViewProps
 
             <div className="mt-14 space-y-8">
               {/* Endpoint 1: Releases */}
-              <div className="rounded-[24px] bg-[#f5f5f7] p-8">
+              <div className="rounded-[24px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-[20px] font-semibold text-[#1d1d1f]">
+                  <h2 className="text-[20px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                     {isFa ? '۱. اطلاعات آخرین نسخه دسکتاپ' : '1. Live Desktop Releases Manifest'}
                   </h2>
-                  <span dir="ltr" className="font-mono-code text-[13px] text-[#0071e3]">
+                  <span dir="ltr" className="font-mono-code text-[13px] text-[#0071e3] dark:text-[#2997ff]">
                     GET https://dl.brandyar.com/latest.json
                   </span>
                 </div>
-                <p className="mt-2.5 text-[14.5px] text-[#6e6e73]">
+                <p className="mt-2.5 text-[14.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
                   {isFa
                     ? `آخرین نسخه منتشرشده: v${release.version}. لینک فایل‌های نصب ویندوز، مک (Apple Silicon و Intel) و لینوکس مستقیم از همین خروجی ساخته می‌شوند.`
                     : `Current live version: v${release.version}. Signed installers for Windows, macOS (Apple Silicon & Intel), and Linux are resolved dynamically from the live version field.`}
                 </p>
                 <pre
                   dir="ltr"
-                  className="font-mono-code mt-5 overflow-x-auto rounded-[16px] bg-[#161617] p-5 text-[12.5px] leading-relaxed text-[#f5f5f7]"
+                  className="font-mono-code mt-5 overflow-x-auto rounded-[16px] bg-[#161617] p-5 text-[12.5px] leading-relaxed text-[#f5f5f7] dark:bg-[#09090b] dark:ring-1 dark:ring-white/[0.08]"
                 >
 {`{
   "version": "${release.version}",
@@ -114,23 +114,23 @@ export function DocsView({ locale, routeId, release, onNavigate }: DocsViewProps
               </div>
 
               {/* Endpoint 2: Billing Plans */}
-              <div className="rounded-[24px] bg-[#f5f5f7] p-8">
+              <div className="rounded-[24px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-[20px] font-semibold text-[#1d1d1f]">
+                  <h2 className="text-[20px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                     {isFa ? '۲. لیست پلن‌ها و فرمول محاسبه هزینه کاربران' : '2. Public Billing Plans & Deterministic Seat Formula'}
                   </h2>
-                  <span dir="ltr" className="font-mono-code text-[13px] text-[#0071e3]">
+                  <span dir="ltr" className="font-mono-code text-[13px] text-[#0071e3] dark:text-[#2997ff]">
                     GET https://my.brandyar.com/api/public/billing/plans
                   </span>
                 </div>
-                <p className="mt-2.5 text-[14.5px] text-[#6e6e73]">
+                <p className="mt-2.5 text-[14.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
                   {isFa
                     ? 'مبلغ پایه هر پلن و هزینه هر کاربر اضافه به‌صورت تومان (IRT) برای دوره‌های ماهانه و سالانه (۲ ماه رایگان در خرید سالانه) در این آدرس در دسترس است.'
                     : 'USD and EUR base plans and extra-seat unit prices are returned in integer cents (divide by 100) for monthly and annual billing (10x monthly = 2 months free).'}
                 </p>
                 <pre
                   dir="ltr"
-                  className="font-mono-code mt-5 overflow-x-auto rounded-[16px] bg-[#161617] p-5 text-[12.5px] leading-relaxed text-[#f5f5f7]"
+                  className="font-mono-code mt-5 overflow-x-auto rounded-[16px] bg-[#161617] p-5 text-[12.5px] leading-relaxed text-[#f5f5f7] dark:bg-[#09090b] dark:ring-1 dark:ring-white/[0.08]"
                 >
 {`effectiveSeats = clamp(requestedSeats, plan.includedSeats, plan.maxSeats)
 extraSeats     = max(0, effectiveSeats - plan.includedSeats)
@@ -139,23 +139,23 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
               </div>
 
               {/* Endpoint 3: Lead Capture */}
-              <div className="rounded-[24px] bg-[#f5f5f7] p-8">
+              <div className="rounded-[24px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-[20px] font-semibold text-[#1d1d1f]">
+                  <h2 className="text-[20px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                     {isFa ? '۳. ثبت مستقیم فرم سایت در CRM' : '3. Public CRM Lead Capture (Fires lead.captured)'}
                   </h2>
-                  <span dir="ltr" className="font-mono-code text-[13px] text-[#0071e3]">
+                  <span dir="ltr" className="font-mono-code text-[13px] text-[#0071e3] dark:text-[#2997ff]">
                     POST https://my.brandyar.com/api/public/lead-forms/:slug
                   </span>
                 </div>
-                <p className="mt-2.5 text-[14.5px] text-[#6e6e73]">
+                <p className="mt-2.5 text-[14.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
                   {isFa
                     ? 'هر درخواست معتبر بلافاصله یک سرنخ جدید در CRM می‌سازد، قوانین اتوماسیون lead.captured را اجرا می‌کند و پاسخ HTTP 201 برمی‌گرداند.'
                     : 'Creates a CRM contact inside your workspace immediately, triggers any lead.captured automation rule, and responds with HTTP 201 Created.'}
                 </p>
                 <pre
                   dir="ltr"
-                  className="font-mono-code mt-5 overflow-x-auto rounded-[16px] bg-[#161617] p-5 text-[12.5px] leading-relaxed text-[#f5f5f7]"
+                  className="font-mono-code mt-5 overflow-x-auto rounded-[16px] bg-[#161617] p-5 text-[12.5px] leading-relaxed text-[#f5f5f7] dark:bg-[#09090b] dark:ring-1 dark:ring-white/[0.08]"
                 >
 {`{
   "name": "string (required, min 2)",
@@ -169,16 +169,16 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
               </div>
 
               {/* Section 4: 6 Live MCP Tools */}
-              <div className="rounded-[24px] bg-[#f5f5f7] p-8">
+              <div className="rounded-[24px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-[20px] font-semibold text-[#1d1d1f]">
+                  <h2 className="text-[20px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                     {isFa ? '۴. ابزارهای سرور JSON-RPC MCP (نسخه سازمانی)' : '4. Native JSON-RPC MCP Server Tools (Enterprise)'}
                   </h2>
-                  <span dir="ltr" className="font-mono-code text-[13px] text-[#0071e3]">
+                  <span dir="ltr" className="font-mono-code text-[13px] text-[#0071e3] dark:text-[#2997ff]">
                     Scoped API Key Auth · Audit Logged
                   </span>
                 </div>
-                <p className="mt-2.5 text-[14.5px] text-[#6e6e73]">
+                <p className="mt-2.5 text-[14.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
                   {isFa
                     ? 'ابزارهایی مثل Claude Desktop، Cursor یا عامل‌های هوشمند شرکت با کلید API دارای مجوز محدود به ۶ ابزار زیر وصل می‌شوند:'
                     : 'Connect Claude Desktop, Cursor, or internal AI agents using Scoped API Keys across 6 live workspace tools:'}
@@ -186,11 +186,11 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
 
                 <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                   {MCP_TOOLS.map((tool) => (
-                    <div key={tool.name} className="rounded-[16px] bg-white p-5">
-                      <code dir="ltr" className="font-mono-code text-[13px] font-semibold text-[#0071e3]">
+                    <div key={tool.name} className="rounded-[16px] bg-white p-5 dark:bg-[#18181c] dark:ring-1 dark:ring-white/[0.08]">
+                      <code dir="ltr" className="font-mono-code text-[13px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
                         {tool.name}
                       </code>
-                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#6e6e73]">
+                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
                         {tool.purpose[locale]}
                       </p>
                     </div>
@@ -199,20 +199,20 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
               </div>
 
               {/* Section 5: 5 Automation Webhook Events */}
-              <div className="rounded-[24px] bg-[#f5f5f7] p-8">
-                <h2 className="text-[20px] font-semibold text-[#1d1d1f]">
+              <div className="rounded-[24px] bg-[#f5f5f7] p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+                <h2 className="text-[20px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                   {isFa ? '۵. رویدادهای وب‌هوک خروجی (n8n و سرویس‌های بیرونی)' : '5. Outbound Automation Webhook Events (n8n / Zapier)'}
                 </h2>
-                <div className="mt-5 divide-y divide-black/[0.07] border-y border-black/[0.07]">
+                <div className="mt-5 divide-y divide-black/[0.07] border-y border-black/[0.07] dark:divide-white/[0.08] dark:border-white/[0.08]">
                   {AUTOMATION_TRIGGERS.map((tr) => (
                     <div key={tr.event} className="grid gap-2 py-3.5 md:grid-cols-12 md:items-center">
-                      <code dir="ltr" className="font-mono-code text-[13px] font-semibold text-[#0071e3] md:col-span-3">
+                      <code dir="ltr" className="font-mono-code text-[13px] font-semibold text-[#0071e3] dark:text-[#2997ff] md:col-span-3">
                         {tr.event}
                       </code>
-                      <span className="text-[14px] font-medium text-[#1d1d1f] md:col-span-3">
+                      <span className="text-[14px] font-medium text-[#1d1d1f] dark:text-[#fafafa] md:col-span-3">
                         {tr.title[locale]}
                       </span>
-                      <span className="text-[13.5px] text-[#6e6e73] md:col-span-6">
+                      <span className="text-[13.5px] text-[#6e6e73] dark:text-[#a1a1aa] md:col-span-6">
                         {tr.description[locale]}
                       </span>
                     </div>
@@ -231,17 +231,17 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
         <section className="py-20 sm:py-28">
           <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
             <div className="max-w-3xl">
-              <p className="text-[13px] font-medium text-[#0071e3]">
+              <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
                 {isFa ? 'مستندات · راهنمای نصب و راه‌اندازی' : 'Docs · Setup & Deployment Guides'}
               </p>
-              <h1 className="mt-3 text-[36px] font-semibold leading-[1.12] tracking-tight text-[#1d1d1f] sm:text-[50px]">
+              <h1 className="mt-3 text-[36px] font-semibold leading-[1.12] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[50px]">
                 {isFa
                   ? 'راهنمای نسخه آفلاین، شبکه داخلی دفتر، انتقال به ابر و نصب اختصاصی.'
                   : 'Guides for Offline Desktop, Office LAN, Cloud Transfer & Docker.'}
               </h1>
             </div>
 
-            <div className="mt-14 divide-y divide-black/[0.08] border-y border-black/[0.08]">
+            <div className="mt-14 divide-y divide-black/[0.08] border-y border-black/[0.08] dark:divide-white/[0.08] dark:border-white/[0.08]">
               {(isFa
                 ? [
                     {
@@ -342,19 +342,19 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
               ).map((guide) => (
                 <div key={guide.num} className="grid gap-8 py-10 lg:grid-cols-12">
                   <div className="lg:col-span-4">
-                    <span className="text-[12.5px] font-semibold text-[#0071e3] tabular-nums">
+                    <span className="text-[12.5px] font-semibold text-[#0071e3] tabular-nums dark:text-[#2997ff]">
                       {guide.num}
                     </span>
-                    <h2 className="mt-1.5 text-[21px] font-semibold leading-snug text-[#1d1d1f]">
+                    <h2 className="mt-1.5 text-[21px] font-semibold leading-snug text-[#1d1d1f] dark:text-[#fafafa]">
                       {guide.title}
                     </h2>
                   </div>
                   <div className="lg:col-span-8">
-                    <p className="text-[15.5px] leading-[1.7] text-[#6e6e73]">{guide.body}</p>
-                    <ul className="mt-4 space-y-2 text-[14px] text-[#1d1d1f]">
+                    <p className="text-[15.5px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">{guide.body}</p>
+                    <ul className="mt-4 space-y-2 text-[14px] text-[#1d1d1f] dark:text-[#e4e4e7]">
                       {guide.points.map((pt) => (
                         <li key={pt} className="flex items-start gap-2.5">
-                          <Check className="mt-1 h-4 w-4 shrink-0 text-[#0071e3]" />
+                          <Check className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#2997ff]" />
                           <span>{pt}</span>
                         </li>
                       ))}
@@ -366,26 +366,26 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
 
             {/* Deployment Comparison Matrix */}
             <div className="mt-16">
-              <h2 className="text-[26px] font-semibold tracking-tight text-[#1d1d1f]">
+              <h2 className="text-[26px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
                 {isFa ? 'مقایسه کامل روش‌های استفاده از برندیار' : 'Complete Deployment Comparison Matrix'}
               </h2>
-              <div className="mt-6 overflow-x-auto rounded-[22px] bg-[#f5f5f7] p-2 sm:p-4">
+              <div className="mt-6 overflow-x-auto rounded-[22px] bg-[#f5f5f7] p-2 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] sm:p-4">
                 <table className="w-full min-w-[700px] text-start text-[13.5px]">
                   <thead>
-                    <tr className="border-b border-black/[0.08] text-[#6e6e73]">
+                    <tr className="border-b border-black/[0.08] text-[#6e6e73] dark:border-white/[0.08] dark:text-[#a1a1aa]">
                       <th className="px-4 py-3.5 text-start font-medium">{isFa ? 'ویژگی' : 'Specification'}</th>
-                      <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f]">{isFa ? 'دسکتاپ آفلاین و شبکه دفتر' : 'Desktop + LAN'}</th>
-                      <th className="px-4 py-3.5 text-start font-semibold text-[#0071e3]">{isFa ? 'نسخه ابری حرفه‌ای (Pro)' : 'Pro Cloud'}</th>
-                      <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f]">{isFa ? 'سازمانی / اختصاصی' : 'Enterprise / Self-Hosted'}</th>
+                      <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">{isFa ? 'دسکتاپ آفلاین و شبکه دفتر' : 'Desktop + LAN'}</th>
+                      <th className="px-4 py-3.5 text-start font-semibold text-[#0071e3] dark:text-[#2997ff]">{isFa ? 'نسخه ابری حرفه‌ای (Pro)' : 'Pro Cloud'}</th>
+                      <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">{isFa ? 'سازمانی / اختصاصی' : 'Enterprise / Self-Hosted'}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-black/[0.06] bg-white">
+                  <tbody className="divide-y divide-black/[0.06] bg-white dark:divide-white/[0.08] dark:bg-[#141417]">
                     {DEPLOYMENT_MATRIX.map((row) => (
                       <tr key={row.id}>
-                        <td className="px-4 py-3.5 font-medium text-[#1d1d1f]">{row.attribute[locale]}</td>
-                        <td className="px-4 py-3.5 text-[#6e6e73]">{row.desktop[locale]}</td>
-                        <td className="px-4 py-3.5 font-medium text-[#1d1d1f]">{row.cloud[locale]}</td>
-                        <td className="px-4 py-3.5 text-[#6e6e73]">{row.enterprise[locale]}</td>
+                        <td className="px-4 py-3.5 font-medium text-[#1d1d1f] dark:text-[#fafafa]">{row.attribute[locale]}</td>
+                        <td className="px-4 py-3.5 text-[#6e6e73] dark:text-[#a1a1aa]">{row.desktop[locale]}</td>
+                        <td className="px-4 py-3.5 font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">{row.cloud[locale]}</td>
+                        <td className="px-4 py-3.5 text-[#6e6e73] dark:text-[#a1a1aa]">{row.enterprise[locale]}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -398,7 +398,7 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                 locale={locale}
                 routeId="download"
                 onNavigate={onNavigate}
-                className="emil-press inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#0071e3] px-6 text-[14.5px] font-medium text-white hover:bg-[#0077ed]"
+                className="emil-press inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#0071e3] px-6 text-[14.5px] font-medium text-white hover:bg-[#0077ed] dark:bg-white dark:text-[#09090b] dark:hover:bg-[#e4e4e7]"
               >
                 {isFa ? 'رفتن به صفحه دانلود دسکتاپ' : 'Open Download Center'}
               </AppLink>
@@ -406,7 +406,7 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                 locale={locale}
                 routeId="docs-api"
                 onNavigate={onNavigate}
-                className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#0066cc] hover:underline"
+                className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
               >
                 <span>{isFa ? 'مشاهده مرجع API و MCP' : 'Read API & MCP Reference'}</span>
                 <ArrowIcon className="emil-arrow emil-arrow-end h-4 w-4" />
@@ -423,10 +423,10 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
         <section className="py-20 sm:py-28">
           <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
             <div className="max-w-3xl">
-              <p className="text-[13px] font-medium text-[#0071e3]">
+              <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
                 {isFa ? 'مستندات · اکوسیستم برندیار' : 'Docs · Brandyar Ecosystem'}
               </p>
-              <h1 className="mt-3 text-[36px] font-semibold leading-[1.12] tracking-tight text-[#1d1d1f] sm:text-[50px]">
+              <h1 className="mt-3 text-[36px] font-semibold leading-[1.12] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[50px]">
                 {isFa
                   ? 'اکوسیستم یکپارچه از دسکتاپ آفلاین تا فروشگاه ۵ قالبه و استودیو ترجمه.'
                   : 'One cohesive ecosystem across Desktop, Cloud, 5-Theme Storefront & Studio.'}
@@ -488,30 +488,30 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                     },
                   ]
               ).map((item) => (
-                <div key={item.title} className="rounded-[22px] bg-[#f5f5f7] p-7">
-                  <h2 className="text-[19px] font-semibold leading-snug text-[#1d1d1f]">
+                <div key={item.title} className="rounded-[22px] bg-[#f5f5f7] p-7 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+                  <h2 className="text-[19px] font-semibold leading-snug text-[#1d1d1f] dark:text-[#fafafa]">
                     {item.title}
                   </h2>
-                  <p className="mt-3 text-[14.5px] leading-[1.7] text-[#6e6e73]">{item.body}</p>
+                  <p className="mt-3 text-[14.5px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">{item.body}</p>
                 </div>
               ))}
             </div>
 
             {/* 5 Built-in Storefront Themes Showcase */}
-            <div className="mt-16 border-t border-black/[0.08] pt-14">
-              <h2 className="text-[26px] font-semibold tracking-tight text-[#1d1d1f]">
+            <div className="mt-16 border-t border-black/[0.08] pt-14 dark:border-white/[0.08]">
+              <h2 className="text-[26px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
                 {isFa ? '۵ قالب آماده فروشگاه‌ساز برندیار' : '5 Built-In Storefront Themes'}
               </h2>
               <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
                 {STOREFRONT_THEMES.map((theme) => (
-                  <div key={theme.id} className="rounded-[20px] bg-[#f5f5f7] p-6">
-                    <h3 className="text-[15.5px] font-semibold text-[#1d1d1f]">
+                  <div key={theme.id} className="rounded-[20px] bg-[#f5f5f7] p-6 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
+                    <h3 className="text-[15.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                       {theme.name[locale]}
                     </h3>
-                    <p className="mt-2 text-[13px] leading-relaxed text-[#6e6e73]">
+                    <p className="mt-2 text-[13px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1aa]">
                       {theme.style[locale]}
                     </p>
-                    <p className="mt-3 border-t border-black/[0.06] pt-3 text-[12px] leading-relaxed text-[#1d1d1f]">
+                    <p className="mt-3 border-t border-black/[0.06] pt-3 text-[12px] leading-relaxed text-[#1d1d1f] dark:border-white/[0.08] dark:text-[#d4d4d8]">
                       {theme.bestFor[locale]}
                     </p>
                   </div>
@@ -524,7 +524,7 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                 href={CLOUD_APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="emil-press inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#0071e3] px-6 text-[14.5px] font-medium text-white hover:bg-[#0077ed]"
+                className="emil-press inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#0071e3] px-6 text-[14.5px] font-medium text-white hover:bg-[#0077ed] dark:bg-white dark:text-[#09090b] dark:hover:bg-[#e4e4e7]"
               >
                 {isFa ? 'شروع ۳۰ روز تست رایگان در my.brandyar.com' : 'Start 30-Day Trial on my.brandyar.com'}
               </a>
@@ -532,7 +532,7 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                 locale={locale}
                 routeId="download"
                 onNavigate={onNavigate}
-                className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#0066cc] hover:underline"
+                className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
               >
                 <span>{isFa ? 'دانلود رایگان نسخه دسکتاپ' : 'Download Desktop Free'}</span>
                 <ArrowIcon className="emil-arrow emil-arrow-end h-4 w-4" />

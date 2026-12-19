@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
@@ -17,6 +18,11 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   html[lang="fa"] {
@@ -280,8 +286,16 @@ input[type="range"].brandyar-slider {
   outline: none;
 }
 
+.dark input[type="range"].brandyar-slider {
+  background: #27272a;
+}
+
 input[type="range"].brandyar-slider:focus-visible {
   box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.28);
+}
+
+.dark input[type="range"].brandyar-slider:focus-visible {
+  box-shadow: 0 0 0 3px rgba(41, 151, 255, 0.35);
 }
 
 input[type="range"].brandyar-slider::-webkit-slider-thumb {
@@ -297,6 +311,12 @@ input[type="range"].brandyar-slider::-webkit-slider-thumb {
   transition: transform 160ms var(--ease-out);
 }
 
+.dark input[type="range"].brandyar-slider::-webkit-slider-thumb {
+  background: #fafafa;
+  border-color: #09090b;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
 input[type="range"].brandyar-slider::-webkit-slider-thumb:active {
   transform: scale(0.95);
 }
@@ -310,6 +330,12 @@ input[type="range"].brandyar-slider::-moz-range-thumb {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
   cursor: pointer;
   transition: transform 160ms var(--ease-out);
+}
+
+.dark input[type="range"].brandyar-slider::-moz-range-thumb {
+  background: #fafafa;
+  border-color: #09090b;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
 }
 
 input[type="range"].brandyar-slider::-moz-range-thumb:active {

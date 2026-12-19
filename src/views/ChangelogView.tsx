@@ -145,17 +145,17 @@ export function ChangelogView({ locale, release, onNavigate }: ChangelogViewProp
   })();
 
   return (
-    <div className="bg-white">
-      <section className="py-16 sm:py-24">
+    <div className="bg-white dark:bg-[#09090b]">
+      <section className="py-16 sm:py-24 dark:bg-[radial-gradient(ellipse_75%_45%_at_50%_0%,rgba(255,255,255,0.045),transparent_70%)]">
         <div className="mx-auto max-w-[920px] px-5 sm:px-8">
           <div className="max-w-2xl">
-            <p className="text-[13px] font-medium text-[#0071e3]">
+            <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
               {isFa ? 'تغییرات و انتشار نسخه‌ها' : 'Product Changelog & Releases'}
             </p>
-            <h1 className="mt-3 text-[36px] font-semibold leading-[1.12] tracking-tight text-[#1d1d1f] sm:text-[52px]">
+            <h1 className="mt-3 text-[36px] font-semibold leading-[1.12] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[52px]">
               {isFa ? 'تازه‌های برندیار در هر نسخه.' : 'What is new in Brandyar.'}
             </h1>
-            <p className="mt-4 text-[17px] leading-[1.7] text-[#6e6e73]">
+            <p className="mt-4 text-[17px] leading-[1.7] text-[#6e6e73] dark:text-[#a1a1aa]">
               {isFa
                 ? 'فهرست شفاف به‌روزرسانی‌های نسخه دسکتاپ آفلاین، شبکه دفتر و نسخه ابری برندیار. آخرین نسخه رسمی به‌صورت زنده از سرور انتشار دریافت می‌شود.'
                 : 'A transparent log of improvements across Brandyar Offline Desktop, Office LAN, Pro Cloud, and Enterprise. Latest desktop release details sync live from dl.brandyar.com.'}
@@ -163,20 +163,20 @@ export function ChangelogView({ locale, release, onNavigate }: ChangelogViewProp
           </div>
 
           {/* Live Latest Release Spotlight */}
-          <div className="mt-12 rounded-[26px] bg-[#f5f5f7] p-8 sm:p-10">
+          <div className="mt-12 rounded-[26px] bg-[#f5f5f7] p-8 sm:p-10 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08]">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className="inline-flex items-center rounded-full bg-[#0071e3]/10 px-3 py-1 text-[12px] font-semibold text-[#0071e3]">
+                <span className="inline-flex items-center rounded-full bg-[#0071e3]/10 px-3 py-1 text-[12px] font-semibold text-[#0071e3] dark:bg-[#2997ff]/15 dark:text-[#4aa8ff]">
                   {isFa ? 'آخرین نسخه منتشرشده' : 'Latest Live Release'}
                 </span>
-                <h2 className="mt-3 text-[26px] font-semibold tracking-tight text-[#1d1d1f] sm:text-[32px]">
+                <h2 className="mt-3 text-[26px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[32px]">
                   {isFa ? 'برندیار دسکتاپ' : 'Brandyar Desktop'}{' '}
                   <span dir="ltr" className="font-mono-code">
                     v{release.version}
                   </span>
                 </h2>
                 {formattedPubDate && (
-                  <p className="mt-1 text-[13.5px] text-[#6e6e73]">
+                  <p className="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
                     {isFa ? `تاریخ انتشار: ${formattedPubDate}` : `Published ${formattedPubDate}`}
                   </p>
                 )}
@@ -187,7 +187,7 @@ export function ChangelogView({ locale, release, onNavigate }: ChangelogViewProp
                   locale={locale}
                   routeId="download"
                   onNavigate={onNavigate}
-                  className="emil-press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0071e3] px-5 text-[14px] font-medium text-white hover:bg-[#0077ed]"
+                  className="emil-press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0071e3] px-5 text-[14px] font-medium text-white hover:bg-[#0077ed] dark:bg-white dark:text-[#09090b] dark:hover:bg-[#e4e4e7]"
                 >
                   <Download className="h-4 w-4" />
                   <span>{isFa ? 'دانلود این نسخه' : 'Download Installer'}</span>
@@ -196,7 +196,7 @@ export function ChangelogView({ locale, release, onNavigate }: ChangelogViewProp
                   href={CLOUD_APP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="emil-press inline-flex min-h-[44px] items-center rounded-full bg-white px-5 text-[14px] font-medium text-[#1d1d1f] ring-1 ring-black/10 hover:bg-[#f5f5f7]"
+                  className="emil-press inline-flex min-h-[44px] items-center rounded-full bg-white px-5 text-[14px] font-medium text-[#1d1d1f] ring-1 ring-black/10 hover:bg-[#f5f5f7] dark:bg-white/[0.08] dark:text-[#fafafa] dark:ring-white/[0.12] dark:hover:bg-white/[0.14]"
                 >
                   {isFa ? 'تست رایگان ابری' : 'Try Cloud Free'}
                 </a>
@@ -204,40 +204,42 @@ export function ChangelogView({ locale, release, onNavigate }: ChangelogViewProp
             </div>
 
             {release.notes && (
-              <p className="mt-6 border-t border-black/[0.07] pt-5 text-[15px] leading-[1.7] text-[#1d1d1f]">
+              <p className="mt-6 border-t border-black/[0.07] pt-5 text-[15px] leading-[1.7] text-[#1d1d1f] dark:border-white/[0.08] dark:text-[#e4e4e7]">
                 {release.notes}
               </p>
             )}
           </div>
 
           {/* Chronological Release Timeline */}
-          <div className="mt-16 divide-y divide-black/[0.08] border-t border-black/[0.08]">
+          <div className="mt-16 divide-y divide-black/[0.08] border-t border-black/[0.08] dark:divide-white/[0.08] dark:border-white/[0.08]">
             {RELEASE_HISTORY.map((entry) => (
               <article key={entry.version} className="grid gap-6 py-12 md:grid-cols-12">
                 <div className="md:col-span-3">
                   <span
                     dir="ltr"
-                    className="font-mono-code inline-block text-[18px] font-semibold text-[#1d1d1f]"
+                    className="font-mono-code inline-block text-[18px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]"
                   >
                     v{entry.version}
                   </span>
-                  <p className="mt-1 text-[13.5px] text-[#6e6e73]">{entry.date[locale]}</p>
-                  <p className="mt-2 text-[12px] font-semibold text-[#0071e3]">
+                  <p className="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#a1a1aa]">
+                    {entry.date[locale]}
+                  </p>
+                  <p className="mt-2 text-[12px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
                     {entry.tag[locale]}
                   </p>
                 </div>
 
                 <div className="md:col-span-9">
-                  <h2 className="text-[22px] font-semibold leading-snug tracking-tight text-[#1d1d1f]">
+                  <h2 className="text-[22px] font-semibold leading-snug tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
                     {entry.title[locale]}
                   </h2>
-                  <p className="mt-3 text-[15.5px] leading-[1.72] text-[#6e6e73]">
+                  <p className="mt-3 text-[15.5px] leading-[1.72] text-[#6e6e73] dark:text-[#a1a1aa]">
                     {entry.summary[locale]}
                   </p>
-                  <ul className="mt-5 space-y-2.5 text-[14.5px] leading-[1.68] text-[#1d1d1f]">
+                  <ul className="mt-5 space-y-2.5 text-[14.5px] leading-[1.68] text-[#1d1d1f] dark:text-[#e4e4e7]">
                     {entry.highlights[locale].map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-[#0071e3]" />
+                        <Check className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#2997ff]" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -248,12 +250,12 @@ export function ChangelogView({ locale, release, onNavigate }: ChangelogViewProp
           </div>
 
           {/* Related Next Steps */}
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.08] pt-8">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.08] pt-8 dark:border-white/[0.08]">
             <AppLink
               locale={locale}
               routeId="download"
               onNavigate={onNavigate}
-              className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0066cc] hover:underline"
+              className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
             >
               <span>{isFa ? 'مشاهده همه نصاب‌های دسکتاپ' : 'View all desktop installers'}</span>
               <ArrowIcon className="emil-arrow emil-arrow-end h-4 w-4" />
@@ -262,7 +264,7 @@ export function ChangelogView({ locale, release, onNavigate }: ChangelogViewProp
               locale={locale}
               routeId="docs-api"
               onNavigate={onNavigate}
-              className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0066cc] hover:underline"
+              className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
             >
               <span>{isFa ? 'فید JSON انتشار نسخه‌ها (API)' : 'Desktop Release JSON API'}</span>
               <ArrowIcon className="emil-arrow emil-arrow-end h-4 w-4" />
