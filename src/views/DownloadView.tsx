@@ -77,8 +77,8 @@ export function DownloadView({
 
           <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-[1.6] text-[#a1a1a6]">
             {isFa
-              ? 'نسخه رایگان (Free) برای ۱ کاربر به‌صورت کاملاً آفلاین و بدون نیاز به سرور همیشه رایگان است. برای کار هم‌زمان ۱۰ تا ۲۵ نفر روی شبکه داخلی دفتر می‌توانید لایسنس آفلاین امضاشده پرو (ماهانه یا سالانه) را فعال کنید.'
-              : 'Run Free 100% offline for 1 user at zero cost with zero setup. Activate a signed monthly or annual Pro (Offline) license whenever 10 to 25 teammates need real-time Office LAN collaboration.'}
+              ? 'پلن شروع (Start) برای ۱ کاربر روی یک سیستم محلی همیشه رایگان است. برای کار هم‌زمان ۱۰ تا ۲۵ نفر روی شبکه داخلی دفتر می‌توانید لایسنس امضاشده پرو (LAN) را به‌صورت ماهانه یا سالانه فعال کنید.'
+              : 'Run Start free forever for 1 user on a single local PC with zero setup. Activate a signed monthly or annual Pro (LAN) license whenever 10 to 25 teammates need real-time Office LAN collaboration.'}
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -241,8 +241,8 @@ export function DownloadView({
                   <Network className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#2997ff]" />
                   <span>
                     {isFa
-                      ? 'همکاری تیمی آفلاین روی وای‌فای یا شبکه داخلی دفتر با لایسنس پرو (آفلاین) — پایه ۱۰ کاربر تا ۲۵ کاربر با پرداخت ماهانه یا سالانه (امضاشده Ed25519).'
-                      : 'Offline Office LAN collaboration for 10 to 25 seats with a signed monthly or annual Pro (Offline) license key (Ed25519 / BYL1).'}
+                      ? 'همکاری تیمی محلی روی وای‌فای یا شبکه داخلی دفتر با لایسنس پرو (LAN) — پایه ۱۰ کاربر تا ۲۵ کاربر با پرداخت ماهانه یا سالانه (امضاشده Ed25519).'
+                      : 'Local Office LAN collaboration for 10 to 25 seats with a signed monthly or annual Pro (LAN) license key (Ed25519 / BYL1).'}
                   </span>
                 </li>
                 <li className="flex items-start gap-3">

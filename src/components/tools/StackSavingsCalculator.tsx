@@ -199,13 +199,13 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
     let isEnterprise = false;
     if (seats === 1 && preferOffline) {
       recommendedName = isFa
-        ? 'رایگان (Free · ۱ کاربر آفلاین)'
-        : 'Free (1 Seat Offline)';
+        ? 'شروع (۱ کاربر محلی · رایگان)'
+        : 'Start (1 local seat · Free)';
       brandyarAnnual = 0;
     } else if (seats <= (proLanPlan?.maxSeats ?? 25) && preferOffline) {
       recommendedName = isFa
-        ? 'پرو (آفلاین · ۱۰ تا ۲۵ کاربر)'
-        : 'Brandyar Pro (Offline · 10–25 seats)';
+        ? 'پرو (LAN · ۱۰ تا ۲۵ کاربر)'
+        : 'Brandyar Pro (LAN · 10–25 seats)';
       const included = proLanPlan?.includedSeats ?? 10;
       const extraSeats = Math.max(0, seats - included);
       if (isFa) {
@@ -309,7 +309,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
             />
             <div className="mt-1.5 flex justify-between text-[11.5px] text-[#86868b] tabular-nums dark:text-[#8e8e98]">
               <span>{isFa ? '۱ کاربر (رایگان)' : '1 seat (Free)'}</span>
-              <span>{isFa ? '۱۰ تا ۲۵ (پرو آفلاین)' : '10–25 (Pro Offline)'}</span>
+              <span>{isFa ? '۱۰ تا ۲۵ (پرو LAN)' : '10–25 (Pro LAN)'}</span>
               <span>{isFa ? 'تا ۵۰۰ کلود' : 'Up to 500 Cloud'}</span>
             </div>
           </div>
@@ -355,7 +355,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
             >
               <div>
                 <span className="block text-[13.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                  {isFa ? 'حالت آفلاین (رایگان / پرو آفلاین)' : 'Offline (Free / Pro Offline)'}
+                  {isFa ? 'حالت محلی / شبکه دفتر (شروع / پرو LAN)' : 'Local / LAN (Start / Pro LAN)'}
                 </span>
                 <span className="mt-0.5 block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
                   {isFa ? '۱ کاربر رایگان یا ۱۰ تا ۲۵ کاربر LAN' : '1 seat free or 10–25 seats LAN'}

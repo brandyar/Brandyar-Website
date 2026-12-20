@@ -231,8 +231,8 @@ export function HomeView({
           <div className="mx-auto max-w-[820px] text-center">
             <p className="emil-hero-stagger emil-stagger-1 text-[13.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
-                ? 'سیستم‌عامل یکپارچه کسب‌وکار · رایگان، پرو آفلاین، کلود و Self-Hosted'
-                : 'Unified Business OS · Free, Pro (Offline), Cloud & Self-Hosted'}
+                ? 'سیستم‌عامل یکپارچه کسب‌وکار · شروع، پرو (LAN)، کلود و Self-Hosted'
+                : 'Unified Business OS · Start, Pro (LAN), Cloud & Self-Hosted'}
             </p>
 
             <h1 className="emil-hero-stagger emil-stagger-2 mt-4 text-[38px] font-semibold leading-[1.1] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[56px]">
@@ -278,8 +278,8 @@ export function HomeView({
 
             <p className="emil-hero-stagger emil-stagger-4 mt-3 text-[12.5px] text-[#86868b] tabular-nums dark:text-[#8e8e98]">
               {isFa
-                ? `${osMeta.name.fa} · ۱ کاربر آفلاین رایگان همیشگی · پرو آفلاین ۱۰ تا ۲۵ کاربر · انتقال آزاد بین ابر و آفلاین`
-                : `${osMeta.name.en} · 1 offline user free forever · Pro (Offline) 10–25 seats · Zero lock-in`}
+                ? `${osMeta.name.fa} · پلن شروع (۱ کاربر رایگان) · پرو (LAN) ۱۰ تا ۲۵ کاربر · انتقال آزاد بین ابر و محلی`
+                : `${osMeta.name.en} · Start (1 seat free forever) · Pro (LAN) 10–25 seats · Zero lock-in`}
             </p>
           </div>
 
@@ -330,8 +330,8 @@ export function HomeView({
               </h2>
               <p className="mt-2 text-[14px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
                 {isFa
-                  ? 'تک‌کاربره آفلاین روی ویندوز، مک یا لینوکس رایگان شروع کنید؛ با رشد تیم، با پرو آفلاین (۱۰ تا ۲۵ کاربر، ماهانه یا سالانه) یا کلود (تا ۵۰۰ کاربر) مقیاس‌پذیر شوید.'
-                  : 'Start free offline on Windows, macOS, or Linux; scale to 10–25 seats on Pro (Offline) or up to 500 seats on Cloud anytime.'}
+                  ? 'با پلن شروع روی ویندوز، مک یا لینوکس رایگان آغاز کنید؛ با رشد تیم، با پرو (LAN) (۱۰ تا ۲۵ کاربر، ماهانه یا سالانه) یا کلود (تا ۵۰۰ کاربر) مقیاس‌پذیر شوید.'
+                  : 'Start free locally on Windows, macOS, or Linux; scale to 10–25 seats on Pro (LAN) or up to 500 seats on Cloud anytime.'}
               </p>
             </div>
 
@@ -618,8 +618,8 @@ export function HomeView({
             </h2>
             <p className="mt-4 text-[16.5px] leading-[1.7] text-[#a1a1a6]">
               {isFa
-                ? 'اطلاعات شما هیچ‌وقت در یک سرویس ابری قفل نمی‌شود. نسخه رایگان دسکتاپ برای ۱ کاربر روی کامپیوتر خودتان اجرا می‌شود، با پلن پرو آفلاین (ماهانه یا سالانه، ۱۰ کاربر پایه تا ۲۵ نفر) در دفتر کار کنید، با کلود تا ۵۰۰ کاربر رشد کنید یا برای استقرار اختصاصی با ما تماس بگیرید.'
-                : 'Your data is never trapped in one cloud. Run Free locally (1 seat), activate a monthly or annual Pro (Offline) license (10–25 seats over Office LAN), scale on Cloud (10–500 seats), or contact us for a tailored Self-Hosted setup.'}
+                ? 'اطلاعات شما هیچ‌وقت در یک سرویس ابری قفل نمی‌شود. پلن شروع برای ۱ کاربر روی کامپیوتر خودتان اجرا می‌شود، با پلن پرو (LAN) (ماهانه یا سالانه، ۱۰ کاربر پایه تا ۲۵ نفر) در شبکه داخلی دفتر کار کنید، با کلود تا ۵۰۰ کاربر رشد کنید یا برای استقرار اختصاصی با ما تماس بگیرید.'
+                : 'Your data is never trapped in one cloud. Run Start locally (1 seat), activate a monthly or annual Pro (LAN) license (10–25 seats over Office LAN), scale on Cloud (10–500 seats), or contact us for a tailored Self-Hosted setup.'}
             </p>
           </div>
 
@@ -1028,12 +1028,12 @@ export function HomeView({
       <section className="bg-[#f5f5f7] py-24 dark:border-y dark:border-white/[0.06] dark:bg-[#0f0f11] sm:py-32">
         <div className="mx-auto mb-12 max-w-[760px] px-5 text-center sm:px-8">
           <p className="text-[13px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
-            {isFa ? 'قیمت‌گذاری شفاف · ۱۰ کاربر پایه در پرو آفلاین و کلود · ۲ ماه رایگان در پرداخت سالانه' : 'Transparent Pricing · 10 Base Seats on Pro (Offline) & Cloud · 2 Months Free Annually'}
+            {isFa ? 'قیمت‌گذاری شفاف · ۱۰ کاربر پایه در پرو (LAN) و کلود · ۲ ماه رایگان در پرداخت سالانه' : 'Transparent Pricing · 10 Base Seats on Pro (LAN) & Cloud · 2 Months Free Annually'}
           </p>
           <h2 className="mt-3 text-[34px] font-semibold leading-[1.14] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[46px]">
             {isFa
-              ? 'تک‌کاربره رایگان شروع کنید؛ با رشد تیم روی شبکه دفتر یا کلود مقیاس‌پذیر شوید.'
-              : 'Start free solo offline. Scale to Pro (Offline) or Cloud anytime.'}
+              ? 'با پلن شروع رایگان آغاز کنید؛ با رشد تیم روی شبکه دفتر یا کلود مقیاس‌پذیر شوید.'
+              : 'Start free locally. Scale to Pro (LAN) or Cloud anytime.'}
           </h2>
         </div>
 
@@ -1122,8 +1122,8 @@ export function HomeView({
           </h2>
           <p className="mt-4 text-[16.5px] leading-relaxed text-[#a1a1a6]">
             {isFa
-              ? 'با نسخه رایگان تک‌کاربره آفلاین شروع کنید، یا برای تیم خود روی پرو آفلاین (۱۰ تا ۲۵ کاربر) و کلود (۱۰ تا ۵۰۰ کاربر) مقیاس‌پذیر شوید.'
-              : 'Start forever free on single-PC Offline Desktop (1 seat), activate Pro (Offline) for 10–25 office teammates, or scale on Cloud up to 500 seats.'}
+              ? 'با پلن شروع (۱ کاربر محلی رایگان) آغاز کنید، یا برای تیم خود روی پرو (LAN) (۱۰ تا ۲۵ کاربر) و کلود (۱۰ تا ۵۰۰ کاربر) مقیاس‌پذیر شوید.'
+              : 'Start forever free on a single local PC (Start, 1 seat), activate Pro (LAN) for 10–25 office teammates, or scale on Cloud up to 500 seats.'}
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <a

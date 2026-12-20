@@ -246,18 +246,18 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                 ? [
                     {
                       num: '۰۱.',
-                      title: 'نصب و شروع کار با نسخه رایگان دسکتاپ (Free)',
+                      title: 'نصب و شروع کار با پلن شروع (رایگان دسکتاپ)',
                       body: 'فایل نصب متناسب با سیستم‌عامل خود (ویندوز، مک Apple Silicon یا Intel، یا لینوکس) را از صفحه دانلود دریافت و نصب کنید. برنامه بدون نیاز به اینترنت و بدون نصب هیچ سرور جداگانه‌ای روی کامپیوتر شما اجرا می‌شود.',
                       points: [
-                        'رایگان همیشگی برای ۱ کاربر آفلاین روی یک سیستم (بدون شبکه داخلی LAN)',
+                        'رایگان همیشگی برای ۱ کاربر روی یک سیستم محلی (بدون شبکه داخلی LAN)',
                         'امکان گرفتن بکاپ و بازیابی یک‌کلیک JSON در هر لحظه روی کامپیوتر خودتان',
                         'پشتیبانی کامل از تقویم شمسی، تومان و ریال، دفتر چک صیادی و سامانه مؤدیان',
                       ],
                     },
                     {
                       num: '۰۲.',
-                      title: 'اشتراک‌گذاری روی شبکه داخلی دفتر — پرو (آفلاین)',
-                      body: 'با فعال کردن لایسنس آفلاین امضاشده (ماهانه یا سالانه، Ed25519 / BYL1) و روشن کردن حالت میزبان شبکه (Host) روی یکی از کامپیوترهای دفتر، ۱۰ تا ۲۵ همکار روی وای‌فای یا شبکه داخلی دفتر به‌صورت زنده و بدون اینترنت متصل می‌شوند.',
+                      title: 'اشتراک‌گذاری روی شبکه داخلی دفتر — پرو (LAN)',
+                      body: 'با فعال کردن لایسنس امضاشده محلی (ماهانه یا سالانه، Ed25519 / BYL1) و روشن کردن حالت میزبان شبکه (Host) روی یکی از کامپیوترهای دفتر، ۱۰ تا ۲۵ همکار روی وای‌فای یا شبکه داخلی دفتر به‌صورت زنده با هم کار می‌کنند.',
                       points: [
                         'هیچ بخشی از اطلاعات مالی و مشتریان از شبکه داخلی دفتر خارج نمی‌شود',
                         '۱۴ روز دوره تنفس پس از سررسید؛ بدون قفل یا حذف شدن دیتا پس از انقضا',
@@ -294,18 +294,18 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                 : [
                     {
                       num: '01.',
-                      title: 'Install & Run Free Offline Desktop',
+                      title: 'Install & Run Start Desktop (Free)',
                       body: 'Download the signed installer for Windows, macOS (Apple Silicon or Intel), or Linux from the Download Center. Brandyar runs locally with embedded PGlite storage and requires zero manual server setup or internet connection.',
                       points: [
-                        'Forever free for 1 active offline user on a single PC (no LAN sharing)',
+                        'Forever free for 1 active user on a single local PC (no LAN sharing)',
                         'One-click local JSON backup and restore right from Settings',
                         'Full native support for multi-currency FX accounting, PEPPOL UBL XML & ZATCA QR',
                       ],
                     },
                     {
                       num: '02.',
-                      title: 'Activate Offline Office LAN — Pro (Offline)',
-                      body: 'Activate a signed monthly or annual Ed25519 offline license key (BYL1...) and enable Host Mode on one workstation. Between 10 and 25 teammates connect over office Wi-Fi or Ethernet with real-time multi-user sync and zero internet.',
+                      title: 'Activate Office LAN — Pro (LAN)',
+                      body: 'Activate a signed monthly or annual Ed25519 local license key (BYL1...) and enable Host Mode on one workstation. Between 10 and 25 teammates connect over office Wi-Fi or Ethernet with real-time multi-user sync.',
                       points: [
                         'Zero operational data ever leaves your physical building',
                         '14-day grace period on expiry; data is never locked or deleted',
@@ -374,8 +374,8 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                   <thead>
                     <tr className="border-b border-black/[0.08] text-[#6e6e73] dark:border-white/[0.08] dark:text-[#b4b4bd]">
                       <th className="px-4 py-3.5 text-start font-medium">{isFa ? 'ویژگی' : 'Specification'}</th>
-                      <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">{isFa ? 'رایگان (Free)' : 'Free'}</th>
-                      <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">{isFa ? 'پرو (آفلاین)' : 'Pro (Offline)'}</th>
+                      <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">{isFa ? 'شروع' : 'Start'}</th>
+                      <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">{isFa ? 'پرو (LAN)' : 'Pro (LAN)'}</th>
                       <th className="px-4 py-3.5 text-start font-semibold text-[#0071e3] dark:text-[#2997ff]">{isFa ? 'کلود (Cloud)' : 'Cloud'}</th>
                       <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">{isFa ? 'استقرار اختصاصی (Self-Hosted)' : 'Self-Hosted'}</th>
                     </tr>

@@ -145,7 +145,7 @@ export function PricingSection({
         </div>
       </div>
 
-      {/* 3 Core Cards Side-by-Side (Free, Pro Offline, Cloud) */}
+      {/* 3 Core Cards Side-by-Side (Start, Pro LAN, Cloud) */}
       <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
         {coreCards.map((plan) => {
           const code = plan.code.toLowerCase();
@@ -162,20 +162,20 @@ export function PricingSection({
 
           const title = isFree
             ? isFa
-              ? 'رایگان (Free)'
-              : 'Free'
+              ? 'شروع'
+              : 'Start'
             : isProLan
               ? isFa
-                ? 'پرو (آفلاین)'
-                : 'Pro (Offline)'
+                ? 'پرو (LAN)'
+                : 'Pro (LAN)'
               : isFa
-                ? 'کلود (Cloud)'
+                ? 'کلود'
                 : 'Cloud';
 
           const eyebrow = isFree
             ? isFa
-              ? 'رایگان همیشگی · تک‌کاربره آفلاین'
-              : 'Free Forever · 1 Offline Seat'
+              ? 'رایگان همیشگی · تک‌کاربره محلی'
+              : 'Free Forever · 1 Local Seat'
             : isProLan
               ? isFa
                 ? 'شبکه داخلی دفتر (LAN) · ۱۰ تا ۲۵ کاربر'
@@ -265,8 +265,8 @@ export function PricingSection({
                       >
                         {isFree
                           ? isFa
-                            ? '۱ کاربر فعال روی یک سیستم (بدون شبکه داخلی LAN)'
-                            : '1 active user on a single local PC (no LAN)'
+                            ? '۱ کاربر فعال روی یک سیستم محلی (بدون شبکه LAN)'
+                            : '1 active user · 1 local PC (no LAN)'
                           : cycle === 'annual'
                             ? isFa
                               ? `معادل ${formatMoney(monthlyEquivalent, activeCurrency, locale)} در ماه · ۲ ماه رایگان در پرداخت سالانه`
@@ -283,8 +283,8 @@ export function PricingSection({
                       >
                         {isFree
                           ? isFa
-                            ? '۱ دستگاه فعال هم‌زمان'
-                            : '1 active device'
+                            ? 'رایگان همیشگی روی ویندوز، مک و لینوکس'
+                            : 'Free forever on Windows, macOS & Linux'
                           : isFa
                             ? `شامل ${formatLocalizedNumber(plan.includedSeats, locale)} کاربر پایه · کاربر اضافه ${formatMoney(baseCalc.extraSeatUnitPrice, activeCurrency, locale)} · ${formatLocalizedNumber(maxDevices, locale)} دستگاه/کاربر`
                             : `Includes ${plan.includedSeats} seats · Extra ${formatMoney(baseCalc.extraSeatUnitPrice, activeCurrency, locale)} · ${maxDevices} ${maxDevices === 1 ? 'device' : 'devices'}/user`}
@@ -321,7 +321,7 @@ export function PricingSection({
                     onNavigate={onNavigate}
                     className="emil-press flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#1d1d1f] px-4 text-[13.5px] font-medium text-white hover:bg-[#333336] dark:bg-white/[0.1] dark:text-[#fafafa] dark:ring-1 dark:ring-white/[0.14] dark:hover:bg-white/[0.16]"
                   >
-                    {isFa ? 'دانلود دسکتاپ رایگان' : 'Download Free Desktop'}
+                    {isFa ? 'شروع رایگان (دانلود دسکتاپ)' : 'Start Free on Desktop'}
                   </AppLink>
                 ) : isProLan ? (
                   <AppLink
@@ -330,7 +330,7 @@ export function PricingSection({
                     onNavigate={onNavigate}
                     className="emil-press flex min-h-[44px] w-full items-center justify-center rounded-full bg-white px-4 text-[13.5px] font-medium text-[#1d1d1f] ring-1 ring-black/15 hover:bg-[#f5f5f7] dark:bg-white/[0.08] dark:text-[#fafafa] dark:ring-white/[0.14] dark:hover:bg-white/[0.14]"
                   >
-                    {isFa ? 'تهیه لایسنس پرو آفلاین' : 'Get Pro (Offline) License'}
+                    {isFa ? 'تهیه لایسنس پرو (LAN)' : 'Get Pro (LAN) License'}
                   </AppLink>
                 ) : (
                   <a
@@ -378,7 +378,7 @@ export function PricingSection({
                 >
                   {(
                     [
-                      { id: 'pro_lan', label: isFa ? 'پرو آفلاین' : 'Pro (Offline)' },
+                      { id: 'pro_lan', label: isFa ? 'پرو (LAN)' : 'Pro (LAN)' },
                       { id: 'pro', label: isFa ? 'کلود' : 'Cloud' },
                     ] as const
                   ).map((opt) => (
@@ -470,7 +470,7 @@ export function PricingSection({
                   <span>
                     {calcMode === 'pro_lan'
                       ? isFa
-                        ? 'سقف شبکه داخلی آفلاین: ۲۵ کاربر'
+                        ? 'سقف شبکه داخلی (LAN): ۲۵ کاربر'
                         : 'Office LAN ceiling: 25 seats'
                       : isFa
                         ? 'مقیاس‌پذیر تا ۵۰۰ کاربر ابری'
@@ -486,8 +486,8 @@ export function PricingSection({
                 <p className="text-[12.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
                   {calcMode === 'pro_lan'
                     ? isFa
-                      ? `پرو آفلاین · ${formatLocalizedNumber(clampedSeats, locale)} کاربر`
-                      : `Pro (Offline) · ${clampedSeats} seats`
+                      ? `پرو (LAN) · ${formatLocalizedNumber(clampedSeats, locale)} کاربر`
+                      : `Pro (LAN) · ${clampedSeats} seats`
                     : isFa
                       ? `کلود · ${formatLocalizedNumber(clampedSeats, locale)} کاربر`
                       : `Cloud · ${clampedSeats} seats`}
@@ -542,7 +542,7 @@ export function PricingSection({
                     onNavigate={onNavigate}
                     className="emil-press flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#1d1d1f] px-5 text-[13.5px] font-medium text-white hover:bg-[#333336] dark:bg-white/[0.12] dark:text-[#fafafa] dark:ring-1 dark:ring-white/[0.14] dark:hover:bg-white/[0.18]"
                   >
-                    {isFa ? 'درخواست لایسنس پرو آفلاین' : 'Request Pro (Offline) License'}
+                    {isFa ? 'درخواست لایسنس پرو (LAN)' : 'Request Pro (LAN) License'}
                   </AppLink>
                 )}
               </div>

@@ -28,18 +28,18 @@ export function PricingView({
         <div className="mx-auto mb-12 max-w-[780px] px-5 text-center sm:px-8">
           <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
             {isFa
-              ? 'قیمت‌گذاری شفاف · ۱۰ کاربر پایه در پرو آفلاین و کلود · ۲ ماه رایگان در پرداخت سالانه'
-              : 'Transparent Pricing · 10 Base Seats on Pro (Offline) & Cloud · 2 Months Free Annually'}
+              ? 'قیمت‌گذاری شفاف · ۱۰ کاربر پایه در پرو (LAN) و کلود · ۲ ماه رایگان در پرداخت سالانه'
+              : 'Transparent Pricing · 10 Base Seats on Pro (LAN) & Cloud · 2 Months Free Annually'}
           </p>
           <h1 className="mt-3 text-[36px] font-semibold leading-[1.1] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[54px]">
             {isFa
-              ? 'تک‌کاربره رایگان شروع کنید؛ با رشد تیم مقیاس‌پذیر شوید.'
-              : 'Start free solo offline. Scale to Office LAN or Cloud as you grow.'}
+              ? 'با پلن شروع رایگان آغاز کنید؛ با رشد تیم مقیاس‌پذیر شوید.'
+              : 'Start free locally. Scale to Office LAN or Cloud as you grow.'}
           </h1>
           <p className="mt-5 text-[17px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
             {isFa
-              ? '۳ پلن شفاف (رایگان، پرو آفلاین تا ۲۵ کاربر، کلود تا ۵۰۰ کاربر) به همراه محاسبه‌گر سازمانی برای ۱۰ کاربر به بالا و استقرار اختصاصی توافقی.'
-              : 'Three transparent tiers—Free (1 seat), Pro Offline (10–25 seats), and Cloud (10–500 seats)—plus an Enterprise calculator and custom Self-Hosted deployment.'}
+              ? '۳ پلن شفاف (شروع، پرو LAN تا ۲۵ کاربر، کلود تا ۵۰۰ کاربر) به همراه محاسبه‌گر سازمانی برای ۱۰ کاربر به بالا و استقرار اختصاصی توافقی.'
+              : 'Three transparent tiers—Start (1 seat), Pro (LAN, 10–25 seats), and Cloud (10–500 seats)—plus an Enterprise calculator and custom Self-Hosted deployment.'}
           </p>
         </div>
 
@@ -61,13 +61,13 @@ export function PricingView({
             </p>
             <h2 className="mt-2.5 text-[28px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[36px]">
               {isFa
-                ? 'چه زمانی تیم‌ها از رایگان به پرو آفلاین یا کلود ارتقا می‌دهند؟'
-                : 'Four natural moments when teams upgrade from Free.'}
+                ? 'چه زمانی تیم‌ها از پلن شروع به پرو (LAN) یا کلود ارتقا می‌دهند؟'
+                : 'Four natural moments when teams upgrade from Start.'}
             </h2>
             <p className="mt-3 text-[15.5px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
-                ? 'نسخه رایگان برای استفاده تک‌کاربره هیچ تاریخ انقضایی ندارد. هر زمان تیم شما بزرگ‌تر شد، با لایسنس پرو آفلاین (ماهانه یا سالانه، ۱۰ کاربر پایه تا ۲۵ نفر) در شبکه دفتر کار کنید یا به نسخه کلود منتقل شوید.'
-                : 'Free stays free forever for single-PC use. Whenever your team grows, activate a monthly or annual Pro (Offline) license over office Wi-Fi or transfer your entire workspace to Cloud in one click.'}
+                ? 'پلن شروع برای استفاده تک‌کاربره هیچ تاریخ انقضایی ندارد. هر زمان تیم شما بزرگ‌تر شد، با لایسنس پرو (LAN) (ماهانه یا سالانه، ۱۰ کاربر پایه تا ۲۵ نفر) در شبکه دفتر کار کنید یا به نسخه کلود منتقل شوید.'
+                : 'Start stays free forever for single-PC use. Whenever your team grows, activate a monthly or annual Pro (LAN) license over office Wi-Fi or transfer your entire workspace to Cloud in one click.'}
             </p>
           </div>
 
@@ -99,7 +99,7 @@ export function PricingView({
                   {
                     step: '01',
                     title: 'Adding teammates on Office LAN',
-                    body: 'Activate a signed monthly or annual Pro (Offline) license to connect 10 to 25 offline teammates over office Wi-Fi or Ethernet.',
+                    body: 'Activate a signed monthly or annual Pro (LAN) license to connect 10 to 25 teammates over office Wi-Fi or Ethernet.',
                   },
                   {
                     step: '02',
@@ -152,13 +152,13 @@ export function PricingView({
                 <tr className="border-b border-black/[0.08] text-[#6e6e73] dark:border-white/[0.08] dark:text-[#b4b4bd]">
                   <th className="px-4 py-4 text-start font-medium">{isFa ? 'ویژگی و قابلیت' : 'Capability'}</th>
                   <th className="px-4 py-4 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                    {isFa ? 'رایگان (Free)' : 'Free'}
+                    {isFa ? 'شروع' : 'Start'}
                   </th>
                   <th className="px-4 py-4 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                    {isFa ? 'پرو (آفلاین)' : 'Pro (Offline)'}
+                    {isFa ? 'پرو (LAN)' : 'Pro (LAN)'}
                   </th>
                   <th className="px-4 py-4 text-start font-semibold text-[#0071e3] dark:text-[#2997ff]">
-                    {isFa ? 'کلود (Cloud)' : 'Cloud'}
+                    {isFa ? 'کلود' : 'Cloud'}
                   </th>
                   <th className="px-4 py-4 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                     {isFa ? 'استقرار اختصاصی (Self-Hosted)' : 'Self-Hosted'}

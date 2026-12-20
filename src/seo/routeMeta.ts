@@ -47,8 +47,8 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'برندیار | نرم‌افزار یکپارچه کسب‌وکار: با فروش، انبار یا حسابداری شروع کنید (آفلاین، LAN و ابری)',
     },
     description: {
-      en: 'Start with the one bottleneck hurting today (CRM, Inventory, or Double-Entry Accounting) and turn on the rest anytime. Confirm one order for 5 automatic updates. Free offline forever (1 seat), Pro (Offline, 10–25 seats), or 30-day Cloud trial.',
-      fa: 'با همان بخشی شروع کنید که امروز بیشترین درد را دارد (فروش و CRM، انبارداری یا حسابداری دوبل) و هر زمان آماده بودید بقیه بخش‌ها را بدون اکسل و دوباره‌کاری روشن کنید. یک ثبت = پنج خروجی خودکار. شروع رایگان (۱ کاربر آفلاین)، پرو آفلاین یا تست کلود.',
+      en: 'Start with the one bottleneck hurting today (CRM, Inventory, or Double-Entry Accounting) and turn on the rest anytime. Confirm one order for 5 automatic updates. Start free forever (1 seat), Pro (LAN, 10–25 seats), or 30-day Cloud trial.',
+      fa: 'با همان بخشی شروع کنید که امروز بیشترین درد را دارد (فروش و CRM، انبارداری یا حسابداری دوبل) و هر زمان آماده بودید بقیه بخش‌ها را بدون اکسل و دوباره‌کاری روشن کنید. یک ثبت = پنج خروجی خودکار. شروع رایگان (۱ کاربر آفلاین)، پرو (LAN) یا تست کلود.',
     },
     keywords: {
       en: 'Brandyar, Local-First Offline Desktop ERP, Office LAN Business Software, Hybrid Goods and Services ERP, Double-Entry Accounting Software, Multi-Warehouse Inventory, Sales Commission Payroll, PEPPOL ZATCA E-Invoicing, Free Desktop CRM',
@@ -59,7 +59,7 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'با همان بخشی شروع کنید که امروز بیشترین درد را دارد.',
     },
     summary: {
-      en: 'One unified core, zero double-entry: confirm a single order to update stock, projects, invoice, balanced accounting, and sales commissions. Free offline forever; scale to Pro (Offline) or Cloud as your team grows.',
+      en: 'One unified core, zero double-entry: confirm a single order to update stock, projects, invoice, balanced accounting, and sales commissions. Start free forever; scale to Pro (LAN) or Cloud as your team grows.',
       fa: 'یک هسته واحد؛ ورود از درد مشخص. با تایید یک سفارش در برندیار هم‌زمان انبار کم می‌شود، پروژه ساخته می‌شود، فاکتور و سند حسابداری دوبل ثبت می‌شود و پورسانت فروشنده محاسبه می‌گردد. شروع رایگان تک‌کاربره آفلاین.',
     },
     breadcrumb: { en: 'Home', fa: 'خانه' },
@@ -280,8 +280,8 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'راهنمای نصب دسکتاپ آفلاین، شبکه دفتر، انتقال ابری و نصب اختصاصی.',
     },
     summary: {
-      en: 'Complete setup guides and a 14-point comparison across Free, Pro (Offline), Cloud, and Self-Hosted Enterprise.',
-      fa: 'راهنمای کامل راه‌اندازی به همراه جدول مقایسه نسخه‌های رایگان (Free)، پرو (آفلاین)، کلود (Cloud) و استقرار اختصاصی.',
+      en: 'Complete setup guides and a 14-point comparison across Start, Pro (LAN), Cloud, and Self-Hosted Enterprise.',
+      fa: 'راهنمای کامل راه‌اندازی به همراه جدول مقایسه نسخه‌های شروع، پرو (LAN)، کلود (Cloud) و استقرار اختصاصی.',
     },
     breadcrumb: { en: 'Documentation', fa: 'مستندات' },
     priority: 0.85,
@@ -313,24 +313,24 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   pricing: {
     title: {
-      en: 'Brandyar Pricing | Free, Pro (Offline), Cloud & Enterprise Seat Calculator',
-      fa: 'تعرفه و قیمت برندیار | رایگان، پرو آفلاین، کلود و محاسبه‌گر سازمانی',
+      en: 'Brandyar Pricing | Start, Pro (LAN), Cloud & Enterprise Seat Calculator',
+      fa: 'تعرفه و قیمت برندیار | رایگان، پرو (LAN)، کلود و محاسبه‌گر سازمانی',
     },
     description: {
-      en: 'Transparent pricing: Free (1 offline seat forever), Pro (Offline, 10–25 seats LAN, $29/mo or $290/yr), Cloud (10–500 seats, $49/mo or $490/yr, 30-day free trial), plus custom Self-Hosted Enterprise deployments.',
-      fa: 'تعرفه شفاف: رایگان (۱ کاربر آفلاین)، پرو آفلاین (پایه ۱۰ تا ۲۵ کاربر شبکه دفتر، ماهانه یا سالانه)، کلود (پایه ۱۰ تا ۵۰۰ کاربر با ۳۰ روز تست رایگان) و استقرار اختصاصی (توافقی).',
+      en: 'Transparent pricing: Start (1 local seat forever), Pro (LAN, 10–25 seats LAN, $29/mo or $290/yr), Cloud (10–500 seats, $49/mo or $490/yr, 30-day free trial), plus custom Self-Hosted Enterprise deployments.',
+      fa: 'تعرفه شفاف: رایگان (۱ کاربر آفلاین)، پرو (LAN) (پایه ۱۰ تا ۲۵ کاربر شبکه دفتر، ماهانه یا سالانه)، کلود (پایه ۱۰ تا ۵۰۰ کاربر با ۳۰ روز تست رایگان) و استقرار اختصاصی (توافقی).',
     },
     keywords: {
-      en: 'Brandyar Pricing, Free Offline Business Software, Pro Offline LAN License, Cloud ERP Pricing, 30-Day Free Cloud Trial, Per-Seat Pricing Calculator, Custom Self-Hosted Enterprise',
-      fa: 'قیمت نرم‌افزار برندیار, تعرفه تومانی CRM و حسابداری, لایسنس شبکه داخلی پرو آفلاین, تست رایگان ۳۰ روزه کلود, محاسبه‌گر تعرفه کاربر اضافه, قیمت استقرار اختصاصی',
+      en: 'Brandyar Pricing, Free Offline Business Software, Pro (LAN) LAN License, Cloud ERP Pricing, 30-Day Free Cloud Trial, Per-Seat Pricing Calculator, Custom Self-Hosted Enterprise',
+      fa: 'قیمت نرم‌افزار برندیار, تعرفه تومانی CRM و حسابداری, لایسنس شبکه داخلی پرو (LAN), تست رایگان ۳۰ روزه کلود, محاسبه‌گر تعرفه کاربر اضافه, قیمت استقرار اختصاصی',
     },
     h1: {
-      en: 'Start offline for free today. Scale to Pro (Offline) or Cloud whenever your team grows.',
+      en: 'Start offline for free today. Scale to Pro (LAN) or Cloud whenever your team grows.',
       fa: 'رایگان و آفلاین شروع کنید؛ با رشد تیم، روی شبکه دفتر یا کلود مقیاس‌پذیر شوید.',
     },
     summary: {
-      en: 'Base-10 seat pricing for Pro (Offline, 10–25 seats) and Cloud (10–500 seats, 30-day trial), Free forever for 1 offline user, plus custom Self-Hosted Enterprise plans.',
-      fa: 'تعرفه شفاف بر پایه ۱۰ کاربر برای پرو آفلاین (۱۰ تا ۲۵) و کلود (۱۰ تا ۵۰۰)، رایگان همیشگی برای ۱ کاربر آفلاین و استقرار اختصاصی توافقی.',
+      en: 'Base-10 seat pricing for Pro (LAN, 10–25 seats) and Cloud (10–500 seats, 30-day trial), Start free forever for 1 local user, plus custom Self-Hosted Enterprise plans.',
+      fa: 'تعرفه شفاف بر پایه ۱۰ کاربر برای پرو (LAN) (۱۰ تا ۲۵) و کلود (۱۰ تا ۵۰۰)، رایگان همیشگی برای ۱ کاربر آفلاین و استقرار اختصاصی توافقی.',
     },
     breadcrumb: { en: 'Pricing', fa: 'قیمت‌گذاری' },
     priority: 0.95,
@@ -365,8 +365,8 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'دانلود دسکتاپ برندیار | نسخه آفلاین و شبکه دفتر رایگان برای ویندوز، مک و لینوکس',
     },
     description: {
-      en: 'Download the latest signed Brandyar Desktop installer for Windows, macOS (Apple Silicon & Intel), and Linux. Free (1 seat offline forever) or activate a signed monthly/annual Pro (Offline) license for 10–25 seats.',
-      fa: 'دانلود آخرین نصاب رسمی و امضاشده برندیار برای ویندوز، مک (Apple Silicon و Intel) و لینوکس. استفاده رایگان همیشگی (۱ کاربر آفلاین) یا فعال‌سازی لایسنس ماهانه/سالانه پرو آفلاین برای ۱۰ تا ۲۵ کاربر.',
+      en: 'Download the latest signed Brandyar Desktop installer for Windows, macOS (Apple Silicon & Intel), and Linux. Start (1 local seat forever) or activate a signed monthly/annual Pro (LAN) license for 10–25 seats.',
+      fa: 'دانلود آخرین نصاب رسمی و امضاشده برندیار برای ویندوز، مک (Apple Silicon و Intel) و لینوکس. استفاده رایگان همیشگی (۱ کاربر آفلاین) یا فعال‌سازی لایسنس ماهانه/سالانه پرو (LAN) برای ۱۰ تا ۲۵ کاربر.',
     },
     keywords: {
       en: 'Download Brandyar Desktop, Free Offline Business App Windows, macOS Apple Silicon Accounting App, Linux AppImage ERP, Office LAN Business Software Download',
@@ -441,8 +441,8 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'نرم‌افزار رایگان CRM، حسابداری و انبارداری (تک‌کاربره آفلاین) | برندیار',
     },
     description: {
-      en: 'Download genuinely free CRM, double-entry accounting, and multi-warehouse inventory software for Windows, macOS & Linux. Forever free for 1 offline user, or scale to Pro (Offline, 10–25 seats) and Cloud (10–500 seats).',
-      fa: 'دانلود نرم‌افزار رایگان مدیریت کسب‌وکار، CRM فارسی، حسابداری دوبل و انبارداری چندانباره. رایگان همیشگی برای ۱ کاربر آفلاین با امکان ارتقا به پرو آفلاین (۱۰ تا ۲۵ کاربر) یا کلود (۳۰ روز تست رایگان).',
+      en: 'Download genuinely free CRM, double-entry accounting, and multi-warehouse inventory software for Windows, macOS & Linux. Forever free for 1 offline user, or scale to Pro (LAN, 10–25 seats) and Cloud (10–500 seats).',
+      fa: 'دانلود نرم‌افزار رایگان مدیریت کسب‌وکار، CRM فارسی، حسابداری دوبل و انبارداری چندانباره. رایگان همیشگی برای ۱ کاربر آفلاین با امکان ارتقا به پرو (LAN) (۱۰ تا ۲۵ کاربر) یا کلود (۳۰ روز تست رایگان).',
     },
     keywords: {
       en: 'Free Business Software, Free Offline ERP, Free CRM and Accounting Software, Forever Free Desktop Business App, Unlimited Free Invoices',
@@ -453,8 +453,8 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'نرم‌افزار رایگان CRM، حسابداری دوبل و انبارداری؛ تک‌کاربره آفلاین و بدون محدودیت زمانی.',
     },
     summary: {
-      en: 'Genuinely free forever for 1 offline user on Desktop with unlimited invoices, contacts, and SKUs. Scale to Pro (Offline, 10–25 seats) or Cloud (10–500 seats, 30-day free trial) whenever your team grows.',
-      fa: 'رایگان همیشگی برای ۱ کاربر آفلاین روی دسکتاپ با ثبت نامحدود مشتری، فاکتور و کالا. با رشد تیم می‌توانید به پرو آفلاین (۱۰ تا ۲۵ کاربر) یا کلود ارتقا دهید.',
+      en: 'Genuinely free forever for 1 offline user on Desktop with unlimited invoices, contacts, and SKUs. Scale to Pro (LAN, 10–25 seats) or Cloud (10–500 seats, 30-day free trial) whenever your team grows.',
+      fa: 'رایگان همیشگی برای ۱ کاربر آفلاین روی دسکتاپ با ثبت نامحدود مشتری، فاکتور و کالا. با رشد تیم می‌توانید به پرو (LAN) (۱۰ تا ۲۵ کاربر) یا کلود ارتقا دهید.',
     },
     breadcrumb: { en: 'Free Edition', fa: 'نسخه رایگان' },
     priority: 0.95,
@@ -465,7 +465,7 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'نرم‌افزار CRM رایگان فارسی (تک‌کاربره آفلاین و نامحدود) | برندیار',
     },
     description: {
-      en: 'Get genuinely free CRM software with visual Kanban pipeline, Customer 360° profiles, follow-ups, and PDF quotes. Free forever for 1 offline user with no contact caps; scale to Pro (Offline) or Cloud for teams.',
+      en: 'Get genuinely free CRM software with visual Kanban pipeline, Customer 360° profiles, follow-ups, and PDF quotes. Start free forever for 1 local user with no contact caps; scale to Pro (LAN) or Cloud for teams.',
       fa: 'دانلود نرم‌افزار CRM رایگان فارسی با برد کانبان فروش، پرونده مشتری، تقویم پیگیری و صدور پیش‌فاکتور. رایگان همیشگی تک‌کاربره آفلاین بدون سقف مشتری، با امکان ارتقا به شبکه دفتر و کلود برای تیم‌ها.',
     },
     keywords: {
@@ -477,7 +477,7 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'نرم‌افزار CRM رایگان فارسی؛ بدون سقف مشتری و بدون محدودیت زمانی.',
     },
     summary: {
-      en: 'Visual Kanban pipeline, Customer 360° profiles, and PDF quotes, forever free offline for 1 user on Desktop. Upgrade to Pro (Offline) or Cloud for multi-user teams.',
+      en: 'Visual Kanban pipeline, Customer 360° profiles, and PDF quotes, forever free offline for 1 user on Desktop. Upgrade to Pro (LAN) or Cloud for multi-user teams.',
       fa: 'برد کانبان فروش، پرونده کامل مشتری و صدور پیش‌فاکتور، رایگان همیشگی برای ۱ کاربر آفلاین روی دسکتاپ با امکان ارتقا برای تیم‌ها.',
     },
     breadcrumb: { en: 'Free CRM', fa: 'CRM رایگان' },
@@ -490,8 +490,8 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'نرم‌افزار حسابداری رایگان آفلاین (دوبل، چک صیادی و فاکتور نامحدود) | برندیار',
     },
     description: {
-      en: 'Run true double-entry accounting free forever for 1 offline user on Desktop. Includes unlimited invoices, General Ledger, Bank/Cash Treasury, Checks, P&L, and Balance Sheet. Scale to Pro (Offline) or Cloud for teams.',
-      fa: 'دانلود نرم‌افزار حسابداری رایگان آفلاین تک‌کاربره با حسابداری دوبل واقعی، فاکتور نامحدود، خزانه‌داری، دفتر چک صیادی و تقویم شمسی. برای تیم‌ها، پرو آفلاین و کلود در دسترس است.',
+      en: 'Run true double-entry accounting free forever for 1 offline user on Desktop. Includes unlimited invoices, General Ledger, Bank/Cash Treasury, Checks, P&L, and Balance Sheet. Scale to Pro (LAN) or Cloud for teams.',
+      fa: 'دانلود نرم‌افزار حسابداری رایگان آفلاین تک‌کاربره با حسابداری دوبل واقعی، فاکتور نامحدود، خزانه‌داری، دفتر چک صیادی و تقویم شمسی. برای تیم‌ها، پرو (LAN) و کلود در دسترس است.',
     },
     keywords: {
       en: 'Free Accounting Software, Free Double-Entry Accounting, Free Offline Accounting Software, Free Invoicing and Bookkeeping App, Free Balance Sheet Software',
@@ -515,8 +515,8 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'نرم‌افزار انبارداری رایگان (چندانباره، کاردکس کالا و تک‌کاربره آفلاین) | برندیار',
     },
     description: {
-      en: 'Track unlimited SKUs across multiple warehouses free forever for 1 offline user on Desktop. Includes Stock Kardex, transfers, Purchase Orders, and automatic sales stock deduction. Upgrade to Pro (Offline) for 10–25 seats.',
-      fa: 'دانلود نرم‌افزار انبارداری رایگان تک‌کاربره آفلاین با ثبت نامحدود کالا و انبار، کاردکس گردش کالا، حواله بین انبارها و کسر خودکار موجودی با فاکتور فروش. برای تیم‌ها، پرو آفلاین و کلود آماده است.',
+      en: 'Track unlimited SKUs across multiple warehouses free forever for 1 offline user on Desktop. Includes Stock Kardex, transfers, Purchase Orders, and automatic sales stock deduction. Upgrade to Pro (LAN) for 10–25 seats.',
+      fa: 'دانلود نرم‌افزار انبارداری رایگان تک‌کاربره آفلاین با ثبت نامحدود کالا و انبار، کاردکس گردش کالا، حواله بین انبارها و کسر خودکار موجودی با فاکتور فروش. برای تیم‌ها، پرو (LAN) و کلود آماده است.',
     },
     keywords: {
       en: 'Free Inventory Software, Free Warehouse Management Software, Free Stock Kardex App, Free Multi-Warehouse Stock Control, Offline Inventory App Free',
@@ -669,20 +669,20 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'نرم‌افزار فروش، CRM و حسابداری آفلاین و تحت شبکه داخلی دفتر (LAN) | برندیار',
     },
     description: {
-      en: 'Run CRM, Inventory, and Double-Entry Accounting 100% offline free on Windows, macOS, or Linux, or connect 10–25 office computers over local LAN with Pro (Offline) monthly or annual Ed25519 licensing.',
-      fa: 'نرم‌افزار یکپارچه CRM، انبار و حسابداری صددرصد آفلاین روی ویندوز، مک و لینوکس (رایگان ۱ کاربر)، یا اتصال ۱۰ تا ۲۵ سیستم روی شبکه داخلی دفتر با لایسنس ماهانه یا سالانه پرو آفلاین.',
+      en: 'Run CRM, Inventory, and Double-Entry Accounting 100% offline free on Windows, macOS, or Linux, or connect 10–25 office computers over local LAN with Pro (LAN) monthly or annual Ed25519 licensing.',
+      fa: 'نرم‌افزار یکپارچه CRM، انبار و حسابداری صددرصد آفلاین روی ویندوز، مک و لینوکس (رایگان ۱ کاربر)، یا اتصال ۱۰ تا ۲۵ سیستم روی شبکه داخلی دفتر با لایسنس ماهانه یا سالانه پرو (LAN).',
     },
     keywords: {
-      en: 'Offline Desktop ERP, Office LAN Business Software, Pro Offline Ed25519 License, Local Network Accounting and CRM, No-Internet Business Software, Zero Cloud Lock-In ERP',
-      fa: 'نرم‌افزار حسابداری آفلاین, نرم‌افزار CRM آفلاین, نرم‌افزار تحت شبکه داخلی دفتر LAN, لایسنس پرو آفلاین, نرم‌افزار فروش بدون نیاز به اینترنت, نرم‌افزار شرکتی روی وای‌فای دفتر',
+      en: 'Offline Desktop ERP, Office LAN Business Software, Pro (LAN) Ed25519 License, Local Network Accounting and CRM, No-Internet Business Software, Zero Cloud Lock-In ERP',
+      fa: 'نرم‌افزار حسابداری آفلاین, نرم‌افزار CRM آفلاین, نرم‌افزار تحت شبکه داخلی دفتر LAN, لایسنس پرو (LAN), نرم‌افزار فروش بدون نیاز به اینترنت, نرم‌افزار شرکتی روی وای‌فای دفتر',
     },
     h1: {
       en: 'Business software that runs 100% offline, and syncs across your office LAN.',
       fa: 'نرم‌افزار فروش، CRM و حسابداری صددرصد آفلاین و تحت شبکه داخلی دفتر.',
     },
     summary: {
-      en: 'Free for 1 offline user forever, or activate Pro (Offline, 10–25 seats, monthly or annual Ed25519 signed license with 14-day grace period) over your local Wi-Fi.',
-      fa: 'رایگان همیشگی برای ۱ کاربر آفلاین یا اتصال ۱۰ تا ۲۵ سیستم روی وای‌فای دفتر با لایسنس ماهانه/سالانه پرو آفلاین و دوره تنفس ۱۴ روزه.',
+      en: 'Free for 1 offline user forever, or activate Pro (LAN, 10–25 seats, monthly or annual Ed25519 signed license with 14-day grace period) over your local Wi-Fi.',
+      fa: 'رایگان همیشگی برای ۱ کاربر آفلاین یا اتصال ۱۰ تا ۲۵ سیستم روی وای‌فای دفتر با لایسنس ماهانه/سالانه پرو (LAN) و دوره تنفس ۱۴ روزه.',
     },
     breadcrumb: { en: 'Offline & LAN', fa: 'آفلاین و شبکه دفتر' },
     parent: 'product-overview',
@@ -1242,7 +1242,7 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'محاسبه‌گر صرفه‌جویی جایگزینی نرم‌افزارهای پراکنده با برندیار | برندیار',
     },
     description: {
-      en: 'Compare your annual spend across separate CRM, accounting, inventory, storefront, and project subscriptions against Brandyar Free Desktop and Pro Cloud.',
+      en: 'Compare your annual spend across separate CRM, accounting, inventory, storefront, and project subscriptions against Brandyar Start Desktop and Pro Cloud.',
       fa: 'برآورد هزینه سالانه اشتراک‌های جداگانه CRM، حسابداری، انبارداری و فروشگاه‌ساز در برابر یکپارچه‌سازی در برندیار و صرفه‌جویی زمان تیم.',
     },
     keywords: {
@@ -1337,7 +1337,7 @@ export function buildStructuredData(
             'منابع انسانی با ۳ مدل پرداخت و محاسبه خودکار پورسانت پلکانی فروش و فیش حقوقی قابل چاپ',
             'فروشگاه‌ساز بومی با ۵ قالب آماده متصل به انبار و پورتال اختصاصی مشتریان',
             '۱۸ ابزار عملیاتی دستیار هوشمند با رعایت کامل دسترسی ۳ سطحی، سرور MCP با ۶ ابزار و ۵ رویداد وب‌هوک',
-            'اپلیکیشن دسکتاپ آفلاین رایگان همیشگی (۱ کاربر)، پرو آفلاین شبکه داخلی دفتر (۱۰ تا ۲۵ کاربر، ماهانه یا سالانه)، کلود (۱۰ تا ۵۰۰ کاربر، ۳۰ روز تست رایگان) و استقرار اختصاصی (توافقی)',
+            'اپلیکیشن دسکتاپ آفلاین رایگان همیشگی (۱ کاربر)، پرو (LAN) شبکه داخلی دفتر (۱۰ تا ۲۵ کاربر، ماهانه یا سالانه)، کلود (۱۰ تا ۵۰۰ کاربر، ۳۰ روز تست رایگان) و استقرار اختصاصی (توافقی)',
           ]
         : [
             'Central Tasks, Follow-ups & color-coded Smart Calendar (List, Kanban, Calendar) with real-time multi-user sync',
@@ -1348,20 +1348,20 @@ export function buildStructuredData(
             'HR Commission Payroll with flat, marginal, and non-marginal sales tiers and printable payslips',
             'Zero-plugin 5-theme Storefront Builder synced live to inventory plus Customer Portal',
             '18 audited permission-aware AI Copilot tools, 6-tool JSON-RPC MCP Server, and 5 automation webhook triggers',
-            'Free (1 seat offline forever), Pro (Offline, 10–25 seats monthly/annual Ed25519 license), Cloud (10–500 seats, 30-day free trial), and custom Self-Hosted Enterprise',
+            'Start (1 local seat forever), Pro (LAN, 10–25 seats monthly/annual Ed25519 license), Cloud (10–500 seats, 30-day free trial), and custom Self-Hosted Enterprise',
           ],
     offers:
       locale === 'fa'
         ? [
             {
               '@type': 'Offer',
-              name: 'رایگان (Free · ۱ کاربر آفلاین، بدون شبکه دفتر)',
+              name: 'شروع (۱ کاربر محلی، رایگان همیشگی، بدون شبکه دفتر)',
               price: '0',
               priceCurrency: 'IRR',
             },
             {
               '@type': 'Offer',
-              name: 'پرو آفلاین (۱۰ کاربر پایه تا ۲۵ کاربر، ماهانه یا سالانه)',
+              name: 'پرو (LAN) (۱۰ کاربر پایه تا ۲۵ کاربر، ماهانه یا سالانه)',
               price: '14900000',
               priceCurrency: 'IRR',
             },
@@ -1375,13 +1375,13 @@ export function buildStructuredData(
         : [
             {
               '@type': 'Offer',
-              name: 'Free (1 offline seat forever, no LAN)',
+              name: 'Start (1 local seat free forever, no LAN)',
               price: '0',
               priceCurrency: 'USD',
             },
             {
               '@type': 'Offer',
-              name: 'Pro (Offline · 10 included seats, up to 25, monthly or annual)',
+              name: 'Pro (LAN · 10 included seats, up to 25, monthly or annual)',
               price: '29',
               priceCurrency: 'USD',
             },

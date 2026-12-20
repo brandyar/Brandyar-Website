@@ -70,7 +70,7 @@ export function getToolsHubCards(locale: SupportedLocale): ToolCardSummary[] {
           'ببینید پرداخت اشتراک‌های جداگانه برای CRM، حسابداری، انبارداری و سایت فروشگاهی چقدر در سال هزینه و وقت از تیمتان می‌گیرد.',
         highlights: [
           'مقایسه زنده با تعرفه شفاف برندیار بر اساس تعداد کاربران',
-          'پیشنهاد خودکار رایگان (۱ کاربر) یا پرو آفلاین و کلود',
+          'پیشنهاد خودکار رایگان (۱ کاربر) یا پرو (LAN) و کلود',
           'محاسبه ساعات دوباره‌کاری صرفه‌جویی‌شده در طول سال',
         ],
         cta: 'محاسبه صرفه‌جویی سالانه',
@@ -113,7 +113,7 @@ export function getToolsHubCards(locale: SupportedLocale): ToolCardSummary[] {
         'Calculate how much your team spends every year across separate CRM, accounting, inventory, storefront, and project subscriptions compared to Brandyar.',
       highlights: [
         'Toggle the disconnected subscriptions your team currently pays for',
-        'Live comparison with Brandyar Free, Pro (Offline, 10–25), and Cloud (10–500)',
+        'Live comparison with Brandyar Start, Pro (LAN, 10–25), and Cloud (10–500)',
         'Estimates annual cash savings plus manual reconciliation hours saved',
       ],
       cta: 'Calculate Annual Savings',
@@ -139,7 +139,7 @@ export function getToolPageCopy(
           relatedFreeLabel: 'نسخه رایگان همیشگی (۱ کاربر آفلاین)',
           ctaHeading: 'همین محاسبات را به‌صورت خودکار در کسب‌وکارتان اجرا کنید.',
           ctaBody:
-            'در برندیار پورسانت فروشندگان، مالیات ارزش‌افزوده، کسر انبار و اسناد حسابداری دوبل خودکار با هر فاکتور ثبت می‌شوند. رایگان و آفلاین شروع کنید و با رشد تیم به پرو آفلاین یا کلود ارتقا دهید.',
+            'در برندیار پورسانت فروشندگان، مالیات ارزش‌افزوده، کسر انبار و اسناد حسابداری دوبل خودکار با هر فاکتور ثبت می‌شوند. رایگان و آفلاین شروع کنید و با رشد تیم به پرو (LAN) یا کلود ارتقا دهید.',
           faqs: [
             {
               question: 'آیا استفاده از این ابزارهای آنلاین واقعاً رایگان و بدون ثبت‌نام است؟',
@@ -154,7 +154,7 @@ export function getToolPageCopy(
             {
               question: 'تفاوت این ابزارها با نسخه رایگان دسکتاپ برندیار چیست؟',
               answer:
-                'این ابزارهای تحت وب برای محاسبه سریع و لحظه‌ای هستند. اگر می‌خواهید فاکتورها، مشتریان، انبار و فیش حقوقی تیم را به‌صورت دائمی و آفلاین ثبت و نگهداری کنید، می‌توانید نسخه رایگان (۱ کاربر آفلاین) را دانلود کنید یا برای تیم‌های ۱۰ تا ۲۵ نفره لایسنس پرو آفلاین (ماهانه یا سالانه) بگیرید.',
+                'این ابزارهای تحت وب برای محاسبه سریع و لحظه‌ای هستند. اگر می‌خواهید فاکتورها، مشتریان، انبار و فیش حقوقی تیم را به‌صورت دائمی و آفلاین ثبت و نگهداری کنید، می‌توانید نسخه رایگان (۱ کاربر آفلاین) را دانلود کنید یا برای تیم‌های ۱۰ تا ۲۵ نفره لایسنس پرو (LAN) (ماهانه یا سالانه) بگیرید.',
             },
           ],
         }
@@ -165,10 +165,10 @@ export function getToolPageCopy(
           relatedModuleRoute: 'product-modules',
           relatedModuleLabel: 'Explore all 14 connected Brandyar features',
           relatedFreeRoute: 'free',
-          relatedFreeLabel: 'Free offline forever (1 seat on Desktop)',
+          relatedFreeLabel: 'Start free forever (1 seat on Desktop)',
           ctaHeading: 'Automate these calculations inside your live workspace.',
           ctaBody:
-            'Brandyar runs tiered commission payroll, multi-currency VAT invoicing, stock deduction, and balanced double-entry accounting automatically on every order. Start offline for free today, or scale to Pro (Offline) and Cloud.',
+            'Brandyar runs tiered commission payroll, multi-currency VAT invoicing, stock deduction, and balanced double-entry accounting automatically on every order. Start offline for free today, or scale to Pro (LAN) and Cloud.',
           faqs: [
             {
               question: 'Are these online calculators completely free with no signup?',
@@ -183,7 +183,7 @@ export function getToolPageCopy(
             {
               question: 'Can I save my invoices and commission runs permanently for free?',
               answer:
-                'Yes. Download Brandyar Free for Windows, macOS, or Linux to store unlimited customers, invoices, inventory movements, and payroll runs 100% offline forever for 1 user. Teams can upgrade to Pro (Offline, 10–25 seats, monthly or annual) or Cloud (10–500 seats).',
+                'Yes. Download Brandyar Start for Windows, macOS, or Linux to store unlimited customers, invoices, inventory movements, and payroll runs 100% offline forever for 1 user. Teams can upgrade to Pro (LAN, 10–25 seats, monthly or annual) or Cloud (10–500 seats).',
             },
           ],
         };
@@ -232,7 +232,7 @@ export function getToolPageCopy(
           relatedModuleRoute: 'module-hr-payroll',
           relatedModuleLabel: 'Explore Brandyar Automated Commission Payroll',
           relatedFreeRoute: 'free-crm',
-          relatedFreeLabel: 'Start with Brandyar Free Offline CRM',
+          relatedFreeLabel: 'Start with Brandyar Start Offline CRM',
           ctaHeading: 'Stop reconciling rep commissions manually in spreadsheets.',
           ctaBody:
             'Brandyar pulls confirmed sales directly from your CRM into Flat, Marginal, or Non-Marginal payroll rules, deducts salary advances, and prints itemized monthly payslips automatically.',
@@ -293,7 +293,7 @@ export function getToolPageCopy(
             {
               question: 'چطور می‌توانم فاکتورهای رسمی را با تقویم شمسی و نگهداری سوابق صادر کنم؟',
               answer:
-                'نسخه رایگان برندیار برای ۱ کاربر آفلاین برای همیشه رایگان است و صدور نامحدود فاکتور با تقویم شمسی، دفتر چک صیادی و ۱۲ بخش حسابداری دوبل را در اختیار شما می‌گذارد. برای کار تیمی روی شبکه دفتر می‌توانید لایسنس پرو آفلاین (ماهانه یا سالانه) تهیه کنید.',
+                'نسخه رایگان برندیار برای ۱ کاربر آفلاین برای همیشه رایگان است و صدور نامحدود فاکتور با تقویم شمسی، دفتر چک صیادی و ۱۲ بخش حسابداری دوبل را در اختیار شما می‌گذارد. برای کار تیمی روی شبکه دفتر می‌توانید لایسنس پرو (LAN) (ماهانه یا سالانه) تهیه کنید.',
             },
           ],
         }
@@ -304,7 +304,7 @@ export function getToolPageCopy(
           relatedModuleRoute: 'module-global-invoicing',
           relatedModuleLabel: 'Explore PEPPOL UBL XML, ZATCA QR & Global Invoicing',
           relatedFreeRoute: 'free-accounting',
-          relatedFreeLabel: 'Download Brandyar Free Double-Entry Accounting',
+          relatedFreeLabel: 'Download Brandyar Start Double-Entry Accounting',
           ctaHeading: 'Turn every invoice into balanced books and faster online settlement.',
           ctaBody:
             'Brandyar generates PEPPOL BIS 3.0 UBL XML, ZATCA TLV QR codes, and Stripe/PayPal payment links while automatically updating inventory and your General Ledger.',
@@ -344,12 +344,12 @@ export function getToolPageCopy(
         relatedFreeLabel: 'مشاهده تعرفه شفاف و ۳۰ روز تست رایگان ابری',
         ctaHeading: 'یک نرم‌افزار منظم به جای ۵ اشتراک و ۱۰ فایل اکسل.',
         ctaBody:
-          'رایگان و آفلاین را همین امروز روی دسکتاپ شروع کنید؛ و با رشد تیم، روی شبکه دفتر (پرو آفلاین، ۱۰ تا ۲۵ کاربر) یا کلود (۱۰ تا ۵۰۰ کاربر با ۳۰ روز تست رایگان) مقیاس‌پذیر شوید.',
+          'رایگان و آفلاین را همین امروز روی دسکتاپ شروع کنید؛ و با رشد تیم، روی شبکه دفتر (پرو (LAN)، ۱۰ تا ۲۵ کاربر) یا کلود (۱۰ تا ۵۰۰ کاربر با ۳۰ روز تست رایگان) مقیاس‌پذیر شوید.',
         faqs: [
           {
             question: 'چطور هزینه برندیار در این محاسبه‌گر به دست می‌آید؟',
             answer:
-              'برای ۱ کاربر آفلاین (رایگان) هزینه دقیقاً صفر تومان است. برای تیم‌های ۱۰ تا ۲۵ نفره روی شبکه داخلی دفتر، تعرفه پرو آفلاین (ماهانه یا سالانه) محاسبه می‌شود و برای کلود (۱۰ تا ۵۰۰ کاربر) تعرفه شفاف «پلن پایه + کاربر اضافه» (همراه با ۲ ماه رایگان در خرید سالانه) نمایش داده می‌شود. برای استقرار اختصاصی (Self-Hosted)، قیمت‌گذاری توافقی است و با تماس با ما پیشنهاد اختصاصی دریافت می‌کنید.',
+              'برای ۱ کاربر آفلاین (رایگان) هزینه دقیقاً صفر تومان است. برای تیم‌های ۱۰ تا ۲۵ نفره روی شبکه داخلی دفتر، تعرفه پرو (LAN) (ماهانه یا سالانه) محاسبه می‌شود و برای کلود (۱۰ تا ۵۰۰ کاربر) تعرفه شفاف «پلن پایه + کاربر اضافه» (همراه با ۲ ماه رایگان در خرید سالانه) نمایش داده می‌شود. برای استقرار اختصاصی (Self-Hosted)، قیمت‌گذاری توافقی است و با تماس با ما پیشنهاد اختصاصی دریافت می‌کنید.',
           },
           {
             question: 'منظور از ساعات دوباره‌کاری صرفه‌جویی‌شده چیست؟',
@@ -373,12 +373,12 @@ export function getToolPageCopy(
         relatedFreeLabel: 'Inspect Brandyar transparent seat pricing',
         ctaHeading: 'Replace five disconnected subscriptions with one calm platform.',
         ctaBody:
-          'Start offline for free today at $0 on Free, scale to Office LAN (Pro Offline, 10–25 seats monthly or annual) or Cloud (10–500 seats, 30-day free trial) with transparent per-seat billing.',
+          'Start offline for free today at $0 on Start, scale to Office LAN (Pro (LAN), 10–25 seats monthly or annual) or Cloud (10–500 seats, 30-day free trial) with transparent per-seat billing.',
         faqs: [
           {
             question: 'How is Brandyar’s cost calculated in this comparison?',
             answer:
-              'When you work solo offline (1 seat on Free), Brandyar costs $0 forever. For 10–25 seat Office LAN teams, Pro (Offline) monthly or annual pricing is used. For Cloud (10–500 seats), this calculator applies Brandyar’s Base + Extra Seat formula including 2 months free on annual billing. For Self-Hosted Enterprise deployments, pricing is custom—contact us for a tailored proposal.',
+              'When you work solo offline (1 seat on Start), Brandyar costs $0 forever. For 10–25 seat Office LAN teams, Pro (LAN) monthly or annual pricing is used. For Cloud (10–500 seats), this calculator applies Brandyar’s Base + Extra Seat formula including 2 months free on annual billing. For Self-Hosted Enterprise deployments, pricing is custom—contact us for a tailored proposal.',
           },
           {
             question: 'Why does the calculator include manual reconciliation hours?',

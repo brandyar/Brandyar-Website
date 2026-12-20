@@ -480,7 +480,7 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
                   onNavigate={onNavigate}
                   className="emil-press inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#0071e3] px-6 text-[14.5px] font-medium text-white hover:bg-[#0077ed] dark:bg-white dark:text-[#09090b] dark:hover:bg-[#e4e4e7]"
                 >
-                  {isFa ? 'دانلود دسکتاپ رایگان (Free)' : 'Download Free Desktop'}
+                  {isFa ? 'دانلود دسکتاپ شروع (رایگان)' : 'Download Start (Free)'}
                 </AppLink>
                 <a
                   href={CLOUD_APP_URL}

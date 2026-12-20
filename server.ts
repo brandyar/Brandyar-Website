@@ -129,9 +129,9 @@ const FALLBACK_PLANS: PublicPlan[] = [
   {
     code: 'free',
     slug: 'free',
-    name: 'Free Offline Desktop',
-    nameFa: 'رایگان (Free)',
-    nameEn: 'Free Offline Desktop',
+    name: 'Start',
+    nameFa: 'شروع',
+    nameEn: 'Start',
     includedSeats: 1,
     maxSeats: 1,
     priceMonthlyIrt: 0,
@@ -155,9 +155,9 @@ const FALLBACK_PLANS: PublicPlan[] = [
   {
     code: 'pro_lan',
     slug: 'pro_lan',
-    name: 'Pro (Offline)',
-    nameFa: 'پرو (آفلاین)',
-    nameEn: 'Pro (Offline)',
+    name: 'Pro (LAN)',
+    nameFa: 'پرو (LAN)',
+    nameEn: 'Pro (LAN)',
     includedSeats: 10,
     maxSeats: 25,
     priceMonthlyIrt: 1490000,
@@ -257,23 +257,29 @@ function normalizePlan(raw: Record<string, unknown>, fallback: PublicPlan): Publ
     code: String(raw.code || raw.slug || fallback.code).toLowerCase(),
     slug: String(raw.slug || raw.code || fallback.slug || fallback.code).toLowerCase(),
     name:
-      typeof raw.name === 'string'
-        ? raw.name
-        : typeof localizedName?.en === 'string'
-          ? localizedName.en
-          : fallback.name,
+      fallback.code === 'free' || fallback.code === 'pro_lan'
+        ? fallback.name
+        : typeof raw.name === 'string'
+          ? raw.name
+          : typeof localizedName?.en === 'string'
+            ? localizedName.en
+            : fallback.name,
     nameFa:
-      typeof raw.nameFa === 'string'
-        ? raw.nameFa
-        : typeof localizedName?.fa === 'string'
-          ? localizedName.fa
-          : fallback.nameFa,
+      fallback.code === 'free' || fallback.code === 'pro_lan'
+        ? fallback.nameFa
+        : typeof raw.nameFa === 'string'
+          ? raw.nameFa
+          : typeof localizedName?.fa === 'string'
+            ? localizedName.fa
+            : fallback.nameFa,
     nameEn:
-      typeof raw.nameEn === 'string'
-        ? raw.nameEn
-        : typeof localizedName?.en === 'string'
-          ? localizedName.en
-          : fallback.nameEn,
+      fallback.code === 'free' || fallback.code === 'pro_lan'
+        ? fallback.nameEn
+        : typeof raw.nameEn === 'string'
+          ? raw.nameEn
+          : typeof localizedName?.en === 'string'
+            ? localizedName.en
+            : fallback.nameEn,
     includedSeats: num(raw.includedSeats ?? raw.included_seats, fallback.includedSeats),
     maxSeats: num(raw.maxSeats ?? raw.max_seats, fallback.maxSeats),
     priceMonthlyIrt: num(

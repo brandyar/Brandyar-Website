@@ -75,11 +75,11 @@ export const SEO_FREE_PAGES: Record<
       en: {
         eyebrow: 'Free Offline Desktop · Plus 30-Day Cloud Trial',
         h1: 'Free solo CRM, double-entry accounting, and inventory, with no expiration timer.',
-        lead: 'Most "free" business tools lock you out after 14 days or cap your invoices at 5 per month. Brandyar Free is genuinely free forever for 1 offline user on Desktop, with unlimited customers, orders, warehouses, and accounting entries—no Office LAN required to get started.',
+        lead: 'Most "free" business tools lock you out after 14 days or cap your invoices at 5 per month. Brandyar Start is genuinely free forever for 1 offline user on Desktop, with unlimited customers, orders, warehouses, and accounting entries—no Office LAN required to get started.',
         highlights: [
           { value: 'Free (1 Seat)', label: 'Forever free offline on Windows, macOS & Linux' },
           { value: 'Unlimited Records', label: 'No monthly invoice, SKU, or customer caps' },
-          { value: '30-Day Cloud Trial', label: 'Scale to Pro (Offline, 10–25) or Cloud (10–500) anytime' },
+          { value: '30-Day Cloud Trial', label: 'Scale to Pro (LAN, 10–25) or Cloud (10–500) anytime' },
         ],
         freeComparisonHeading: 'Actually free, not a 7-day marketing trap.',
         freeComparisonSubheading:
@@ -97,7 +97,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             criterion: 'Scaling to a Team',
-            brandyarFree: 'Upgrade cleanly to Pro (Offline, 10–25 seats monthly/annual) or Cloud (10–500 seats)',
+            brandyarFree: 'Upgrade cleanly to Pro (LAN, 10–25 seats monthly/annual) or Cloud (10–500 seats)',
             typicalCompetitor: 'Forced per-app bundles or steep annual jumps with migration lock-in',
           },
           {
@@ -121,7 +121,7 @@ export const SEO_FREE_PAGES: Record<
           {
             title: 'Zero surprise subscription bills',
             before: 'Signing up for a "free" app only to hit a paywall right after importing your catalog.',
-            after: 'Run solo offline on Desktop for $0 indefinitely, and scale to Pro (Offline, 10–25 seats monthly/annual) or Cloud only when your team grows.',
+            after: 'Run solo offline on Desktop for $0 indefinitely, and scale to Pro (LAN, 10–25 seats monthly/annual) or Cloud only when your team grows.',
           },
           {
             title: 'Works even when Wi-Fi drops',
@@ -154,8 +154,8 @@ export const SEO_FREE_PAGES: Record<
             description: 'Deliver client projects with Kanban boards and time tracking, manage milestone contracts, and calculate tiered sales commissions.',
           },
           {
-            title: 'Ready for Office LAN (Pro (Offline))',
-            description: 'When you hire a team, activate a signed Ed25519 Pro (Offline) monthly or annual license for 10–25 seats on your local Wi-Fi—14-day grace period, zero data lockout.',
+            title: 'Ready for Office LAN (Pro LAN)',
+            description: 'When you hire a team, activate a signed Ed25519 Pro (LAN) monthly or annual license for 10–25 seats on your local Wi-Fi—14-day grace period, zero data lockout.',
           },
         ],
         relatedHeading: 'Explore specialized free editions & full platform.',
@@ -188,7 +188,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             question: 'Why is Free free? How does Brandyar make money?',
-            answer: 'When your team grows, you can stay offline on Office LAN with Pro (Offline, 10–25 seats, monthly or annual Ed25519 license) or move to Cloud (10–500 seats) for remote access, Storefront, Customer Portal, AI Copilot, and API/MCP.',
+            answer: 'When your team grows, you can stay offline on Office LAN with Pro (LAN, 10–25 seats, monthly or annual Ed25519 license) or move to Cloud (10–500 seats) for remote access, Storefront, Customer Portal, AI Copilot, and API/MCP.',
           },
           {
             question: 'What if I want to try the Cloud version without installing anything?',
@@ -203,7 +203,7 @@ export const SEO_FREE_PAGES: Record<
         closingBody: 'No credit card, no sales call required, and zero lock-in. Keep full control of your business records from minute one.',
       },
       fa: {
-        eyebrow: 'رایگان همیشگی تک‌کاربره آفلاین رایگان · همراه با ۳۰ روز تست ابری',
+        eyebrow: 'رایگان همیشگی تک‌کاربره شروع · همراه با ۳۰ روز تست ابری',
         h1: 'نرم‌افزار رایگان CRM، حسابداری دوبل و انبارداری؛ واقعاً بدون محدودیت زمانی.',
         lead: 'خیلی از نرم‌افزارها با اسم «رایگان» فقط ۷ یا ۱۴ روز اجازه کار می‌دهند یا تعداد فاکتورها را محدود می‌کنند. نسخه رایگان برندیار برای ۱ کاربر آفلاین روی دسکتاپ برای همیشه رایگان است، با ثبت نامحدود مشتری، فاکتور، کالا و سند حسابداری (بدون شبکه داخلی LAN).',
         highlights: [
@@ -227,7 +227,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             criterion: 'مسیر ارتقا برای تیم‌ها',
-            brandyarFree: 'Pro (Offline, ۱۰ تا ۲۵ کاربر سالانه) یا کلود (۱۰ تا ۵۰۰ کاربر)',
+            brandyarFree: 'پرو (LAN، ۱۰ تا ۲۵ کاربر سالانه) یا کلود (۱۰ تا ۵۰۰ کاربر)',
             typicalCompetitor: 'فقط تک‌کاربره؛ برای نفر دوم باید اشتراک‌های پیچیده بخرید',
           },
           {
@@ -251,7 +251,7 @@ export const SEO_FREE_PAGES: Record<
           {
             title: 'بدون ترس از قفل شدن نرم‌افزار وسط کار',
             before: 'وقت گذاشتن برای وارد کردن کل کالاها در یک ابزار «رایگان» و مواجه شدن ناگهانی با صفحه پرداخت.',
-            after: 'با خیال راحت به‌صورت تک‌کاربره آفلاین بدون هزینه کار کنید و با رشد تیم به Pro (Offline, ۱۰ تا ۲۵ کاربر سالانه) یا نسخه ابری ارتقا دهید.',
+            after: 'با خیال راحت به‌صورت تک‌کاربره آفلاین بدون هزینه کار کنید و با رشد تیم به پرو (LAN، ۱۰ تا ۲۵ کاربر سالانه) یا نسخه ابری ارتقا دهید.',
           },
           {
             title: 'سرعت بالا حتی بدون اینترنت',
@@ -284,7 +284,7 @@ export const SEO_FREE_PAGES: Record<
             description: 'مدیریت پروژه‌های خدماتی، قراردادهای مرحله‌ای و محاسبه خودکار حقوق و پورسانت پلکانی تیم فروش.',
           },
           {
-            title: 'آماده ارتقا به شبکه دفتر (Pro (Offline))',
+            title: 'آماده ارتقا به شبکه دفتر (پرو LAN)',
             description: 'با رشد تیم، با لایسنس سالانه آفلاین Ed25519 (۱۰ تا ۲۵ کاربر) و دوره تنفس ۱۴ روزه، بدون قفل شدن دیتا روی شبکه دفتر کار کنید.',
           },
         ],
@@ -293,7 +293,7 @@ export const SEO_FREE_PAGES: Record<
           {
             routeId: 'free-crm',
             title: 'نرم‌افزار CRM رایگان فارسی',
-            description: 'مدیریت مشتریان، قیف فروش و پیش‌فاکتور تک‌کاربره آفلاین رایگان.',
+            description: 'مدیریت مشتریان، قیف فروش و پیش‌فاکتور تک‌کاربره شروع.',
           },
           {
             routeId: 'free-accounting',
@@ -318,7 +318,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             question: 'پس مدل درآمدی برندیار چطور است؟',
-            answer: 'با رشد تیم، می‌توانید با لایسنس پرو آفلاین (ماهانه یا سالانه) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) آفلاین بمانید یا برای دسترسی از راه دور، فروشگاه اینترنتی، پورتال مشتری، دستیار هوشمند و API/MCP به کلود یا سازمانی ارتقا دهید.',
+            answer: 'با رشد تیم، می‌توانید با لایسنس پرو (LAN) (ماهانه یا سالانه) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) آفلاین بمانید یا برای دسترسی از راه دور، فروشگاه اینترنتی، پورتال مشتری، دستیار هوشمند و API/MCP به کلود یا سازمانی ارتقا دهید.',
           },
           {
             question: 'اگر بخواهم نسخه ابری را بدون نصب امتحان کنم چطور؟',
@@ -343,13 +343,13 @@ export const SEO_FREE_PAGES: Record<
       en: {
         eyebrow: 'Free Offline CRM · 1 Seat Forever',
         h1: 'Free CRM software that runs offline and never expires.',
-        lead: 'Stop losing leads in chat threads and spreadsheets. Brandyar Free gives you a visual Kanban pipeline, Customer 360° profiles, follow-up reminders, and PDF quotes offline for 1 user at $0/month forever—no contact caps. Scale to Pro (Offline, 10–25 seats) or Cloud for teams.',
+        lead: 'Stop losing leads in chat threads and spreadsheets. Brandyar Start gives you a visual Kanban pipeline, Customer 360° profiles, follow-up reminders, and PDF quotes offline for 1 user at $0/month forever—no contact caps. Scale to Pro (LAN, 10–25 seats) or Cloud for teams.',
         highlights: [
           { value: 'Unlimited Leads', label: 'No contact, company, or deal limits' },
-          { value: '1 Seat Offline Free', label: 'Forever free on Desktop; scale to Pro (Offline, 10–25)' },
+          { value: '1 Seat Offline Free', label: 'Forever free on Desktop; scale to Pro (LAN, 10–25)' },
           { value: '3-Level Scope', label: 'Own, HR Department, or All enforced in team editions' },
         ],
-        freeComparisonHeading: 'How Brandyar Free CRM compares to typical "free" CRMs.',
+        freeComparisonHeading: 'How Brandyar Start CRM compares to typical "free" CRMs.',
         freeComparisonSubheading:
           'Built for real sales execution, not a stripped-down lead list that charges extra for quotes or teammates.',
         freeComparisonRows: [
@@ -416,8 +416,8 @@ export const SEO_FREE_PAGES: Record<
             description: 'Link closed orders automatically to flat or tiered sales commission calculations.',
           },
           {
-            title: 'Scale to Pro (Offline) or 30-Day Cloud Trial',
-            description: 'Stay free solo offline, activate Pro (Offline, 10–25 seats monthly/annual) on Wi-Fi, or test Cloud free for 30 days.',
+            title: 'Scale to Pro (LAN) or 30-Day Cloud Trial',
+            description: 'Stay free solo offline, activate Pro (LAN, 10–25 seats monthly/annual) on Wi-Fi, or test Cloud free for 30 days.',
           },
         ],
         relatedHeading: 'Need more seats, remote access, or connected finance?',
@@ -445,32 +445,32 @@ export const SEO_FREE_PAGES: Record<
         ],
         faqs: [
           {
-            question: 'How many contacts and deals can I store in Brandyar Free CRM?',
+            question: 'How many contacts and deals can I store in Brandyar Start CRM?',
             answer: 'There is no artificial cap on contacts, companies, deals, or call logs. Everything is stored locally on your machine.',
           },
           {
             question: 'Can multiple salespeople share Brandyar CRM in our office?',
-            answer: 'Yes. Free covers 1 offline user forever. For 10–25 office seats over local Wi-Fi, activate a signed Ed25519 Pro (Offline) monthly or annual license (with 14-day grace period). Existing v1.0.9 and earlier 2–3 seat setups keep their LAN access.',
+            answer: 'Yes. Free covers 1 offline user forever. For 10–25 office seats over local Wi-Fi, activate a signed Ed25519 Pro (LAN) monthly or annual license (with 14-day grace period). Existing v1.0.9 and earlier 2–3 seat setups keep their LAN access.',
           },
           {
             question: 'Does Brandyar CRM include 3-level Row-Level Data Scope?',
             answer: 'Yes. You can scope every user to Own Records, Own HR Department (linked to HR departments), or All Organization on the server.',
           },
           {
-            question: 'When should we upgrade from Free to Pro (Offline) or Cloud?',
-            answer: 'Upgrade to Pro (Offline) when 10–25 teammates work in the same office offline, or Cloud (30-day free trial) for remote access, public web lead forms, Storefront, and AI Copilot.',
+            question: 'When should we upgrade from Start to Pro (LAN) or Cloud?',
+            answer: 'Upgrade to Pro (LAN) when 10–25 teammates work in the same office offline, or Cloud (30-day free trial) for remote access, public web lead forms, Storefront, and AI Copilot.',
           },
         ],
         closingHeading: 'Organize every lead and customer today, for $0.',
-        closingBody: 'Download Free offline for $0, equip 10–25 reps on Pro (Offline), or launch a 30-day free Cloud trial.',
+        closingBody: 'Download Start for $0, equip 10–25 reps on Pro (LAN), or launch a 30-day free Cloud trial.',
       },
       fa: {
-        eyebrow: 'نرم‌افزار CRM رایگان فارسی · تک‌کاربره آفلاین رایگان',
+        eyebrow: 'نرم‌افزار CRM رایگان فارسی · تک‌کاربره شروع',
         h1: 'نرم‌افزار CRM رایگان فارسی؛ بدون سقف مشتری و بدون محدودیت زمانی.',
-        lead: 'دیگر پیگیری مشتریان را در واتساپ و فایل‌های اکسل گم نکنید. نسخه رایگان برندیار برد کانبان فروش، پرونده کامل مشتری، کارتابل پیگیری و صدور پیش‌فاکتور را برای ۱ کاربر آفلاین رایگان در اختیار شما می‌گذارد و برای تیم‌ها روی Pro (Offline) یا نسخه ابری مقیاس‌پذیر می‌شود.',
+        lead: 'دیگر پیگیری مشتریان را در واتساپ و فایل‌های اکسل گم نکنید. نسخه رایگان برندیار برد کانبان فروش، پرونده کامل مشتری، کارتابل پیگیری و صدور پیش‌فاکتور را برای ۱ کاربر آفلاین رایگان در اختیار شما می‌گذارد و برای تیم‌ها روی پرو (LAN) یا نسخه ابری مقیاس‌پذیر می‌شود.',
         highlights: [
           { value: 'ثبت نامحدود مشتری', label: 'بدون محدودیت در تعداد سرنخ، شرکت و فرصت فروش' },
-          { value: '۱ کاربر آفلاین رایگان', label: 'رایگان همیشگی؛ ارتقا به Pro (Offline) برای ۱۰ تا ۲۵ کاربر' },
+          { value: '۱ کاربر آفلاین رایگان', label: 'رایگان همیشگی؛ ارتقا به پرو (LAN) برای ۱۰ تا ۲۵ کاربر' },
           { value: 'دسترسی ۳ سطحی', label: 'فقط خودش، دپارتمان خودش یا کل سازمان در نسخه‌های تیمی' },
         ],
         freeComparisonHeading: 'تفاوت CRM رایگان برندیار با CRMهای به‌ظاهر رایگان',
@@ -540,8 +540,8 @@ export const SEO_FREE_PAGES: Record<
             description: 'محاسبه دقیق فروش هر کارشناس برای تسویه پورسانت ثابت یا پلکانی در پایان ماه.',
           },
           {
-            title: 'مسیر رشد به Pro (Offline) یا ۳۰ روز تست ابری',
-            description: 'تک‌کاربره رایگان کار کنید؛ برای تیم ۱۰ تا ۲۵ نفره داخل دفتر Pro (Offline) و برای دسترسی آنلاین ۳۰ روز تست ابری را انتخاب کنید.',
+            title: 'مسیر رشد به پرو (LAN) یا ۳۰ روز تست ابری',
+            description: 'تک‌کاربره رایگان کار کنید؛ برای تیم ۱۰ تا ۲۵ نفره داخل دفتر پرو (LAN) و برای دسترسی آنلاین ۳۰ روز تست ابری را انتخاب کنید.',
           },
         ],
         relatedHeading: 'تیم بزرگ‌تری دارید یا به امکانات ابری نیاز دارید؟',
@@ -574,15 +574,15 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             question: 'چند کارشناس فروش می‌توانند هم‌زمان روی یک CRM در دفتر کار کنند؟',
-            answer: 'نسخه رایگان رایگان تک‌کاربره آفلاین است. برای همکاری ۱۰ تا ۲۵ کارشناس روی شبکه داخلی دفتر از لایسنس پرو آفلاین (ماهانه یا سالانه) (Ed25519) استفاده کنید. نصب‌های قبلی نسخه ۱.۰.۹ و قبل‌تر با ۲ یا ۳ کاربر دسترسی خود را حفظ می‌کنند.',
+            answer: 'نسخه رایگان رایگان تک‌کاربره آفلاین است. برای همکاری ۱۰ تا ۲۵ کارشناس روی شبکه داخلی دفتر از لایسنس پرو (LAN) (ماهانه یا سالانه) (Ed25519) استفاده کنید. نصب‌های قبلی نسخه ۱.۰.۹ و قبل‌تر با ۲ یا ۳ کاربر دسترسی خود را حفظ می‌کنند.',
           },
           {
             question: 'آیا محدوده مشاهده داده در ۳ سطح در برندیار فعال است؟',
             answer: 'بله؛ کنترل دسترسی در سطوح «فقط خودش»، «دپارتمان خودش» و «کل سازمان» به شکل سمت سرور و دقیق کار می‌کند.',
           },
           {
-            question: 'چه زمانی بهتر است سراغ Pro (Offline) یا نسخه ابری برویم؟',
-            answer: 'وقتی تیم ۱۰ تا ۲۵ نفره در دفتر دارید پرو آفلاین (ماهانه یا سالانه) و وقتی دسترسی موبایل، فرم جذب سرنخ آنلاین، فروشگاه یا دستیار هوشمند می‌خواهید نسخه ابری (۳۰ روز تست رایگان) بهترین انتخاب است.',
+            question: 'چه زمانی بهتر است سراغ پرو (LAN) یا نسخه ابری برویم؟',
+            answer: 'وقتی تیم ۱۰ تا ۲۵ نفره در دفتر دارید پرو (LAN) (ماهانه یا سالانه) و وقتی دسترسی موبایل، فرم جذب سرنخ آنلاین، فروشگاه یا دستیار هوشمند می‌خواهید نسخه ابری (۳۰ روز تست رایگان) بهترین انتخاب است.',
           },
         ],
         closingHeading: 'از امروز هیچ سرنخ فروشی را از دست ندهید؛ رایگان شروع کنید.',
@@ -599,14 +599,14 @@ export const SEO_FREE_PAGES: Record<
       en: {
         eyebrow: 'Free Double-Entry Accounting · Offline Desktop',
         h1: 'Free double-entry accounting software without monthly invoice caps.',
-        lead: 'Most free invoicing tools only print PDFs and leave you guessing your real profit. Brandyar Free gives you true double-entry accounting—12 finance tools including General Ledger, Bank/Cash/POS Treasury, Checks, P&L, and Balance Sheet—free forever offline for 1 user.',
+        lead: 'Most free invoicing tools only print PDFs and leave you guessing your real profit. Brandyar Start gives you true double-entry accounting—12 finance tools including General Ledger, Bank/Cash/POS Treasury, Checks, P&L, and Balance Sheet—free forever offline for 1 user.',
         highlights: [
           { value: '12 Finance Tools', label: 'Invoices, Treasury, Checks, Ledger, P&L & Balance Sheet' },
           { value: 'Debit === Credit', label: 'Strict double-entry balance enforced automatically' },
-          { value: '$0 Solo Forever', label: 'Offline Desktop (1 seat); scale to Pro (Offline) or Cloud' },
+          { value: '$0 Solo Forever', label: 'Offline Desktop (1 seat); scale to Pro (LAN) or Cloud' },
         ],
         freeComparisonHeading: 'True accounting vs basic "free invoice generators".',
-        freeComparisonSubheading: 'See why businesses upgrade from invoice-only apps to Brandyar Free Accounting.',
+        freeComparisonSubheading: 'See why businesses upgrade from invoice-only apps to Brandyar Start Accounting.',
         freeComparisonRows: [
           {
             criterion: 'Double-Entry General Ledger',
@@ -672,7 +672,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             title: 'Scale to Team Accounting on LAN or Cloud',
-            description: 'Add your sales desk and accountant on Pro (Offline, 10–25 seats monthly/annual) or Cloud (30-day free trial).',
+            description: 'Add your sales desk and accountant on Pro (LAN, 10–25 seats monthly/annual) or Cloud (30-day free trial).',
           },
         ],
         relatedHeading: 'Explore full accounting capabilities & free companion tools.',
@@ -700,7 +700,7 @@ export const SEO_FREE_PAGES: Record<
         ],
         faqs: [
           {
-            question: 'Is Brandyar Free Accounting real double-entry accounting?',
+            question: 'Is Brandyar Start Accounting real double-entry accounting?',
             answer: 'Yes. Every transaction maintains strict Debit === Credit integrity across a complete Chart of Accounts, General Ledger, Trial Balance, Profit & Loss, and Balance Sheet.',
           },
           {
@@ -709,7 +709,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             question: 'Can my accountant access the books too?',
-            answer: 'Yes. Free covers 1 offline user forever. For 10–25 office users (owner, sales, accountant) use Pro (Offline) monthly or annual licensing, or Cloud (30-day free trial) for remote accountant access.',
+            answer: 'Yes. Free covers 1 offline user forever. For 10–25 office users (owner, sales, accountant) use Pro (LAN) monthly or annual licensing, or Cloud (30-day free trial) for remote accountant access.',
           },
           {
             question: 'Do I need an internet connection to print invoices and view reports?',
@@ -717,7 +717,7 @@ export const SEO_FREE_PAGES: Record<
           },
         ],
         closingHeading: 'Run clean double-entry books for $0, starting today.',
-        closingBody: 'Download Free offline for $0, or try Cloud free for 30 days with online payment links.',
+        closingBody: 'Download Start for $0, or try Cloud free for 30 days with online payment links.',
       },
       fa: {
         eyebrow: 'نرم‌افزار حسابداری رایگان آفلاین · تک‌کاربره',
@@ -795,7 +795,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             title: 'همکاری مدیر و حسابدار با رشد تیم',
-            description: 'روی شبکه دفتر (Pro (Offline) برای ۱۰ تا ۲۵ کاربر) یا کلود (۳۰ روز تست رایگان) هم‌زمان کار کنید.',
+            description: 'روی شبکه دفتر (پرو (LAN) برای ۱۰ تا ۲۵ کاربر) یا کلود (۳۰ روز تست رایگان) هم‌زمان کار کنید.',
           },
         ],
         relatedHeading: 'آشنایی با نسخه کامل مالی و ابزارهای رایگان مکمل',
@@ -832,7 +832,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             question: 'آیا حسابدار شرکت هم می‌تواند رایگان به سیستم وصل شود؟',
-            answer: 'نسخه رایگان رایگان تک‌کاربره آفلاین است. برای همکاری ۱۰ تا ۲۵ کاربر روی شبکه دفتر از لایسنس پرو آفلاین (ماهانه یا سالانه) و برای دسترسی حسابدار از خارج دفتر از کلود (۳۰ روز تست رایگان) استفاده کنید.',
+            answer: 'نسخه رایگان رایگان تک‌کاربره آفلاین است. برای همکاری ۱۰ تا ۲۵ کاربر روی شبکه دفتر از لایسنس پرو (LAN) (ماهانه یا سالانه) و برای دسترسی حسابدار از خارج دفتر از کلود (۳۰ روز تست رایگان) استفاده کنید.',
           },
           {
             question: 'تاریخ‌ها و مبالغ با تقویم شمسی و تومان کار می‌کنند؟',
@@ -853,7 +853,7 @@ export const SEO_FREE_PAGES: Record<
       en: {
         eyebrow: 'Free Multi-Warehouse Inventory App · 1 Seat Offline',
         h1: 'Free inventory & warehouse software with live Kardex and zero SKU limits.',
-        lead: 'Stop counting shelves manually because your stock sheet is always out of date. Brandyar Free tracks unlimited SKUs across multiple warehouses offline for 1 user, logs every movement in a Stock Kardex, and deducts stock automatically when orders are confirmed.',
+        lead: 'Stop counting shelves manually because your stock sheet is always out of date. Brandyar Start tracks unlimited SKUs across multiple warehouses offline for 1 user, logs every movement in a Stock Kardex, and deducts stock automatically when orders are confirmed.',
         highlights: [
           { value: 'Unlimited SKUs', label: 'Physical products, variants & service items' },
           { value: 'Multi-Warehouse', label: 'Track main depot, shop floor & transit bins' },
@@ -902,7 +902,7 @@ export const SEO_FREE_PAGES: Record<
           },
         ],
         featuresHeading: 'Complete inventory management included free.',
-        featuresSubheading: 'Run warehouse operations offline solo for free, or sync 10–25 seats over Pro (Offline).',
+        featuresSubheading: 'Run warehouse operations offline solo for free, or sync 10–25 seats over Pro (LAN).',
         features: [
           {
             title: 'Multi-Warehouse Stock Control',
@@ -959,7 +959,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             question: 'Can both our sales desk and warehouse keeper use the free app together?',
-            answer: 'Free covers 1 offline user forever. For 10–25 office seats sharing live stock over Wi-Fi, activate a Pro (Offline) monthly or annual license (Ed25519 signed, 14-day grace period), or try Cloud free for 30 days.',
+            answer: 'Free covers 1 offline user forever. For 10–25 office seats sharing live stock over Wi-Fi, activate a Pro (LAN) monthly or annual license (Ed25519 signed, 14-day grace period), or try Cloud free for 30 days.',
           },
           {
             question: 'Does confirming a sales order deduct inventory automatically?',
@@ -971,7 +971,7 @@ export const SEO_FREE_PAGES: Record<
           },
         ],
         closingHeading: 'Take full control of every warehouse, for $0.',
-        closingBody: 'Download Free offline for $0, or test Cloud free for 30 days.',
+        closingBody: 'Download Start for $0, or test Cloud free for 30 days.',
       },
       fa: {
         eyebrow: 'نرم‌افزار انبارداری رایگان · چندانباره و تک‌کاربره آفلاین',
@@ -988,7 +988,7 @@ export const SEO_FREE_PAGES: Record<
           {
             criterion: 'سقف تعداد کالا (SKU)',
             brandyarFree: 'ثبت نامحدود کالا و دسته‌بندی بدون هزینه',
-            typicalCompetitor: 'محدود به ۵۰ تا ۱۰۰ کالا در پلن رایگان',
+            typicalCompetitor: 'محدود به ۵۰ تا ۱۰۰ کالا در پلن شروع',
           },
           {
             criterion: 'تعریف چند انبار و حواله بین انبارها',
@@ -1025,7 +1025,7 @@ export const SEO_FREE_PAGES: Record<
           },
         ],
         featuresHeading: 'امکانات انبارداری رایگان برندیار',
-        featuresSubheading: 'تک‌کاربره آفلاین رایگان کار کنید؛ برای تیم ۱۰ تا ۲۵ نفره داخل دفتر Pro (Offline) را فعال نمایید.',
+        featuresSubheading: 'تک‌کاربره شروع کار کنید؛ برای تیم ۱۰ تا ۲۵ نفره داخل دفتر پرو (LAN) را فعال نمایید.',
         features: [
           {
             title: 'انبارداری چندانباره',
@@ -1082,7 +1082,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             question: 'آیا انباردار و فروشنده می‌توانند هم‌زمان روی یک موجودی کار کنند؟',
-            answer: 'نسخه رایگان رایگان تک‌کاربره آفلاین است. برای کار هم‌زمان ۱۰ تا ۲۵ کاربر (انباردار، فروش و مدیریت) روی شبکه داخلی دفتر از لایسنس پرو آفلاین (ماهانه یا سالانه) و برای چند شعبه از کلود استفاده کنید.',
+            answer: 'نسخه رایگان رایگان تک‌کاربره آفلاین است. برای کار هم‌زمان ۱۰ تا ۲۵ کاربر (انباردار، فروش و مدیریت) روی شبکه داخلی دفتر از لایسنس پرو (LAN) (ماهانه یا سالانه) و برای چند شعبه از کلود استفاده کنید.',
           },
           {
             question: 'با ثبت فاکتور فروش، موجودی انبار خودکار کم می‌شود؟',

@@ -95,7 +95,7 @@ function getCoreModuleChildren(locale: SupportedLocale): { routeId: RouteId; lab
       { routeId: 'module-projects-contracts', label: 'پروژه و قرارداد ۶ مرحله‌ای', desc: 'کانبان، زمان‌سنج زنده و فاکتور قسطی' },
       { routeId: 'module-hr-payroll', label: 'حقوق و پورسانت فروش', desc: 'پورسانت پلکانی خودکار و فیش حقوقی چاپی' },
       { routeId: 'module-storefront', label: 'فروشگاه‌ساز آنلاین', desc: '۵ قالب آماده متصل به انبار بدون وردپرس' },
-      { routeId: 'module-offline-lan', label: 'آفلاین و شبکه دفتر', desc: 'رایگان (۱ کاربر) و پرو آفلاین ۱۰ تا ۲۵ کاربر' },
+      { routeId: 'module-offline-lan', label: 'محلی و شبکه دفتر', desc: 'شروع (۱ کاربر) و پرو (LAN) ۱۰ تا ۲۵ کاربر' },
     ];
   }
   return [
@@ -107,7 +107,7 @@ function getCoreModuleChildren(locale: SupportedLocale): { routeId: RouteId; lab
     { routeId: 'module-projects-contracts', label: 'Projects & Contracts', desc: 'Kanban, timers & milestone billing' },
     { routeId: 'module-hr-payroll', label: 'HR & Commission Payroll', desc: 'Flat, marginal & non-marginal sales tiers' },
     { routeId: 'module-storefront', label: '5-Theme Storefront', desc: 'Inventory-synced retail & B2B online store' },
-    { routeId: 'module-offline-lan', label: 'Offline & Office LAN', desc: 'Free offline & Pro (Offline) 10–25 seats' },
+    { routeId: 'module-offline-lan', label: 'Local & Office LAN', desc: 'Start (1 seat) & Pro (LAN) 10–25 seats' },
   ];
 }
 
@@ -534,7 +534,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                 : 'text-[#6e6e73] dark:text-[#b4b4bd]'
             }`}
           >
-            {isFa ? 'نسخه رایگان' : 'Free'}
+            {isFa ? 'شروع (رایگان)' : 'Start'}
           </AppLink>
 
           <AppLink

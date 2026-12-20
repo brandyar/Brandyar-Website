@@ -36,8 +36,8 @@ export const CLIENT_FALLBACK_PLANS: PublicPlan[] = [
   {
     code: 'free',
     slug: 'free',
-    nameFa: 'دسکتاپ تک‌کاربره رایگان',
-    nameEn: 'Free Offline Desktop',
+    nameFa: 'شروع',
+    nameEn: 'Start',
     includedSeats: 1,
     maxSeats: 1,
     priceMonthlyIrt: 0,
@@ -61,8 +61,8 @@ export const CLIENT_FALLBACK_PLANS: PublicPlan[] = [
   {
     code: 'pro_lan',
     slug: 'pro_lan',
-    nameFa: 'پرو (آفلاین)',
-    nameEn: 'Pro (Offline)',
+    nameFa: 'پرو (LAN)',
+    nameEn: 'Pro (LAN)',
     includedSeats: 10,
     maxSeats: 25,
     priceMonthlyIrt: 1490000,

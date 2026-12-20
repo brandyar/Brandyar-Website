@@ -16,7 +16,7 @@ export const SEO_SOLUTION_PAGES: Record<
         highlights: [
           { value: '3-Level Data Scope', label: 'Own, HR Department, or All enforced across search, tasks & AI' },
           { value: 'Auto Commissions', label: 'Flat, marginal & non-marginal tiers tied to closed deals' },
-          { value: 'Up to 500 Reps', label: 'Start free solo offline, scale to Pro (Offline, 10–25) or Cloud' },
+          { value: 'Up to 500 Reps', label: 'Start free solo offline, scale to Pro (LAN, 10–25) or Cloud' },
         ],
         problemsHeading: 'Built around the real bottlenecks of growing sales floors.',
         problems: [
@@ -79,7 +79,7 @@ export const SEO_SOLUTION_PAGES: Record<
           {
             routeId: 'free-crm',
             title: 'Free CRM (1 Offline Seat Forever)',
-            description: 'Start offline for $0 forever, or upgrade to Pro (Offline, 10–25 seats) with rep privacy included.',
+            description: 'Start offline for $0 forever, or upgrade to Pro (LAN, 10–25 seats) with rep privacy included.',
           },
           {
             routeId: 'compare-spreadsheets',
@@ -98,7 +98,7 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             question: 'Can outside sales reps use Brandyar from their phone or laptop?',
-            answer: 'Yes. Cloud runs cleanly in any desktop or mobile browser with a 30-day free trial, while in-office teams of 10–25 seats can run on Pro (Offline, annual Ed25519 license).',
+            answer: 'Yes. Cloud runs cleanly in any desktop or mobile browser with a 30-day free trial, while in-office teams of 10–25 seats can run on Pro (LAN, annual Ed25519 license).',
           },
           {
             question: 'How fast can we switch from Excel or another CRM?',
@@ -106,7 +106,7 @@ export const SEO_SOLUTION_PAGES: Record<
           },
         ],
         closingHeading: 'Build a sharper, leak-proof sales floor today.',
-        closingBody: 'Start your 30-day free Cloud trial, download Free offline, or equip 10–25 reps on Pro (Offline).',
+        closingBody: 'Start your 30-day free Cloud trial, download Free offline, or equip 10–25 reps on Pro (LAN).',
       },
       fa: {
         eyebrow: 'راهکار تخصصی · تیم‌های فروش چندنفره و مراکز فروش',
@@ -115,7 +115,7 @@ export const SEO_SOLUTION_PAGES: Record<
         highlights: [
           { value: 'دسترسی ۳ سطحی', label: 'فقط خودش، دپارتمان خودش (متصل به HR) یا کل سازمان' },
           { value: 'پورسانت پلکانی خودکار', label: 'محاسبه دقیق سهم فروشندگان بدون خطای اکسل' },
-          { value: 'از ۱ تا ۵۰۰ کاربر', label: 'Free رایگان، Pro (Offline, ۱۰ تا ۲۵) یا نسخه ابری' },
+          { value: 'از ۱ تا ۵۰۰ کاربر', label: 'شروع (رایگان)، پرو (LAN، ۱۰ تا ۲۵) یا نسخه ابری' },
         ],
         problemsHeading: 'طراحی‌شده برای حل چالش‌های واقعی تیم‌های فروش در حال رشد.',
         problems: [
@@ -177,8 +177,8 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             routeId: 'free-crm',
-            title: 'CRM رایگان تک‌کاربره آفلاین رایگان',
-            description: 'شروع رایگان تک‌کاربره آفلاین یا ارتقا به Pro (Offline, ۱۰ تا ۲۵ کاربر) با تفکیک فروشندگان.',
+            title: 'CRM رایگان تک‌کاربره شروع',
+            description: 'شروع رایگان تک‌کاربره آفلاین یا ارتقا به پرو (LAN، ۱۰ تا ۲۵ کاربر) با تفکیک فروشندگان.',
           },
           {
             routeId: 'compare-spreadsheets',
@@ -205,7 +205,7 @@ export const SEO_SOLUTION_PAGES: Record<
           },
         ],
         closingHeading: 'تیم فروشتان را منظم، سریع و بدون نشت اطلاعات مدیریت کنید.',
-        closingBody: '۳۰ روز نسخه ابری را رایگان بسنجید، نسخه رایگان را رایگان دانلود کنید یا برای تیم ۱۰ تا ۲۵ نفره Pro (Offline) بگیرید.',
+        closingBody: '۳۰ روز نسخه ابری را رایگان بسنجید، نسخه رایگان را رایگان دانلود کنید یا برای تیم ۱۰ تا ۲۵ نفره پرو (LAN) بگیرید.',
       },
     },
   },
@@ -308,11 +308,11 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             question: 'Can our warehouse run offline if internet drops?',
-            answer: 'Yes. Brandyar runs 100% offline solo for free, or across 10–25 seats on Office LAN with Pro (Offline) monthly/annual Ed25519 licensing, with seamless transfer to Cloud or a tailored Enterprise setup.',
+            answer: 'Yes. Brandyar runs 100% offline solo for free, or across 10–25 seats on Office LAN with Pro (LAN) monthly/annual Ed25519 licensing, with seamless transfer to Cloud or a tailored Enterprise setup.',
           },
         ],
         closingHeading: 'Connect every warehouse, distributor, and ledger entry cleanly.',
-        closingBody: 'Try Cloud free for 30 days, download Free offline, or deploy Pro (Offline) for 10–25 office seats.',
+        closingBody: 'Try Cloud free for 30 days, download Free offline, or deploy Pro (LAN) for 10–25 office seats.',
       },
       fa: {
         eyebrow: 'راهکار تخصصی · شرکت‌های پخش، بازرگانی و عمده‌فروشی',
@@ -407,7 +407,7 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             question: 'اگر اینترنت انبار یا دفتر قطع شود کار متوقف می‌شود؟',
-            answer: 'در نسخه رایگان (تک‌کاربره آفلاین رایگان) و لایسنس پرو آفلاین (ماهانه یا سالانه) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) کل کار بدون نیاز به اینترنت انجام می‌شود و برای شعبه‌های بیشتر نسخه ابری یا نصب اختصاصی سرور در دسترس است.',
+            answer: 'در نسخه رایگان (تک‌کاربره شروع) و لایسنس پرو (LAN) (ماهانه یا سالانه) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) کل کار بدون نیاز به اینترنت انجام می‌شود و برای شعبه‌های بیشتر نسخه ابری یا نصب اختصاصی سرور در دسترس است.',
           },
         ],
         closingHeading: 'پخش، انبار، چک صیادی و حسابداری را روی یک ریل منظم قرار دهید.',
@@ -518,7 +518,7 @@ export const SEO_SOLUTION_PAGES: Record<
           },
         ],
         closingHeading: 'Deliver projects on time and collect every billable hour.',
-        closingBody: 'Try Cloud free for 30 days, start offline on Free, or scale to Pro (Offline) for 10–25 seats.',
+        closingBody: 'Try Cloud free for 30 days, start offline on Start, or scale to Pro (LAN) for 10–25 seats.',
       },
       fa: {
         eyebrow: 'راهکار تخصصی · آژانس‌ها، استودیوها و شرکت‌های خدماتی و پیمانکاری',
@@ -613,7 +613,7 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             question: 'آژانس‌های کوچک و فریلنسرها می‌توانند رایگان شروع کنند؟',
-            answer: 'بله؛ نسخه تک‌کاربره آفلاین رایگان برای همیشه رایگان است. برای تیم‌های ۱۰ تا ۲۵ نفره داخل دفتر لایسنس پرو آفلاین (ماهانه یا سالانه) و برای تیم‌های دورکار ۳۰ روز تست رایگان نسخه ابری در دسترس است.',
+            answer: 'بله؛ نسخه تک‌کاربره شروع برای همیشه رایگان است. برای تیم‌های ۱۰ تا ۲۵ نفره داخل دفتر لایسنس پرو (LAN) (ماهانه یا سالانه) و برای تیم‌های دورکار ۳۰ روز تست رایگان نسخه ابری در دسترس است.',
           },
         ],
         closingHeading: 'پروژه‌ها را منظم تحویل دهید و هیچ درآمدی را از قلم نیندازید.',
@@ -697,7 +697,7 @@ export const SEO_SOLUTION_PAGES: Record<
           {
             routeId: 'free-inventory',
             title: 'Start Free Offline in Your Shop',
-            description: 'Run inventory and invoicing offline for 1 user at $0 forever, or upgrade to Pro (Offline, 10–25 seats).',
+            description: 'Run inventory and invoicing offline for 1 user at $0 forever, or upgrade to Pro (LAN, 10–25 seats).',
           },
           {
             routeId: 'compare-offline-vs-cloud',

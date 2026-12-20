@@ -86,7 +86,7 @@ export const SEO_MODULE_PAGES: Record<
           {
             routeId: 'free-crm',
             title: 'Need Free Offline CRM?',
-            description: 'Start offline for 1 user at $0 forever, or upgrade to Pro (Offline, 10–25 seats).',
+            description: 'Start offline for 1 user at $0 forever, or upgrade to Pro (LAN, 10–25 seats).',
           },
           {
             routeId: 'pricing',
@@ -109,7 +109,7 @@ export const SEO_MODULE_PAGES: Record<
           },
           {
             question: 'How can our sales team test Brandyar CRM?',
-            answer: 'Start a 30-day free Cloud trial in your browser, download Free offline, or deploy Pro (Offline) for 10–25 office reps.',
+            answer: 'Start a 30-day free Cloud trial in your browser, download Free offline, or deploy Pro (LAN) for 10–25 office reps.',
           },
         ],
         closingHeading: 'Give your sales team one fast, leak-proof CRM.',
@@ -185,7 +185,7 @@ export const SEO_MODULE_PAGES: Record<
           {
             routeId: 'free-crm',
             title: 'دنبال CRM رایگان تک‌کاربره آفلاین هستید؟',
-            description: 'نسخه رایگان برای ۱ کاربر آفلاین رایگان همیشگی است (یا Pro (Offline) برای ۱۰ تا ۲۵ کاربر).',
+            description: 'نسخه رایگان برای ۱ کاربر آفلاین رایگان همیشگی است (یا پرو (LAN) برای ۱۰ تا ۲۵ کاربر).',
           },
           {
             routeId: 'pricing',
@@ -208,7 +208,7 @@ export const SEO_MODULE_PAGES: Record<
           },
           {
             question: 'چطور می‌توانیم CRM برندیار را با تیم خود تست کنیم؟',
-            answer: 'می‌توانید ۳۰ روز نسخه ابری را کاملاً رایگان امتحان کنید یا نسخه رایگان را رایگان دانلود نمایید. برای تیم ۱۰ تا ۲۵ نفره داخل دفتر، Pro (Offline) ارائه می‌شود.',
+            answer: 'می‌توانید ۳۰ روز نسخه ابری را کاملاً رایگان امتحان کنید یا نسخه رایگان را رایگان دانلود نمایید. برای تیم ۱۰ تا ۲۵ نفره داخل دفتر، پرو (LAN) ارائه می‌شود.',
           },
         ],
         closingHeading: 'فروش تیمتان را منظم، قابل پیش‌بینی و ایمن کنید.',
@@ -292,7 +292,7 @@ export const SEO_MODULE_PAGES: Record<
           {
             routeId: 'free-accounting',
             title: 'Start with Free Offline Accounting',
-            description: 'Run double-entry accounting offline for 1 user at $0 forever, or upgrade to Pro (Offline, 10–25 seats).',
+            description: 'Run double-entry accounting offline for 1 user at $0 forever, or upgrade to Pro (LAN, 10–25 seats).',
           },
           {
             routeId: 'pricing',
@@ -319,7 +319,7 @@ export const SEO_MODULE_PAGES: Record<
           },
         ],
         closingHeading: 'Close your books in minutes, not weeks.',
-        closingBody: 'Try Cloud free for 30 days, start offline on Free, or deploy Pro (Offline) for 10–25 office seats.',
+        closingBody: 'Try Cloud free for 30 days, start offline on Start, or deploy Pro (LAN) for 10–25 office seats.',
       },
       fa: {
         eyebrow: 'نرم‌افزار حسابداری دوبل برندیار · ۱۲ بخش کامل مالی و خزانه‌داری',
@@ -391,7 +391,7 @@ export const SEO_MODULE_PAGES: Record<
           {
             routeId: 'free-accounting',
             title: 'دنبال نرم‌افزار حسابداری رایگان آفلاین هستید؟',
-            description: 'نسخه رایگان برای ۱ کاربر آفلاین رایگان همیشگی است (یا Pro (Offline) برای ۱۰ تا ۲۵ کاربر روی شبکه دفتر).',
+            description: 'نسخه رایگان برای ۱ کاربر آفلاین رایگان همیشگی است (یا پرو (LAN) برای ۱۰ تا ۲۵ کاربر روی شبکه دفتر).',
           },
           {
             routeId: 'pricing',
@@ -525,7 +525,7 @@ export const SEO_MODULE_PAGES: Record<
           },
         ],
         closingHeading: 'One real-time source of truth across every shelf and channel.',
-        closingBody: 'Try Cloud free for 30 days, start offline on Free, or deploy Pro (Offline) for 10–25 office seats.',
+        closingBody: 'Try Cloud free for 30 days, start offline on Start, or deploy Pro (LAN) for 10–25 office seats.',
       },
       fa: {
         eyebrow: 'نرم‌افزار انبارداری چندانباره برندیار · کاردکس، حواله و اتصال به فروشگاه',
@@ -597,7 +597,7 @@ export const SEO_MODULE_PAGES: Record<
           {
             routeId: 'free-inventory',
             title: 'نرم‌افزار انبارداری رایگان تک‌کاربره',
-            description: 'شروع رایگان و آفلاین با ثبت نامحدود کالا و انبار برای ۱ کاربر (یا Pro (Offline) برای ۱۰ تا ۲۵ کاربر).',
+            description: 'شروع رایگان و آفلاین با ثبت نامحدود کالا و انبار برای ۱ کاربر (یا پرو (LAN) برای ۱۰ تا ۲۵ کاربر).',
           },
           {
             routeId: 'product-automation',
@@ -727,11 +727,11 @@ export const SEO_MODULE_PAGES: Record<
           },
           {
             question: 'Is commission payroll included in the Desktop editions?',
-            answer: 'Yes. Free covers 1 offline user forever, Pro (Offline) supports 10–25 office seats (annual Ed25519 license), and Cloud includes a 30-day free trial.',
+            answer: 'Yes. Free covers 1 offline user forever, Pro (LAN) supports 10–25 office seats (annual Ed25519 license), and Cloud includes a 30-day free trial.',
           },
         ],
         closingHeading: 'Calculate accurate sales commissions in seconds, not days.',
-        closingBody: 'Try Cloud free for 30 days, start offline on Free, or deploy Pro (Offline) for 10–25 office seats.',
+        closingBody: 'Try Cloud free for 30 days, start offline on Start, or deploy Pro (LAN) for 10–25 office seats.',
       },
       fa: {
         eyebrow: 'نرم‌افزار محاسبه پورسانت فروش و حقوق برندیار · متصل به CRM',
@@ -802,8 +802,8 @@ export const SEO_MODULE_PAGES: Record<
           },
           {
             routeId: 'free',
-            title: 'شروع رایگان تک‌کاربره آفلاین رایگان',
-            description: 'بخش منابع انسانی و محاسبه پورسانت در نسخه رایگان و Pro (Offline) فعال است.',
+            title: 'شروع رایگان تک‌کاربره شروع',
+            description: 'بخش منابع انسانی و محاسبه پورسانت در نسخه رایگان و پرو (LAN) فعال است.',
           },
           {
             routeId: 'pricing',
@@ -1049,10 +1049,10 @@ export const SEO_MODULE_PAGES: Record<
       en: {
         eyebrow: 'Offline Desktop & Office LAN · Zero Cloud Dependency',
         h1: 'Business software that runs 100% offline and syncs across your office LAN.',
-        lead: 'Keep full sovereignty over your customer and financial records. Install Brandyar Desktop on Windows, macOS, or Linux in one click with zero server setup. Work solo offline for free forever, or connect 10–25 office seats over local Wi-Fi with Pro (Offline) monthly/annual Ed25519 licensing.',
+        lead: 'Keep full sovereignty over your customer and financial records. Install Brandyar Desktop on Windows, macOS, or Linux in one click with zero server setup. Work solo offline for free forever, or connect 10–25 office seats over local Wi-Fi with Pro (LAN) monthly/annual Ed25519 licensing.',
         highlights: [
           { value: '100% Offline', label: 'Works with zero internet and instant local speed' },
-          { value: 'Pro (Offline, 10–25 Seats)', label: 'Annual Ed25519 signed license with 14-day grace period' },
+          { value: 'Pro (LAN, 10–25 Seats)', label: 'Annual Ed25519 signed license with 14-day grace period' },
           { value: '2-Way Cloud Sync', label: 'Move cleanly between Offline and Cloud anytime' },
         ],
         problemsHeading: 'Why teams refuse to be locked into cloud-only software.',
@@ -1070,11 +1070,11 @@ export const SEO_MODULE_PAGES: Record<
           {
             title: 'Fear of cloud vendor lock-in',
             before: 'Worrying that price hikes or account disputes could block access to years of company books.',
-            after: 'Even if a Pro (Offline) license expires, there is a 14-day grace period and your data is never locked or deleted.',
+            after: 'Even if a Pro (LAN) license expires, there is a 14-day grace period and your data is never locked or deleted.',
           },
         ],
         featuresHeading: 'True deployment freedom without sacrificing modern UX.',
-        featuresSubheading: 'The exact same modern interface across Free, Pro (Offline), Cloud, and custom Enterprise.',
+        featuresSubheading: 'The exact same modern interface across Start, Pro (LAN), Cloud, and custom Enterprise.',
         features: [
           {
             title: 'Zero-Setup Native Installers',
@@ -1082,11 +1082,11 @@ export const SEO_MODULE_PAGES: Record<
           },
           {
             title: 'Real-Time Multi-User Office LAN Sync',
-            description: 'With Pro (Offline), turn any office PC into the local host so changes made by 10–25 teammates appear live across Wi-Fi with zero manual refreshes.',
+            description: 'With Pro (LAN), turn any office PC into the local host so changes made by 10–25 teammates appear live across Wi-Fi with zero manual refreshes.',
           },
           {
-            title: 'Free Forever · Pro (Offline) Annual',
-            description: '1 offline seat free forever (no LAN). Scale to 10–25 seats with Pro (Offline, $290/yr ($29/mo) base + $30/extra seat). Existing v1.0.9 and earlier 2–3 seat setups retain their access.',
+            title: 'Free Forever · Pro (LAN) Annual',
+            description: '1 offline seat free forever (no LAN). Scale to 10–25 seats with Pro (LAN, $290/yr ($29/mo) base + $30/extra seat). Existing v1.0.9 and earlier 2–3 seat setups retain their access.',
           },
           {
             title: 'Zero Data Leaves Your Building',
@@ -1121,7 +1121,7 @@ export const SEO_MODULE_PAGES: Record<
           {
             routeId: 'pricing',
             title: 'Compare All 4 Editions',
-            description: 'See the full 14-row comparison across Free, Pro (Offline), Cloud & Enterprise.',
+            description: 'See the full 14-row comparison across Start, Pro (LAN), Cloud & Enterprise.',
           },
         ],
         faqs: [
@@ -1130,11 +1130,11 @@ export const SEO_MODULE_PAGES: Record<
             answer: 'No. Brandyar Desktop includes built-in embedded PGlite storage out of the box—just run the installer and start working immediately.',
           },
           {
-            question: 'How does Office LAN mode (Pro (Offline)) work for multiple computers?',
+            question: 'How does Office LAN mode (Pro LAN) work for multiple computers?',
             answer: 'Enable Host Mode on one office PC; Brandyar displays your local network address (such as 192.168.x.x:3000) so 10–25 licensed teammates on the same Wi-Fi can connect in seconds.',
           },
           {
-            question: 'What happens if our Pro (Offline) monthly or annual license expires?',
+            question: 'What happens if our Pro (LAN) monthly or annual license expires?',
             answer: 'You get a 14-day grace period, and your data is never locked or deleted. Your workspace remains safely accessible in read/export mode on your own hardware.',
           },
           {
@@ -1148,10 +1148,10 @@ export const SEO_MODULE_PAGES: Record<
       fa: {
         eyebrow: 'نرم‌افزار آفلاین و تحت شبکه داخلی دفتر (LAN) · بدون وابستگی به اینترنت',
         h1: 'نرم‌افزار فروش، CRM و حسابداری صددرصد آفلاین و تحت شبکه داخلی دفتر.',
-        lead: 'کار شما نباید با اختلال اینترنت متوقف شود و اطلاعات شرکتتان نباید گروگان اشتراک باشد. دسکتاپ برندیار با یک کلیک روی ویندوز، مک و لینوکس نصب می‌شود؛ تک‌کاربره آفلاین رایگان برای همیشه رایگان است و برای ۱۰ تا ۲۵ کاربر روی شبکه داخلی دفتر، لایسنس آفلاین پرو (ماهانه یا سالانه) (Ed25519) ارائه می‌شود.',
+        lead: 'کار شما نباید با اختلال اینترنت متوقف شود و اطلاعات شرکتتان نباید گروگان اشتراک باشد. دسکتاپ برندیار با یک کلیک روی ویندوز، مک و لینوکس نصب می‌شود؛ تک‌کاربره شروع برای همیشه رایگان است و برای ۱۰ تا ۲۵ کاربر روی شبکه داخلی دفتر، لایسنس پرو (LAN) (ماهانه یا سالانه) (Ed25519) ارائه می‌شود.',
         highlights: [
           { value: 'صددرصد آفلاین', label: 'سرعت فوری بدون نیاز به اینترنت و بدون سرور اضافه' },
-          { value: 'Pro (Offline, ۱۰ تا ۲۵ کاربر)', label: 'لایسنس سالانه آفلاین Ed25519 با دوره تنفس ۱۴ روزه' },
+          { value: 'پرو (LAN، ۱۰ تا ۲۵ کاربر)', label: 'لایسنس سالانه آفلاین Ed25519 با دوره تنفس ۱۴ روزه' },
           { value: 'انتقال دوطرفه', label: 'جابه‌جایی راحت اطلاعات بین آفلاین و نسخه ابری' },
         ],
         problemsHeading: 'چرا بسیاری از شرکت‌ها و فروشگاه‌های ایران نسخه آفلاین و شبکه دفتر را انتخاب می‌کنند؟',
@@ -1164,16 +1164,16 @@ export const SEO_MODULE_PAGES: Record<
           {
             title: 'هزینه سنگین سرور و کارشناس شبکه برای دفتر',
             before: 'خرید سرور جداگانه و هزینه راه‌اندازی شبکه فقط برای اینکه تیم دفتر روی یک نرم‌افزار کار کند.',
-            after: 'روی یک کامپیوتر حالت «میزبان شبکه دفتر» را روشن کنید تا ۱۰ تا ۲۵ کاربر با لایسنس Pro (Offline) روی وای‌فای دفتر به آدرس محلی وصل شوند.',
+            after: 'روی یک کامپیوتر حالت «میزبان شبکه دفتر» را روشن کنید تا ۱۰ تا ۲۵ کاربر با لایسنس پرو (LAN) روی وای‌فای دفتر به آدرس محلی وصل شوند.',
           },
           {
             title: 'دغدغه محرمانگی اطلاعات مالی و مشتریان',
             before: 'نگرانی از نگهداری کل اطلاعات فروش، قیمت‌ها و دفاتر مالی روی سرورهای بیرونی.',
-            after: 'در نسخه آفلاین هیچ اطلاعاتی خارج نمی‌شود؛ حتی پس از پایان لایسنس Pro (Offline) دوره تنفس ۱۴ روزه دارید و دیتا هرگز قفل یا حذف نمی‌شود.',
+            after: 'در نسخه آفلاین هیچ اطلاعاتی خارج نمی‌شود؛ حتی پس از پایان لایسنس پرو (LAN) دوره تنفس ۱۴ روزه دارید و دیتا هرگز قفل یا حذف نمی‌شود.',
           },
         ],
         featuresHeading: 'آزادی کامل در نحوه استفاده، بدون از دست دادن رابط کاربری مدرن',
-        featuresSubheading: 'دقیقاً همان نرم‌افزار شیک و یکپارچه روی Free، Pro (Offline)، کلود و سرور اختصاصی.',
+        featuresSubheading: 'دقیقاً همان نرم‌افزار شیک و یکپارچه روی Free، پرو (LAN)، کلود و سرور اختصاصی.',
         features: [
           {
             title: 'نصب سریع بدون نیاز به تنظیمات فنی',
@@ -1181,10 +1181,10 @@ export const SEO_MODULE_PAGES: Record<
           },
           {
             title: 'همگام‌سازی لحظه‌ای چندکاربره در شبکه داخلی (LAN)',
-            description: 'با Pro (Offline) یک سیستم را میزبان کنید تا تغییرات ۱۰ تا ۲۵ همکار به‌صورت زنده و بدون نیاز به رفرش صفحه نمایش داده شود.',
+            description: 'با پرو (LAN) یک سیستم را میزبان کنید تا تغییرات ۱۰ تا ۲۵ همکار به‌صورت زنده و بدون نیاز به رفرش صفحه نمایش داده شود.',
           },
           {
-            title: 'Free رایگان همیشگی · پرو آفلاین (ماهانه یا سالانه)',
+            title: 'شروع رایگان همیشگی · پرو (LAN) (ماهانه یا سالانه)',
             description: '۱ کاربر آفلاین رایگان همیشگی (بدون LAN). برای ۱۰ تا ۲۵ کاربر: پایه ماهانه ۱٬۴۹۰٬۰۰۰ / سالانه ۱۴٬۹۰۰٬۰۰۰ تومان (۱۰ کاربر پایه، کاربر اضافه ۱٬۵۰۰٬۰۰۰ تومان در سال). کاربران قبلی نسخه ۱.۰.۹ و قبل‌تر (۲ یا ۳ نفره) دسترسی خود را حفظ می‌کنند.',
           },
           {
@@ -1220,7 +1220,7 @@ export const SEO_MODULE_PAGES: Record<
           {
             routeId: 'pricing',
             title: 'مقایسه ۴ نسخه برندیار',
-            description: 'جدول کامل مقایسه ۱۴ ویژگی میان Free، Pro (Offline)، کلود و سازمانی.',
+            description: 'جدول کامل مقایسه ۱۴ ویژگی میان Free، پرو (LAN)، کلود و سازمانی.',
           },
         ],
         faqs: [
@@ -1229,11 +1229,11 @@ export const SEO_MODULE_PAGES: Record<
             answer: 'خیر؛ ذخیره‌سازی محلی به‌صورت داخلی (PGlite) در خود نصاب قرار دارد و با چند کلیک ساده نرم‌افزار آماده کار می‌شود.',
           },
           {
-            question: 'راه‌اندازی شبکه داخلی دفتر (Pro (Offline)) سخت است؟',
+            question: 'راه‌اندازی شبکه داخلی دفتر (پرو LAN) سخت است؟',
             answer: 'خیلی ساده است؛ روی کامپیوتر اصلی حالت میزبان را روشن می‌کنید و سیستم یک آدرس داخلی (مثل 192.168.x.x:3000) نمایش می‌دهد تا ۱۰ تا ۲۵ کاربر روی همان وای‌فای وصل شوند.',
           },
           {
-            question: 'اگر دوره لایسنس پرو آفلاین (ماهانه یا سالانه) تمام شود چه اتفاقی می‌افتد؟',
+            question: 'اگر دوره لایسنس پرو (LAN) (ماهانه یا سالانه) تمام شود چه اتفاقی می‌افتد؟',
             answer: 'ابتدا ۱۴ روز دوره تنفس دارید و پس از آن هم هیچ اطلاعاتی قفل یا حذف نمی‌شود و داده‌هایتان همیشه در دسترس خودتان باقی می‌ماند.',
           },
           {
@@ -1318,7 +1318,7 @@ export const SEO_MODULE_PAGES: Record<
           {
             routeId: 'free-accounting',
             title: 'شروع رایگان با حسابداری آفلاین',
-            description: 'دفتر چک صیادی و حسابداری دوبل برای ۱ کاربر آفلاین رایگان است (یا Pro (Offline) برای ۱۰ تا ۲۵ کاربر).',
+            description: 'دفتر چک صیادی و حسابداری دوبل برای ۱ کاربر آفلاین رایگان است (یا پرو (LAN) برای ۱۰ تا ۲۵ کاربر).',
           },
           {
             routeId: 'product-integrations',
@@ -1328,7 +1328,7 @@ export const SEO_MODULE_PAGES: Record<
           {
             routeId: 'pricing',
             title: 'مشاهده تعرفه تومانی و تست ۳۰ روزه',
-            description: 'مقایسه ۴ نسخه رایگان، Pro (Offline)، کلود و سازمانی.',
+            description: 'مقایسه ۴ نسخه رایگان، پرو (LAN)، کلود و سازمانی.',
           },
         ],
         faqs: [
@@ -1342,7 +1342,7 @@ export const SEO_MODULE_PAGES: Record<
           },
           {
             question: 'آیا دفتر چک صیادی در نسخه رایگان هم فعال است؟',
-            answer: 'بله؛ مدیریت چک صیادی و حسابداری دوبل در نسخه رایگان برای ۱ کاربر آفلاین رایگان همیشگی و در Pro (Offline) برای ۱۰ تا ۲۵ کاربر روی شبکه دفتر در دسترس است.',
+            answer: 'بله؛ مدیریت چک صیادی و حسابداری دوبل در نسخه رایگان برای ۱ کاربر آفلاین رایگان همیشگی و در پرو (LAN) برای ۱۰ تا ۲۵ کاربر روی شبکه دفتر در دسترس است.',
           },
           {
             question: 'گزارش سررسید چک‌ها با تقویم شمسی نمایش داده می‌شود؟',

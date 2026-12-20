@@ -168,7 +168,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
         ],
         closingHeading: 'Own your workflow and your data from day one',
         closingBody:
-          'Install Free offline today at $0 forever, activate Pro (Offline) for 10–25 office seats, or test Cloud free for 30 days with full role privacy enabled.',
+          'Install Free offline today at $0 forever, activate Pro (LAN) for 10–25 office seats, or test Cloud free for 30 days with full role privacy enabled.',
       },
       fa: {
         eyebrow: 'امنیت، حریم خصوصی و مالکیت داده',
@@ -286,7 +286,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
             routeId: 'module-offline-lan',
             title: 'نسخه دسکتاپ آفلاین و شبکه داخلی LAN',
             description:
-              'نصب رایگان تک‌کاربره روی ویندوز، مک و لینوکس یا کار هم‌زمان ۱۰ تا ۲۵ نفر روی وای‌فای دفتر با Pro (Offline).',
+              'نصب رایگان تک‌کاربره روی ویندوز، مک و لینوکس یا کار هم‌زمان ۱۰ تا ۲۵ نفر روی وای‌فای دفتر با پرو (LAN).',
           },
           {
             routeId: 'solution-sales-teams',
@@ -315,7 +315,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             question: 'اگر امروز با نسخه آفلاین شروع کنیم و سال بعد بخواهیم به نسخه ابری یا سرور اختصاصی برویم، اطلاعاتمان منتقل می‌شود؟',
             answer:
-              'بله. هسته هر ۴ نسخه کاملاً یکسان است؛ با گرفتن نسخه پشتیبان از فضای کاری می‌توانید بدون از دست رفتن سابقه فاکتورها و مشتریان، بین Free، Pro (Offline)، نسخه ابری یا سرور اختصاصی مهاجرت کنید.',
+              'بله. هسته هر ۴ نسخه کاملاً یکسان است؛ با گرفتن نسخه پشتیبان از فضای کاری می‌توانید بدون از دست رفتن سابقه فاکتورها و مشتریان، بین Free، پرو (LAN)، نسخه ابری یا سرور اختصاصی مهاجرت کنید.',
           },
           {
             question: 'آیا می‌توان دسترسی حسابدار را طوری تنظیم کرد که فقط بخش مالی را ببیند؟',
@@ -416,17 +416,17 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
         freeComparisonSubheading:
           'Same unified software across all four editions. Move up whenever you need.',
         comparisonColA: 'Self-Hosted Enterprise',
-        comparisonColB: 'Cloud / Pro (Offline) / Free',
+        comparisonColB: 'Cloud / Pro (LAN) / Free',
         freeComparisonRows: [
           {
             criterion: 'Where your data lives',
             brandyarFree: 'Your own Linux server, private VPC, or corporate data center',
-            typicalCompetitor: 'Managed Brandyar Cloud (Pro) or your office PC & LAN (Free / Pro (Offline))',
+            typicalCompetitor: 'Managed Brandyar Cloud (Pro) or your office PC & LAN (Start / Pro LAN)',
           },
           {
             criterion: 'Team capacity',
             brandyarFree: '10 to 500 seats across branches and departments',
-            typicalCompetitor: '1 seat on Free · 10–25 on Pro (Offline) · 10–500 on Cloud',
+            typicalCompetitor: '1 seat on Start · 10–25 on Pro (LAN) · 10–500 on Cloud',
           },
           {
             criterion: 'Network & firewall control',
@@ -449,7 +449,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           },
           {
             routeId: 'module-offline-lan',
-            title: 'Free & Pro (Offline, Offline Desktop)',
+            title: 'Free & Pro (LAN, Offline Desktop)',
             description:
               'Want to evaluate locally right now? Install in 2 minutes on Windows, macOS, or Linux.',
           },
@@ -573,17 +573,17 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
         freeComparisonSubheading:
           'یک هسته واحد در هر ۴ مدل استقرار؛ متناسب با اندازه امروز کسب‌وکارتان انتخاب کنید.',
         comparisonColA: 'نسخه سرور اختصاصی (Enterprise)',
-        comparisonColB: 'کلود / Pro (Offline) / Free',
+        comparisonColB: 'کلود / پرو (LAN) / Free',
         freeComparisonRows: [
           {
             criterion: 'محل نگهداری اطلاعات',
             brandyarFree: 'سرور اختصاصی شرکت یا دیتاسنتر انتخابی خودتان',
-            typicalCompetitor: 'سرور ابری برندیار (Pro) یا رایانه و شبکه دفتر (Free / Pro (Offline))',
+            typicalCompetitor: 'سرور ابری برندیار (Pro) یا رایانه و شبکه دفتر (شروع / پرو LAN)',
           },
           {
             criterion: 'ظرفیت کاربران',
             brandyarFree: '۱۰ تا ۵۰۰ کاربر هم‌زمان در تمام شعب و واحدها',
-            typicalCompetitor: '۱ کاربر در رایگان · ۱۰ تا ۲۵ در پرو آفلاین · ۱۰ تا ۵۰۰ در کلود',
+            typicalCompetitor: '۱ کاربر در رایگان · ۱۰ تا ۲۵ در پرو (LAN) · ۱۰ تا ۵۰۰ در کلود',
           },
           {
             criterion: 'سیاست بکاپ و شبکه',
@@ -780,12 +780,12 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             question: 'Is project and contract tracking included in the Desktop editions?',
             answer:
-              'Yes. Run CRM, Projects, Contracts, Accounting, and Inventory offline solo for free, or across 10–25 office seats on Pro (Offline) monthly or annual licensing.',
+              'Yes. Run CRM, Projects, Contracts, Accounting, and Inventory offline solo for free, or across 10–25 office seats on Pro (LAN) monthly or annual licensing.',
           },
         ],
         closingHeading: 'Deliver on time and bill every milestone automatically',
         closingBody:
-          'Download Free offline at $0, equip 10–25 office seats on Pro (Offline), or try Cloud free for 30 days with Client Portal enabled.',
+          'Download Start at $0, equip 10–25 office seats on Pro (LAN), or try Cloud free for 30 days with Client Portal enabled.',
       },
       fa: {
         eyebrow: 'مدیریت پروژه، قراردادها و زمان‌سنجی',
@@ -910,7 +910,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             question: 'آیا بخش پروژه و قرارداد در نسخه‌های دسکتاپ فعال است؟',
             answer:
-              'بله. در نسخه رایگان (تک‌کاربره آفلاین رایگان) و لایسنس پرو آفلاین (ماهانه یا سالانه) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) تمام امکانات پروژه، قرارداد، CRM، انبار و حسابداری در دسترس شماست.',
+              'بله. در نسخه رایگان (تک‌کاربره شروع) و لایسنس پرو (LAN) (ماهانه یا سالانه) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) تمام امکانات پروژه، قرارداد، CRM، انبار و حسابداری در دسترس شماست.',
           },
         ],
         closingHeading: 'پروژه‌ها را منظم تحویل دهید و هیچ قسطی را جا نیندازید',
@@ -1048,7 +1048,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             question: 'Can we start using Sales & Invoicing free without a cloud subscription?',
             answer:
-              'Yes. The full Quotes, Orders, Invoicing, Inventory, and Accounting workflow is included in Free (1 offline seat forever) and Pro (Offline, 10–25 office seats, monthly or annual Ed25519 license).',
+              'Yes. The full Quotes, Orders, Invoicing, Inventory, and Accounting workflow is included in Start (1 local seat forever) and Pro (LAN, 10–25 office seats, monthly or annual Ed25519 license).',
           },
         ],
         closingHeading: 'Stop re-typing orders across four different tools',
@@ -1178,7 +1178,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             question: 'آیا برای استفاده از بخش سفارش و صدور فاکتور نیاز به اینترنت دائمی هست؟',
             answer:
-              'خیر. با نسخه رایگان (تک‌کاربره آفلاین رایگان) یا لایسنس پرو آفلاین (ماهانه یا سالانه) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) می‌توانید کاملاً آفلاین فاکتور صادر کنید و موجودی انبار و حسابداری را به‌روز نگه دارید.',
+              'خیر. با نسخه رایگان (تک‌کاربره شروع) یا لایسنس پرو (LAN) (ماهانه یا سالانه) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) می‌توانید کاملاً آفلاین فاکتور صادر کنید و موجودی انبار و حسابداری را به‌روز نگه دارید.',
           },
         ],
         closingHeading: 'دوباره‌کاری بین فروش، انبار و حسابداری را همین امروز تمام کنید',
@@ -1288,7 +1288,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           },
           {
             criterion: 'Offline Desktop + Self-Hosted freedom',
-            brandyarFree: 'Free offline, Pro (Offline, 10–25), Cloud, or Self-Hosted',
+            brandyarFree: 'Free offline, Pro (LAN, 10–25), Cloud, or Self-Hosted',
             typicalCompetitor: 'Cloud-only vendor lock-in with rising per-seat fees',
           },
           {
@@ -1348,7 +1348,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
         ],
         closingHeading: 'Scale across borders without scaling software complexity',
         closingBody:
-          'Download Free offline for $0, deploy Pro (Offline) for 10–25 office seats, or launch a 30-day Cloud trial built for multi-currency international operations.',
+          'Download Start for $0, deploy Pro (LAN) for 10–25 office seats, or launch a 30-day Cloud trial built for multi-currency international operations.',
       },
     },
   },

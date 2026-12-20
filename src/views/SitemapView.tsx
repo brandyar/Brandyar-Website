@@ -74,7 +74,7 @@ export function SitemapView({ locale, onNavigate }: SitemapViewProps) {
     {
       routeId: 'module-offline-lan',
       label: { fa: 'نرم‌افزار آفلاین و شبکه داخلی دفتر', en: 'Offline Desktop & Office LAN' },
-      note: { fa: 'رایگان (۱ کاربر آفلاین) و پرو آفلاین ۱۰ تا ۲۵ کاربر', en: 'Free offline desktop & Pro (Offline) 10–25 seats' },
+      note: { fa: 'شروع (۱ کاربر محلی) و پرو (LAN) ۱۰ تا ۲۵ کاربر', en: 'Start (1 local seat) & Pro (LAN) 10–25 seats' },
     },
     {
       routeId: 'deploy-self-hosted',
@@ -92,7 +92,7 @@ export function SitemapView({ locale, onNavigate }: SitemapViewProps) {
     {
       routeId: 'free',
       label: { fa: 'نسخه رایگان همیشگی برندیار', en: 'Free Business Software Hub' },
-      note: { fa: 'CRM، حسابداری و انبارداری رایگان + پرو آفلاین', en: 'Forever-free Offline Desktop + Pro (Offline) & Cloud trial' },
+      note: { fa: 'CRM، حسابداری و انبارداری شروع (رایگان) + پرو (LAN)', en: 'Forever-free Start Desktop + Pro (LAN) & Cloud trial' },
     },
     {
       routeId: 'free-crm',

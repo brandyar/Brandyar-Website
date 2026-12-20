@@ -69,7 +69,7 @@ export const ARCHITECTURE_STATS: { value: BilingualText; label: BilingualText }[
   },
   {
     value: { fa: '۴ مدل استقرار', en: '4 Editions' },
-    label: { fa: 'رایگان آفلاین، پرو آفلاین، کلود و استقرار اختصاصی', en: 'Free, Pro (Offline), Cloud, or Self-Hosted' },
+    label: { fa: 'شروع، پرو (LAN)، کلود و استقرار اختصاصی', en: 'Start, Pro (LAN), Cloud, or Self-Hosted' },
   },
   {
     value: { fa: 'شروع رایگان همیشگی', en: 'Free Forever' },
@@ -353,7 +353,7 @@ export const DEPLOYMENT_MODES: DeploymentModeItem[] = [
   {
     id: 'free-solo',
     eyebrow: { fa: 'رایگان همیشگی · تک‌کاربره', en: 'Free Forever · 1 Seat' },
-    title: { fa: 'رایگان (Free)', en: 'Free' },
+    title: { fa: 'شروع', en: 'Start' },
     subtitle: {
       fa: 'ویندوز، مک و لینوکس · ۱ سیستم آفلاین (بدون LAN)',
       en: 'Windows, macOS & Linux · Single PC Offline',
@@ -380,14 +380,14 @@ export const DEPLOYMENT_MODES: DeploymentModeItem[] = [
   {
     id: 'pro-lan',
     eyebrow: { fa: 'ماهانه یا سالانه · ۱۰ تا ۲۵ کاربر', en: 'Monthly / Annual · 10–25 Seats' },
-    title: { fa: 'پرو (آفلاین)', en: 'Pro (Offline)' },
+    title: { fa: 'پرو (LAN)', en: 'Pro (LAN)' },
     subtitle: {
-      fa: 'لایسنس امضاشده آفلاین (Ed25519) · بدون اینترنت',
-      en: 'Signed Ed25519 Offline License · Air-Gapped LAN',
+      fa: 'لایسنس امضاشده محلی (Ed25519) · شبکه داخلی دفتر',
+      en: 'Signed Ed25519 Local License · Office LAN',
     },
     description: {
-      fa: 'مناسب دفاتر، پخش‌کنندگان و انبارهایی که می‌خواهند ۱۰ تا ۲۵ همکار بدون وابستگی به اینترنت روی شبکه داخلی دفتر (Wi-Fi / Ethernet) به‌صورت زنده کار کنند.',
-      en: 'Built for offices and warehouses collaborating offline over local Wi-Fi or Ethernet. Activated via a signed monthly or annual license key with zero internet required.',
+      fa: 'مناسب دفاتر، پخش‌کنندگان و انبارهایی که می‌خواهند ۱۰ تا ۲۵ همکار روی شبکه داخلی دفتر (Wi-Fi / Ethernet) به‌صورت محلی و زنده با هم کار کنند.',
+      en: 'Built for offices and warehouses collaborating over local Wi-Fi or Ethernet. Activated via a signed monthly or annual local license key with zero cloud dependency.',
     },
     points: {
       fa: [
@@ -401,7 +401,7 @@ export const DEPLOYMENT_MODES: DeploymentModeItem[] = [
         '14-day grace period; data is never locked or deleted after expiry',
       ],
     },
-    ctaLabel: { fa: 'تهیه لایسنس پرو آفلاین', en: 'Get Pro (Offline) License' },
+    ctaLabel: { fa: 'تهیه لایسنس پرو (LAN)', en: 'Get Pro (LAN) License' },
     ctaAction: 'demo',
   },
   {
@@ -1402,12 +1402,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'cloud-free-trial',
     question: {
-      fa: 'تفاوت پلن رایگان، پرو (آفلاین) و کلود (Cloud) چیست؟',
-      en: 'How do Free, Pro (Offline), and Cloud differ?',
+      fa: 'تفاوت پلن شروع، پرو (LAN) و کلود چیست؟',
+      en: 'How do Start, Pro (LAN), and Cloud differ?',
     },
     answer: {
-      fa: 'نسخه رایگان (Free) برای استفاده تک‌کاربره آفلاین روی یک سیستم همیشه رایگان است (بدون شبکه داخلی). پلن پرو آفلاین (ماهانه یا سالانه) برای کار هم‌زمان ۱۰ تا ۲۵ نفر روی شبکه داخلی دفتر بدون اینترنت است (با ۱۴ روز مهلت تمدید). پلن کلود (my.brandyar.com) شامل ۱۰ کاربر پایه و مقیاس‌پذیر تا ۵۰۰ کاربر، با دسترسی از همه‌جا، فروشگاه آنلاین ۵ قالبه، پنل مشتری، لینک پرداخت و دستیار هوشمند است.',
-      en: 'Free is forever free for 1 offline user on a single PC (no LAN). Pro (Offline) offers monthly or annual signed offline licensing for 10 base seats (up to 25 over Office LAN) with a 14-day grace period. Cloud (my.brandyar.com) includes 10 base seats (scales up to 500) with anywhere access, 5-theme Online Storefront, Customer Portal, payment links, and 18-tool AI Copilot.',
+      fa: 'پلن شروع برای استفاده تک‌کاربره محلی روی یک سیستم همیشه رایگان است (بدون شبکه داخلی). پلن پرو (LAN) (ماهانه یا سالانه) برای کار هم‌زمان ۱۰ تا ۲۵ نفر روی شبکه داخلی دفتر است (با ۱۴ روز مهلت تمدید). پلن کلود (my.brandyar.com) شامل ۱۰ کاربر پایه و مقیاس‌پذیر تا ۵۰۰ کاربر، با دسترسی از همه‌جا، فروشگاه آنلاین ۵ قالبه، پنل مشتری، لینک پرداخت و دستیار هوشمند است.',
+      en: 'Start is forever free for 1 local user on a single PC (no LAN). Pro (LAN) offers monthly or annual signed licensing for 10 base seats (up to 25 over Office LAN) with a 14-day grace period. Cloud (my.brandyar.com) includes 10 base seats (scales up to 500) with anywhere access, 5-theme Online Storefront, Customer Portal, payment links, and 18-tool AI Copilot.',
     },
   },
   {
@@ -1417,8 +1417,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       en: 'Is the Desktop Edition really free and 100% offline?',
     },
     answer: {
-      fa: 'بله. نسخه رایگان دسکتاپ برندیار برای ویندوز، مک (Apple Silicon و Intel) و لینوکس با دیتابیس داخلی آفلاین بدون نیاز به اینترنت و بدون محدودیت زمانی برای ۱ کاربر فعال محلی کاملاً رایگان است. برای تیم‌های روی شبکه داخلی دفتر (LAN)، پلن پرو (آفلاین) با ۱۰ کاربر پایه (قابل افزایش تا ۲۵ کاربر) در دسترس است. (نصب‌های قدیمی‌تر نسخه ۱.۰.۹ با ۲ یا ۳ کاربر فعال، ظرفیت قبلی خود را حفظ می‌کنند.)',
-      en: 'Yes. Brandyar Desktop for Windows, macOS (Apple Silicon & Intel), and Linux runs on an embedded local offline engine completely offline and free forever for 1 active local user. For Office LAN teams, Pro (Offline) starts with 10 base seats (up to 25 seats). (Pre-existing v1.0.9 installs with 2–3 active users retain their grandfathered seats.)',
+      fa: 'بله. پلن شروع روی ویندوز، مک (Apple Silicon و Intel) و لینوکس با دیتابیس داخلی محلی بدون نیاز به اینترنت و بدون محدودیت زمانی برای ۱ کاربر فعال کاملاً رایگان است. برای تیم‌های روی شبکه داخلی دفتر (LAN)، پلن پرو (LAN) با ۱۰ کاربر پایه (قابل افزایش تا ۲۵ کاربر) در دسترس است. (نصب‌های قدیمی‌تر نسخه ۱.۰.۹ با ۲ یا ۳ کاربر فعال، ظرفیت قبلی خود را حفظ می‌کنند.)',
+      en: 'Yes. Brandyar Start on Windows, macOS (Apple Silicon & Intel), and Linux runs on an embedded local engine completely offline and free forever for 1 active local user. For Office LAN teams, Pro (LAN) starts with 10 base seats (up to 25 seats). (Pre-existing v1.0.9 installs with 2–3 active users retain their grandfathered seats.)',
     },
   },
   {
@@ -1428,8 +1428,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       en: 'How does Office LAN sharing work without internet?',
     },
     answer: {
-      fa: 'روی یکی از سیستم‌های دفتر، لایسنس امضاشده پرو (آفلاین) (ماهانه یا سالانه) را فعال کرده و گزینه میزبان شبکه (Host) را روشن می‌کنید. برندیار یک آدرس شبکه داخلی در اختیار شما می‌گذارد تا همکاران (تا سقف لایسنس؛ ۱۰ کاربر پایه و قابل افزایش تا ۲۵ کاربر) بدون نیاز به اینترنت به همان دیتابیس وصل شوند. پس از پایان اعتبار، ۱۴ روز مهلت تمدید دارید و اطلاعات شما هرگز قفل یا حذف نمی‌شود.',
-      en: 'Activate a signed Pro (Offline) license (monthly or annual) and enable Host Mode on one office computer. Brandyar serves a local network URL over your office Wi-Fi/Ethernet so teammates (10 base seats, expandable up to 25) connect in real time with zero internet required. After expiry you get a 14-day grace period, and data is never locked or deleted.',
+      fa: 'روی یکی از سیستم‌های دفتر، لایسنس امضاشده پرو (LAN) (ماهانه یا سالانه) را فعال کرده و گزینه میزبان شبکه (Host) را روشن می‌کنید. برندیار یک آدرس شبکه داخلی در اختیار شما می‌گذارد تا همکاران (تا سقف لایسنس؛ ۱۰ کاربر پایه و قابل افزایش تا ۲۵ کاربر) بدون نیاز به اینترنت به همان دیتابیس وصل شوند. پس از پایان اعتبار، ۱۴ روز مهلت تمدید دارید و اطلاعات شما هرگز قفل یا حذف نمی‌شود.',
+      en: 'Activate a signed Pro (LAN) license (monthly or annual) and enable Host Mode on one office computer. Brandyar serves a local network URL over your office Wi-Fi/Ethernet so teammates (10 base seats, expandable up to 25) connect in real time with zero internet required. After expiry you get a 14-day grace period, and data is never locked or deleted.',
     },
   },
   {
@@ -1547,30 +1547,30 @@ export const FAQ_ITEMS: FaqItem[] = [
 export const PLAN_HIGHLIGHTS: Record<string, { fa: string[]; en: string[] }> = {
   free: {
     fa: [
-      '۱ کاربر فعال و ۱ نشست هم‌زمان روی کامپیوتر محلی (بدون شبکه داخلی)',
-      'دیتابیس داخلی امن و کارکرد ۱۰۰٪ آفلاین بدون نیاز به اینترنت',
+      '۱ کاربر فعال روی کامپیوتر محلی (بدون شبکه داخلی)',
+      'دیتابیس داخلی امن و کارکرد محلی بدون نیاز به اینترنت',
       'هسته ضروری: CRM، فروش و فاکتور، انبار، مالی و تقویم / پیگیری‌ها',
-      'پشتیبان‌گیری دستی JSON و ارتقای آسان به پرو آفلاین یا کلود',
+      'پشتیبان‌گیری دستی JSON و ارتقای آسان به پرو (LAN) یا کلود',
     ],
     en: [
-      '1 active user & 1 local session on your computer (no LAN sharing)',
-      'Embedded offline database with zero internet dependency',
+      '1 active user on your local computer (no LAN sharing)',
+      'Embedded local database with zero internet dependency',
       'Core essentials: CRM, Sales & Invoicing, Inventory, Finance & Tasks',
-      'Manual JSON backup export & easy upgrade to Pro (Offline) or Cloud',
+      'Manual JSON backup export & easy upgrade to Pro (LAN) or Cloud',
     ],
   },
   pro_lan: {
     fa: [
       '۱۰ کاربر پایه روی شبکه داخلی دفتر (LAN) با سینک زنده، تا ۲۵ کاربر',
       'باز کردن ماژول‌های تیمی: پروژه‌ها، منابع انسانی (HR)، اتوماسیون و بازاریابی',
-      'لایسنس آفلاین امضاشده (ماهانه یا سالانه با ۱۴ روز مهلت تمدید)',
-      'سطح دسترسی ۳ سطحی (شخصی / دپارتمان / کل سازمان) بدون نیاز به اینترنت',
+      'لایسنس امضاشده شبکه داخلی (ماهانه یا سالانه با ۱۴ روز مهلت تمدید)',
+      'سطح دسترسی ۳ سطحی (شخصی / دپارتمان / کل سازمان) روی شبکه دفتر',
     ],
     en: [
       '10 base seats over Office LAN with live sync (scalable up to 25 seats)',
       'Unlocks team ERP: Projects, HR, Automation & Marketing',
-      'Signed offline license key (monthly or annual with 14-day grace)',
-      '3-level row-level access control with zero ongoing internet required',
+      'Signed LAN license key (monthly or annual with 14-day grace)',
+      '3-level row-level access control across your local network',
     ],
   },
   pro: {

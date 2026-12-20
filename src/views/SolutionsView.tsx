@@ -68,8 +68,8 @@ export function SolutionsView({
           summary:
             'قطع اینترنت نباید فروش، صدور فاکتور، انبار و حسابداری شرکت را متوقف کند. نسخه دسکتاپ برندیار بدون نیاز به اینترنت و بدون نصب هیچ سرور جداگانه‌ای کار می‌کند و روی شبکه داخلی دفتر (LAN) تغییرات همکاران به‌صورت زنده و بدون نیاز به رفرش صفحه نمایش داده می‌شود.',
           points: [
-            'همگام‌سازی لحظه‌ای چندکاربره: تغییرات همکاران روی شبکه داخلی دفتر (پرو آفلاین) و کلود بدون رفرش صفحه نمایش داده می‌شود',
-            'شروع تک‌کاربره رایگان (Free) یا لایسنس آفلاین امضاشده پرو (۱۰ تا ۲۵ کاربر، ماهانه یا سالانه با ۱۴ روز دوره تنفس)',
+            'همگام‌سازی لحظه‌ای چندکاربره: تغییرات همکاران روی شبکه داخلی دفتر (پرو LAN) و کلود بدون رفرش صفحه نمایش داده می‌شود',
+            'شروع تک‌کاربره رایگان (شروع) یا لایسنس امضاشده پرو (LAN) (۱۰ تا ۲۵ کاربر، ماهانه یا سالانه با ۱۴ روز دوره تنفس)',
             'انتقال کامل و دوطرفه اطلاعات هر زمان قصد مهاجرت به نسخه ابری (یا برگشت به آفلاین) را داشتید',
           ],
           ctaRoute: 'download' as RouteId,
@@ -145,8 +145,8 @@ export function SolutionsView({
           summary:
             'Internet downtime should never halt invoicing, inventory, or accounting. Brandyar’s Desktop app runs 100% offline with zero manual server setup and activates Host Mode over office Wi-Fi/Ethernet so teammate changes appear live with zero manual page refreshes.',
           points: [
-            'Real-Time Multi-User Sync: Changes made by teammates appear live across Office LAN (Pro Offline) and Cloud with zero manual page refreshes',
-            'Forever free solo offline (Free) or signed monthly/annual Pro (Offline) license for 10 to 25 office teammates (14-day grace)',
+            'Real-Time Multi-User Sync: Changes made by teammates appear live across Office LAN (Pro LAN) and Cloud with zero manual page refreshes',
+            'Forever-free solo desktop (Start) or signed monthly/annual Pro (LAN) license for 10 to 25 office teammates (14-day grace)',
             'Confirmed bidirectional Cloud ↔ Offline transfer whenever your team expands remotely',
           ],
           ctaRoute: 'download' as RouteId,
