@@ -243,12 +243,12 @@ export function HomeView({
 
             <p className="emil-hero-stagger emil-stagger-3 mx-auto mt-6 max-w-[700px] text-[17.5px] leading-[1.72] text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
-                ? 'تک‌کاربره آفلاین را رایگان شروع کنید؛ با رشد تیم، با ۱۰ کاربر پایه روی شبکه دفتر (پرو آفلاین تا ۲۵ کاربر) کار کنید یا روی کلود (۱۰ تا ۵۰۰ کاربر) مقیاس‌پذیر شوید.'
-                : 'Start offline solo for free today. Scale with 10 base seats on Office LAN (Pro Offline, up to 25) or Cloud (up to 500) whenever your team grows.'}
+                ? 'رایگان شروع کنید، آفلاین کار کنید و با سرعت خودتان رشد کنید. هر زمان آماده بودید، تیم خود را روی شبکه داخلی دفتر اضافه کنید یا به کلود بروید.'
+                : "Start free, work offline, and grow at your own pace. Add your team over Office LAN or move to the cloud whenever you're ready."}
             </p>
 
-            {/* Primary PLG CTA pair: Zero-Friction Free Desktop Wedge + 30-Day Cloud Trial */}
-            <div className="emil-hero-stagger emil-stagger-4 mt-9 flex flex-wrap items-center justify-center gap-5">
+            {/* Primary PLG CTA stack: Free Desktop Download + 30-Day Cloud Trial below */}
+            <div className="emil-hero-stagger emil-stagger-4 mt-9 flex flex-col items-center justify-center gap-3">
               <AppLink
                 locale={locale}
                 routeId="download"
@@ -267,7 +267,7 @@ export function HomeView({
                 href={CLOUD_APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[48px] items-center gap-1.5 text-[15.5px] font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
+                className="group inline-flex min-h-[40px] items-center gap-1.5 text-[15px] font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
               >
                 <span className="whitespace-nowrap">
                   {isFa ? 'شروع ۳۰ روز تست رایگان ابری' : 'Start 30-Day Free Cloud Trial'}
@@ -276,41 +276,20 @@ export function HomeView({
               </a>
             </div>
 
-            <p className="emil-hero-stagger emil-stagger-4 mt-4 text-[12.5px] text-[#86868b] tabular-nums dark:text-[#8e8e98]">
+            <p className="emil-hero-stagger emil-stagger-4 mt-3 text-[12.5px] text-[#86868b] tabular-nums dark:text-[#8e8e98]">
               {isFa
                 ? `${osMeta.name.fa} · ۱ کاربر آفلاین رایگان همیشگی · پرو آفلاین ۱۰ تا ۲۵ کاربر · انتقال آزاد بین ابر و آفلاین`
                 : `${osMeta.name.en} · 1 offline user free forever · Pro (Offline) 10–25 seats · Zero lock-in`}
             </p>
           </div>
 
-          {/* Pain-Point Entry Shortcuts (Single crisp row on desktop) */}
-          <div className="emil-hero-stagger emil-stagger-4 mt-7 flex flex-wrap items-center justify-center gap-2 text-[12.5px] lg:flex-nowrap">
-            <span className="whitespace-nowrap text-[#86868b] dark:text-[#8e8e98]">
-              {isFa ? 'ورود مستقیم از نیاز امروز:' : 'Enter from your priority:'}
-            </span>
-            {(
-              [
-                { routeId: 'module-crm' as RouteId, fa: 'CRM و فروش', en: 'CRM & Pipeline' },
-                { routeId: 'module-accounting' as RouteId, fa: 'حسابداری و چک', en: 'Double-Entry Finance' },
-                { routeId: 'module-inventory' as RouteId, fa: 'انبارداری', en: 'Inventory' },
-                { routeId: 'module-offline-lan' as RouteId, fa: 'آفلاین و شبکه دفتر', en: 'Offline & LAN' },
-                { routeId: 'security' as RouteId, fa: 'امنیت و تفکیک فروش', en: 'Privacy & Security' },
-              ] as const
-            ).map((entry) => (
-              <AppLink
-                key={entry.routeId}
-                locale={locale}
-                routeId={entry.routeId}
-                onNavigate={onNavigate}
-                className="emil-press-sm inline-flex items-center whitespace-nowrap rounded-full bg-[#f5f5f7] px-3.5 py-1.5 font-medium text-[#1d1d1f] ring-1 ring-black/[0.05] hover:bg-[#e8e8ed] dark:bg-white/[0.06] dark:text-[#e4e4e7] dark:ring-white/[0.08] dark:hover:bg-white/[0.12] dark:hover:text-[#fafafa]"
-              >
-                {isFa ? entry.fa : entry.en}
-              </AppLink>
-            ))}
+          {/* Dominant Real Product Showcase */}
+          <div className="emil-hero-stagger emil-stagger-5 mt-11">
+            <ProductFrame screenshotKey={heroPreview} locale={locale} priority />
           </div>
 
-          {/* Interactive Hero Feature Preview Switcher (Project-standard Apple pill segmented control) */}
-          <div className="emil-hero-stagger emil-stagger-5 mt-11 flex justify-center">
+          {/* Interactive Hero Feature Preview Switcher (below image) */}
+          <div className="emil-hero-stagger emil-stagger-5 mt-6 flex justify-center">
             <div
               role="tablist"
               aria-label={isFa ? 'پیش‌نمایش بخش‌های برندیار' : 'Brandyar feature previews'}
@@ -336,11 +315,6 @@ export function HomeView({
                 );
               })}
             </div>
-          </div>
-
-          {/* Dominant Real Product Showcase */}
-          <div className="emil-hero-stagger emil-stagger-5 mt-6">
-            <ProductFrame screenshotKey={heroPreview} locale={locale} priority />
           </div>
 
           {/* Three Rare Brandyar Differentiators */}
