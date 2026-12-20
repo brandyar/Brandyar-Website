@@ -30,56 +30,56 @@ const PRODUCT_CHILDREN: NavChild[] = [
     routeId: 'product-overview',
     label: { fa: 'نمای کلی', en: 'Overview' },
     desc: {
-      fa: 'چطور همه بخش‌ها از سرنخ تا حسابداری به هم وصل‌اند',
-      en: 'Hybrid DNA, connected flow & deployment freedom',
+      fa: 'چرخه متصل سرنخ تا حسابداری',
+      en: 'Connected flow, local or cloud',
     },
   },
   {
     routeId: 'product-modules',
     label: { fa: 'امکانات', en: 'Features' },
     desc: {
-      fa: '۱۴ بخش یکپارچه از CRM و انبار تا ۱۲ ابزار مالی و فروشگاه',
-      en: 'All 14 features: CRM, Sales, 12 Finance tools, Stock & HR',
+      fa: '۱۴ بخش یکپارچه در یک سیستم',
+      en: '14 unified business modules',
     },
   },
   {
     routeId: 'product-automation',
     label: { fa: 'اتوماسیون', en: 'Automation' },
     desc: {
-      fa: 'قوانین هوشمند، کسر خودکار انبار، وب‌هوک و فاکتور دوره‌ای',
-      en: 'Event-driven rules, run logs & automatic order workflows',
+      fa: 'قوانین خودکار و وب‌هوک‌ها',
+      en: 'Smart rules, triggers & webhooks',
     },
   },
   {
     routeId: 'product-ai',
-    label: { fa: 'هوش مصنوعی و تحلیل', en: 'AI & Intelligence' },
+    label: { fa: 'هوش مصنوعی', en: 'AI & Copilot' },
     desc: {
-      fa: 'دستیار هوشمند با ۱۸ ابزار، پیش‌بینی فروش و سرور MCP',
-      en: 'Pro Cloud AI Copilot, weighted forecasts & MCP server',
+      fa: 'دستیار هوشمند و سرور MCP',
+      en: '18 AI tools & MCP server',
     },
   },
   {
     routeId: 'product-integrations',
     label: { fa: 'یکپارچه‌سازی‌ها', en: 'Integrations' },
     desc: {
-      fa: 'درگاه زیبال، سامانه مؤدیان، کلیدهای API و نصب اختصاصی',
-      en: 'Stripe, PayPal, EU/GCC e-invoicing, API keys & webhooks',
+      fa: 'زیبال، مؤدیان و کلیدهای API',
+      en: 'Stripe, PayPal, API & e-invoicing',
     },
   },
   {
     routeId: 'security',
-    label: { fa: 'امنیت و مالکیت داده', en: 'Security & Privacy' },
+    label: { fa: 'امنیت و دسترسی', en: 'Security & Privacy' },
     desc: {
-      fa: 'تفکیک کارشناسان در سرور، گزارش تغییرات و اجرای آفلاین',
-      en: 'Server-enforced rep privacy, audit trail & zero lock-in',
+      fa: 'تفکیک سطوح و گزارش تغییرات',
+      en: 'Row-level scope & audit logs',
     },
   },
   {
     routeId: 'deploy-self-hosted',
-    label: { fa: 'سرور اختصاصی (Self-Hosted)', en: 'Self-Hosted Enterprise' },
+    label: { fa: 'استقرار اختصاصی', en: 'Self-Hosted' },
     desc: {
-      fa: 'استقرار اختصاصی (Self-Hosted) یا متناسب با نیاز سازمان',
-      en: 'Self-hosted or tailored Enterprise deployment',
+      fa: 'نصب روی سرور سازمان شما',
+      en: 'Private enterprise deployment',
     },
   },
 ];
@@ -87,69 +87,69 @@ const PRODUCT_CHILDREN: NavChild[] = [
 function getCoreModuleChildren(locale: SupportedLocale): { routeId: RouteId; label: string; desc: string }[] {
   if (locale === 'fa') {
     return [
-      { routeId: 'module-crm', label: 'نرم‌افزار CRM فارسی', desc: 'قیف فروش، پرونده مشتری و تفکیک فروشندگان' },
-      { routeId: 'module-sales-invoicing', label: 'فروش و صدور فاکتور', desc: 'یک ثبت = پنج خروجی خودکار کالا و خدمات' },
-      { routeId: 'module-accounting', label: 'حسابداری دوبل', desc: '۱۲ بخش مالی، خزانه‌داری و درگاه زیبال' },
-      { routeId: 'module-checks-moadian', label: 'چک صیادی و مؤدیان', desc: '۶ وضعیت چک صیادی و شناسه ۲۲ کاراکتری' },
-      { routeId: 'module-inventory', label: 'انبارداری چندانباره', desc: 'کاردکس کالا، حواله و هشدار کمبود موجودی' },
-      { routeId: 'module-projects-contracts', label: 'پروژه و قرارداد ۶ مرحله‌ای', desc: 'کانبان، زمان‌سنج زنده و فاکتور قسطی' },
-      { routeId: 'module-hr-payroll', label: 'حقوق و پورسانت فروش', desc: 'پورسانت پلکانی خودکار و فیش حقوقی چاپی' },
-      { routeId: 'module-storefront', label: 'فروشگاه‌ساز آنلاین', desc: '۵ قالب آماده متصل به انبار بدون وردپرس' },
-      { routeId: 'module-offline-lan', label: 'محلی و شبکه دفتر', desc: 'شروع (۱ کاربر) و پرو (LAN) ۱۰ تا ۲۵ کاربر' },
+      { routeId: 'module-crm', label: 'CRM و فروش', desc: 'قیف فروش و پرونده مشتری' },
+      { routeId: 'module-sales-invoicing', label: 'فروش و فاکتور', desc: 'ثبت سفارش و فاکتور خودکار' },
+      { routeId: 'module-accounting', label: 'حسابداری دوبل', desc: 'دفتر کل، خزانه‌داری و زیبال' },
+      { routeId: 'module-checks-moadian', label: 'چک صیادی و مؤدیان', desc: 'پیگیری چک و ارسال فاکتور' },
+      { routeId: 'module-inventory', label: 'انبارداری', desc: 'کاردکس چندانباره و حواله' },
+      { routeId: 'module-projects-contracts', label: 'پروژه و قرارداد', desc: 'کانبان، زمان‌سنج و قسط‌بندی' },
+      { routeId: 'module-hr-payroll', label: 'حقوق و پورسانت', desc: 'پورسانت پلکانی و فیش حقوقی' },
+      { routeId: 'module-storefront', label: 'فروشگاه آنلاین', desc: '۵ قالب متصل به انبار' },
+      { routeId: 'module-offline-lan', label: 'محلی و شبکه دفتر', desc: 'شروع (۱ نفر) و پرو (LAN)' },
     ];
   }
   return [
-    { routeId: 'module-crm', label: 'CRM & Sales Pipeline', desc: 'Customer 360°, Kanban & rep privacy' },
-    { routeId: 'module-sales-invoicing', label: 'Sales & Invoicing', desc: '1 order triggers 5 automatic updates' },
-    { routeId: 'module-accounting', label: 'Double-Entry Accounting', desc: '12 finance tools, ledger & Stripe/PayPal' },
-    { routeId: 'module-global-invoicing', label: 'Global E-Invoicing', desc: 'PEPPOL UBL 2.1, EU VAT & ZATCA QR' },
-    { routeId: 'module-inventory', label: 'Multi-Warehouse Inventory', desc: 'Stock Kardex, transfers & reorder alerts' },
-    { routeId: 'module-projects-contracts', label: 'Projects & Contracts', desc: 'Kanban, timers & milestone billing' },
-    { routeId: 'module-hr-payroll', label: 'HR & Commission Payroll', desc: 'Flat, marginal & non-marginal sales tiers' },
-    { routeId: 'module-storefront', label: '5-Theme Storefront', desc: 'Inventory-synced retail & B2B online store' },
-    { routeId: 'module-offline-lan', label: 'Local & Office LAN', desc: 'Start (1 seat) & Pro (LAN) 10–25 seats' },
+    { routeId: 'module-crm', label: 'CRM & Pipeline', desc: 'Customer 360° & Kanban deals' },
+    { routeId: 'module-sales-invoicing', label: 'Sales & Invoicing', desc: 'Orders, quotes & auto-invoicing' },
+    { routeId: 'module-accounting', label: 'Accounting', desc: 'Double-entry ledger & treasury' },
+    { routeId: 'module-global-invoicing', label: 'Global E-Invoicing', desc: 'PEPPOL UBL, EU VAT & ZATCA' },
+    { routeId: 'module-inventory', label: 'Inventory', desc: 'Multi-warehouse stock & Kardex' },
+    { routeId: 'module-projects-contracts', label: 'Projects & Contracts', desc: 'Kanban, timers & milestones' },
+    { routeId: 'module-hr-payroll', label: 'HR & Commissions', desc: 'Tiered sales payouts & payroll' },
+    { routeId: 'module-storefront', label: 'Online Storefront', desc: '5 inventory-synced themes' },
+    { routeId: 'module-offline-lan', label: 'Local & Office LAN', desc: 'Start (1 seat) & Pro (LAN)' },
   ];
 }
 
 const DOCS_CHILDREN: NavChild[] = [
   {
     routeId: 'docs-api',
-    label: { fa: 'مرجع API', en: 'API' },
+    label: { fa: 'مرجع API', en: 'API Reference' },
     desc: {
-      fa: 'کلیدهای API، فرم جذب سرنخ، پلن‌ها و سرور MCP',
-      en: 'Scoped keys, public endpoints, schemas & MCP',
+      fa: 'کلیدهای API و سرور MCP',
+      en: 'Scoped keys, endpoints & MCP',
     },
   },
   {
     routeId: 'docs-documentation',
     label: { fa: 'راهنمای فنی', en: 'Documentation' },
     desc: {
-      fa: 'راه‌اندازی نسخه آفلاین، شبکه داخلی دفتر، انتقال به ابر و استقرار سازمانی',
-      en: 'Desktop LAN, Cloud ↔ Offline transfer & self-hosting',
+      fa: 'نصب دسکتاپ، LAN و انتقال',
+      en: 'Setup, LAN sync & migration',
     },
   },
   {
     routeId: 'docs-ecosystem',
     label: { fa: 'اکوسیستم', en: 'Ecosystem' },
     desc: {
-      fa: 'اپ دسکتاپ، فروشگاه ۵ قالبه، پنل مشتری و استودیو ترجمه',
-      en: 'Desktop App, 5-Theme Storefront, Client Portal & Studio',
+      fa: 'دسکتاپ، فروشگاه و پنل مشتری',
+      en: 'Desktop, storefront & portal',
     },
   },
   {
     routeId: 'tools',
-    label: { fa: 'ابزارهای آنلاین رایگان', en: 'Free Calculators' },
+    label: { fa: 'ابزارهای رایگان', en: 'Free Calculators' },
     desc: {
-      fa: 'محاسبه‌گر پورسانت فروش، ارزش‌افزوده فاکتور و صرفه‌جویی هزینه',
-      en: 'Commission, VAT invoice & SaaS stack savings calculators',
+      fa: 'محاسبه‌گر پورسانت و مالیات',
+      en: 'Commission, VAT & cost tools',
     },
   },
   {
     routeId: 'changelog',
     label: { fa: 'تاریخچه نسخه‌ها', en: 'Changelog' },
     desc: {
-      fa: 'آخرین انتشار زنده نسخه دسکتاپ و تغییرات پلتفرم',
-      en: 'Live desktop release feed and product updates',
+      fa: 'آخرین آپدیت‌های برندیار',
+      en: 'Latest releases & updates',
     },
   },
 ];
@@ -157,18 +157,18 @@ const DOCS_CHILDREN: NavChild[] = [
 function getIndustrySolutionChildren(locale: SupportedLocale): { routeId: RouteId; label: string; desc: string }[] {
   if (locale === 'fa') {
     return [
-      { routeId: 'solution-sales-teams', label: 'تیم‌های فروش و پورسانت', desc: 'تفکیک فروشندگان و محاسبه پورسانت پلکانی' },
-      { routeId: 'solution-wholesale', label: 'شرکت‌های پخش و بازرگانی', desc: 'انبار چندانباره، چک صیادی و فروشگاه B2B' },
-      { routeId: 'solution-agencies', label: 'آژانس‌ها و شرکت‌های خدماتی', desc: 'قرارداد مرحله‌ای، زمان‌سنجی و پنل مشتری' },
-      { routeId: 'solution-retail', label: 'فروشگاه‌ها و خرده‌فروشی', desc: 'فروشگاه آنلاین ۵ قالبه متصل به انبار و حسابداری' },
+      { routeId: 'solution-sales-teams', label: 'تیم‌های فروش', desc: 'تفکیک فروشندگان و پورسانت' },
+      { routeId: 'solution-wholesale', label: 'پخش و بازرگانی', desc: 'چندانباره، چک و فروش B2B' },
+      { routeId: 'solution-agencies', label: 'آژانس‌ها و خدمات', desc: 'قرارداد مرحله‌ای و پنل مشتری' },
+      { routeId: 'solution-retail', label: 'فروشگاه‌ها', desc: 'فروش آنلاین متصل به انبار' },
     ];
   }
   return [
-    { routeId: 'solution-sales-teams', label: 'Multi-Rep Sales Teams', desc: 'Rep privacy, Kanban pipeline & tiered commissions' },
-    { routeId: 'solution-wholesale', label: 'Wholesale & Distribution', desc: 'Multi-warehouse Kardex, POs & B2B catalog' },
-    { routeId: 'solution-agencies', label: 'Agencies & Services', desc: 'Milestone contracts, timers & Client Portal' },
-    { routeId: 'solution-retail', label: 'Retail & Online Stores', desc: '5-theme storefront synced live to stock & ledger' },
-    { routeId: 'solution-international', label: 'International & Export', desc: 'Multi-currency FX, EU PEPPOL, UAE TRN & ZATCA QR' },
+    { routeId: 'solution-sales-teams', label: 'Sales Teams', desc: 'Rep privacy & tiered commissions' },
+    { routeId: 'solution-wholesale', label: 'Wholesale & B2B', desc: 'Multi-warehouse stock & POs' },
+    { routeId: 'solution-agencies', label: 'Agencies & Services', desc: 'Milestones, timers & client portal' },
+    { routeId: 'solution-retail', label: 'Retail & Stores', desc: 'Storefront synced to inventory' },
+    { routeId: 'solution-international', label: 'Global & Export', desc: 'Multi-currency FX & e-invoicing' },
   ];
 }
 
@@ -176,16 +176,16 @@ function getComparisonChildren(locale: SupportedLocale): { routeId: RouteId; lab
   if (locale === 'fa') {
     return [
       { routeId: 'compare-spreadsheets', label: 'جایگزین اکسل' },
-      { routeId: 'compare-offline-vs-cloud', label: 'آفلاین در برابر ابری' },
-      { routeId: 'compare-wordpress-store', label: 'در برابر وردپرس و ووکامرس' },
-      { routeId: 'compare-all-in-one', label: 'یکپارچه در برابر نرم‌افزارهای جدا' },
+      { routeId: 'compare-offline-vs-cloud', label: 'محلی یا ابری' },
+      { routeId: 'compare-wordpress-store', label: 'در برابر وردپرس' },
+      { routeId: 'compare-all-in-one', label: 'یکپارچه یا جداگانه' },
     ];
   }
   return [
-    { routeId: 'compare-spreadsheets', label: 'Replace Spreadsheets' },
-    { routeId: 'compare-offline-vs-cloud', label: 'Offline vs Cloud' },
-    { routeId: 'compare-odoo', label: 'Brandyar vs Odoo' },
-    { routeId: 'compare-zoho', label: 'Brandyar vs Zoho' },
+    { routeId: 'compare-spreadsheets', label: 'vs Spreadsheets' },
+    { routeId: 'compare-offline-vs-cloud', label: 'Local vs Cloud' },
+    { routeId: 'compare-odoo', label: 'vs Odoo' },
+    { routeId: 'compare-zoho', label: 'vs Zoho' },
   ];
 }
 
@@ -310,7 +310,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                           locale={locale}
                           routeId={child.routeId}
                           onNavigate={navigateAndClose}
-                          className={`block rounded-[8px] px-3 py-2.5 transition-colors ${
+                          className={`block rounded-[8px] px-3 py-2 transition-colors ${
                             activeRoute === child.routeId
                               ? 'bg-[#f5f5f7] dark:bg-white/[0.07]'
                               : 'hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]'
@@ -319,7 +319,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                           <span className="block text-[13.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                             {child.label[locale]}
                           </span>
-                          <span className="mt-0.5 block text-[12px] leading-snug text-[#6e6e73] dark:text-[#b4b4bd]">
+                          <span className="mt-0.5 line-clamp-1 block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
                             {child.desc[locale]}
                           </span>
                         </AppLink>
@@ -399,7 +399,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                           locale={locale}
                           routeId={ind.routeId}
                           onNavigate={navigateAndClose}
-                          className={`block rounded-[8px] px-3 py-2.5 transition-colors ${
+                          className={`block rounded-[8px] px-3 py-2 transition-colors ${
                             activeRoute === ind.routeId
                               ? 'bg-[#f5f5f7] dark:bg-white/[0.07]'
                               : 'hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]'
@@ -496,7 +496,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
             </button>
 
             {openMenu === 'docs' && (
-              <div className="emil-popover-start absolute start-0 top-full mt-2 w-[340px] rounded-[14px] border border-black/[0.08] bg-white/98 p-2 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_28px_rgba(0,0,0,0.1)] backdrop-blur-2xl dark:border-white/[0.1] dark:bg-[#111114]/98 dark:shadow-[0_1px_2px_rgba(0,0,0,0.45),0_14px_32px_rgba(0,0,0,0.55)]">
+              <div className="emil-popover-start absolute start-0 top-full mt-2 w-[300px] rounded-[14px] border border-black/[0.08] bg-white/98 p-2 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_28px_rgba(0,0,0,0.1)] backdrop-blur-2xl dark:border-white/[0.1] dark:bg-[#111114]/98 dark:shadow-[0_1px_2px_rgba(0,0,0,0.45),0_14px_32px_rgba(0,0,0,0.55)]">
                 <div className="flex flex-col gap-0.5">
                   {DOCS_CHILDREN.map((child) => (
                     <AppLink
@@ -504,16 +504,16 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                       locale={locale}
                       routeId={child.routeId}
                       onNavigate={navigateAndClose}
-                      className={`block rounded-[8px] px-3 py-2.5 transition-colors ${
+                      className={`block rounded-[8px] px-3 py-2 transition-colors ${
                         activeRoute === child.routeId
                           ? 'bg-[#f5f5f7] dark:bg-white/[0.07]'
                           : 'hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]'
                       }`}
                     >
-                      <span className="block text-[14px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
+                      <span className="block text-[13.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                         {child.label[locale]}
                       </span>
-                      <span className="mt-0.5 block text-[12.5px] leading-snug text-[#6e6e73] dark:text-[#b4b4bd]">
+                      <span className="mt-0.5 line-clamp-1 block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
                         {child.desc[locale]}
                       </span>
                     </AppLink>
@@ -772,7 +772,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                 onNavigate={navigateAndClose}
                 className="flex min-h-[44px] items-center rounded-xl px-2 text-[15px] font-medium text-[#1d1d1f] hover:bg-[#f5f5f7] dark:text-[#fafafa] dark:hover:bg-white/[0.06]"
               >
-                {isFa ? 'نسخه رایگان همیشگی' : 'Forever-Free Edition'}
+                {isFa ? 'شروع (رایگان)' : 'Start (Free)'}
               </AppLink>
               <AppLink
                 locale={locale}

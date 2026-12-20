@@ -731,42 +731,42 @@ export const BUSINESS_NEEDS_MENU: {
 }[] = [
   {
     id: 'sales-privacy',
-    label: { fa: 'محدوده مشاهده داده در ۳ سطح (فرد، دپارتمان، سازمان)', en: '3-Level Row-Level Data Scope' },
+    label: { fa: 'دسترسی ۳ سطحی', en: '3-Level Data Scope' },
     shortDesc: {
-      fa: 'تنظیم دسترسی در ۳ سطح «فقط خودش»، «دپارتمان خودش» یا «کل سازمان» روی سرور',
-      en: 'Server-enforced Own, HR Department, or All Organization scope across UI, tasks & AI',
+      fa: 'تفکیک فرد، دپارتمان و سازمان',
+      en: 'Own, department & org privacy',
     },
   },
   {
     id: 'offline-lan',
-    label: { fa: 'کار آفلاین و همگام‌سازی زنده شبکه دفتر', en: 'Offline Desktop & Live Office LAN' },
+    label: { fa: 'کار محلی و شبکه دفتر', en: 'Local & Office LAN' },
     shortDesc: {
-      fa: 'بدون نیاز به اینترنت با همگام‌سازی لحظه‌ای چندکاربره روی شبکه دفتر بدون رفرش',
-      en: 'Runs 100% offline with real-time multi-user sync over Office LAN and zero page refresh',
+      fa: 'همگام‌سازی زنده روی LAN',
+      en: 'Real-time sync over local Wi-Fi',
     },
   },
   {
     id: 'double-entry',
-    label: { fa: 'حسابداری دوبل واقعی و چک صیادی', en: 'Double-Entry Finance & Checks' },
+    label: { fa: 'حسابداری و چک صیادی', en: 'Accounting & Treasury' },
     shortDesc: {
-      fa: '۱۲ بخش مالی، خزانه‌داری، ۶ وضعیت چک و سامانه مؤدیان',
-      en: '12 finance tools, checks, FX & PEPPOL/ZATCA compliance',
+      fa: 'سند دوبل، خزانه و مؤدیان',
+      en: 'Double-entry, checks & FX',
     },
   },
   {
     id: 'hybrid-ops',
-    label: { fa: 'فروش کالا و خدمات، انبار و پورسانت', en: 'Hybrid Orders & Sales Commissions' },
+    label: { fa: 'فروش، انبار و پورسانت', en: 'Orders, Stock & Payroll' },
     shortDesc: {
-      fa: 'کسر انبار، پروژه اجرا و پورسانت پلکانی در یک چرخه متصل',
-      en: 'Stock cascade, delivery projects & tiered payroll payouts',
+      fa: 'کسر انبار و پورسانت خودکار',
+      en: 'Auto stock, projects & payouts',
     },
   },
   {
     id: 'storefront-portal',
-    label: { fa: 'فروشگاه اینترنتی ۵ قالبه و پنل مشتری', en: '5-Theme Storefront & Client Portal' },
+    label: { fa: 'فروشگاه و پنل مشتری', en: 'Storefront & Portal' },
     shortDesc: {
-      fa: 'فروشگاه متصل به انبار بدون افزونه + پرداخت آنلاین زیبال',
-      en: 'Zero-plugin synced store & self-service invoice portal',
+      fa: 'فروش آنلاین بدون افزونه',
+      en: 'Synced store & invoice portal',
     },
   },
 ];
