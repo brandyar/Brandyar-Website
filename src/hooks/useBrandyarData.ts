@@ -36,10 +36,10 @@ export const CLIENT_FALLBACK_PLANS: PublicPlan[] = [
   {
     code: 'free',
     slug: 'free',
-    nameFa: 'دسکتاپ آفلاین رایگان',
+    nameFa: 'دسکتاپ تک‌کاربره رایگان',
     nameEn: 'Free Offline Desktop',
-    includedSeats: 3,
-    maxSeats: 3,
+    includedSeats: 1,
+    maxSeats: 1,
     priceMonthlyIrt: 0,
     priceAnnualIrt: 0,
     extraSeatMonthlyIrt: 0,
@@ -53,50 +53,85 @@ export const CLIENT_FALLBACK_PLANS: PublicPlan[] = [
     extraSeatMonthlyEurCents: 0,
     extraSeatAnnualEurCents: 0,
     trialDays: 0,
+    annualOnly: false,
+    maxDevicesPerUser: 1,
+    graceDays: 0,
+    isPopular: false,
+  },
+  {
+    code: 'pro_lan',
+    slug: 'pro_lan',
+    nameFa: 'پرو (آفلاین)',
+    nameEn: 'Pro (Offline)',
+    includedSeats: 10,
+    maxSeats: 25,
+    priceMonthlyIrt: 1490000,
+    priceAnnualIrt: 14900000,
+    extraSeatMonthlyIrt: 150000,
+    extraSeatAnnualIrt: 1500000,
+    priceMonthlyUsdCents: 2900,
+    priceAnnualUsdCents: 29000,
+    extraSeatMonthlyUsdCents: 300,
+    extraSeatAnnualUsdCents: 3000,
+    priceMonthlyEurCents: 2700,
+    priceAnnualEurCents: 27000,
+    extraSeatMonthlyEurCents: 280,
+    extraSeatAnnualEurCents: 2800,
+    trialDays: 0,
+    annualOnly: false,
+    maxDevicesPerUser: 1,
+    graceDays: 14,
     isPopular: false,
   },
   {
     code: 'pro',
     slug: 'pro',
-    nameFa: 'ابر حرفه‌ای (Pro)',
-    nameEn: 'Pro Cloud',
-    includedSeats: 3,
-    maxSeats: 50,
-    priceMonthlyIrt: 1490000,
-    priceAnnualIrt: 14900000,
+    nameFa: 'کلود (Cloud)',
+    nameEn: 'Cloud',
+    includedSeats: 10,
+    maxSeats: 500,
+    priceMonthlyIrt: 2490000,
+    priceAnnualIrt: 24900000,
     extraSeatMonthlyIrt: 250000,
     extraSeatAnnualIrt: 2500000,
-    priceMonthlyUsdCents: 2900,
-    priceAnnualUsdCents: 29000,
+    priceMonthlyUsdCents: 4900,
+    priceAnnualUsdCents: 49000,
     extraSeatMonthlyUsdCents: 500,
     extraSeatAnnualUsdCents: 5000,
-    priceMonthlyEurCents: 2700,
-    priceAnnualEurCents: 27000,
+    priceMonthlyEurCents: 4500,
+    priceAnnualEurCents: 45000,
     extraSeatMonthlyEurCents: 450,
     extraSeatAnnualEurCents: 4500,
     trialDays: 30,
+    annualOnly: false,
+    maxDevicesPerUser: 2,
+    graceDays: 0,
     isPopular: true,
   },
   {
     code: 'enterprise',
     slug: 'enterprise',
-    nameFa: 'سازمانی (Enterprise)',
-    nameEn: 'Enterprise',
+    nameFa: 'استقرار اختصاصی (Self-Hosted)',
+    nameEn: 'Self-Hosted & Enterprise',
     includedSeats: 10,
     maxSeats: 500,
-    priceMonthlyIrt: 5900000,
-    priceAnnualIrt: 59000000,
-    extraSeatMonthlyIrt: 200000,
-    extraSeatAnnualIrt: 2000000,
-    priceMonthlyUsdCents: 11900,
-    priceAnnualUsdCents: 119000,
-    extraSeatMonthlyUsdCents: 400,
-    extraSeatAnnualUsdCents: 4000,
-    priceMonthlyEurCents: 10900,
-    priceAnnualEurCents: 109000,
-    extraSeatMonthlyEurCents: 350,
-    extraSeatAnnualEurCents: 3500,
+    priceMonthlyIrt: 0,
+    priceAnnualIrt: 0,
+    extraSeatMonthlyIrt: 0,
+    extraSeatAnnualIrt: 0,
+    priceMonthlyUsdCents: 0,
+    priceAnnualUsdCents: 0,
+    extraSeatMonthlyUsdCents: 0,
+    extraSeatAnnualUsdCents: 0,
+    priceMonthlyEurCents: 0,
+    priceAnnualEurCents: 0,
+    extraSeatMonthlyEurCents: 0,
+    extraSeatAnnualEurCents: 0,
     trialDays: 0,
+    annualOnly: false,
+    maxDevicesPerUser: 2,
+    graceDays: 0,
+    customPricing: true,
     isPopular: false,
   },
 ];
@@ -179,7 +214,9 @@ export function calculatePlanPrice(
   basePrice: number;
   extraSeatUnitPrice: number;
   total: number;
+  effectiveCycle: BillingCycle;
 } {
+  const effectiveCycle: BillingCycle = plan.annualOnly ? 'annual' : cycle;
   const effectiveSeats = Math.min(Math.max(requestedSeats, plan.includedSeats), plan.maxSeats);
   const extraSeats = Math.max(0, effectiveSeats - plan.includedSeats);
 
@@ -187,18 +224,42 @@ export function calculatePlanPrice(
   let extraSeatUnitPrice = 0;
 
   if (currency === 'IRT') {
-    basePrice = cycle === 'monthly' ? plan.priceMonthlyIrt : plan.priceAnnualIrt;
-    extraSeatUnitPrice = cycle === 'monthly' ? plan.extraSeatMonthlyIrt : plan.extraSeatAnnualIrt;
+    basePrice = effectiveCycle === 'monthly' ? plan.priceMonthlyIrt : plan.priceAnnualIrt;
+    extraSeatUnitPrice =
+      effectiveCycle === 'monthly' ? plan.extraSeatMonthlyIrt : plan.extraSeatAnnualIrt;
   } else if (currency === 'USD') {
     basePrice =
-      (cycle === 'monthly' ? plan.priceMonthlyUsdCents : plan.priceAnnualUsdCents) / 100;
+      (effectiveCycle === 'monthly' ? plan.priceMonthlyUsdCents : plan.priceAnnualUsdCents) / 100;
     extraSeatUnitPrice =
-      (cycle === 'monthly' ? plan.extraSeatMonthlyUsdCents : plan.extraSeatAnnualUsdCents) / 100;
-  } else {
+      (effectiveCycle === 'monthly'
+        ? plan.extraSeatMonthlyUsdCents
+        : plan.extraSeatAnnualUsdCents) / 100;
+  } else if (currency === 'EUR') {
     basePrice =
-      (cycle === 'monthly' ? plan.priceMonthlyEurCents : plan.priceAnnualEurCents) / 100;
+      (effectiveCycle === 'monthly' ? plan.priceMonthlyEurCents : plan.priceAnnualEurCents) / 100;
     extraSeatUnitPrice =
-      (cycle === 'monthly' ? plan.extraSeatMonthlyEurCents : plan.extraSeatAnnualEurCents) / 100;
+      (effectiveCycle === 'monthly'
+        ? plan.extraSeatMonthlyEurCents
+        : plan.extraSeatAnnualEurCents) / 100;
+  } else if (currency === 'GBP') {
+    const usdBase =
+      (effectiveCycle === 'monthly' ? plan.priceMonthlyUsdCents : plan.priceAnnualUsdCents) / 100;
+    const usdExtra =
+      (effectiveCycle === 'monthly'
+        ? plan.extraSeatMonthlyUsdCents
+        : plan.extraSeatAnnualUsdCents) / 100;
+    basePrice = Math.round(usdBase * 0.79);
+    extraSeatUnitPrice = Math.round(usdExtra * 0.79 * 100) / 100;
+  } else {
+    // AED (fixed USD peg ~3.6725)
+    const usdBase =
+      (effectiveCycle === 'monthly' ? plan.priceMonthlyUsdCents : plan.priceAnnualUsdCents) / 100;
+    const usdExtra =
+      (effectiveCycle === 'monthly'
+        ? plan.extraSeatMonthlyUsdCents
+        : plan.extraSeatAnnualUsdCents) / 100;
+    basePrice = Math.round(usdBase * 3.67);
+    extraSeatUnitPrice = Math.round(usdExtra * 3.67);
   }
 
   const total = Math.round((basePrice + extraSeats * extraSeatUnitPrice) * 100) / 100;
@@ -209,6 +270,7 @@ export function calculatePlanPrice(
     basePrice,
     extraSeatUnitPrice,
     total,
+    effectiveCycle,
   };
 }
 
@@ -227,7 +289,10 @@ export function formatMoney(amount: number, currency: CurrencyCode, lang: Lang):
     minimumFractionDigits: hasFraction ? 2 : 0,
     maximumFractionDigits: hasFraction ? 2 : 0,
   }).format(amount);
-  return currency === 'USD' ? `$${formatted}` : `€${formatted}`;
+  if (currency === 'USD') return `$${formatted}`;
+  if (currency === 'EUR') return `€${formatted}`;
+  if (currency === 'GBP') return `£${formatted}`;
+  return `${formatted} AED`;
 }
 
 export function useBrandyarData() {

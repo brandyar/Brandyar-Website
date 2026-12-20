@@ -701,10 +701,10 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                     },
                     {
                       kicker: 'زیرساخت، فایل‌ها و انتقال اطلاعات',
-                      title: 'نصب اختصاصی Docker، فضای S3، دامنه اختصاصی و انتقال ابری/آفلاین',
+                      title: 'استقرار اختصاصی (Self-Hosted)، دامنه اختصاصی و انتقال ابری/آفلاین',
                       items: [
-                        'نصب اختصاصی روی سرور شرکت با Docker و Coolify همراه با کنترل کامل روی زیرساخت خودتان',
-                        'نگهداری فایل‌ها روی دیسک محلی یا فضای ابری سازگار با S3 + تنظیم قالب ایمیل‌های اختصاصی شرکت',
+                        'استقرار اختصاصی روی زیرساخت خودتان یا هر مدل متناسب با نیاز سازمان شما',
+                        'نگهداری فایل‌ها در فضای اختصاصی شرکت + تنظیم قالب ایمیل‌های اختصاصی',
                         'اتصال دامنه اختصاصی برای فروشگاه اینترنتی ۵ قالبه و انتقال دوطرفه اطلاعات بین نسخه ابری و آفلاین',
                       ],
                     },
@@ -739,10 +739,10 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                     },
                     {
                       kicker: 'Infrastructure, Storage & Sovereignty',
-                      title: 'Docker / Coolify, S3 Vault, Custom Domains & Transfers',
+                      title: 'Self-Hosted Enterprise, Custom Domains & Transfers',
                       items: [
-                        'Self-hosted Docker / Coolify deployment on private Linux servers with full infrastructure ownership',
-                        'Local disk or S3-compatible object storage for the File Vault + custom SMTP notification templates',
+                        'Self-hosted or any deployment setup tailored to your organization with full ownership',
+                        'Dedicated file storage and custom branded notification templates',
                         'Custom domain mapping with dynamic server-injected SEO and bidirectional Cloud ↔ Offline transfers',
                       ],
                     },

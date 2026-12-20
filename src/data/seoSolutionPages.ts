@@ -16,7 +16,7 @@ export const SEO_SOLUTION_PAGES: Record<
         highlights: [
           { value: '3-Level Data Scope', label: 'Own, HR Department, or All enforced across search, tasks & AI' },
           { value: 'Auto Commissions', label: 'Flat, marginal & non-marginal tiers tied to closed deals' },
-          { value: 'Up to 500 Reps', label: 'Start free with 3 reps on live LAN or scale on Pro Cloud' },
+          { value: 'Up to 500 Reps', label: 'Start free solo offline, scale to Pro (Offline, 10–25) or Cloud' },
         ],
         problemsHeading: 'Built around the real bottlenecks of growing sales floors.',
         problems: [
@@ -78,8 +78,8 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             routeId: 'free-crm',
-            title: 'Free CRM for Small Teams (Up to 3 Reps)',
-            description: 'Run locally over Office LAN for $0 forever with rep privacy included.',
+            title: 'Free CRM (1 Offline Seat Forever)',
+            description: 'Start offline for $0 forever, or upgrade to Pro (Offline, 10–25 seats) with rep privacy included.',
           },
           {
             routeId: 'compare-spreadsheets',
@@ -98,7 +98,7 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             question: 'Can outside sales reps use Brandyar from their phone or laptop?',
-            answer: 'Yes. Pro Cloud runs cleanly in any desktop or mobile browser with a 30-day free trial, while office teams up to 3 seats can run free on Office LAN.',
+            answer: 'Yes. Cloud runs cleanly in any desktop or mobile browser with a 30-day free trial, while in-office teams of 10–25 seats can run on Pro (Offline, annual Ed25519 license).',
           },
           {
             question: 'How fast can we switch from Excel or another CRM?',
@@ -106,7 +106,7 @@ export const SEO_SOLUTION_PAGES: Record<
           },
         ],
         closingHeading: 'Build a sharper, leak-proof sales floor today.',
-        closingBody: 'Start your 30-day free Pro Cloud trial or download Brandyar Desktop free for up to 3 reps.',
+        closingBody: 'Start your 30-day free Cloud trial, download Free offline, or equip 10–25 reps on Pro (Offline).',
       },
       fa: {
         eyebrow: 'راهکار تخصصی · تیم‌های فروش چندنفره و مراکز فروش',
@@ -115,7 +115,7 @@ export const SEO_SOLUTION_PAGES: Record<
         highlights: [
           { value: 'دسترسی ۳ سطحی', label: 'فقط خودش، دپارتمان خودش (متصل به HR) یا کل سازمان' },
           { value: 'پورسانت پلکانی خودکار', label: 'محاسبه دقیق سهم فروشندگان بدون خطای اکسل' },
-          { value: 'از ۳ تا ۵۰۰ کاربر', label: 'شروع رایگان تا ۳ نفر در دفتر یا رشد در نسخه ابری' },
+          { value: 'از ۱ تا ۵۰۰ کاربر', label: 'Free رایگان، Pro (Offline, ۱۰ تا ۲۵) یا نسخه ابری' },
         ],
         problemsHeading: 'طراحی‌شده برای حل چالش‌های واقعی تیم‌های فروش در حال رشد.',
         problems: [
@@ -177,8 +177,8 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             routeId: 'free-crm',
-            title: 'CRM رایگان برای تیم‌های تا ۳ نفر',
-            description: 'شروع رایگان و آفلاین روی شبکه دفتر همراه با تفکیک کارشناسان فروش.',
+            title: 'CRM رایگان تک‌کاربره آفلاین رایگان',
+            description: 'شروع رایگان تک‌کاربره آفلاین یا ارتقا به Pro (Offline, ۱۰ تا ۲۵ کاربر) با تفکیک فروشندگان.',
           },
           {
             routeId: 'compare-spreadsheets',
@@ -205,7 +205,7 @@ export const SEO_SOLUTION_PAGES: Record<
           },
         ],
         closingHeading: 'تیم فروشتان را منظم، سریع و بدون نشت اطلاعات مدیریت کنید.',
-        closingBody: '۳۰ روز نسخه ابری را رایگان بسنجید یا نسخه دسکتاپ رایگان را تا ۳ کاربر دانلود کنید.',
+        closingBody: '۳۰ روز نسخه ابری را رایگان بسنجید، نسخه رایگان را رایگان دانلود کنید یا برای تیم ۱۰ تا ۲۵ نفره Pro (Offline) بگیرید.',
       },
     },
   },
@@ -243,7 +243,7 @@ export const SEO_SOLUTION_PAGES: Record<
           },
         ],
         featuresHeading: 'Everything a distribution business needs from warehouse to balance sheet.',
-        featuresSubheading: 'Run locally on Office LAN or sync multiple depots in real time on Pro Cloud.',
+        featuresSubheading: 'Run locally on Office LAN or sync multiple depots in real time on Cloud.',
         features: [
           {
             title: 'Multi-Warehouse Inventory & Transfers',
@@ -300,7 +300,7 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             question: 'Does Brandyar have a B2B ordering portal for wholesale buyers?',
-            answer: 'Yes. Pro Cloud includes a dedicated B2B Supply Catalog storefront theme plus a Customer Portal where buyers review orders and download invoices.',
+            answer: 'Yes. Cloud includes a dedicated B2B Supply Catalog storefront theme plus a Customer Portal where buyers review orders and download invoices.',
           },
           {
             question: 'Can we check a distributor’s unpaid balance and checks before approving an order?',
@@ -308,11 +308,11 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             question: 'Can our warehouse run offline if internet drops?',
-            answer: 'Yes. Brandyar Desktop runs 100% offline and over Office LAN (free up to 3 seats), with seamless transfer to Pro Cloud or self-hosted Enterprise Docker.',
+            answer: 'Yes. Brandyar runs 100% offline solo for free, or across 10–25 seats on Office LAN with Pro (Offline) monthly/annual Ed25519 licensing, with seamless transfer to Cloud or a tailored Enterprise setup.',
           },
         ],
         closingHeading: 'Connect every warehouse, distributor, and ledger entry cleanly.',
-        closingBody: 'Try Pro Cloud free for 30 days or download Brandyar Desktop free for up to 3 seats.',
+        closingBody: 'Try Cloud free for 30 days, download Free offline, or deploy Pro (Offline) for 10–25 office seats.',
       },
       fa: {
         eyebrow: 'راهکار تخصصی · شرکت‌های پخش، بازرگانی و عمده‌فروشی',
@@ -407,11 +407,11 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             question: 'اگر اینترنت انبار یا دفتر قطع شود کار متوقف می‌شود؟',
-            answer: 'در نسخه دسکتاپ آفلاین و شبکه دفتر (رایگان تا ۳ کاربر) کل کار بدون نیاز به اینترنت انجام می‌شود و برای شعبه‌های بیشتر نسخه ابری یا نصب اختصاصی سرور در دسترس است.',
+            answer: 'در نسخه رایگان (تک‌کاربره آفلاین رایگان) و لایسنس پرو آفلاین (ماهانه یا سالانه) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) کل کار بدون نیاز به اینترنت انجام می‌شود و برای شعبه‌های بیشتر نسخه ابری یا نصب اختصاصی سرور در دسترس است.',
           },
         ],
         closingHeading: 'پخش، انبار، چک صیادی و حسابداری را روی یک ریل منظم قرار دهید.',
-        closingBody: '۳۰ روز نسخه ابری را رایگان بسنجید یا نسخه دسکتاپ رایگان را دانلود کنید.',
+        closingBody: '۳۰ روز نسخه ابری را رایگان بسنجید یا نسخه تک‌کاربره آفلاین را رایگان دانلود کنید.',
       },
     },
   },
@@ -514,11 +514,11 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             question: 'Can our international clients pay online in EUR or USD?',
-            answer: 'Yes. Pro Cloud supports multi-currency invoicing with native Stripe and PayPal payment links and automatic FX gain/loss accounting.',
+            answer: 'Yes. Cloud supports multi-currency invoicing with native Stripe and PayPal payment links and automatic FX gain/loss accounting.',
           },
         ],
         closingHeading: 'Deliver projects on time and collect every billable hour.',
-        closingBody: 'Try Pro Cloud free for 30 days or download Brandyar Desktop free for up to 3 seats.',
+        closingBody: 'Try Cloud free for 30 days, start offline on Free, or scale to Pro (Offline) for 10–25 seats.',
       },
       fa: {
         eyebrow: 'راهکار تخصصی · آژانس‌ها، استودیوها و شرکت‌های خدماتی و پیمانکاری',
@@ -612,12 +612,12 @@ export const SEO_SOLUTION_PAGES: Record<
             answer: 'بله؛ بخش قراردادها و فاکتورهای دوره‌ای دقیقاً برای مدیریت فازهای پرداخت و قراردادهای نگهداری طراحی شده است.',
           },
           {
-            question: 'آژانس‌های کوچک زیر ۳ نفر می‌توانند رایگان استفاده کنند؟',
-            answer: 'بله؛ نسخه دسکتاپ آفلاین و شبکه دفتر تا ۳ کاربر برای همیشه رایگان است و برای تیم‌های دورکار، ۳۰ روز تست رایگان نسخه ابری در دسترس است.',
+            question: 'آژانس‌های کوچک و فریلنسرها می‌توانند رایگان شروع کنند؟',
+            answer: 'بله؛ نسخه تک‌کاربره آفلاین رایگان برای همیشه رایگان است. برای تیم‌های ۱۰ تا ۲۵ نفره داخل دفتر لایسنس پرو آفلاین (ماهانه یا سالانه) و برای تیم‌های دورکار ۳۰ روز تست رایگان نسخه ابری در دسترس است.',
           },
         ],
         closingHeading: 'پروژه‌ها را منظم تحویل دهید و هیچ درآمدی را از قلم نیندازید.',
-        closingBody: '۳۰ روز نسخه ابری را رایگان بسنجید یا نسخه دسکتاپ رایگان را دانلود کنید.',
+        closingBody: '۳۰ روز نسخه ابری را رایگان بسنجید یا نسخه رایگان را رایگان دانلود کنید.',
       },
     },
   },
@@ -697,12 +697,12 @@ export const SEO_SOLUTION_PAGES: Record<
           {
             routeId: 'free-inventory',
             title: 'Start Free Offline in Your Shop',
-            description: 'Run inventory and invoicing locally up to 3 seats for $0 forever.',
+            description: 'Run inventory and invoicing offline for 1 user at $0 forever, or upgrade to Pro (Offline, 10–25 seats).',
           },
           {
             routeId: 'compare-offline-vs-cloud',
-            title: 'Offline Desktop vs Pro Cloud Guide',
-            description: 'Decide whether local counter mode or Pro Cloud with Storefront fits best.',
+            title: 'Offline Desktop vs Cloud Guide',
+            description: 'Decide whether local counter mode or Cloud with Storefront fits best.',
           },
         ],
         faqs: [
@@ -712,7 +712,7 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             question: 'Can we run our online shop on our own domain?',
-            answer: 'Yes. Pro Cloud supports custom domain mapping for your Storefront with clean SEO and mobile-first layouts.',
+            answer: 'Yes. Cloud supports custom domain mapping for your Storefront with clean SEO and mobile-first layouts.',
           },
           {
             question: 'Do we still need separate accounting software for card terminal and online sales?',
@@ -720,11 +720,11 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             question: 'Can we try the Storefront and Inventory before subscribing?',
-            answer: 'Yes. Pro Cloud includes a full 30-day free trial with zero credit card required.',
+            answer: 'Yes. Cloud includes a full 30-day free trial with zero credit card required.',
           },
         ],
         closingHeading: 'Unite your physical shop and online store in one calm system.',
-        closingBody: 'Start a 30-day free Pro Cloud trial today or test free offline on your shop PC.',
+        closingBody: 'Start a 30-day free Cloud trial today or test free offline on your shop PC.',
       },
       fa: {
         eyebrow: 'راهکار تخصصی · فروشگاه‌های حضوری، آنلاین‌شاپ‌ها و برندهای خرده‌فروشی',
@@ -796,7 +796,7 @@ export const SEO_SOLUTION_PAGES: Record<
           {
             routeId: 'free-inventory',
             title: 'شروع رایگان و آفلاین روی سیستم فروشگاه',
-            description: 'مدیریت انبار و فروش حضوری تا ۳ کاربر برای همیشه رایگان.',
+            description: 'مدیریت انبار و فروش حضوری تک‌کاربره آفلاین برای همیشه رایگان.',
           },
           {
             routeId: 'pricing',
@@ -819,7 +819,7 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             question: 'می‌توانیم قبل از خرید، فروشگاه‌ساز و انبار را رایگان امتحان کنیم؟',
-            answer: 'بله؛ نسخه ابری ۳۰ روز تست کاملاً رایگان بدون نیاز به کارت بانکی دارد و نسخه دسکتاپ آفلاین نیز تا ۳ کاربر برای همیشه رایگان است.',
+            answer: 'بله؛ نسخه ابری ۳۰ روز تست کاملاً رایگان بدون نیاز به کارت بانکی دارد و نسخه رایگان نیز برای ۱ کاربر آفلاین برای همیشه رایگان است.',
           },
         ],
         closingHeading: 'فروشگاه حضوری و آنلاین خود را روی یک سیستم منظم و سریع جمع کنید.',

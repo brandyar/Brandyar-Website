@@ -82,7 +82,7 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
         ? 'Pro Cloud'
         : form.deployment === 'desktop-lan'
           ? 'Desktop Offline / Office LAN'
-          : 'Enterprise Self-Hosted (Docker)';
+          : 'Enterprise (Self-Hosted / Custom)';
 
     const composedNotes = [`Deployment preference: ${deploymentLabel}`, form.notes.trim()]
       .filter(Boolean)
@@ -144,7 +144,7 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
             <p className="mt-4 text-[16px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
                 ? 'چه قصد شروع با نسخه ابری را داشته باشید، چه کار آفلاین روی شبکه داخلی دفتر یا نصب اختصاصی روی سرور شرکت، جلسه معرفی دقیقاً بر اساس نیاز تیم شما برگزار می‌شود.'
-                : 'Whether launching Pro Cloud, setting up Office LAN, or deploying self-hosted Docker containers, we tailor the walkthrough to your team.'}
+                : 'Whether launching Pro Cloud, setting up Office LAN, or planning a custom Enterprise deployment, we tailor the walkthrough to your team.'}
             </p>
 
             <ul className="mt-8 space-y-3 border-t border-black/[0.08] pt-7 text-[14.5px] leading-relaxed text-[#1d1d1f] dark:border-white/[0.08] dark:text-[#e4e4e7]">

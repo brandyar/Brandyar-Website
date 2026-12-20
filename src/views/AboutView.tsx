@@ -51,7 +51,7 @@ export function AboutView({ locale, onNavigate }: AboutViewProps) {
         {
           num: '03.',
           title: 'True Data Ownership & Zero Cloud Lock-In',
-          body: 'Your business records should never be held hostage. Run free and offline on Desktop, collaborate over Office LAN, launch on Pro Cloud, or self-host via Docker, moving full workspace backups freely.',
+          body: 'Your business records should never be held hostage. Run free and offline on Desktop, collaborate over Office LAN, launch on Pro Cloud, or deploy Enterprise your way—moving full workspace backups freely.',
         },
         {
           num: '04.',
@@ -91,7 +91,7 @@ export function AboutView({ locale, onNavigate }: AboutViewProps) {
             <p className="mt-6 text-[18px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
                 ? 'برندیار یک نرم‌افزار یکپارچه مدیریت کسب‌وکار است که فاصله بین CRM، انبارداری، مدیریت پروژه، حقوق و پورسانت، فروشگاه اینترنتی و حسابداری دوبل را از بین می‌برد و به شما آزادی می‌دهد بین نسخه ابری، آفلاین و شبکه داخلی دفتر انتخاب کنید.'
-                : 'Brandyar is a unified modular Business Operating System built to replace disconnected CRMs, stock spreadsheets, task boards, commission sheets, online stores, and legacy accounting, giving teams full freedom across Cloud, Offline Desktop, Office LAN, and Self-Hosted Docker.'}
+                : 'Brandyar is a unified modular Business Operating System built to replace disconnected CRMs, stock spreadsheets, task boards, commission sheets, online stores, and legacy accounting, giving teams full freedom across Cloud, Offline Desktop, Office LAN, and tailored Enterprise deployment.'}
             </p>
           </div>
 

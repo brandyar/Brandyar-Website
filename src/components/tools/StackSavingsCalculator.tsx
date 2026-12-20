@@ -190,64 +190,72 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
     const annualHoursSaved = Math.round(weeklyHoursSaved * 50);
 
     // Determine exact Brandyar cost from live plans
+    const proLanPlan = plans.find((p) => p.code === 'pro_lan');
     const proPlan = plans.find((p) => p.code === 'pro');
-    const entPlan = plans.find((p) => p.code === 'enterprise');
 
-    let recommendedName = isFa ? 'نسخه ابری حرفه‌ای (Pro)' : 'Brandyar Pro Cloud';
+    let recommendedName = isFa ? 'کلود (Cloud)' : 'Brandyar Cloud';
     let brandyarAnnual = 0;
 
-    if (seats <= 3 && preferOffline) {
+    let isEnterprise = false;
+    if (seats === 1 && preferOffline) {
       recommendedName = isFa
-        ? 'دسکتاپ آفلاین و شبکه دفتر (رایگان همیشگی)'
-        : 'Forever-Free Desktop & Office LAN';
+        ? 'رایگان (Free · ۱ کاربر آفلاین)'
+        : 'Free (1 Seat Offline)';
       brandyarAnnual = 0;
-    } else if (seats <= (proPlan?.maxSeats ?? 50)) {
-      const included = proPlan?.includedSeats ?? 3;
+    } else if (seats <= (proLanPlan?.maxSeats ?? 25) && preferOffline) {
+      recommendedName = isFa
+        ? 'پرو (آفلاین · ۱۰ تا ۲۵ کاربر)'
+        : 'Brandyar Pro (Offline · 10–25 seats)';
+      const included = proLanPlan?.includedSeats ?? 10;
       const extraSeats = Math.max(0, seats - included);
       if (isFa) {
-        const baseM = proPlan?.priceMonthlyIrt ?? 1_490_000;
-        const extraM = proPlan?.extraSeatMonthlyIrt ?? 290_000;
-        const baseA = proPlan?.priceAnnualIrt ?? 14_900_000;
-        const extraA = proPlan?.extraSeatAnnualIrt ?? 2_900_000;
+        const baseM = proLanPlan?.priceMonthlyIrt ?? 1_490_000;
+        const extraM = proLanPlan?.extraSeatMonthlyIrt ?? 150_000;
+        const baseA = proLanPlan?.priceAnnualIrt ?? 14_900_000;
+        const extraA = proLanPlan?.extraSeatAnnualIrt ?? 1_500_000;
         brandyarAnnual = annualBilling
           ? baseA + extraSeats * extraA
           : (baseM + extraSeats * extraM) * 12;
       } else {
-        const baseM = (proPlan?.priceMonthlyUsdCents ?? 2900) / 100;
-        const extraM = (proPlan?.extraSeatMonthlyUsdCents ?? 700) / 100;
-        const baseA = (proPlan?.priceAnnualUsdCents ?? 29000) / 100;
-        const extraA = (proPlan?.extraSeatAnnualUsdCents ?? 7000) / 100;
+        const baseM = (proLanPlan?.priceMonthlyUsdCents ?? 2900) / 100;
+        const extraM = (proLanPlan?.extraSeatMonthlyUsdCents ?? 300) / 100;
+        const baseA = (proLanPlan?.priceAnnualUsdCents ?? 29000) / 100;
+        const extraA = (proLanPlan?.extraSeatAnnualUsdCents ?? 3000) / 100;
+        brandyarAnnual = annualBilling
+          ? baseA + extraSeats * extraA
+          : (baseM + extraSeats * extraM) * 12;
+      }
+    } else if (seats <= (proPlan?.maxSeats ?? 500)) {
+      const included = proPlan?.includedSeats ?? 10;
+      const extraSeats = Math.max(0, seats - included);
+      if (isFa) {
+        const baseM = proPlan?.priceMonthlyIrt ?? 2_490_000;
+        const extraM = proPlan?.extraSeatMonthlyIrt ?? 250_000;
+        const baseA = proPlan?.priceAnnualIrt ?? 24_900_000;
+        const extraA = proPlan?.extraSeatAnnualIrt ?? 2_500_000;
+        brandyarAnnual = annualBilling
+          ? baseA + extraSeats * extraA
+          : (baseM + extraSeats * extraM) * 12;
+      } else {
+        const baseM = (proPlan?.priceMonthlyUsdCents ?? 4900) / 100;
+        const extraM = (proPlan?.extraSeatMonthlyUsdCents ?? 500) / 100;
+        const baseA = (proPlan?.priceAnnualUsdCents ?? 49000) / 100;
+        const extraA = (proPlan?.extraSeatAnnualUsdCents ?? 5000) / 100;
         brandyarAnnual = annualBilling
           ? baseA + extraSeats * extraA
           : (baseM + extraSeats * extraM) * 12;
       }
     } else {
-      recommendedName = isFa ? 'نسخه سازمانی (Enterprise)' : 'Brandyar Enterprise';
-      const included = entPlan?.includedSeats ?? 10;
-      const extraSeats = Math.max(0, seats - included);
-      if (isFa) {
-        const baseM = entPlan?.priceMonthlyIrt ?? 5_900_000;
-        const extraM = entPlan?.extraSeatMonthlyIrt ?? 240_000;
-        const baseA = entPlan?.priceAnnualIrt ?? 59_000_000;
-        const extraA = entPlan?.extraSeatAnnualIrt ?? 2_400_000;
-        brandyarAnnual = annualBilling
-          ? baseA + extraSeats * extraA
-          : (baseM + extraSeats * extraM) * 12;
-      } else {
-        const baseM = (entPlan?.priceMonthlyUsdCents ?? 11900) / 100;
-        const extraM = (entPlan?.extraSeatMonthlyUsdCents ?? 600) / 100;
-        const baseA = (entPlan?.priceAnnualUsdCents ?? 119000) / 100;
-        const extraA = (entPlan?.extraSeatAnnualUsdCents ?? 6000) / 100;
-        brandyarAnnual = annualBilling
-          ? baseA + extraSeats * extraA
-          : (baseM + extraSeats * extraM) * 12;
-      }
+      isEnterprise = true;
+      recommendedName = isFa ? 'استقرار اختصاصی (Self-Hosted)' : 'Self-Hosted Enterprise';
+      brandyarAnnual = 0;
     }
 
     const brandyarMonthlyAvg = brandyarAnnual / 12;
-    const annualSavings = Math.max(0, currentAnnual - brandyarAnnual);
+    const annualSavings = isEnterprise ? 0 : Math.max(0, currentAnnual - brandyarAnnual);
     const monthlySavings = annualSavings / 12;
-    const savingsPct = currentAnnual > 0 ? Math.round((annualSavings / currentAnnual) * 100) : 0;
+    const savingsPct =
+      isEnterprise || currentAnnual <= 0 ? 0 : Math.round((annualSavings / currentAnnual) * 100);
 
     return {
       activeCount: activeTools.length,
@@ -260,6 +268,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
       monthlySavings,
       savingsPct,
       annualHoursSaved,
+      isEnterprise,
     };
   }, [tools, seats, preferOffline, annualBilling, plans, isFa]);
 
@@ -299,9 +308,9 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
               className="brandyar-slider mt-3 w-full cursor-pointer accent-[#0071e3] dark:accent-[#2997ff]"
             />
             <div className="mt-1.5 flex justify-between text-[11.5px] text-[#86868b] tabular-nums dark:text-[#8e8e98]">
-              <span>{isFa ? '۱ کاربر' : '1 seat'}</span>
-              <span>{isFa ? '۳ کاربر (سقف دسکتاپ رایگان)' : '3 seats (Free Desktop cap)'}</span>
-              <span>{isFa ? '۶۰ کاربر' : '60 seats'}</span>
+              <span>{isFa ? '۱ کاربر (رایگان)' : '1 seat (Free)'}</span>
+              <span>{isFa ? '۱۰ تا ۲۵ (پرو آفلاین)' : '10–25 (Pro Offline)'}</span>
+              <span>{isFa ? 'تا ۵۰۰ کلود' : 'Up to 500 Cloud'}</span>
             </div>
           </div>
 
@@ -336,30 +345,30 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
 
             <button
               type="button"
-              disabled={seats > 3}
+              disabled={seats > 25}
               onClick={() => setPreferOffline((prev) => !prev)}
               className={`flex items-center justify-between rounded-[12px] border p-3.5 text-start transition-colors disabled:opacity-45 ${
-                preferOffline && seats <= 3
+                preferOffline && seats <= 25
                   ? 'border-[#0071e3] bg-[#0071e3]/[0.05] dark:border-[#2997ff] dark:bg-[#2997ff]/[0.1]'
                   : 'border-black/[0.08] bg-[#f5f5f7] dark:border-white/[0.08] dark:bg-[#18181c]'
               }`}
             >
               <div>
                 <span className="block text-[13.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                  {isFa ? 'حالت آفلاین و شبکه دفتر' : 'Offline Desktop / LAN'}
+                  {isFa ? 'حالت آفلاین (رایگان / پرو آفلاین)' : 'Offline (Free / Pro Offline)'}
                 </span>
                 <span className="mt-0.5 block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                  {isFa ? 'رایگان همیشگی تا ۳ کاربر' : 'Forever free up to 3 seats'}
+                  {isFa ? '۱ کاربر رایگان یا ۱۰ تا ۲۵ کاربر LAN' : '1 seat free or 10–25 seats LAN'}
                 </span>
               </div>
               <span
                 className={`inline-flex h-5 w-5 items-center justify-center rounded-full ${
-                  preferOffline && seats <= 3
+                  preferOffline && seats <= 25
                     ? 'bg-[#0071e3] text-white dark:bg-[#2997ff]'
                     : 'border border-black/20 bg-white dark:border-white/25 dark:bg-[#111114]'
                 }`}
               >
-                {preferOffline && seats <= 3 && <Check className="h-3.5 w-3.5" />}
+                {preferOffline && seats <= 25 && <Check className="h-3.5 w-3.5" />}
               </span>
             </button>
           </div>
@@ -442,18 +451,32 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
       <div className="space-y-6 lg:col-span-5">
         <div className="rounded-[16px] bg-[#1d1d1f] p-7 text-white sm:p-8 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.12]">
           <p className="text-[12.5px] font-medium text-[#a1a1a6]">
-            {isFa ? 'برآورد صرفه‌جویی سالانه شما با برندیار' : 'Estimated Annual Cash Savings'}
+            {calc.isEnterprise
+              ? isFa
+                ? 'پیشنهاد اختصاصی برای سازمان شما'
+                : 'Tailored Enterprise Quote'
+              : isFa
+                ? 'برآورد صرفه‌جویی سالانه شما با برندیار'
+                : 'Estimated Annual Cash Savings'}
           </p>
           <p
             aria-live="polite"
             className="mt-3 text-[34px] font-semibold tracking-tight text-[#30d158] tabular-nums sm:text-[42px]"
           >
-            {formatMoney(calc.annualSavings, locale)}
+            {calc.isEnterprise
+              ? isFa
+                ? 'توافقی'
+                : 'Custom'
+              : formatMoney(calc.annualSavings, locale)}
           </p>
           <p className="mt-1.5 text-[13.5px] text-[#a1a1a6] tabular-nums">
-            {isFa
-              ? `معادل ${formatMoney(calc.monthlySavings, locale)} در ماه (${new Intl.NumberFormat('fa-IR').format(calc.savingsPct)}٪ کاهش هزینه)`
-              : `${formatMoney(calc.monthlySavings, locale)} saved per month (${calc.savingsPct}% lower software spend)`}
+            {calc.isEnterprise
+              ? isFa
+                ? 'بسته به مدل استقرار و نیاز سازمان شما محاسبه می‌شود — برای دریافت پیشنهاد تماس بگیرید.'
+                : 'Tailored to your deployment model and organization needs — contact us for a custom quote.'
+              : isFa
+                ? `معادل ${formatMoney(calc.monthlySavings, locale)} در ماه (${new Intl.NumberFormat('fa-IR').format(calc.savingsPct)}٪ کاهش هزینه)`
+                : `${formatMoney(calc.monthlySavings, locale)} saved per month (${calc.savingsPct}% lower software spend)`}
           </p>
 
           <dl className="mt-6 space-y-3.5 border-t border-white/10 pt-5 text-[14px]">
@@ -470,7 +493,11 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
             <div className="flex items-center justify-between gap-2">
               <dt className="text-[#a1a1a6]">{isFa ? 'هزینه سالانه برندیار' : 'Brandyar Annual Cost'}</dt>
               <dd className="font-semibold text-[#2997ff] tabular-nums">
-                {formatMoney(calc.brandyarAnnual, locale)}
+                {calc.isEnterprise
+                  ? isFa
+                    ? 'تماس بگیرید'
+                    : 'Contact us'
+                  : formatMoney(calc.brandyarAnnual, locale)}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-2">

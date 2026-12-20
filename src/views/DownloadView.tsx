@@ -77,8 +77,8 @@ export function DownloadView({
 
           <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-[1.6] text-[#a1a1a6]">
             {isFa
-              ? 'بدون نیاز به اینترنت یا نصب هیچ سرور جانبی کار می‌کند و با یک کلیک روی شبکه داخلی دفتر به اشتراک گذاشته می‌شود، رایگان همیشگی تا ۳ کاربر.'
-              : 'Run 100% offline with zero manual server setup, or activate one-click Office LAN sharing: forever free up to 3 seats.'}
+              ? 'نسخه رایگان (Free) برای ۱ کاربر به‌صورت کاملاً آفلاین و بدون نیاز به سرور همیشه رایگان است. برای کار هم‌زمان ۱۰ تا ۲۵ نفر روی شبکه داخلی دفتر می‌توانید لایسنس آفلاین امضاشده پرو (ماهانه یا سالانه) را فعال کنید.'
+              : 'Run Free 100% offline for 1 user at zero cost with zero setup. Activate a signed monthly or annual Pro (Offline) license whenever 10 to 25 teammates need real-time Office LAN collaboration.'}
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -241,8 +241,8 @@ export function DownloadView({
                   <Network className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#2997ff]" />
                   <span>
                     {isFa
-                      ? 'اشتراک‌گذاری یک‌کلیک روی وای‌فای یا شبکه داخلی دفتر برای همکاری هم‌زمان تا ۳ کاربر رایگان.'
-                      : 'One-click Host / Client Office LAN sharing free for up to 3 seats.'}
+                      ? 'همکاری تیمی آفلاین روی وای‌فای یا شبکه داخلی دفتر با لایسنس پرو (آفلاین) — پایه ۱۰ کاربر تا ۲۵ کاربر با پرداخت ماهانه یا سالانه (امضاشده Ed25519).'
+                      : 'Offline Office LAN collaboration for 10 to 25 seats with a signed monthly or annual Pro (Offline) license key (Ed25519 / BYL1).'}
                   </span>
                 </li>
                 <li className="flex items-start gap-3">

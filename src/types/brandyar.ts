@@ -2,7 +2,7 @@ export type Lang = 'fa' | 'en';
 
 export type PageId = 'home' | 'modules' | 'download' | 'demo';
 
-export type CurrencyCode = 'IRT' | 'USD' | 'EUR';
+export type CurrencyCode = 'IRT' | 'USD' | 'EUR' | 'GBP' | 'AED';
 
 export type BillingCycle = 'monthly' | 'annual';
 
@@ -25,7 +25,7 @@ export interface ReleaseManifest {
 }
 
 export interface PublicPlan {
-  code: 'free' | 'pro' | 'enterprise' | string;
+  code: 'free' | 'pro_lan' | 'pro' | 'enterprise' | string;
   slug?: string;
   name?: string;
   nameFa?: string;
@@ -45,6 +45,10 @@ export interface PublicPlan {
   extraSeatMonthlyEurCents: number;
   extraSeatAnnualEurCents: number;
   trialDays?: number;
+  annualOnly?: boolean;
+  maxDevicesPerUser?: number;
+  graceDays?: number;
+  customPricing?: boolean;
   isPopular?: boolean;
 }
 
@@ -87,7 +91,8 @@ export interface DeploymentModeItem {
 export interface DeploymentMatrixRow {
   id: string;
   attribute: BilingualText;
-  desktop: BilingualText;
+  free: BilingualText;
+  proLan: BilingualText;
   cloud: BilingualText;
   enterprise: BilingualText;
 }

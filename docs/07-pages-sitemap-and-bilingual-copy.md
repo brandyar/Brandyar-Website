@@ -11,7 +11,7 @@
 | **`/` (Home)** | Complete Apple-editorial product story & conversion hub | Interactive Module Explorer, Connected Flow Diagram, Deployment Switcher, Audience Tabs, Live Desktop Download CTA |
 | **`/features` + `/features/[slug]`** | Deep-dive pages for core pillar groups: `crm-sales`, `finance-accounting`, `inventory-procurement`, `projects-contracts`, `hr-payroll`, `storefront-portal`, `ai-automation` | Tabbed UI previews, feature checklists, real workflow diagrams |
 | **`/download`** | Official Desktop Download Center | Live fetch from `https://dl.brandyar.com/latest.json`, OS auto-detection, 4 platform cards, changelog notes, Office LAN setup overview |
-| **`/pricing`** | Transparent Plans & Interactive Seat Calculator | Live fetch from `https://my.brandyar.com/api/public/billing/plans`, Currency toggle (`IRT`/`USD`/`EUR`), Monthly/Annual toggle, Team Seat slider (`1–500`), Full comparison matrix |
+| **`/pricing`** | Transparent 3-Card Plans & Combined Horizontal Enterprise Calculator | Live fetch from `https://my.brandyar.com/api/public/billing/plans`, large centered **`Monthly` / `Annual`** toggle (no `2 mo free` in tab title; discount stays active), **Currency dropdown** (`USD`/`EUR`/`GBP`/`AED` for EN, `IRT` for FA), 3 side-by-side cards (`Free`, `Pro Offline` $29/mo, `Cloud` $49/mo), horizontal **Enterprise 10+ seat calculator** (`Pro Offline 10–25` / `Cloud 10–500`), unpriced **Self-Hosted** Contact Us strip |
 | **`/security` (or `/enterprise`)** | Governance, 3-Level Row-Level Data Scope, Tax Compliance & Self-Hosting | 3-Level Data Scope (`all` / `department` / `own`) visual explainer, E-Invoicing compliance strip (Moadian / PEPPOL / ZATCA), Enterprise Demo Form |
 | **`/contact`** | Demo Request & Enterprise Consultation | Live form wired to `POST https://my.brandyar.com/api/public/lead-forms/:slug` |
 
@@ -40,14 +40,14 @@
   - **Subhead:** `برندیار جایگزین نرم‌افزارهای پراکنده و اکسل‌های دستی است. نسخه دسکتاپ را رایگان و آفلاین روی کامپیوتر یا شبکه داخلی دفتر اجرا کنید، یا هر زمان خواستید با یک کلیک به نسخه ابری منتقل شوید.`
   - **Primary CTA:** `دانلود نسخه دسکتاپ رایگان` → `/download`
   - **Secondary CTA:** `ساخت فضای کاری ابری` → `https://my.brandyar.com`
-  - **Trust Micro-Strip (4 subtle facts, no fake logos):** `۳ کاربر رایگان در دسکتاپ و LAN` · `حسابداری دوبل واقعی` · `پشتیبانی مودیان، PEPPOL و ZATCA` · `انتقال آزاد بین ابر و آفلاین`
+  - **Trust Micro-Strip (4 subtle facts, no fake logos):** `نسخه آفلاین تک‌کاربره رایگان` · `حسابداری دوبل واقعی` · `پشتیبانی مودیان، PEPPOL و ZATCA` · `انتقال آزاد بین ابر و آفلاین`
 - **English Copy:**
   - **Eyebrow:** `Unified Business Operating System`
   - **H1:** `CRM, inventory, double-entry accounting, and storefront. Finally one calm system.`
-  - **Subhead:** `Replace scattered apps and manual spreadsheets. Run Brandyar free and offline on Desktop or Office LAN, or scale effortlessly to Cloud and Self-Hosted—with zero lock-in.`
+  - **Subhead:** `Replace scattered apps and manual spreadsheets. Run Brandyar free and offline on Desktop, collaborate over Office LAN with Pro, or scale effortlessly on Cloud—with zero lock-in.`
   - **Primary CTA:** `Download Free Desktop` → `/download`
   - **Secondary CTA:** `Launch Cloud Workspace` → `https://my.brandyar.com`
-  - **Trust Micro-Strip:** `Free up to 3 seats on Desktop & LAN` · `Balanced Double-Entry Ledger` · `PEPPOL, ZATCA & Moadian Ready` · `Zero Cloud Lock-In`
+  - **Trust Micro-Strip:** `Free offline solo edition` · `Balanced Double-Entry Ledger` · `PEPPOL, ZATCA & Moadian Ready` · `Zero Cloud Lock-In`
 
 ---
 
@@ -91,17 +91,19 @@
 - **Persian Copy:**
   - **H2:** `اطلاعات شما، زیرساخت شما. هیچ قفلی در کار نیست.`
   - **Subtitle:** `آفلاین روی دسکتاپ، اشتراکی روی شبکه داخلی دفتر (LAN)، ابری روی my.brandyar.com یا نصب اختصاصی روی سرور خودتان — همه با یک هسته واحد.`
-  - **3 Cards:**
-    - `دسکتاپ آفلاین + شبکه دفتر (رایگان)` — دیتابیس PostgreSQL داخلی (PGlite) بدون نیاز به اینترنت. اشتراک‌گذاری هم‌زمان روی وای‌فای دفتر تا ۳ کاربر.
-    - `ابر حرفه‌ای (Pro Cloud)` — آماده در ۳۰ ثانیه با فروشگاه آنلاین، پورتال مشتری، لینک پرداخت، دستیار هوشمند و تا ۵۰ کاربر.
-    - `سازمانی و نصب اختصاصی (Enterprise)` — اجرا روی سرور یا Docker خودتان تا ۵۰۰ کاربر، با کلیدهای API، سرور MCP و استودیو ترجمه.
+  - **3 Core Plans + Self-Hosted Strip:**
+    - `رایگان (Free)` — اجرای کاملاً آفلاین روی یک سیستم (۱ کاربر فعال)، رایگان همیشگی و بدون نیاز به اینترنت.
+    - `پرو (آفلاین)` — پایه **۱۰ کاربر** روی شبکه داخلی دفتر (تا ۲۵ کاربر برای موتور آفلاین محلی)، ماهانه ۲۹ دلار (۱٬۴۹۰٬۰۰۰ تومان) یا سالانه با ۲ ماه رایگان و کلید لایسنس امضاشده.
+    - `کلود (Cloud)` — پایه **۱۰ کاربر** (مقیاس‌پذیر تا ۵۰۰ کاربر)، ماهانه ۴۹ دلار (۲٬۴۹۰٬۰۰۰ تومان) یا سالانه با ۲ ماه رایگان، فروشگاه آنلاین، پورتال مشتری، لینک پرداخت و دستیار هوش مصنوعی.
+    - `استقرار اختصاصی (Self-Hosted)` — بدون قیمت ثابت (تماس با ما) با استقرار اختصاصی روی زیرساخت شما یا هر مدل متناسب با نیاز سازمان و پشتیبانی ویژه.
 - **English Copy:**
   - **H2:** `Your data. Your deployment. Zero lock-in.`
-  - **Subtitle:** `Run offline on Desktop, collaborate over Office LAN, launch in the Cloud, or self-host on your own PostgreSQL infrastructure—and move snapshots between them freely.`
-  - **3 Cards:**
-    - `Desktop Offline + Office LAN (Free)` — Embedded PostgreSQL (PGlite) with zero internet needed. Host over office Wi-Fi for up to 3 teammates free forever.
-    - `Pro Cloud (my.brandyar.com)` — Instant cloud workspace unlocking Storefront, Customer Portal, payment links, AI Copilot, and up to 50 seats.
-    - `Enterprise & Self-Hosted` — Deploy on dedicated cloud or your own Docker/Linux server for up to 500 seats with MCP, Scoped API Keys, and full governance.
+  - **Subtitle:** `Run offline solo on Desktop, collaborate over Office LAN with Pro, launch in the Cloud, or choose a tailored Self-Hosted deployment—and move snapshots between them freely.`
+  - **3 Core Plans + Self-Hosted Strip:**
+    - `Free` — Fully offline on a single local computer (1 active user), free forever with zero internet needed.
+    - `Pro (Offline)` — Base **10 seats** over office Wi-Fi/LAN (up to 25 seats on the local offline engine), $29/mo or annual (2 months free) with a signed offline license key.
+    - `Cloud` — Base **10 seats** (scales up to 500 seats), $49/mo or annual (2 months free), unlocking Storefront, Customer Portal, payment links, and AI Copilot.
+    - `Self-Hosted` — Custom quote (Contact Us) for dedicated self-hosted deployment or any model tailored to your organization, with full governance and priority support.
 
 ---
 
@@ -149,13 +151,13 @@
 
 1. **FA:** آیا نسخه دسکتاپ واقعاً رایگان است و بدون اینترنت کار می‌کند؟
    **EN:** Is the Desktop Edition really free and 100% offline?
-   - **FA Answer:** بله. نسخه دسکتاپ برندیار برای ویندوز، مک (Apple Silicon و Intel) و لینوکس با دیتابیس داخلی PostgreSQL (PGlite) بدون نیاز به اینترنت و بدون محدودیت زمانی تا ۳ کاربر (از جمله روی شبکه داخلی دفتر LAN) کاملاً رایگان است.
-   - **EN Answer:** Yes. Brandyar Desktop for Windows, macOS (Apple Silicon & Intel), and Linux runs on an embedded local PostgreSQL engine (PGlite) completely offline and free forever for up to 3 seats, including Office LAN collaboration.
+   - **FA Answer:** بله. نسخه رایگان دسکتاپ برندیار برای ویندوز، مک (Apple Silicon و Intel) و لینوکس با دیتابیس داخلی آفلاین بدون نیاز به اینترنت و بدون محدودیت زمانی برای **۱ کاربر فعال محلی** کاملاً رایگان است. برای تیم‌های روی شبکه داخلی دفتر (LAN)، پلن **پرو (آفلاین)** با **۱۰ کاربر پایه** (قابل افزایش تا ۲۵ کاربر) در دسترس است. (نصب‌های قدیمی‌تر نسخه ۱.۰.۹ با ۲ یا ۳ کاربر فعال، ظرفیت قبلی خود را حفظ می‌کنند.)
+   - **EN Answer:** Yes. Brandyar Desktop for Windows, macOS (Apple Silicon & Intel), and Linux runs on an embedded local offline engine completely offline and free forever for **1 active local user**. For Office LAN teams, **Pro (Offline)** starts with **10 base seats** (up to 25 seats). (Pre-existing v1.0.9 installs with 2–3 active users retain their grandfathered seats.)
 
 2. **FA:** حالت شبکه داخلی دفتر (Office LAN) چطور کار می‌کند؟
    **EN:** How does Office LAN sharing work without internet?
-   - **FA Answer:** روی یکی از سیستم‌های دفتر گزینه میزبان شبکه (Host) را فعال می‌کنید. برندیار یک آدرس شبکه داخلی (مثلاً روی وای‌فای یا کابل شبکه دفتر) در اختیار شما می‌گذارد تا تا ۲ همکار دیگر هم‌زمان از طریق اپ دسکتاپ یا مرورگر به همان دیتابیس وصل شوند—بدون نیاز به اینترنت.
-   - **EN Answer:** Enable Host Mode on one office computer. Brandyar serves a local network URL over your office Wi-Fi/Ethernet so up to 2 additional teammates can connect from their desktop app or browser in real time with zero internet required.
+   - **FA Answer:** روی یکی از سیستم‌های دفتر، لایسنس امضاشده **پرو (آفلاین)** (ماهانه یا سالانه) را فعال کرده و گزینه میزبان شبکه (Host) را روشن می‌کنید. برندیار یک آدرس شبکه داخلی در اختیار شما می‌گذارد تا همکاران (تا سقف لایسنس؛ ۱۰ کاربر پایه و قابل افزایش تا ۲۵ کاربر) بدون نیاز به اینترنت به همان دیتابیس وصل شوند.
+   - **EN Answer:** Activate a signed **Pro (Offline)** license (monthly or annual) and enable Host Mode on one office computer. Brandyar serves a local network URL over your office Wi-Fi/Ethernet so teammates (10 base seats, expandable up to 25) connect in real time with zero internet required.
 
 3. **FA:** آیا بعداً می‌توانم اطلاعات نسخه آفلاین را به نسخه ابری (یا برعکس) منتقل کنم؟
    **EN:** Can I migrate my Offline Desktop data to the Cloud later (or back to Offline)?
@@ -202,10 +204,10 @@
     - **FA Answer:** بله. برندیار دارای کلیدهای API با دسترسی محدود (Scoped API Keys)، قوانین Webhook در موتور اتوماسیون و سرور بومی **MCP (Model Context Protocol)** با ۶ ابزار عملیاتی برای اتصال به Claude، Cursor و سرویس‌های سازمانی است.
     - **EN Answer:** Yes. Brandyar provides Scoped API Keys, Automation Webhooks, and a native **JSON-RPC MCP Server** with 6 live tools so external agents and automation tools like n8n or Claude Desktop connect securely.
 
-12. **FA:** هزینه اشتراک ابری چگونه محاسبه می‌شود و چه درگاه‌هایی پشتیبانی می‌شود؟
-    **EN:** How is Cloud pricing calculated and which payment gateways are supported?
-    - **FA Answer:** پلن ابری شامل یک قیمت پایه (با ۳ کاربر در Pro و ۱۰ کاربر در Enterprise) به‌علاوه هزینه شفاف برای هر کاربر اضافه است (در خرید سالانه ۲ ماه رایگان). پرداخت به تومان (زیبال/شتاب)، دلار و یورو (Stripe و PayPal) پشتیبانی می‌شود.
-    - **EN Answer:** Cloud plans include a transparent base subscription (3 seats in Pro, 10 in Enterprise) plus a predictable per-seat add-on, with 2 months free on annual billing. Pay in IRT (Zibal), USD, or EUR (Stripe & PayPal).
+12. **FA:** هزینه اشتراک‌ها چگونه محاسبه می‌شود و چه درگاه‌هایی پشتیبانی می‌شود؟
+    **EN:** How is pricing calculated and which payment gateways are supported?
+    - **FA Answer:** سه پلن شفاف داریم: **رایگان** (۱ کاربر آفلاین)، **پرو آفلاین** (۱۰ کاربر پایه، ماهانه ۲۹ دلار / ۱٬۴۹۰٬۰۰۰ تومان، تا ۲۵ کاربر) و **کلود** (۱۰ کاربر پایه، ماهانه ۴۹ دلار / ۲٬۴۹۰٬۰۰۰ تومان، تا ۵۰۰ کاربر). در پرداخت سالانه ۲ ماه رایگان محاسبه می‌شود و در بخش سازمانی زیر کارت‌ها می‌توانید قیمت ۱۰ کاربر به بالا را لحظه‌ای ببینید. برای **استقرار اختصاصی (Self-Hosted)** قیمت توافقی است. پرداخت با زیبال (تومان/شتاب)، استرایپ و پی‌پال (USD/EUR/GBP/AED) پشتیبانی می‌شود.
+    - **EN Answer:** We offer 3 transparent tiers: **Free** (1 offline user), **Pro (Offline)** (10 base seats, $29/mo, up to 25 seats), and **Cloud** (10 base seats, $49/mo, up to 500 seats). Annual billing saves 2 months free, and the horizontal Enterprise calculator prices 10+ seats live. **Self-Hosted** deployment is custom-quoted (Contact Us). Pay via Zibal (IRT), Stripe, or PayPal (USD/EUR/GBP/AED).
 
 13. **FA:** آیا برندیار برای پیگیری مشتریان و کارهای روزمره تقویم و کارتابل وظایف دارد؟
     **EN:** Does Brandyar include a central tasks hub and calendar for customer follow-ups?

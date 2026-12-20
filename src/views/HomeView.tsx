@@ -231,8 +231,8 @@ export function HomeView({
           <div className="mx-auto max-w-[820px] text-center">
             <p className="emil-hero-stagger emil-stagger-1 text-[13.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
-                ? 'سیستم‌عامل یکپارچه با امکانات قابل انتخاب · دسکتاپ آفلاین رایگان، شبکه داخلی دفتر و ابر'
-                : 'Local-First Business OS · Free Offline Desktop, Office LAN & Cloud'}
+                ? 'سیستم‌عامل یکپارچه کسب‌وکار · رایگان، پرو آفلاین، کلود و Self-Hosted'
+                : 'Unified Business OS · Free, Pro (Offline), Cloud & Self-Hosted'}
             </p>
 
             <h1 className="emil-hero-stagger emil-stagger-2 mt-4 text-[38px] font-semibold leading-[1.1] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[56px]">
@@ -243,8 +243,8 @@ export function HomeView({
 
             <p className="emil-hero-stagger emil-stagger-3 mx-auto mt-6 max-w-[700px] text-[17.5px] leading-[1.72] text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
-                ? 'فروش، انبار یا حسابداری را همین امروز رایگان و آفلاین روی کامپیوترتان نصب کنید، روی وای‌فای دفتر بین ۳ نفر به اشتراک بگذارید و هر وقت آماده بودید بقیه بخش‌ها را بدون اکسل و دوباره‌کاری روشن کنید.'
-                : 'Start with CRM, Inventory, or Double-Entry Accounting on a single calm core. Install Desktop free and offline for up to 3 seats over Office LAN with zero signup, and move to Cloud with one click whenever you grow.'}
+                ? 'تک‌کاربره آفلاین را رایگان شروع کنید؛ با رشد تیم، با ۱۰ کاربر پایه روی شبکه دفتر (پرو آفلاین تا ۲۵ کاربر) کار کنید یا روی کلود (۱۰ تا ۵۰۰ کاربر) مقیاس‌پذیر شوید.'
+                : 'Start offline solo for free today. Scale with 10 base seats on Office LAN (Pro Offline, up to 25) or Cloud (up to 500) whenever your team grows.'}
             </p>
 
             {/* Primary PLG CTA pair: Zero-Friction Free Desktop Wedge + 30-Day Cloud Trial */}
@@ -278,8 +278,8 @@ export function HomeView({
 
             <p className="emil-hero-stagger emil-stagger-4 mt-4 text-[12.5px] text-[#86868b] tabular-nums dark:text-[#8e8e98]">
               {isFa
-                ? `${osMeta.name.fa} · بدون کارت بانکی و بدون تاریخ انقضا تا ۳ کاربر روی شبکه دفتر · مهاجرت یک‌کلیک به ابر`
-                : `${osMeta.name.en} · Zero signup, no expiration up to 3 seats on Office LAN · One-click Cloud migration`}
+                ? `${osMeta.name.fa} · ۱ کاربر آفلاین رایگان همیشگی · پرو آفلاین ۱۰ تا ۲۵ کاربر · انتقال آزاد بین ابر و آفلاین`
+                : `${osMeta.name.en} · 1 offline user free forever · Pro (Offline) 10–25 seats · Zero lock-in`}
             </p>
           </div>
 
@@ -356,8 +356,8 @@ export function HomeView({
               </h2>
               <p className="mt-2 text-[14px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
                 {isFa
-                  ? 'همین امروز روی ویندوز، مک یا لینوکس بدون اینترنت نصب کنید، روی وای‌فای دفتر تا ۳ نفر رایگان کار کنید و هر زمان خواستید به ابر منتقل شوید.'
-                  : 'Install free on Windows, macOS, or Linux with zero internet needed, share over Office LAN up to 3 seats, and transfer to Pro Cloud anytime.'}
+                  ? 'تک‌کاربره آفلاین روی ویندوز، مک یا لینوکس رایگان شروع کنید؛ با رشد تیم، با پرو آفلاین (۱۰ تا ۲۵ کاربر، ماهانه یا سالانه) یا کلود (تا ۵۰۰ کاربر) مقیاس‌پذیر شوید.'
+                  : 'Start free offline on Windows, macOS, or Linux; scale to 10–25 seats on Pro (Offline) or up to 500 seats on Cloud anytime.'}
               </p>
             </div>
 
@@ -629,27 +629,27 @@ export function HomeView({
       </section>
 
       {/* =====================================================================
-          5. DARK CINEMA CHAPTER: Triple Deployment Freedom (#000000)
+          5. DARK CINEMA CHAPTER: 4-Edition Deployment Freedom (#000000)
          ===================================================================== */}
       <section className="bg-black py-24 text-white dark:border-y dark:border-white/[0.08] dark:bg-[#050507] sm:py-32">
-        <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="max-w-3xl">
             <p className="text-[13px] font-medium tracking-wide text-[#2997ff]">
-              {isFa ? 'آزادی انتخاب و مالکیت کامل اطلاعات' : 'Your Data. Your Deployment. Zero Lock-In.'}
+              {isFa ? 'اطلاعات شما، زیرساخت شما · بدون هیچ قفلی' : 'Your Data. Your Deployment. Zero Lock-In.'}
             </p>
             <h2 className="mt-3 text-[34px] font-semibold leading-[1.12] tracking-tight text-white sm:text-[48px]">
               {isFa
-                ? 'آفلاین روی کامپیوتر، اشتراکی روی شبکه دفتر، ابری یا روی سرور خودتان.'
-                : 'Offline Desktop, Office LAN, Pro Cloud, or Self-Hosted: same experience.'}
+                ? 'تک‌کاربره آفلاین را رایگان شروع کنید؛ با ۱۰ کاربر پایه روی شبکه دفتر یا ابر مقیاس‌پذیر شوید.'
+                : 'Start offline solo for free today. Scale with 10 base seats on Office LAN or Cloud.'}
             </h2>
             <p className="mt-4 text-[16.5px] leading-[1.7] text-[#a1a1a6]">
               {isFa
-                ? 'اطلاعات شما هیچ‌وقت در یک سرویس ابری قفل نمی‌شود. هر زمان خواستید می‌توانید کل مشتریان، انبار و حسابداری خود را با چند کلیک بین نسخه آفلاین دسکتاپ و نسخه ابری منتقل کنید.'
-                : 'Move complete workspace backups freely between Offline Desktop and Pro Cloud anytime, preserving every customer, stock movement, and double-entry journal.'}
+                ? 'اطلاعات شما هیچ‌وقت در یک سرویس ابری قفل نمی‌شود. نسخه رایگان دسکتاپ برای ۱ کاربر روی کامپیوتر خودتان اجرا می‌شود، با پلن پرو آفلاین (ماهانه یا سالانه، ۱۰ کاربر پایه تا ۲۵ نفر) در دفتر کار کنید، با کلود تا ۵۰۰ کاربر رشد کنید یا برای استقرار اختصاصی با ما تماس بگیرید.'
+                : 'Your data is never trapped in one cloud. Run Free locally (1 seat), activate a monthly or annual Pro (Offline) license (10–25 seats over Office LAN), scale on Cloud (10–500 seats), or contact us for a tailored Self-Hosted setup.'}
             </p>
           </div>
 
-          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {DEPLOYMENT_MODES.map((mode) => (
               <div
                 key={mode.id}
@@ -1054,12 +1054,12 @@ export function HomeView({
       <section className="bg-[#f5f5f7] py-24 dark:border-y dark:border-white/[0.06] dark:bg-[#0f0f11] sm:py-32">
         <div className="mx-auto mb-12 max-w-[760px] px-5 text-center sm:px-8">
           <p className="text-[13px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
-            {isFa ? 'قیمت‌گذاری شفاف تومانی · ۲ ماه رایگان در خرید سالانه' : 'Transparent Pricing · 2 Months Free Annually'}
+            {isFa ? 'قیمت‌گذاری شفاف · ۱۰ کاربر پایه در پرو آفلاین و کلود · ۲ ماه رایگان در پرداخت سالانه' : 'Transparent Pricing · 10 Base Seats on Pro (Offline) & Cloud · 2 Months Free Annually'}
           </p>
           <h2 className="mt-3 text-[34px] font-semibold leading-[1.14] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[46px]">
             {isFa
-              ? 'با دسکتاپ رایگان یا ۳۰ روز تست ابری شروع کنید.'
-              : 'Start free on Desktop or try Pro Cloud free for 30 days.'}
+              ? 'تک‌کاربره رایگان شروع کنید؛ با رشد تیم روی شبکه دفتر یا کلود مقیاس‌پذیر شوید.'
+              : 'Start free solo offline. Scale to Pro (Offline) or Cloud anytime.'}
           </h2>
         </div>
 
@@ -1148,8 +1148,8 @@ export function HomeView({
           </h2>
           <p className="mt-4 text-[16.5px] leading-relaxed text-[#a1a1a6]">
             {isFa
-              ? '۳۰ روز تست رایگان نسخه ابری حرفه‌ای، یا استفاده رایگان همیشگی تا ۳ کاربر روی نسخه دسکتاپ آفلاین و شبکه داخلی دفتر.'
-              : 'Try Pro Cloud free for 30 days, or run Offline Desktop & Office LAN forever free up to 3 seats.'}
+              ? 'با نسخه رایگان تک‌کاربره آفلاین شروع کنید، یا برای تیم خود روی پرو آفلاین (۱۰ تا ۲۵ کاربر) و کلود (۱۰ تا ۵۰۰ کاربر) مقیاس‌پذیر شوید.'
+              : 'Start forever free on single-PC Offline Desktop (1 seat), activate Pro (Offline) for 10–25 office teammates, or scale on Cloud up to 500 seats.'}
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <a

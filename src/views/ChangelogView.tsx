@@ -56,8 +56,8 @@ const RELEASE_HISTORY: ReleaseEntry[] = [
       fa: 'بهبود سرعت شبکه داخلی دفتر (LAN) و پایداری انتقال دوطرفه ابری و آفلاین',
     },
     summary: {
-      en: 'Focused on rock-solid local performance for Windows, macOS, and Linux offices running up to 3 seats over Wi-Fi, plus smoother workspace transfers to and from Pro Cloud.',
-      fa: 'تمرکز این نسخه روی پایداری بیشتر در دفاتر استفاده‌کننده از شبکه داخلی (تا ۳ کاربر رایگان) و انتقال مطمئن‌تر اطلاعات بین نسخه دسکتاپ و نسخه ابری بوده است.',
+      en: 'Focused on rock-solid local performance for Windows, macOS, and Linux offices over Wi-Fi LAN (legacy v1.0.9 and earlier 2–3 seat setups retain their access), plus smoother workspace transfers to and from Pro Cloud.',
+      fa: 'تمرکز این نسخه روی پایداری بیشتر در دفاتر استفاده‌کننده از شبکه داخلی دفتر (نصب‌های قدیمی‌تر نسخه ۱.۰.۹ و قبل‌تر با ۲ یا ۳ کاربر دسترسی خود را حفظ می‌کنند) و انتقال مطمئن‌تر اطلاعات بین نسخه دسکتاپ و نسخه ابری بوده است.',
     },
     highlights: {
       en: [

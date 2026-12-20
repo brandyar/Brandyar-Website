@@ -108,7 +108,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           },
           {
             criterion: 'Self-hosted option',
-            brandyarFree: 'Deploy on your own private server via Docker or Coolify',
+            brandyarFree: 'Self-hosted or any deployment setup tailored to your organization',
             typicalCompetitor: 'Not available or requires expensive custom licensing',
           },
           {
@@ -158,7 +158,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             question: 'Can we migrate from Offline Desktop to Cloud or Self-Hosted later without losing history?',
             answer:
-              'Yes. All editions share the exact same core structure, so you can export your workspace backup and move seamlessly to Pro Cloud or your own Self-Hosted server whenever your team grows.',
+              'Yes. All editions share the exact same core structure, so you can export your workspace backup and move seamlessly to Cloud or your own Self-Hosted server whenever your team grows.',
           },
           {
             question: 'Can we restrict API keys for third-party integrations or AI tools?',
@@ -168,7 +168,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
         ],
         closingHeading: 'Own your workflow and your data from day one',
         closingBody:
-          'Install the free offline desktop app today for up to 3 seats on your office network, or test Pro Cloud free for 30 days with full role privacy enabled.',
+          'Install Free offline today at $0 forever, activate Pro (Offline) for 10–25 office seats, or test Cloud free for 30 days with full role privacy enabled.',
       },
       fa: {
         eyebrow: 'امنیت، حریم خصوصی و مالکیت داده',
@@ -286,7 +286,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
             routeId: 'module-offline-lan',
             title: 'نسخه دسکتاپ آفلاین و شبکه داخلی LAN',
             description:
-              'نصب رایگان روی ویندوز، مک و لینوکس و کار هم‌زمان ۳ نفر با همگام‌سازی زنده روی وای‌فای دفتر.',
+              'نصب رایگان تک‌کاربره روی ویندوز، مک و لینوکس یا کار هم‌زمان ۱۰ تا ۲۵ نفر روی وای‌فای دفتر با Pro (Offline).',
           },
           {
             routeId: 'solution-sales-teams',
@@ -315,7 +315,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             question: 'اگر امروز با نسخه آفلاین شروع کنیم و سال بعد بخواهیم به نسخه ابری یا سرور اختصاصی برویم، اطلاعاتمان منتقل می‌شود؟',
             answer:
-              'بله. هسته هر سه نسخه کاملاً یکسان است؛ با گرفتن نسخه پشتیبان از فضای کاری می‌توانید بدون از دست رفتن سابقه فاکتورها و مشتریان، به نسخه ابری یا سرور اختصاصی مهاجرت کنید.',
+              'بله. هسته هر ۴ نسخه کاملاً یکسان است؛ با گرفتن نسخه پشتیبان از فضای کاری می‌توانید بدون از دست رفتن سابقه فاکتورها و مشتریان، بین Free، Pro (Offline)، نسخه ابری یا سرور اختصاصی مهاجرت کنید.',
           },
           {
             question: 'آیا می‌توان دسترسی حسابدار را طوری تنظیم کرد که فقط بخش مالی را ببیند؟',
@@ -338,15 +338,15 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
       en: {
         eyebrow: 'Enterprise Self-Hosted Deployment',
         h1: 'Deploy Brandyar on your own server with full data residency',
-        lead: 'Run the complete Brandyar Business OS on your company server, private VPC, or local data center via Docker or Coolify. Support up to 500 seats under your own domain, firewall, and backup policy.',
+        lead: 'Run the complete Brandyar Business OS self-hosted on your company infrastructure, private cloud, or any deployment model tailored to your organization—with full control over your domain, access policies, and backups.',
         highlights: [
           {
-            value: 'Up to 500 Seats',
-            label: 'Built for multi-branch enterprises, distributors, and regulated organizations',
+            value: 'Flexible Scale',
+            label: 'Tailored for multi-branch enterprises, distributors, and regulated organizations',
           },
           {
-            value: 'Docker & Coolify Ready',
-            label: 'Reproducible containerized deployment with clean environment configuration',
+            value: 'Self-Hosted or Custom',
+            label: 'Deploy on your own infrastructure or any environment that fits your policy',
           },
           {
             value: '100% Data Residency',
@@ -374,17 +374,17 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
             before:
               'Legacy on-premise ERPs require complex database tuning, fragile Windows servers, and expensive external integrators just to upgrade.',
             after:
-              'Brandyar ships as a clean Docker stack ready for Coolify or standard Linux servers, with guided updates, S3 or local file storage, and built-in backup routines.',
+              'Brandyar deploys cleanly in your preferred environment with guided updates, dedicated file storage, and built-in backup routines.',
           },
         ],
-        featuresHeading: 'Everything IT teams need for a calm private rollout',
+        featuresHeading: 'Everything teams need for a calm private rollout',
         featuresSubheading:
-          'Modern containerized operations paired with the full Brandyar application suite.',
+          'Flexible enterprise deployment paired with the full Brandyar application suite.',
         features: [
           {
-            title: 'Clean Docker & Coolify Deployment',
+            title: 'Self-Hosted or Tailored Deployment',
             description:
-              'Spin up the full web workspace, storefront, client portal, and background automation jobs cleanly on any modern Linux server.',
+              'Launch the complete workspace, storefront, client portal, and automation workflows in whichever environment suits your organization best.',
           },
           {
             title: 'Custom Domain, SSL & Corporate VPN Support',
@@ -414,19 +414,19 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
         ],
         freeComparisonHeading: 'Choose the Brandyar deployment that fits your stage',
         freeComparisonSubheading:
-          'Same unified software across all three editions. Move up whenever you need.',
+          'Same unified software across all four editions. Move up whenever you need.',
         comparisonColA: 'Self-Hosted Enterprise',
-        comparisonColB: 'Pro Cloud / Free Desktop',
+        comparisonColB: 'Cloud / Pro (Offline) / Free',
         freeComparisonRows: [
           {
             criterion: 'Where your data lives',
             brandyarFree: 'Your own Linux server, private VPC, or corporate data center',
-            typicalCompetitor: 'Managed Brandyar Cloud (Pro) or your office PC & LAN (Free)',
+            typicalCompetitor: 'Managed Brandyar Cloud (Pro) or your office PC & LAN (Free / Pro (Offline))',
           },
           {
             criterion: 'Team capacity',
-            brandyarFree: 'Up to 500 seats across branches and departments',
-            typicalCompetitor: 'Up to 3 seats on Free Desktop LAN; flexible seats on Pro Cloud',
+            brandyarFree: '10 to 500 seats across branches and departments',
+            typicalCompetitor: '1 seat on Free · 10–25 on Pro (Offline) · 10–500 on Cloud',
           },
           {
             criterion: 'Network & firewall control',
@@ -436,7 +436,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             criterion: 'Storefront, Client Portal & API',
             brandyarFree: 'All features included on your own domain and infrastructure',
-            typicalCompetitor: 'Included on Pro Cloud; local internal operation on Free Desktop',
+            typicalCompetitor: 'Included on Cloud; local internal operation on Free Desktop',
           },
         ],
         relatedHeading: 'Compare editions and governance controls',
@@ -449,7 +449,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           },
           {
             routeId: 'module-offline-lan',
-            title: 'Free Offline Desktop & Office LAN',
+            title: 'Free & Pro (Offline, Offline Desktop)',
             description:
               'Want to evaluate locally right now? Install in 2 minutes on Windows, macOS, or Linux.',
           },
@@ -457,7 +457,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
             routeId: 'pricing',
             title: 'Transparent Pricing & Licensing',
             description:
-              'Compare Free Desktop, Pro Cloud, and Self-Hosted Enterprise side by side.',
+              'Compare Free Desktop, Cloud, and Self-Hosted Enterprise side by side.',
           },
           {
             routeId: 'demo',
@@ -468,9 +468,9 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
         ],
         faqs: [
           {
-            question: 'What server environment is required to self-host Brandyar?',
+            question: 'What deployment options are available for Enterprise?',
             answer:
-              'Any standard Linux VPS, dedicated server, or on-premise machine capable of running Docker (or Coolify) works cleanly. We provide recommended CPU and RAM sizing based on your seat count during onboarding.',
+              'Brandyar can be deployed self-hosted on your own infrastructure, in a dedicated private environment, or in any setup tailored to your organization. Contact us to discuss your requirements and custom quote.',
           },
           {
             question: 'Can we test Brandyar locally before committing to a Self-Hosted license?',
@@ -495,19 +495,19 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
       fa: {
         eyebrow: 'استقرار روی سرور اختصاصی (Self-Hosted)',
         h1: 'برندیار را روی سرور اختصاصی شرکت خودتان نصب و میزبانی کنید',
-        lead: 'نسخه کامل برندیار را با داکر یا Coolify روی سرور داخل شرکت، سرور ابری اختصاصی ایران یا دیتاسنتر خودتان راه‌اندازی کنید. مناسب سازمان‌ها و شرکت‌های چندشعبه‌ای تا ۵۰۰ کاربر با مالکیت ۱۰۰ درصدی داده.',
+        lead: 'نسخه کامل برندیار را به‌صورت اختصاصی (Self-Hosted) روی زیرساخت خودتان یا هر مدل استقرار متناسب با نیاز سازمان راه‌اندازی کنید. مناسب شرکت‌های چندشعبه‌ای و هلدینگ‌ها با مالکیت ۱۰۰ درصدی داده.',
         highlights: [
           {
-            value: 'تا ۵۰۰ کاربر هم‌زمان',
+            value: 'ظرفیت منعطف سازمانی',
             label: 'طراحی‌شده برای شرکت‌های پخش، هلدینگ‌ها و سازمان‌های چندشعبه‌ای',
           },
           {
-            value: 'نصب سریع با Docker',
-            label: 'راه‌اندازی استاندارد و تمیز روی سرور لینوکس داخلی یا کلود اختصاصی',
+            value: 'Self-Hosted یا سفارشی',
+            label: 'استقرار روی سرور خودتان یا هر مدلی که با سیاست‌های سازمان هماهنگ است',
           },
           {
             value: 'مالکیت ۱۰۰٪ زیرساخت',
-            label: 'نگهداری اسناد مالی، حقوق، انبار و لیست مشتریان منحصراً زیر دامنه و فایروال خودتان',
+            label: 'نگهداری اسناد مالی، حقوق، انبار و لیست مشتریان منحصراً در اختیار خودتان',
           },
         ],
         problemsHeading: 'چرا شرکت‌های بزرگ‌تر استقرار روی سرور اختصاصی را انتخاب می‌کنند؟',
@@ -531,17 +531,17 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
             before:
               'نرم‌افزارهای قدیمی داخلی معمولاً فقط روی ویندوز سرور سنگین نصب می‌شوند، نیاز به حضور مداوم کارشناس دارند و هنگام آپدیت باعث قطعی طولانی می‌شوند.',
             after:
-              'برندیار با بسته استاندارد داکر و مستندات روشن ارائه می‌شود؛ بکاپ‌گیری خودکار دارد و تیم شما می‌تواند آپدیت‌ها را در زمان دلخواه و بدون دردسر انجام دهد.',
+              'برندیار متناسب با زیرساخت سازمان شما و با مستندات روشن و بکاپ‌گیری منظم راه‌اندازی می‌شود تا تیم شما بدون دردسر از آن استفاده و به‌روزرسانی کند.',
           },
         ],
         featuresHeading: 'امکانات آماده برای تیم‌های فنی و مدیران سازمان',
         featuresSubheading:
-          'زیرساخت مدرن و تمیز در کنار تمام امکانات عملیاتی برندیار بدون وابستگی خارجی.',
+          'استقرار منعطف در کنار تمام امکانات عملیاتی برندیار بدون وابستگی خارجی.',
         features: [
           {
-            title: 'نصب استاندارد با Docker و Coolify',
+            title: 'استقرار اختصاصی یا هر مدل دلخواه شما',
             description:
-              'راه‌اندازی کامل پنل مدیریت، فروشگاه آنلاین، پورتال مشتری و وظایف خودکار پس‌زمینه روی هر سرور لینوکس استاندارد.',
+              'راه‌اندازی کامل پنل مدیریت، فروشگاه آنلاین، پورتال مشتری و وظایف خودکار پس‌زمینه دقیقاً مطابق با ساختار مدنظر سازمان شما.',
           },
           {
             title: 'دامنه اختصاصی، SSL و اجرا در شبکه خصوصی',
@@ -569,21 +569,21 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
               'مشاوره انتخاب سخت‌افزار مناسب، انتقال اولیه اطلاعات، چیدمان نقش‌های کاربری و پشتیبانی مستقیم هنگام راه‌اندازی.',
           },
         ],
-        freeComparisonHeading: 'مقایسه نسخه سرور اختصاصی با نسخه ابری و دسکتاپ رایگان',
+        freeComparisonHeading: 'مقایسه نسخه سرور اختصاصی با سه نسخه دیگر برندیار',
         freeComparisonSubheading:
-          'یک هسته واحد در هر سه مدل استقرار؛ متناسب با اندازه امروز کسب‌وکارتان انتخاب کنید.',
+          'یک هسته واحد در هر ۴ مدل استقرار؛ متناسب با اندازه امروز کسب‌وکارتان انتخاب کنید.',
         comparisonColA: 'نسخه سرور اختصاصی (Enterprise)',
-        comparisonColB: 'نسخه ابری (Pro) یا دسکتاپ رایگان',
+        comparisonColB: 'کلود / Pro (Offline) / Free',
         freeComparisonRows: [
           {
             criterion: 'محل نگهداری اطلاعات',
             brandyarFree: 'سرور اختصاصی شرکت یا دیتاسنتر انتخابی خودتان',
-            typicalCompetitor: 'سرور ابری مدیریت‌شده برندیار (Pro) یا رایانه دفتر (رایگان)',
+            typicalCompetitor: 'سرور ابری برندیار (Pro) یا رایانه و شبکه دفتر (Free / Pro (Offline))',
           },
           {
             criterion: 'ظرفیت کاربران',
-            brandyarFree: 'تا ۵۰۰ کاربر هم‌زمان در تمام شعب و واحدها',
-            typicalCompetitor: 'تا ۳ کاربر در دسکتاپ رایگان؛ انعطاف‌پذیر در نسخه ابری',
+            brandyarFree: '۱۰ تا ۵۰۰ کاربر هم‌زمان در تمام شعب و واحدها',
+            typicalCompetitor: '۱ کاربر در رایگان · ۱۰ تا ۲۵ در پرو آفلاین · ۱۰ تا ۵۰۰ در کلود',
           },
           {
             criterion: 'سیاست بکاپ و شبکه',
@@ -625,9 +625,9 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
         ],
         faqs: [
           {
-            question: 'برای نصب نسخه سرور اختصاصی چه سروری لازم است؟',
+            question: 'چه مدل‌هایی برای استقرار نسخه سازمانی وجود دارد؟',
             answer:
-              'هر سرور لینوکس استاندارد (در دیتاسنتر داخلی یا اتاق سرور شرکت) که قابلیت اجرای داکر داشته باشد کافی است. در جلسه مشاوره، منابع دقیق سخت‌افزاری متناسب با تعداد کاربران شما اعلام می‌شود.',
+              'برندیار می‌تواند به‌صورت اختصاصی (Self-Hosted) روی زیرساخت خودتان، در محیط ابری مجزا یا هر مدل استقرار دلخواه سازمان شما راه‌اندازی شود. برای بررسی نیازها و دریافت پیشنهاد اختصاصی با ما تماس بگیرید.',
           },
           {
             question: 'آیا پیش از خرید نسخه سرور اختصاصی می‌توانیم نرم‌افزار را تست کنیم؟',
@@ -770,7 +770,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             question: 'Can clients see their invoices and contract status without emailing us?',
             answer:
-              'Yes. On Pro Cloud and Self-Hosted, the built-in Client Portal lets customers view active orders, contract milestones, and invoices under your brand.',
+              'Yes. On Cloud and Self-Hosted, the built-in Client Portal lets customers view active orders, contract milestones, and invoices under your brand.',
           },
           {
             question: 'Does Brandyar support projects that include both physical products and services?',
@@ -778,14 +778,14 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
               'Yes. Unlike pure task tools, Brandyar lets you deduct equipment or spare parts from inventory while tracking installation tasks and service hours on the exact same project.',
           },
           {
-            question: 'Is project and contract tracking included in the free desktop edition?',
+            question: 'Is project and contract tracking included in the Desktop editions?',
             answer:
-              'Yes. You can run CRM, Projects, Contracts, Accounting, and Inventory together for up to 3 seats on the free Desktop & Office LAN edition.',
+              'Yes. Run CRM, Projects, Contracts, Accounting, and Inventory offline solo for free, or across 10–25 office seats on Pro (Offline) monthly or annual licensing.',
           },
         ],
         closingHeading: 'Deliver on time and bill every milestone automatically',
         closingBody:
-          'Download Brandyar Desktop free for up to 3 seats on your office network, or try Pro Cloud free for 30 days with Client Portal enabled.',
+          'Download Free offline at $0, equip 10–25 office seats on Pro (Offline), or try Cloud free for 30 days with Client Portal enabled.',
       },
       fa: {
         eyebrow: 'مدیریت پروژه، قراردادها و زمان‌سنجی',
@@ -908,9 +908,9 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
               'بله. وضعیت قراردادها، تاریخ انقضا و سررسید هر مرحله پرداخت به شکل شفاف در پنل نمایش داده می‌شود تا هیچ قسط یا تمدیدی فراموش نشود.',
           },
           {
-            question: 'آیا بخش پروژه و قرارداد در نسخه دسکتاپ رایگان فعال است؟',
+            question: 'آیا بخش پروژه و قرارداد در نسخه‌های دسکتاپ فعال است؟',
             answer:
-              'بله. در نسخه دسکتاپ رایگان (تا ۳ کاربر روی شبکه داخلی دفتر) تمام امکانات پروژه، قرارداد، CRM، انبار و حسابداری بدون محدودیت زمانی در دسترس شماست.',
+              'بله. در نسخه رایگان (تک‌کاربره آفلاین رایگان) و لایسنس پرو آفلاین (ماهانه یا سالانه) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) تمام امکانات پروژه، قرارداد، CRM، انبار و حسابداری در دسترس شماست.',
           },
         ],
         closingHeading: 'پروژه‌ها را منظم تحویل دهید و هیچ قسطی را جا نیندازید',
@@ -999,7 +999,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             title: 'Online Payment Links & Customer Statements',
             description:
-              'Send shareable invoice links on Pro Cloud so clients can view their statement and pay online via Stripe or PayPal.',
+              'Send shareable invoice links on Cloud so clients can view their statement and pay online via Stripe or PayPal.',
           },
         ],
         relatedHeading: 'Connected modules powered by every sales order',
@@ -1048,7 +1048,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             question: 'Can we start using Sales & Invoicing free without a cloud subscription?',
             answer:
-              'Yes. The full Quotes, Orders, Invoicing, Inventory, and Accounting workflow is included in the free Desktop edition for up to 3 seats on your office network.',
+              'Yes. The full Quotes, Orders, Invoicing, Inventory, and Accounting workflow is included in Free (1 offline seat forever) and Pro (Offline, 10–25 office seats, monthly or annual Ed25519 license).',
           },
         ],
         closingHeading: 'Stop re-typing orders across four different tools',
@@ -1178,7 +1178,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             question: 'آیا برای استفاده از بخش سفارش و صدور فاکتور نیاز به اینترنت دائمی هست؟',
             answer:
-              'خیر. با نسخه دسکتاپ رایگان برندیار می‌توانید کاملاً آفلاین و روی شبکه وای‌فای دفتر تا ۳ کاربر هم‌زمان فاکتور صادر کنید و موجودی انبار و حسابداری را به‌روز نگه دارید.',
+              'خیر. با نسخه رایگان (تک‌کاربره آفلاین رایگان) یا لایسنس پرو آفلاین (ماهانه یا سالانه) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) می‌توانید کاملاً آفلاین فاکتور صادر کنید و موجودی انبار و حسابداری را به‌روز نگه دارید.',
           },
         ],
         closingHeading: 'دوباره‌کاری بین فروش، انبار و حسابداری را همین امروز تمام کنید',
@@ -1267,7 +1267,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             title: 'Local-First Privacy + AI Copilot & MCP',
             description:
-              'Start free offline on Windows, macOS, or Linux, or scale to Pro Cloud and Self-Hosted with scoped API keys and native MCP Server access.',
+              'Start free offline on Windows, macOS, or Linux, or scale to Cloud and Self-Hosted with scoped API keys and native MCP Server access.',
           },
         ],
         freeComparisonHeading: 'Brandyar vs Pieced-Together Cross-Border Stacks',
@@ -1288,7 +1288,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           },
           {
             criterion: 'Offline Desktop + Self-Hosted freedom',
-            brandyarFree: 'Free local desktop (up to 3 seats), Pro Cloud, or Self-Hosted',
+            brandyarFree: 'Free offline, Pro (Offline, 10–25), Cloud, or Self-Hosted',
             typicalCompetitor: 'Cloud-only vendor lock-in with rising per-seat fees',
           },
           {
@@ -1338,17 +1338,17 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             question: 'Can distributed teams collaborate across time zones while keeping strict role privacy?',
             answer:
-              'Yes. Pro Cloud and Self-Hosted editions support remote teams globally with live multi-user sync and server-enforced 3-level Row-Level Data Scope (own, department, or all) per rep, team, or branch.',
+              'Yes. Cloud and Self-Hosted editions support remote teams globally with live multi-user sync and server-enforced 3-level Row-Level Data Scope (own, department, or all) per rep, team, or branch.',
           },
           {
             question: 'Can we try multi-currency invoicing and FX accounting free before subscribing?',
             answer:
-              'Yes. Download the free Desktop app with zero signup required, or start a 30-day free trial of Pro Cloud with Stripe and PayPal payment links ready.',
+              'Yes. Download the free Desktop app with zero signup required, or start a 30-day free trial of Cloud with Stripe and PayPal payment links ready.',
           },
         ],
         closingHeading: 'Scale across borders without scaling software complexity',
         closingBody:
-          'Download Brandyar Desktop free for up to 3 seats, or launch a 30-day Pro Cloud trial built for multi-currency international operations.',
+          'Download Free offline for $0, deploy Pro (Offline) for 10–25 office seats, or launch a 30-day Cloud trial built for multi-currency international operations.',
       },
     },
   },

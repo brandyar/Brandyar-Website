@@ -74,12 +74,12 @@ export function SitemapView({ locale, onNavigate }: SitemapViewProps) {
     {
       routeId: 'module-offline-lan',
       label: { fa: 'نرم‌افزار آفلاین و شبکه داخلی دفتر', en: 'Offline Desktop & Office LAN' },
-      note: { fa: 'کار صددرصد آفلاین و همگام‌سازی شبکه دفتر تا ۳ کاربر', en: 'Zero-setup offline desktop & local Wi-Fi LAN sync' },
+      note: { fa: 'رایگان (۱ کاربر آفلاین) و پرو آفلاین ۱۰ تا ۲۵ کاربر', en: 'Free offline desktop & Pro (Offline) 10–25 seats' },
     },
     {
       routeId: 'deploy-self-hosted',
       label: { fa: 'استقرار روی سرور اختصاصی (Self-Hosted)', en: 'Self-Hosted Enterprise Deployment' },
-      note: { fa: 'نصب اختصاصی با داکر روی سرور شرکت تا ۵۰۰ کاربر', en: 'Private Docker & Coolify deployment up to 500 seats' },
+      note: { fa: 'استقرار اختصاصی (Self-Hosted) یا متناسب با نیاز سازمان', en: 'Self-hosted or custom Enterprise deployment' },
     },
     {
       routeId: 'security',
@@ -92,7 +92,7 @@ export function SitemapView({ locale, onNavigate }: SitemapViewProps) {
     {
       routeId: 'free',
       label: { fa: 'نسخه رایگان همیشگی برندیار', en: 'Free Business Software Hub' },
-      note: { fa: 'CRM، حسابداری و انبارداری رایگان تا ۳ کاربر + ۳۰ روز ابری', en: 'Forever-free Desktop & LAN up to 3 seats + 30-day Cloud trial' },
+      note: { fa: 'CRM، حسابداری و انبارداری رایگان + پرو آفلاین', en: 'Forever-free Offline Desktop + Pro (Offline) & Cloud trial' },
     },
     {
       routeId: 'free-crm',
@@ -232,7 +232,7 @@ export function SitemapView({ locale, onNavigate }: SitemapViewProps) {
       label: { fa: 'یکپارچه‌سازی‌ها', en: 'Integrations' },
       note: {
         fa: 'درگاه زیبال، سامانه مؤدیان، کلیدهای API و نصب اختصاصی',
-        en: 'Stripe, PayPal, EU/GCC e-invoicing, API Keys & Docker',
+        en: 'Stripe, PayPal, EU/GCC e-invoicing, API Keys & Webhooks',
       },
     },
   ];
@@ -241,7 +241,7 @@ export function SitemapView({ locale, onNavigate }: SitemapViewProps) {
     {
       routeId: 'docs-documentation',
       label: { fa: 'راهنمای فنی و نصب', en: 'Setup & Deployment Guides' },
-      note: { fa: 'نسخه آفلاین، شبکه داخلی دفتر، انتقال ابری و Docker', en: 'Offline Desktop, Office LAN, Cloud transfer & Docker' },
+      note: { fa: 'نسخه آفلاین، شبکه داخلی دفتر، انتقال ابری و استقرار سازمانی', en: 'Offline Desktop, Office LAN, Cloud transfer & Enterprise' },
     },
     {
       routeId: 'docs-api',

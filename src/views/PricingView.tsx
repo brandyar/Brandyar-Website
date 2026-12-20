@@ -28,18 +28,18 @@ export function PricingView({
         <div className="mx-auto mb-12 max-w-[780px] px-5 text-center sm:px-8">
           <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
             {isFa
-              ? 'قیمت‌گذاری شفاف تومانی · ۲ ماه رایگان در خرید سالانه · ۳۰ روز تست ابری'
-              : 'Transparent Pricing · 2 Months Free Annually · 30-Day Cloud Trial'}
+              ? 'قیمت‌گذاری شفاف · ۱۰ کاربر پایه در پرو آفلاین و کلود · ۲ ماه رایگان در پرداخت سالانه'
+              : 'Transparent Pricing · 10 Base Seats on Pro (Offline) & Cloud · 2 Months Free Annually'}
           </p>
           <h1 className="mt-3 text-[36px] font-semibold leading-[1.1] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[54px]">
             {isFa
-              ? 'با دسکتاپ رایگان یا ۳۰ روز تست ابری شروع کنید.'
-              : 'Start free on Desktop or try Pro Cloud free for 30 days.'}
+              ? 'تک‌کاربره رایگان شروع کنید؛ با رشد تیم مقیاس‌پذیر شوید.'
+              : 'Start free solo offline. Scale to Office LAN or Cloud as you grow.'}
           </h1>
           <p className="mt-5 text-[17px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
             {isFa
-              ? 'مدل قیمت‌گذاری شفاف «پایه + کاربر اضافه»: دوره ماهانه یا سالانه (با حدود ۱۶.۷٪ صرفه‌جویی) و تعداد کاربران فعال تیم را انتخاب کنید تا جمع دقیق تومانی بلافاصله محاسبه شود.'
-              : 'Simple Base Plan + Extra Seats formula: pick your currency (USD or EUR), monthly or annual billing (~16.7% savings), and active team seats to see exact pricing instantly.'}
+              ? '۳ پلن شفاف (رایگان، پرو آفلاین تا ۲۵ کاربر، کلود تا ۵۰۰ کاربر) به همراه محاسبه‌گر سازمانی برای ۱۰ کاربر به بالا و استقرار اختصاصی توافقی.'
+              : 'Three transparent tiers—Free (1 seat), Pro Offline (10–25 seats), and Cloud (10–500 seats)—plus an Enterprise calculator and custom Self-Hosted deployment.'}
           </p>
         </div>
 
@@ -61,13 +61,13 @@ export function PricingView({
             </p>
             <h2 className="mt-2.5 text-[28px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[36px]">
               {isFa
-                ? 'چه زمانی تیم‌ها به‌صورت طبیعی از نسخه رایگان به ابری ارتقا می‌دهند؟'
-                : 'Four natural moments when teams upgrade from Free Desktop.'}
+                ? 'چه زمانی تیم‌ها از رایگان به پرو آفلاین یا کلود ارتقا می‌دهند؟'
+                : 'Four natural moments when teams upgrade from Free.'}
             </h2>
             <p className="mt-3 text-[15.5px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
-                ? 'نسخه دسکتاپ تا ۳ کاربر هیچ تاریخ انقضایی ندارد. اما وقتی کسب‌وکار رشد می‌کند، کل داده‌های شما با یک کلیک به نسخه ابری منتقل می‌شود.'
-                : 'Brandyar Desktop stays free forever up to 3 seats. When your team hits any of these four milestones, transfer your entire workspace to Cloud in one click.'}
+                ? 'نسخه رایگان برای استفاده تک‌کاربره هیچ تاریخ انقضایی ندارد. هر زمان تیم شما بزرگ‌تر شد، با لایسنس پرو آفلاین (ماهانه یا سالانه، ۱۰ کاربر پایه تا ۲۵ نفر) در شبکه دفتر کار کنید یا به نسخه کلود منتقل شوید.'
+                : 'Free stays free forever for single-PC use. Whenever your team grows, activate a monthly or annual Pro (Offline) license over office Wi-Fi or transfer your entire workspace to Cloud in one click.'}
             </p>
           </div>
 
@@ -76,45 +76,45 @@ export function PricingView({
               ? [
                   {
                     step: '۰۱',
-                    title: 'رسیدن تیم به نفر چهارم یا دورکاری',
-                    body: 'وقتی تعداد همکاران از ۳ نفر بیشتر می‌شود یا نیاز به دسترسی از موبایل و خارج از دفتر دارید.',
+                    title: 'اضافه کردن همکاران روی شبکه داخلی دفتر',
+                    body: 'وقتی می‌خواهید ۱۰ تا ۲۵ همکار بدون وابستگی به اینترنت با لایسنس ماهانه یا سالانه امضاشده در دفتر هم‌زمان کار کنند.',
                   },
                   {
                     step: '۰۲',
-                    title: 'راه‌اندازی فروشگاه آنلاین و پنل مشتری',
-                    body: 'وقتی می‌خواهید فروشگاه ۵ قالبه متصل به انبار و لینک پرداخت آنلاین زیبال را روی دامنه خودتان فعال کنید.',
+                    title: 'دسترسی خارج از دفتر و فروشگاه آنلاین',
+                    body: 'وقتی نیاز به دسترسی موبایل و وب، فروشگاه ۵ قالبه متصل به انبار، پورتال مشتری و لینک پرداخت آنلاین زیبال دارید.',
                   },
                   {
                     step: '۰۳',
                     title: 'گسترش تیم فروش و کنترل شعب',
-                    body: 'وقتی مدیر فروش نیاز به تفکیک اطلاعات چند کارشناس فروش در شعب مختلف و محاسبه پورسانت پلکانی دارد.',
+                    body: 'وقتی مدیر فروش نیاز به محدوده مشاهده داده ۳ سطحی (خودش، دپارتمان، کل سازمان) و محاسبه پورسانت پلکانی دارد.',
                   },
                   {
                     step: '۰۴',
-                    title: 'دستیار هوشمند، وب‌هوک و سرور MCP',
-                    body: 'وقتی می‌خواهید گزارش‌گیری با دستیار هوشمند، اتصال به n8n و ابزارهای MCP را برای تیم فعال کنید.',
+                    title: 'دستیار هوشمند، وب‌هوک و اتصال سامانه‌ها',
+                    body: 'وقتی می‌خواهید گزارش‌گیری با دستیار هوشمند (۱۸ ابزار)، اتصال به اتوماسیون و API را برای تیم فعال کنید.',
                   },
                 ]
               : [
                   {
                     step: '01',
-                    title: 'Hiring seat #4 or working remotely',
-                    body: 'When your team grows beyond 3 office users or teammates need browser access outside the local LAN.',
+                    title: 'Adding teammates on Office LAN',
+                    body: 'Activate a signed monthly or annual Pro (Offline) license to connect 10 to 25 offline teammates over office Wi-Fi or Ethernet.',
                   },
                   {
                     step: '02',
-                    title: 'Launching Storefront & Client Portal',
-                    body: 'When you publish your 5-theme inventory-synced storefront on a custom domain with Stripe/PayPal checkout.',
+                    title: 'Remote teams & Online Storefront',
+                    body: 'Move to Cloud for anywhere access, 5-theme inventory-synced storefront, Client Portal, and Stripe/PayPal links.',
                   },
                   {
                     step: '03',
                     title: 'Scaling multi-rep sales & branches',
-                    body: 'When sales leaders manage distributed reps with 3-level Row-Level Data Scope (own, department, or all) and automated tiered commission payroll.',
+                    body: 'Manage distributed reps with 3-level Row-Level Data Scope (own, department, or all) and automated tiered commission payroll.',
                   },
                   {
                     step: '04',
-                    title: 'Activating AI Copilot, Webhooks & MCP',
-                    body: 'When your operations team connects permission-aware AI Copilot, n8n/Zapier webhooks, and native MCP tools.',
+                    title: 'Activating AI Copilot, Webhooks & API',
+                    body: 'Connect the 18-tool permission-aware AI Copilot, n8n/Zapier webhooks, and Scoped API keys across your team.',
                   },
                 ]
             ).map((trigger) => (
@@ -134,41 +134,45 @@ export function PricingView({
 
       {/* Complete Deployment & Plan Matrix */}
       <section className="bg-[#f5f5f7] py-20 dark:border-y dark:border-white/[0.06] dark:bg-[#0f0f11] sm:py-24">
-        <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="max-w-2xl">
             <h2 className="text-[28px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[36px]">
-              {isFa ? 'مقایسه کامل پلن‌ها و روش‌های استفاده' : 'Compare editions & deployment modes'}
+              {isFa ? 'مقایسه کامل پلن‌ها و روش‌های استقرار' : 'Compare all plans & deployment modes'}
             </h2>
             <p className="mt-2.5 text-[15.5px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
-                ? 'هر سه نسخه دقیقاً همان امکانات یکپارچه و هسته حسابداری دوبل را دارند؛ تفاوت فقط در محل نگهداری اطلاعات، تعداد کاربران و امکانات آنلاین است.'
-                : 'All three editions share the exact same unified platform and 14 toggleable features, differing only in hosting model, seat capacity, and cloud features.'}
+                ? 'تمامی پلن‌ها بر پایه یک هسته واحد طراحی شده‌اند؛ تفاوت فقط در محل نگهداری اطلاعات، شبکه داخلی، تعداد کاربران و امکانات آنلاین است.'
+                : 'Every edition runs on the exact same unified platform, differing only in hosting model, LAN sharing, seat capacity, and cloud features.'}
             </p>
           </div>
 
           <div className="mt-8 overflow-x-auto rounded-[16px] bg-white p-2 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.08] sm:p-4">
-            <table className="w-full min-w-[700px] text-start text-[14px]">
+            <table className="w-full min-w-[880px] text-start text-[13.5px]">
               <thead>
                 <tr className="border-b border-black/[0.08] text-[#6e6e73] dark:border-white/[0.08] dark:text-[#b4b4bd]">
                   <th className="px-4 py-4 text-start font-medium">{isFa ? 'ویژگی و قابلیت' : 'Capability'}</th>
                   <th className="px-4 py-4 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                    {isFa ? 'دسکتاپ آفلاین و شبکه دفتر' : 'Free Desktop + LAN'}
-                  </th>
-                  <th className="px-4 py-4 text-start font-semibold text-[#0071e3] dark:text-[#2997ff]">
-                    {isFa ? 'نسخه ابری حرفه‌ای (Pro)' : 'Pro Cloud'}
+                    {isFa ? 'رایگان (Free)' : 'Free'}
                   </th>
                   <th className="px-4 py-4 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                    {isFa ? 'سازمانی (Enterprise)' : 'Enterprise'}
+                    {isFa ? 'پرو (آفلاین)' : 'Pro (Offline)'}
+                  </th>
+                  <th className="px-4 py-4 text-start font-semibold text-[#0071e3] dark:text-[#2997ff]">
+                    {isFa ? 'کلود (Cloud)' : 'Cloud'}
+                  </th>
+                  <th className="px-4 py-4 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
+                    {isFa ? 'استقرار اختصاصی (Self-Hosted)' : 'Self-Hosted'}
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-black/[0.06] dark:divide-white/[0.08]">
                 {DEPLOYMENT_MATRIX.map((row) => (
                   <tr key={row.id}>
-                    <td className="px-4 py-4 font-medium text-[#1d1d1f] dark:text-[#fafafa]">{row.attribute[locale]}</td>
-                    <td className="px-4 py-4 text-[#6e6e73] dark:text-[#b4b4bd]">{row.desktop[locale]}</td>
-                    <td className="px-4 py-4 font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">{row.cloud[locale]}</td>
-                    <td className="px-4 py-4 text-[#6e6e73] dark:text-[#b4b4bd]">{row.enterprise[locale]}</td>
+                    <td className="px-4 py-3.5 font-medium text-[#1d1d1f] dark:text-[#fafafa]">{row.attribute[locale]}</td>
+                    <td className="px-4 py-3.5 text-[#6e6e73] dark:text-[#b4b4bd]">{row.free[locale]}</td>
+                    <td className="px-4 py-3.5 text-[#6e6e73] dark:text-[#b4b4bd]">{row.proLan[locale]}</td>
+                    <td className="px-4 py-3.5 font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">{row.cloud[locale]}</td>
+                    <td className="px-4 py-3.5 text-[#6e6e73] dark:text-[#b4b4bd]">{row.enterprise[locale]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -182,7 +186,9 @@ export function PricingView({
         <div className="mx-auto max-w-[840px] px-5 sm:px-8">
           <div className="text-center">
             <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
-              {isFa ? '۱۲ پرسش و پاسخ واقعی' : '12 Authentic Questions & Answers'}
+              {isFa
+                ? `${new Intl.NumberFormat('fa-IR').format(FAQ_ITEMS.length)} پرسش و پاسخ واقعی`
+                : `${FAQ_ITEMS.length} Authentic Questions & Answers`}
             </p>
             <h2 className="mt-2 text-[30px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[38px]">
               {isFa ? 'سوالات متداول درباره تعرفه و امکانات' : 'Frequently Asked Questions'}

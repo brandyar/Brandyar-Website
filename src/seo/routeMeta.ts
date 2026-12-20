@@ -47,8 +47,8 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'برندیار | نرم‌افزار یکپارچه کسب‌وکار: با فروش، انبار یا حسابداری شروع کنید (آفلاین، LAN و ابری)',
     },
     description: {
-      en: 'Start with the one bottleneck hurting today (CRM, Inventory, or Double-Entry Accounting) and turn on the rest anytime. Confirm one order for 5 automatic updates. Free Offline Desktop & Office LAN up to 3 seats, or 30-day Pro Cloud trial.',
-      fa: 'با همان بخشی شروع کنید که امروز بیشترین درد را دارد (فروش و CRM، انبارداری یا حسابداری دوبل) و هر زمان آماده بودید بقیه بخش‌ها را بدون اکسل و دوباره‌کاری روشن کنید. یک ثبت = پنج خروجی خودکار. نسخه دسکتاپ آفلاین و شبکه دفتر رایگان تا ۳ کاربر.',
+      en: 'Start with the one bottleneck hurting today (CRM, Inventory, or Double-Entry Accounting) and turn on the rest anytime. Confirm one order for 5 automatic updates. Free offline forever (1 seat), Pro (Offline, 10–25 seats), or 30-day Cloud trial.',
+      fa: 'با همان بخشی شروع کنید که امروز بیشترین درد را دارد (فروش و CRM، انبارداری یا حسابداری دوبل) و هر زمان آماده بودید بقیه بخش‌ها را بدون اکسل و دوباره‌کاری روشن کنید. یک ثبت = پنج خروجی خودکار. شروع رایگان (۱ کاربر آفلاین)، پرو آفلاین یا تست کلود.',
     },
     keywords: {
       en: 'Brandyar, Local-First Offline Desktop ERP, Office LAN Business Software, Hybrid Goods and Services ERP, Double-Entry Accounting Software, Multi-Warehouse Inventory, Sales Commission Payroll, PEPPOL ZATCA E-Invoicing, Free Desktop CRM',
@@ -59,8 +59,8 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'با همان بخشی شروع کنید که امروز بیشترین درد را دارد.',
     },
     summary: {
-      en: 'One unified core, zero double-entry: confirm a single order to update stock, projects, invoice, balanced accounting, and sales commissions. Free Offline Desktop & Office LAN for up to 3 seats.',
-      fa: 'یک هسته واحد؛ ورود از درد مشخص. با تایید یک سفارش در برندیار هم‌زمان انبار کم می‌شود، پروژه ساخته می‌شود، فاکتور و سند حسابداری دوبل ثبت می‌شود و پورسانت فروشنده محاسبه می‌گردد. دسکتاپ آفلاین رایگان تا ۳ کاربر.',
+      en: 'One unified core, zero double-entry: confirm a single order to update stock, projects, invoice, balanced accounting, and sales commissions. Free offline forever; scale to Pro (Offline) or Cloud as your team grows.',
+      fa: 'یک هسته واحد؛ ورود از درد مشخص. با تایید یک سفارش در برندیار هم‌زمان انبار کم می‌شود، پروژه ساخته می‌شود، فاکتور و سند حسابداری دوبل ثبت می‌شود و پورسانت فروشنده محاسبه می‌گردد. شروع رایگان تک‌کاربره آفلاین.',
     },
     breadcrumb: { en: 'Home', fa: 'خانه' },
     priority: 1.0,
@@ -166,24 +166,24 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'product-integrations': {
     title: {
-      en: 'Brandyar Integrations | Stripe, PayPal, PEPPOL UBL, ZATCA QR, Webhooks & Docker',
-      fa: 'یکپارچه‌سازی‌های برندیار | درگاه زیبال، سامانه مؤدیان، چک صیادی، وب‌هوک و Docker',
+      en: 'Brandyar Integrations | Stripe, PayPal, PEPPOL UBL, ZATCA QR & Webhooks',
+      fa: 'یکپارچه‌سازی‌های برندیار | درگاه زیبال، سامانه مؤدیان، چک صیادی و وب‌هوک',
     },
     description: {
-      en: 'Native Stripe & PayPal payment links, multi-currency FX gain/loss, PEPPOL BIS 3.0 UBL 2.1 XML, KSA ZATCA TLV QR, EU Reverse Charge, n8n/Zapier webhooks, Scoped API Keys, MCP & Docker.',
-      fa: 'اتصال مستقیم به درگاه زیبال (شبکه شتاب)، تولید شناسه ۲۲ کاراکتری سامانه مؤدیان، مدیریت ۶ مرحله‌ای چک صیادی، تقویم شمسی، وب‌هوک n8n، کلیدهای API محدودشده، سرور MCP و نصب Docker.',
+      en: 'Native Stripe & PayPal payment links, multi-currency FX gain/loss, PEPPOL BIS 3.0 UBL 2.1 XML, KSA ZATCA TLV QR, EU Reverse Charge, n8n/Zapier webhooks, Scoped API Keys & custom Enterprise integrations.',
+      fa: 'اتصال مستقیم به درگاه زیبال (شبکه شتاب)، تولید شناسه ۲۲ کاراکتری سامانه مؤدیان، مدیریت ۶ مرحله‌ای چک صیادی، تقویم شمسی، وب‌هوک n8n، کلیدهای API محدودشده و یکپارچه‌سازی اختصاصی سازمانی.',
     },
     keywords: {
-      en: 'Stripe Invoice Payment Link, PayPal Settlement, PEPPOL BIS 3.0 UBL 2.1 XML, KSA ZATCA TLV Base64 QR, EU VAT Reverse Charge Software, Multi-Currency FX Gain Loss, Scoped API Keys, Docker Coolify Hosting',
-      fa: 'اتصال به درگاه پرداخت زیبال, شناسه ۲۲ کاراکتری سامانه مؤدیان, نرم‌افزار مدیریت چک صیادی, مالیات ارزش‌افزوده و تقویم شمسی, کلید API و وب‌هوک n8n, نصب اختصاصی Docker',
+      en: 'Stripe Invoice Payment Link, PayPal Settlement, PEPPOL BIS 3.0 UBL 2.1 XML, KSA ZATCA TLV Base64 QR, EU VAT Reverse Charge Software, Multi-Currency FX Gain Loss, Scoped API Keys',
+      fa: 'اتصال به درگاه پرداخت زیبال, شناسه ۲۲ کاراکتری سامانه مؤدیان, نرم‌افزار مدیریت چک صیادی, مالیات ارزش‌افزوده و تقویم شمسی, کلید API و وب‌هوک n8n',
     },
     h1: {
       en: 'Native global gateways, PEPPOL & ZATCA tax compliance, webhooks & MCP.',
       fa: 'متصل به درگاه زیبال، سامانه مؤدیان، وب‌هوک‌ها و زیرساخت سازمانی.',
     },
     summary: {
-      en: 'Built-in Stripe and PayPal settlement, PEPPOL/ZATCA e-invoicing, Scoped API Keys, outbound webhooks, MCP Server, S3 File Vault, and Docker hosting.',
-      fa: 'درگاه پرداخت زیبال، صدور شناسه سامانه مؤدیان، دفتر چک صیادی، وب‌هوک‌ها، کلید API، سرور MCP، مخزن فایل S3 و امکان نصب اختصاصی Docker.',
+      en: 'Built-in Stripe and PayPal settlement, PEPPOL/ZATCA e-invoicing, Scoped API Keys, outbound webhooks, and custom Enterprise integrations.',
+      fa: 'درگاه پرداخت زیبال، صدور شناسه سامانه مؤدیان، دفتر چک صیادی، وب‌هوک‌ها، کلید API و یکپارچه‌سازی اختصاصی سازمانی.',
     },
     breadcrumb: { en: 'Integrations', fa: 'یکپارچه‌سازی‌ها' },
     parent: 'product-overview',
@@ -268,20 +268,20 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'راهنمای راه‌اندازی برندیار | دسکتاپ آفلاین، شبکه داخلی دفتر، انتقال ابری و نصب اختصاصی',
     },
     description: {
-      en: 'Step-by-step setup guides for zero-config Offline Desktop, Office LAN Host/Client networking (192.168.x.x:3000), two-way Cloud ↔ Offline migration, sales rep permissions, and Docker / Coolify.',
-      fa: 'راهنمای گام‌به‌گام نصب دسکتاپ آفلاین بدون نیاز به تنظیمات، راه‌اندازی شبکه داخلی دفتر (LAN)، انتقال دوطرفه اطلاعات بین ابر و آفلاین، تنظیم دسترسی کارشناسان فروش و نصب اختصاصی Docker.',
+      en: 'Step-by-step setup guides for zero-config Offline Desktop, Office LAN Host/Client networking (192.168.x.x:3000), two-way Cloud ↔ Offline migration, sales rep permissions, and Enterprise deployment.',
+      fa: 'راهنمای گام‌به‌گام نصب دسکتاپ آفلاین بدون نیاز به تنظیمات، راه‌اندازی شبکه داخلی دفتر (LAN)، انتقال دوطرفه اطلاعات بین ابر و آفلاین، تنظیم دسترسی کارشناسان فروش و استقرار سازمانی.',
     },
     keywords: {
-      en: 'Brandyar Setup Guides, Offline Desktop Install, Office LAN Host Client Setup, Cloud to Offline Migration, Sales Rep Access Control, Docker Coolify Self-Hosted ERP',
-      fa: 'راهنمای نصب برندیار, راهنمای نسخه آفلاین دسکتاپ, راه‌اندازی شبکه داخلی دفتر LAN, انتقال اطلاعات بین نسخه ابری و آفلاین, تنظیم دسترسی فروشندگان, نصب اختصاصی Docker',
+      en: 'Brandyar Setup Guides, Offline Desktop Install, Office LAN Host Client Setup, Cloud to Offline Migration, Sales Rep Access Control, Enterprise Self-Hosted ERP',
+      fa: 'راهنمای نصب برندیار, راهنمای نسخه آفلاین دسکتاپ, راه‌اندازی شبکه داخلی دفتر LAN, انتقال اطلاعات بین نسخه ابری و آفلاین, تنظیم دسترسی فروشندگان, استقرار سازمانی',
     },
     h1: {
-      en: 'Guides for Offline Desktop, Office LAN, Cloud Migration & Docker.',
+      en: 'Guides for Offline Desktop, Office LAN, Cloud Migration & Enterprise.',
       fa: 'راهنمای نصب دسکتاپ آفلاین، شبکه دفتر، انتقال ابری و نصب اختصاصی.',
     },
     summary: {
-      en: 'Complete setup guides and an 11-point comparison across Offline Desktop, Pro Cloud, and Enterprise Self-Hosted.',
-      fa: 'راهنمای کامل راه‌اندازی به همراه جدول ۱۱ ردیفی مقایسه نسخه دسکتاپ آفلاین، ابر حرفه‌ای و نصب اختصاصی.',
+      en: 'Complete setup guides and a 14-point comparison across Free, Pro (Offline), Cloud, and Self-Hosted Enterprise.',
+      fa: 'راهنمای کامل راه‌اندازی به همراه جدول مقایسه نسخه‌های رایگان (Free)، پرو (آفلاین)، کلود (Cloud) و استقرار اختصاصی.',
     },
     breadcrumb: { en: 'Documentation', fa: 'مستندات' },
     priority: 0.85,
@@ -313,24 +313,24 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   pricing: {
     title: {
-      en: 'Brandyar Pricing | Free Desktop, 30-Day Pro Cloud Trial & Seat Calculator',
-      fa: 'تعرفه و قیمت برندیار | دسکتاپ رایگان، ۳۰ روز تست ابری و محاسبه‌گر تومانی',
+      en: 'Brandyar Pricing | Free, Pro (Offline), Cloud & Enterprise Seat Calculator',
+      fa: 'تعرفه و قیمت برندیار | رایگان، پرو آفلاین، کلود و محاسبه‌گر سازمانی',
     },
     description: {
-      en: 'Transparent Base + Extra Seat pricing: forever free Offline Desktop & LAN (3 seats), Pro Cloud with 30-day free trial ($29/mo, 2 months free annually), and Enterprise Self-Hosted. 12 FAQs included.',
-      fa: 'تعرفه شفاف «پلن پایه + کاربر اضافه»: دسکتاپ آفلاین و شبکه دفتر رایگان همیشگی تا ۳ کاربر، نسخه ابری Pro با ۳۰ روز تست رایگان (۲ ماه رایگان در خرید سالانه) و پلن سازمانی. همراه با ۱۲ پرسش متداول.',
+      en: 'Transparent pricing: Free (1 offline seat forever), Pro (Offline, 10–25 seats LAN, $29/mo or $290/yr), Cloud (10–500 seats, $49/mo or $490/yr, 30-day free trial), plus custom Self-Hosted Enterprise deployments.',
+      fa: 'تعرفه شفاف: رایگان (۱ کاربر آفلاین)، پرو آفلاین (پایه ۱۰ تا ۲۵ کاربر شبکه دفتر، ماهانه یا سالانه)، کلود (پایه ۱۰ تا ۵۰۰ کاربر با ۳۰ روز تست رایگان) و استقرار اختصاصی (توافقی).',
     },
     keywords: {
-      en: 'Brandyar Pricing, Free Offline Business Software, 30-Day Free Cloud Trial, Per-Seat Pricing Calculator, Annual Plan 2 Months Free, Self-Hosted Docker ERP Pricing',
-      fa: 'قیمت نرم‌افزار برندیار, تعرفه تومانی CRM و حسابداری, تست رایگان ۳۰ روزه ابری, نرم‌افزار حسابداری و فروش رایگان آفلاین, محاسبه‌گر تعرفه کاربر اضافه, قیمت نصب اختصاصی',
+      en: 'Brandyar Pricing, Free Offline Business Software, Pro Offline LAN License, Cloud ERP Pricing, 30-Day Free Cloud Trial, Per-Seat Pricing Calculator, Custom Self-Hosted Enterprise',
+      fa: 'قیمت نرم‌افزار برندیار, تعرفه تومانی CRM و حسابداری, لایسنس شبکه داخلی پرو آفلاین, تست رایگان ۳۰ روزه کلود, محاسبه‌گر تعرفه کاربر اضافه, قیمت استقرار اختصاصی',
     },
     h1: {
-      en: 'Start free on Desktop or try Pro Cloud free for 30 days.',
-      fa: 'رایگان روی دسکتاپ شروع کنید یا ۳۰ روز نسخه ابری را رایگان بسنجید.',
+      en: 'Start offline for free today. Scale to Pro (Offline) or Cloud whenever your team grows.',
+      fa: 'رایگان و آفلاین شروع کنید؛ با رشد تیم، روی شبکه دفتر یا کلود مقیاس‌پذیر شوید.',
     },
     summary: {
-      en: 'Forever free up to 3 seats on Offline Desktop & Office LAN, 30-day free trial on Pro Cloud, live seat calculator, 11-point comparison, and 12 honest FAQs.',
-      fa: 'رایگان همیشگی تا ۳ کاربر در دسکتاپ آفلاین و شبکه دفتر، ۳۰ روز تست رایگان نسخه ابری، محاسبه‌گر زنده تومانی و ۱۲ پرسش و پاسخ شفاف.',
+      en: 'Base-10 seat pricing for Pro (Offline, 10–25 seats) and Cloud (10–500 seats, 30-day trial), Free forever for 1 offline user, plus custom Self-Hosted Enterprise plans.',
+      fa: 'تعرفه شفاف بر پایه ۱۰ کاربر برای پرو آفلاین (۱۰ تا ۲۵) و کلود (۱۰ تا ۵۰۰)، رایگان همیشگی برای ۱ کاربر آفلاین و استقرار اختصاصی توافقی.',
     },
     breadcrumb: { en: 'Pricing', fa: 'قیمت‌گذاری' },
     priority: 0.95,
@@ -365,8 +365,8 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'دانلود دسکتاپ برندیار | نسخه آفلاین و شبکه دفتر رایگان برای ویندوز، مک و لینوکس',
     },
     description: {
-      en: 'Download the latest signed Brandyar Desktop installer for Windows, macOS (Apple Silicon & Intel), and Linux. Works 100% offline with built-in local storage and Office LAN mode, free up to 3 seats.',
-      fa: 'دانلود آخرین نصاب رسمی و امضاشده برندیار برای ویندوز، مک (Apple Silicon و Intel) و لینوکس. نصب سریع بدون تنظیمات، کار صددرصد آفلاین و پشتیبانی از شبکه داخلی دفتر، رایگان همیشگی تا ۳ کاربر.',
+      en: 'Download the latest signed Brandyar Desktop installer for Windows, macOS (Apple Silicon & Intel), and Linux. Free (1 seat offline forever) or activate a signed monthly/annual Pro (Offline) license for 10–25 seats.',
+      fa: 'دانلود آخرین نصاب رسمی و امضاشده برندیار برای ویندوز، مک (Apple Silicon و Intel) و لینوکس. استفاده رایگان همیشگی (۱ کاربر آفلاین) یا فعال‌سازی لایسنس ماهانه/سالانه پرو آفلاین برای ۱۰ تا ۲۵ کاربر.',
     },
     keywords: {
       en: 'Download Brandyar Desktop, Free Offline Business App Windows, macOS Apple Silicon Accounting App, Linux AppImage ERP, Office LAN Business Software Download',
@@ -389,11 +389,11 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'درخواست دموی زنده و مشاوره استقرار سازمانی برندیار',
     },
     description: {
-      en: 'Book a tailored walkthrough of Brandyar’s 14 features, sales commission payroll, double-entry finance, or plan a self-hosted Docker Enterprise deployment up to 500 seats.',
-      fa: 'جلسه دموی زنده برندیار را متناسب با فرآیندهای فروش، انبار، حسابداری دوبل و پورسانت تیم خود رزرو کنید یا برای نصب اختصاصی تا ۵۰۰ کاربر مشاوره بگیرید.',
+      en: 'Book a tailored walkthrough of Brandyar’s 14 features, sales commission payroll, double-entry finance, or discuss a custom Enterprise deployment tailored to your organization.',
+      fa: 'جلسه دموی زنده برندیار را متناسب با فرآیندهای فروش، انبار، حسابداری دوبل و پورسانت تیم خود رزرو کنید یا برای استقرار سازمانی متناسب با نیاز شرکتتان مشاوره بگیرید.',
     },
     keywords: {
-      en: 'Book Brandyar Demo, Enterprise Deployment Consultation, Self-Hosted Docker ERP Demo, Custom Business Platform Walkthrough',
+      en: 'Book Brandyar Demo, Enterprise Deployment Consultation, Custom Business Platform Walkthrough',
       fa: 'درخواست دمو برندیار, مشاوره استقرار نرم‌افزار سازمانی, دموی زنده CRM و حسابداری دوبل, نصب اختصاصی برندیار',
     },
     h1: {
@@ -401,7 +401,7 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'درخواست دموی زنده و مشاوره استقرار.',
     },
     summary: {
-      en: 'Requests go straight into Brandyar CRM so our team prepares a session tailored to Pro Cloud, Office LAN, or Self-Hosted Docker.',
+      en: 'Requests go straight into Brandyar CRM so our team prepares a session tailored to Pro Cloud, Office LAN, or custom Enterprise deployment.',
       fa: 'درخواست شما مستقیم در CRM برندیار ثبت می‌شود تا جلسه دقیقاً مطابق نیاز تیم شما (ابری، شبکه داخلی دفتر یا نصب اختصاصی) برگزار شود.',
     },
     breadcrumb: { en: 'Request Demo', fa: 'درخواست دمو' },
@@ -437,48 +437,48 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   // =========================================================================
   free: {
     title: {
-      en: 'Free CRM, Accounting & Inventory Software (Offline & LAN) | Brandyar',
-      fa: 'نرم‌افزار رایگان CRM، حسابداری و انبارداری (آفلاین و شبکه دفتر) | برندیار',
+      en: 'Free Offline CRM, Accounting & Inventory Software (Desktop) | Brandyar',
+      fa: 'نرم‌افزار رایگان CRM، حسابداری و انبارداری (تک‌کاربره آفلاین) | برندیار',
     },
     description: {
-      en: 'Download genuinely free CRM, double-entry accounting, and multi-warehouse inventory software for Windows, macOS & Linux. Forever free up to 3 seats on Offline Desktop & LAN + 30-day Cloud trial.',
-      fa: 'دانلود نرم‌افزار رایگان مدیریت کسب‌وکار، CRM فارسی، حسابداری دوبل و انبارداری چندانباره. رایگان همیشگی تا ۳ کاربر روی دسکتاپ آفلاین و شبکه دفتر + ۳۰ روز تست رایگان ابری.',
+      en: 'Download genuinely free CRM, double-entry accounting, and multi-warehouse inventory software for Windows, macOS & Linux. Forever free for 1 offline user, or scale to Pro (Offline, 10–25 seats) and Cloud (10–500 seats).',
+      fa: 'دانلود نرم‌افزار رایگان مدیریت کسب‌وکار، CRM فارسی، حسابداری دوبل و انبارداری چندانباره. رایگان همیشگی برای ۱ کاربر آفلاین با امکان ارتقا به پرو آفلاین (۱۰ تا ۲۵ کاربر) یا کلود (۳۰ روز تست رایگان).',
     },
     keywords: {
-      en: 'Free Business Software, Free Offline ERP, Free CRM and Accounting Software, Free Office LAN Software, Forever Free Desktop Business App, Unlimited Free Invoices',
-      fa: 'نرم‌افزار رایگان مدیریت کسب‌وکار, نرم‌افزار فروش و حسابداری رایگان, نرم‌افزار CRM رایگان فارسی, نرم‌افزار حسابداری رایگان آفلاین, نرم‌افزار انبارداری رایگان, نرم‌افزار رایگان شبکه داخلی دفتر',
+      en: 'Free Business Software, Free Offline ERP, Free CRM and Accounting Software, Forever Free Desktop Business App, Unlimited Free Invoices',
+      fa: 'نرم‌افزار رایگان مدیریت کسب‌وکار, نرم‌افزار فروش و حسابداری رایگان, نرم‌افزار CRM رایگان فارسی, نرم‌افزار حسابداری رایگان آفلاین, نرم‌افزار انبارداری رایگان, نسخه رایگان برندیار',
     },
     h1: {
-      en: 'Free CRM, double-entry accounting, and inventory, with no expiration timer.',
-      fa: 'نرم‌افزار رایگان CRM، حسابداری دوبل و انبارداری، واقعاً بدون محدودیت زمانی.',
+      en: 'Free offline CRM, double-entry accounting, and inventory, with no expiration timer.',
+      fa: 'نرم‌افزار رایگان CRM، حسابداری دوبل و انبارداری؛ تک‌کاربره آفلاین و بدون محدودیت زمانی.',
     },
     summary: {
-      en: 'Genuinely free forever up to 3 users on Offline Desktop & Office LAN with unlimited invoices, contacts, and SKUs, plus a 30-day free Pro Cloud trial.',
-      fa: 'رایگان همیشگی تا ۳ کاربر روی دسکتاپ آفلاین و شبکه دفتر با ثبت نامحدود مشتری، فاکتور و کالا، در کنار ۳۰ روز تست رایگان نسخه ابری.',
+      en: 'Genuinely free forever for 1 offline user on Desktop with unlimited invoices, contacts, and SKUs. Scale to Pro (Offline, 10–25 seats) or Cloud (10–500 seats, 30-day free trial) whenever your team grows.',
+      fa: 'رایگان همیشگی برای ۱ کاربر آفلاین روی دسکتاپ با ثبت نامحدود مشتری، فاکتور و کالا. با رشد تیم می‌توانید به پرو آفلاین (۱۰ تا ۲۵ کاربر) یا کلود ارتقا دهید.',
     },
     breadcrumb: { en: 'Free Edition', fa: 'نسخه رایگان' },
     priority: 0.95,
   },
   'free-crm': {
     title: {
-      en: 'Free Offline CRM Software (Up to 3 Users, Unlimited Leads) | Brandyar',
-      fa: 'نرم‌افزار CRM رایگان فارسی (آفلاین و شبکه دفتر تا ۳ کاربر) | برندیار',
+      en: 'Free Offline CRM Software (Unlimited Leads & Quotes) | Brandyar',
+      fa: 'نرم‌افزار CRM رایگان فارسی (تک‌کاربره آفلاین و نامحدود) | برندیار',
     },
     description: {
-      en: 'Get genuinely free CRM software with visual Kanban pipeline, Customer 360° profiles, quotes, and sales rep privacy. Runs offline & over Office LAN free forever up to 3 seats with no contact caps.',
-      fa: 'دانلود نرم‌افزار CRM رایگان فارسی با برد کانبان فروش، پرونده مشتری، صدور پیش‌فاکتور و تفکیک کارشناسان فروش. رایگان همیشگی تا ۳ کاربر روی دسکتاپ آفلاین و شبکه دفتر بدون سقف مشتری.',
+      en: 'Get genuinely free CRM software with visual Kanban pipeline, Customer 360° profiles, follow-ups, and PDF quotes. Free forever for 1 offline user with no contact caps; scale to Pro (Offline) or Cloud for teams.',
+      fa: 'دانلود نرم‌افزار CRM رایگان فارسی با برد کانبان فروش، پرونده مشتری، تقویم پیگیری و صدور پیش‌فاکتور. رایگان همیشگی تک‌کاربره آفلاین بدون سقف مشتری، با امکان ارتقا به شبکه دفتر و کلود برای تیم‌ها.',
     },
     keywords: {
-      en: 'Free CRM Software, Free Offline CRM, Free Small Business CRM, Free Sales Pipeline Software, Free CRM for 3 Users, Unlimited Contacts Free CRM',
-      fa: 'نرم‌افزار CRM رایگان, دانلود CRM رایگان فارسی, نرم‌افزار مدیریت مشتریان رایگان, CRM آفلاین رایگان, CRM رایگان تحت شبکه دفتر, نرم‌افزار پیگیری فروش رایگان',
+      en: 'Free CRM Software, Free Offline CRM, Free Small Business CRM, Free Sales Pipeline Software, Unlimited Contacts Free CRM',
+      fa: 'نرم‌افزار CRM رایگان, دانلود CRM رایگان فارسی, نرم‌افزار مدیریت مشتریان رایگان, CRM آفلاین رایگان, CRM تک‌کاربره رایگان, نرم‌افزار پیگیری فروش رایگان',
     },
     h1: {
-      en: 'Free CRM software that runs offline and never expires.',
+      en: 'Free offline CRM software that never expires.',
       fa: 'نرم‌افزار CRM رایگان فارسی؛ بدون سقف مشتری و بدون محدودیت زمانی.',
     },
     summary: {
-      en: 'Visual Kanban pipeline, Customer 360° profiles, PDF quotes, and sales rep privacy, forever free up to 3 users on Desktop & Office LAN.',
-      fa: 'برد کانبان فروش، پرونده کامل مشتری، صدور پیش‌فاکتور و تفکیک مشتریان هر کارشناس فروش، رایگان همیشگی تا ۳ کاربر.',
+      en: 'Visual Kanban pipeline, Customer 360° profiles, and PDF quotes, forever free offline for 1 user on Desktop. Upgrade to Pro (Offline) or Cloud for multi-user teams.',
+      fa: 'برد کانبان فروش، پرونده کامل مشتری و صدور پیش‌فاکتور، رایگان همیشگی برای ۱ کاربر آفلاین روی دسکتاپ با امکان ارتقا برای تیم‌ها.',
     },
     breadcrumb: { en: 'Free CRM', fa: 'CRM رایگان' },
     parent: 'free',
@@ -486,12 +486,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'free-accounting': {
     title: {
-      en: 'Free Double-Entry Accounting Software (Unlimited Invoices) | Brandyar',
+      en: 'Free Double-Entry Accounting Software (Offline, Unlimited Invoices) | Brandyar',
       fa: 'نرم‌افزار حسابداری رایگان آفلاین (دوبل، چک صیادی و فاکتور نامحدود) | برندیار',
     },
     description: {
-      en: 'Run true double-entry accounting free forever up to 3 seats on Desktop & Office LAN. Includes unlimited invoices, General Ledger, Bank/Cash Treasury, Checks, P&L, and Balance Sheet.',
-      fa: 'دانلود نرم‌افزار حسابداری رایگان آفلاین و شبکه دفتر با حسابداری دوبل واقعی، فاکتور نامحدود، خزانه‌داری، دفتر چک صیادی و تقویم شمسی، رایگان همیشگی تا ۳ کاربر.',
+      en: 'Run true double-entry accounting free forever for 1 offline user on Desktop. Includes unlimited invoices, General Ledger, Bank/Cash Treasury, Checks, P&L, and Balance Sheet. Scale to Pro (Offline) or Cloud for teams.',
+      fa: 'دانلود نرم‌افزار حسابداری رایگان آفلاین تک‌کاربره با حسابداری دوبل واقعی، فاکتور نامحدود، خزانه‌داری، دفتر چک صیادی و تقویم شمسی. برای تیم‌ها، پرو آفلاین و کلود در دسترس است.',
     },
     keywords: {
       en: 'Free Accounting Software, Free Double-Entry Accounting, Free Offline Accounting Software, Free Invoicing and Bookkeeping App, Free Balance Sheet Software',
@@ -502,8 +502,8 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'نرم‌افزار حسابداری رایگان با حسابداری دوبل، چک صیادی و فاکتور نامحدود.',
     },
     summary: {
-      en: 'All 12 finance tools, General Ledger, Bank/Cash Treasury, 6-state Checks, P&L, and Balance Sheet, forever free offline up to 3 seats.',
-      fa: 'هر ۱۲ بخش مالی شامل سند دوبل خودکار، خزانه‌داری، دفتر چک صیادی، سود و زیان و ترازنامه، رایگان همیشگی تا ۳ کاربر.',
+      en: 'All 12 finance tools, General Ledger, Bank/Cash Treasury, 6-state Checks, P&L, and Balance Sheet, forever free offline for 1 solo user.',
+      fa: 'هر ۱۲ بخش مالی شامل سند دوبل خودکار، خزانه‌داری، دفتر چک صیادی، سود و زیان و ترازنامه، رایگان همیشگی برای ۱ کاربر آفلاین.',
     },
     breadcrumb: { en: 'Free Accounting', fa: 'حسابداری رایگان' },
     parent: 'free',
@@ -511,12 +511,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'free-inventory': {
     title: {
-      en: 'Free Multi-Warehouse Inventory & Stock Kardex Software | Brandyar',
-      fa: 'نرم‌افزار انبارداری رایگان (چندانباره، کاردکس کالا و آفلاین) | برندیار',
+      en: 'Free Multi-Warehouse Inventory & Stock Kardex Software (Offline) | Brandyar',
+      fa: 'نرم‌افزار انبارداری رایگان (چندانباره، کاردکس کالا و تک‌کاربره آفلاین) | برندیار',
     },
     description: {
-      en: 'Track unlimited SKUs across multiple warehouses free forever up to 3 users on Desktop & Office LAN. Includes Stock Kardex, transfers, Purchase Orders, and automatic sales stock deduction.',
-      fa: 'دانلود نرم‌افزار انبارداری رایگان آفلاین و شبکه دفتر با ثبت نامحدود کالا و انبار، کاردکس گردش کالا، حواله بین انبارها و کسر خودکار موجودی با فاکتور فروش، رایگان تا ۳ کاربر.',
+      en: 'Track unlimited SKUs across multiple warehouses free forever for 1 offline user on Desktop. Includes Stock Kardex, transfers, Purchase Orders, and automatic sales stock deduction. Upgrade to Pro (Offline) for 10–25 seats.',
+      fa: 'دانلود نرم‌افزار انبارداری رایگان تک‌کاربره آفلاین با ثبت نامحدود کالا و انبار، کاردکس گردش کالا، حواله بین انبارها و کسر خودکار موجودی با فاکتور فروش. برای تیم‌ها، پرو آفلاین و کلود آماده است.',
     },
     keywords: {
       en: 'Free Inventory Software, Free Warehouse Management Software, Free Stock Kardex App, Free Multi-Warehouse Stock Control, Offline Inventory App Free',
@@ -527,8 +527,8 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'نرم‌افزار انبارداری رایگان؛ چندانباره، با کاردکس کالا و بدون سقف ثبت.',
     },
     summary: {
-      en: 'Unlimited SKUs, multiple warehouses, Stock Kardex, inter-warehouse transfers, and Purchase Orders, forever free up to 3 seats.',
-      fa: 'ثبت نامحدود کالا و انبار، کاردکس دقیق گردش کالا، حواله انتقال و سفارش خرید، رایگان همیشگی تا ۳ کاربر.',
+      en: 'Unlimited SKUs, multiple warehouses, Stock Kardex, inter-warehouse transfers, and Purchase Orders, forever free offline for 1 solo user.',
+      fa: 'ثبت نامحدود کالا و انبار، کاردکس دقیق گردش کالا، حواله انتقال و سفارش خرید، رایگان همیشگی برای ۱ کاربر آفلاین.',
     },
     breadcrumb: { en: 'Free Inventory', fa: 'انبارداری رایگان' },
     parent: 'free',
@@ -669,20 +669,20 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'نرم‌افزار فروش، CRM و حسابداری آفلاین و تحت شبکه داخلی دفتر (LAN) | برندیار',
     },
     description: {
-      en: 'Run CRM, Inventory, and Double-Entry Accounting 100% offline on Windows, macOS, or Linux, or connect up to 3 office computers over local Wi-Fi LAN for free, with two-way Cloud transfer anytime.',
-      fa: 'نرم‌افزار یکپارچه CRM، انبار و حسابداری صددرصد آفلاین روی ویندوز، مک و لینوکس با قابلیت شبکه داخلی دفتر (LAN) رایگان تا ۳ کاربر و انتقال دوطرفه به نسخه ابری.',
+      en: 'Run CRM, Inventory, and Double-Entry Accounting 100% offline free on Windows, macOS, or Linux, or connect 10–25 office computers over local LAN with Pro (Offline) monthly or annual Ed25519 licensing.',
+      fa: 'نرم‌افزار یکپارچه CRM، انبار و حسابداری صددرصد آفلاین روی ویندوز، مک و لینوکس (رایگان ۱ کاربر)، یا اتصال ۱۰ تا ۲۵ سیستم روی شبکه داخلی دفتر با لایسنس ماهانه یا سالانه پرو آفلاین.',
     },
     keywords: {
-      en: 'Offline Desktop ERP, Office LAN Business Software, Local Network Accounting and CRM, No-Internet Business Software, Zero Cloud Lock-In ERP',
-      fa: 'نرم‌افزار حسابداری آفلاین, نرم‌افزار CRM آفلاین, نرم‌افزار تحت شبکه داخلی دفتر LAN, نرم‌افزار فروش بدون نیاز به اینترنت, نرم‌افزار شرکتی روی وای‌فای دفتر',
+      en: 'Offline Desktop ERP, Office LAN Business Software, Pro Offline Ed25519 License, Local Network Accounting and CRM, No-Internet Business Software, Zero Cloud Lock-In ERP',
+      fa: 'نرم‌افزار حسابداری آفلاین, نرم‌افزار CRM آفلاین, نرم‌افزار تحت شبکه داخلی دفتر LAN, لایسنس پرو آفلاین, نرم‌افزار فروش بدون نیاز به اینترنت, نرم‌افزار شرکتی روی وای‌فای دفتر',
     },
     h1: {
       en: 'Business software that runs 100% offline, and syncs across your office LAN.',
       fa: 'نرم‌افزار فروش، CRM و حسابداری صددرصد آفلاین و تحت شبکه داخلی دفتر.',
     },
     summary: {
-      en: 'Zero-setup Desktop app for Windows, macOS, and Linux with built-in Office LAN Host/Client mode, free forever up to 3 seats.',
-      fa: 'نصب سریع بدون نیاز به تنظیمات فنی روی ویندوز، مک و لینوکس همراه با شبکه داخلی دفتر، رایگان همیشگی تا ۳ کاربر.',
+      en: 'Free for 1 offline user forever, or activate Pro (Offline, 10–25 seats, monthly or annual Ed25519 signed license with 14-day grace period) over your local Wi-Fi.',
+      fa: 'رایگان همیشگی برای ۱ کاربر آفلاین یا اتصال ۱۰ تا ۲۵ سیستم روی وای‌فای دفتر با لایسنس ماهانه/سالانه پرو آفلاین و دوره تنفس ۱۴ روزه.',
     },
     breadcrumb: { en: 'Offline & LAN', fa: 'آفلاین و شبکه دفتر' },
     parent: 'product-overview',
@@ -856,8 +856,8 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'جایگزین اکسل برای مدیریت فروش، انبارداری و حسابداری دوبل | برندیار',
     },
     description: {
-      en: 'Outgrow fragile Excel sheets and Google Sheets. Move to Brandyar for live Stock Kardex, server-enforced sales rep privacy, and automatic double-entry accounting free up to 3 seats.',
-      fa: 'جایگزین حرفه‌ای اکسل برای مدیریت مشتریان، موجودی انبار، چک صیادی و حسابداری دوبل. شروع رایگان و آفلاین تا ۳ کاربر روی دسکتاپ و شبکه داخلی دفتر.',
+      en: 'Outgrow fragile Excel sheets and Google Sheets. Move to Brandyar for live Stock Kardex, 3-level data scope privacy, and automatic double-entry accounting—starting free offline solo.',
+      fa: 'جایگزین حرفه‌ای اکسل برای مدیریت مشتریان، موجودی انبار، چک صیادی و حسابداری دوبل. شروع رایگان تک‌کاربره آفلاین روی دسکتاپ با امکان ارتقا به شبکه دفتر و ابری.',
     },
     keywords: {
       en: 'Excel Alternative for Small Business, Replace Spreadsheets for Inventory and Accounting, Move Off Excel CRM, Free Desktop Alternative to Excel ERP',
@@ -868,8 +868,8 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'جایگزین یکپارچه اکسل برای فروش، انبارداری، چک و حسابداری دوبل.',
     },
     summary: {
-      en: 'Replace broken formulas and conflicting files with live inventory, sales rep privacy, and automatic Debit === Credit books, starting free on Desktop.',
-      fa: 'پایان تداخل فایل‌های اکسل و خطاهای دستی با یک سیستم یکپارچه که از دسکتاپ آفلاین رایگان تا ۳ کاربر شروع می‌شود.',
+      en: 'Replace broken formulas and conflicting files with live inventory, sales rep privacy, and automatic Debit === Credit books, starting free solo on Desktop.',
+      fa: 'پایان تداخل فایل‌های اکسل و خطاهای دستی با یک سیستم یکپارچه که از دسکتاپ رایگان تک‌کاربره آفلاین شروع می‌شود.',
     },
     breadcrumb: { en: 'Replace Spreadsheets', fa: 'جایگزین اکسل' },
     parent: 'solutions-business-need',
@@ -881,7 +881,7 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
       fa: 'مقایسه نرم‌افزار آفلاین در برابر نرم‌افزار ابری (و انتقال دوطرفه) | برندیار',
     },
     description: {
-      en: 'Compare Offline Desktop & Office LAN vs Pro Cloud vs Self-Hosted Docker. Brandyar gives you the same 14 modules across every deployment mode with two-way data transfer.',
+      en: 'Compare Offline Desktop & Office LAN vs Pro Cloud vs custom Enterprise. Brandyar gives you the same 14 modules across every deployment mode with two-way data transfer.',
       fa: 'مقایسه کامل نسخه دسکتاپ آفلاین و شبکه داخلی دفتر با نسخه ابری و نصب اختصاصی. با قابلیت انتقال کامل و دوطرفه اطلاعات هر زمان که بخواهید.',
     },
     keywords: {
@@ -1060,26 +1060,26 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'deploy-self-hosted': {
     title: {
-      en: 'Self-Hosted Enterprise ERP & CRM (Docker & Coolify, Up to 500 Seats) | Brandyar',
-      fa: 'استقرار روی سرور اختصاصی (Self-Hosted) با داکر تا ۵۰۰ کاربر | برندیار',
+      en: 'Self-Hosted & Custom Enterprise ERP & CRM | Brandyar',
+      fa: 'استقرار سازمانی و اختصاصی (Self-Hosted) برندیار',
     },
     description: {
-      en: 'Deploy Brandyar on your own Linux server, private VPC, or corporate data center using Docker or Coolify. Full data residency for up to 500 seats across all modules.',
-      fa: 'نصب کامل برندیار روی سرور اختصاصی شرکت یا دیتاسنتر داخلی با Docker و Coolify. پشتیبانی تا ۵۰۰ کاربر هم‌زمان با مالکیت کامل داده و کنترل فایروال.',
+      en: 'Deploy Brandyar self-hosted on your own infrastructure or in any setup tailored to your organization. Full data ownership and flexible capacity for growing enterprises.',
+      fa: 'استقرار اختصاصی برندیار (Self-Hosted) روی زیرساخت شرکت یا هر مدل متناسب با نیاز سازمان شما، با مالکیت کامل داده و ظرفیت منعطف برای تیم‌های بزرگ.',
     },
     keywords: {
-      en: 'Self-Hosted ERP Docker, Self-Hosted CRM and Accounting, On-Premise Business Software, Coolify ERP Deployment, Private Cloud CRM 500 Seats, Data Residency ERP',
-      fa: 'نرم‌افزار CRM روی سرور اختصاصی, نصب اختصاصی ERP با داکر, نرم‌افزار حسابداری و انبار روی سرور شرکت, نسخه سازمانی برندیار تا ۵۰۰ کاربر, استقرار Self-Hosted',
+      en: 'Self-Hosted ERP, Self-Hosted CRM and Accounting, On-Premise Business Software, Custom Enterprise Deployment, Private Cloud CRM, Data Residency ERP',
+      fa: 'نرم‌افزار CRM روی سرور اختصاصی, استقرار اختصاصی ERP, نرم‌افزار حسابداری و انبار روی سرور شرکت, نسخه سازمانی برندیار, استقرار Self-Hosted',
     },
     h1: {
-      en: 'Deploy Brandyar on your own server with full data residency',
-      fa: 'برندیار را روی سرور اختصاصی شرکت خودتان نصب و میزبانی کنید',
+      en: 'Deploy Brandyar on your own infrastructure with full data ownership',
+      fa: 'برندیار را به‌صورت اختصاصی و متناسب با نیاز سازمانتان راه‌اندازی کنید',
     },
     summary: {
-      en: 'Containerized Docker and Coolify deployment for enterprises needing up to 500 seats, private file storage, and complete infrastructure ownership.',
-      fa: 'راه‌اندازی استاندارد با داکر روی سرور لینوکس شرکتی برای سازمان‌های چندشعبه‌ای تا ۵۰۰ کاربر با مالکیت کامل زیرساخت.',
+      en: 'Self-hosted or tailored Enterprise deployment with complete data ownership, multi-workspace governance, and custom pricing.',
+      fa: 'استقرار اختصاصی (Self-Hosted) یا هر مدل دلخواه سازمان شما با مالکیت کامل داده و تعرفه توافقی.',
     },
-    breadcrumb: { en: 'Self-Hosted Enterprise', fa: 'سرور اختصاصی' },
+    breadcrumb: { en: 'Enterprise Deployment', fa: 'استقرار سازمانی' },
     parent: 'docs-documentation',
     priority: 0.9,
   },
@@ -1337,7 +1337,7 @@ export function buildStructuredData(
             'منابع انسانی با ۳ مدل پرداخت و محاسبه خودکار پورسانت پلکانی فروش و فیش حقوقی قابل چاپ',
             'فروشگاه‌ساز بومی با ۵ قالب آماده متصل به انبار و پورتال اختصاصی مشتریان',
             '۱۸ ابزار عملیاتی دستیار هوشمند با رعایت کامل دسترسی ۳ سطحی، سرور MCP با ۶ ابزار و ۵ رویداد وب‌هوک',
-            'اپلیکیشن دسکتاپ آفلاین و همگام‌سازی زنده شبکه داخلی دفتر (LAN) رایگان تا ۳ کاربر + ۳۰ روز تست رایگان نسخه ابری',
+            'اپلیکیشن دسکتاپ آفلاین رایگان همیشگی (۱ کاربر)، پرو آفلاین شبکه داخلی دفتر (۱۰ تا ۲۵ کاربر، ماهانه یا سالانه)، کلود (۱۰ تا ۵۰۰ کاربر، ۳۰ روز تست رایگان) و استقرار اختصاصی (توافقی)',
           ]
         : [
             'Central Tasks, Follow-ups & color-coded Smart Calendar (List, Kanban, Calendar) with real-time multi-user sync',
@@ -1348,47 +1348,47 @@ export function buildStructuredData(
             'HR Commission Payroll with flat, marginal, and non-marginal sales tiers and printable payslips',
             'Zero-plugin 5-theme Storefront Builder synced live to inventory plus Customer Portal',
             '18 audited permission-aware AI Copilot tools, 6-tool JSON-RPC MCP Server, and 5 automation webhook triggers',
-            'Forever-free Offline Desktop & live Office LAN up to 3 seats + 30-day free Pro Cloud trial',
+            'Free (1 seat offline forever), Pro (Offline, 10–25 seats monthly/annual Ed25519 license), Cloud (10–500 seats, 30-day free trial), and custom Self-Hosted Enterprise',
           ],
     offers:
       locale === 'fa'
         ? [
             {
               '@type': 'Offer',
-              name: 'دسکتاپ آفلاین و شبکه داخلی دفتر (تا ۳ کاربر)',
+              name: 'رایگان (Free · ۱ کاربر آفلاین، بدون شبکه دفتر)',
               price: '0',
               priceCurrency: 'IRR',
             },
             {
               '@type': 'Offer',
-              name: 'نسخه ابری حرفه‌ای Pro (۳۰ روز تست رایگان)',
+              name: 'پرو آفلاین (۱۰ کاربر پایه تا ۲۵ کاربر، ماهانه یا سالانه)',
               price: '14900000',
               priceCurrency: 'IRR',
             },
             {
               '@type': 'Offer',
-              name: 'سازمانی و نصب اختصاصی Enterprise (تا ۵۰۰ کاربر)',
-              price: '59000000',
+              name: 'کلود (Cloud · ۱۰ کاربر پایه تا ۵۰۰ کاربر، ۳۰ روز تست رایگان)',
+              price: '24900000',
               priceCurrency: 'IRR',
             },
           ]
         : [
             {
               '@type': 'Offer',
-              name: 'Free Offline Desktop & Office LAN (Up to 3 seats)',
+              name: 'Free (1 offline seat forever, no LAN)',
               price: '0',
               priceCurrency: 'USD',
             },
             {
               '@type': 'Offer',
-              name: 'Pro Cloud (30-Day Free Trial, 3 included seats)',
+              name: 'Pro (Offline · 10 included seats, up to 25, monthly or annual)',
               price: '29',
               priceCurrency: 'USD',
             },
             {
               '@type': 'Offer',
-              name: 'Enterprise & Self-Hosted (10 included seats, up to 500)',
-              price: '119',
+              name: 'Cloud (10 included seats, up to 500, 30-day free trial)',
+              price: '49',
               priceCurrency: 'USD',
             },
           ],
@@ -1647,7 +1647,7 @@ function renderRouteSpecificCrawlerSections(locale: SupportedLocale, routeId: Ro
       ).join('')}</ul></section>`,
     );
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? 'سه روش استفاده با مالکیت کامل اطلاعات' : 'Three Ways to Run with Full Data Ownership')}</h2><ul>${DEPLOYMENT_MODES.map(
+      `<section><h2>${escapeHtml(isFa ? '۴ نسخه استقرار با مالکیت کامل اطلاعات' : 'Four Editions with Full Data Ownership')}</h2><ul>${DEPLOYMENT_MODES.map(
         (d) =>
           `<li><strong>${escapeHtml(d.title[locale])}</strong> (${escapeHtml(d.eyebrow[locale])}): ${escapeHtml(d.description[locale])}</li>`,
       ).join('')}</ul></section>`,

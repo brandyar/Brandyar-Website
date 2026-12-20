@@ -63,7 +63,7 @@ const PRODUCT_CHILDREN: NavChild[] = [
     label: { fa: 'یکپارچه‌سازی‌ها', en: 'Integrations' },
     desc: {
       fa: 'درگاه زیبال، سامانه مؤدیان، کلیدهای API و نصب اختصاصی',
-      en: 'Stripe, PayPal, EU/GCC e-invoicing, API keys & Docker',
+      en: 'Stripe, PayPal, EU/GCC e-invoicing, API keys & webhooks',
     },
   },
   {
@@ -78,8 +78,8 @@ const PRODUCT_CHILDREN: NavChild[] = [
     routeId: 'deploy-self-hosted',
     label: { fa: 'سرور اختصاصی (Self-Hosted)', en: 'Self-Hosted Enterprise' },
     desc: {
-      fa: 'استقرار روی سرور شرکت با داکر تا ۵۰۰ کاربر هم‌زمان',
-      en: 'Private Docker & Coolify hosting for up to 500 seats',
+      fa: 'استقرار اختصاصی (Self-Hosted) یا متناسب با نیاز سازمان',
+      en: 'Self-hosted or tailored Enterprise deployment',
     },
   },
 ];
@@ -95,7 +95,7 @@ function getCoreModuleChildren(locale: SupportedLocale): { routeId: RouteId; lab
       { routeId: 'module-projects-contracts', label: 'پروژه و قرارداد ۶ مرحله‌ای', desc: 'کانبان، زمان‌سنج زنده و فاکتور قسطی' },
       { routeId: 'module-hr-payroll', label: 'حقوق و پورسانت فروش', desc: 'پورسانت پلکانی خودکار و فیش حقوقی چاپی' },
       { routeId: 'module-storefront', label: 'فروشگاه‌ساز آنلاین', desc: '۵ قالب آماده متصل به انبار بدون وردپرس' },
-      { routeId: 'module-offline-lan', label: 'آفلاین و شبکه دفتر', desc: 'کار بدون اینترنت و LAN رایگان تا ۳ کاربر' },
+      { routeId: 'module-offline-lan', label: 'آفلاین و شبکه دفتر', desc: 'رایگان (۱ کاربر) و پرو آفلاین ۱۰ تا ۲۵ کاربر' },
     ];
   }
   return [
@@ -107,7 +107,7 @@ function getCoreModuleChildren(locale: SupportedLocale): { routeId: RouteId; lab
     { routeId: 'module-projects-contracts', label: 'Projects & Contracts', desc: 'Kanban, timers & milestone billing' },
     { routeId: 'module-hr-payroll', label: 'HR & Commission Payroll', desc: 'Flat, marginal & non-marginal sales tiers' },
     { routeId: 'module-storefront', label: '5-Theme Storefront', desc: 'Inventory-synced retail & B2B online store' },
-    { routeId: 'module-offline-lan', label: 'Offline & Office LAN', desc: '100% local desktop & Wi-Fi sync for 3 seats' },
+    { routeId: 'module-offline-lan', label: 'Offline & Office LAN', desc: 'Free offline & Pro (Offline) 10–25 seats' },
   ];
 }
 
@@ -124,7 +124,7 @@ const DOCS_CHILDREN: NavChild[] = [
     routeId: 'docs-documentation',
     label: { fa: 'راهنمای فنی', en: 'Documentation' },
     desc: {
-      fa: 'راه‌اندازی نسخه آفلاین، شبکه داخلی دفتر، انتقال به ابر و Docker',
+      fa: 'راه‌اندازی نسخه آفلاین، شبکه داخلی دفتر، انتقال به ابر و استقرار سازمانی',
       en: 'Desktop LAN, Cloud ↔ Offline transfer & self-hosting',
     },
   },

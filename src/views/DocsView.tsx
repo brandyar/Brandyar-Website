@@ -236,8 +236,8 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
               </p>
               <h1 className="mt-3 text-[36px] font-semibold leading-[1.12] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[50px]">
                 {isFa
-                  ? 'راهنمای نسخه آفلاین، شبکه داخلی دفتر، انتقال به ابر و نصب اختصاصی.'
-                  : 'Guides for Offline Desktop, Office LAN, Cloud Transfer & Docker.'}
+                  ? 'راهنمای نسخه آفلاین، شبکه داخلی دفتر، انتقال به ابر و استقرار سازمانی.'
+                  : 'Guides for Offline Desktop, Office LAN, Cloud Transfer & Enterprise.'}
               </h1>
             </div>
 
@@ -246,21 +246,21 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                 ? [
                     {
                       num: '۰۱.',
-                      title: 'نصب و شروع کار با نسخه دسکتاپ آفلاین',
-                      body: 'فایل نصب متناسب با سیستم‌عامل خود (ویندوز، مک Apple Silicon یا Intel، یا لینوکس) را از صفحه دانلود دریافت و نصب کنید. برنامه بدون نیاز به اینترنت و بدون نصب هیچ پیش‌نیاز یا سرور جداگانه‌ای روی کامپیوتر شما اجرا می‌شود.',
+                      title: 'نصب و شروع کار با نسخه رایگان دسکتاپ (Free)',
+                      body: 'فایل نصب متناسب با سیستم‌عامل خود (ویندوز، مک Apple Silicon یا Intel، یا لینوکس) را از صفحه دانلود دریافت و نصب کنید. برنامه بدون نیاز به اینترنت و بدون نصب هیچ سرور جداگانه‌ای روی کامپیوتر شما اجرا می‌شود.',
                       points: [
-                        'رایگان همیشگی تا ۳ کاربر فعال با دسترسی کامل به تمام امکانات اصلی',
-                        'امکان گرفتن بکاپ کامل در هر لحظه روی کامپیوتر خودتان',
+                        'رایگان همیشگی برای ۱ کاربر آفلاین روی یک سیستم (بدون شبکه داخلی LAN)',
+                        'امکان گرفتن بکاپ و بازیابی یک‌کلیک JSON در هر لحظه روی کامپیوتر خودتان',
                         'پشتیبانی کامل از تقویم شمسی، تومان و ریال، دفتر چک صیادی و سامانه مؤدیان',
                       ],
                     },
                     {
                       num: '۰۲.',
-                      title: 'اشتراک‌گذاری روی شبکه داخلی دفتر (Office LAN)',
-                      body: 'روی یکی از کامپیوترهای دفتر حالت میزبان شبکه (Host) را فعال کنید. برندیار یک آدرس داخلی روی وای‌فای یا شبکه دفتر به شما می‌دهد تا تا ۲ همکار دیگر از طریق نرم‌افزار دسکتاپ یا مرورگر روی همان اطلاعات مشترک کار کنند.',
+                      title: 'اشتراک‌گذاری روی شبکه داخلی دفتر — پرو (آفلاین)',
+                      body: 'با فعال کردن لایسنس آفلاین امضاشده (ماهانه یا سالانه، Ed25519 / BYL1) و روشن کردن حالت میزبان شبکه (Host) روی یکی از کامپیوترهای دفتر، ۱۰ تا ۲۵ همکار روی وای‌فای یا شبکه داخلی دفتر به‌صورت زنده و بدون اینترنت متصل می‌شوند.',
                       points: [
                         'هیچ بخشی از اطلاعات مالی و مشتریان از شبکه داخلی دفتر خارج نمی‌شود',
-                        'همکاری هم‌زمان و سریع بین فروش، انبار و حسابداری بدون نیاز به اینترنت',
+                        '۱۴ روز دوره تنفس پس از سررسید؛ بدون قفل یا حذف شدن دیتا پس از انقضا',
                       ],
                     },
                     {
@@ -283,32 +283,32 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                     },
                     {
                       num: '۰۵.',
-                      title: 'نصب اختصاصی سازمانی با Docker و فضای فایل S3',
-                      body: 'در نسخه سازمانی می‌توانید برندیار را با Docker یا Coolify روی سرور شخصی یا دیتاسنتر خصوصی شرکت خودتان راه‌اندازی کنید و فایل‌ها را روی سرور داخلی یا فضای ابری S3 نگه دارید (تا ۵۰۰ کاربر فعال).',
+                      title: 'استقرار سازمانی و اختصاصی (Enterprise)',
+                      body: 'در نسخه سازمانی می‌توانید برندیار را به‌صورت اختصاصی (Self-Hosted) روی زیرساخت خودتان یا در هر مدل استقرار متناسب با نیاز سازمان راه‌اندازی کنید و از همراهی تیم ما برای استقرار بهره ببرید.',
                       points: [
                         'جداسازی کامل اطلاعات هر شرکت و شعبه همراه با گزارش کامل تاریخچه تغییرات',
-                        'کلیدهای API محدودشده، سرور JSON-RPC MCP و استودیو ترجمه زنده',
+                        'یکپارچه‌سازی سفارشی با سایر سامانه‌ها، استودیو ترجمه و شرایط توافقی',
                       ],
                     },
                   ]
                 : [
                     {
                       num: '01.',
-                      title: 'Install & Run Offline Desktop',
-                      body: 'Download the signed installer for Windows, macOS (Apple Silicon or Intel), or Linux from the Download Center. Brandyar runs locally with built-in storage and requires zero manual server setup or internet connection.',
+                      title: 'Install & Run Free Offline Desktop',
+                      body: 'Download the signed installer for Windows, macOS (Apple Silicon or Intel), or Linux from the Download Center. Brandyar runs locally with embedded PGlite storage and requires zero manual server setup or internet connection.',
                       points: [
-                        'Forever free for up to 3 active users with all core features included',
-                        'Full local backup export anytime right from Settings',
+                        'Forever free for 1 active offline user on a single PC (no LAN sharing)',
+                        'One-click local JSON backup and restore right from Settings',
                         'Full native support for multi-currency FX accounting, PEPPOL UBL XML & ZATCA QR',
                       ],
                     },
                     {
                       num: '02.',
-                      title: 'Configure Office LAN Sharing',
-                      body: 'Enable Host Mode on one office workstation. Brandyar serves a local network URL over your office Wi-Fi or Ethernet so up to 2 teammates connect with real-time multi-user sync and zero manual page refreshes.',
+                      title: 'Activate Offline Office LAN — Pro (Offline)',
+                      body: 'Activate a signed monthly or annual Ed25519 offline license key (BYL1...) and enable Host Mode on one workstation. Between 10 and 25 teammates connect over office Wi-Fi or Ethernet with real-time multi-user sync and zero internet.',
                       points: [
                         'Zero operational data ever leaves your physical building',
-                        'Real-time multi-user sync across sales, tasks, warehouse, and accounting workstations',
+                        '14-day grace period on expiry; data is never locked or deleted',
                       ],
                     },
                     {
@@ -331,11 +331,11 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                     },
                     {
                       num: '05.',
-                      title: 'Self-Hosted Enterprise Deployment (Docker, Coolify & S3)',
-                      body: 'Enterprise plans support containerized Docker / Coolify hosting on your private Linux server or VPC with local or S3-compatible File Vault storage (up to 500 active seats).',
+                      title: 'Enterprise & Custom Deployment',
+                      body: 'Deploy Brandyar self-hosted on your own infrastructure or in any setup tailored to your organization, with dedicated onboarding and flexible capacity from 10 to 500+ seats.',
                       points: [
-                        'Strict multi-workspace isolation, encrypted auth & immutable Audit Logs',
-                        'Scoped API Keys, 6-tool JSON-RPC MCP Server & Live Translation Studio',
+                        'Strict multi-workspace isolation, encrypted auth & extended audit logs',
+                        'Custom integrations with your existing systems & tailored agreements',
                       ],
                     },
                   ]
@@ -370,20 +370,22 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                 {isFa ? 'مقایسه کامل روش‌های استفاده از برندیار' : 'Complete Deployment Comparison Matrix'}
               </h2>
               <div className="mt-6 overflow-x-auto rounded-[16px] bg-[#f5f5f7] p-2 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] sm:p-4">
-                <table className="w-full min-w-[700px] text-start text-[13.5px]">
+                <table className="w-full min-w-[840px] text-start text-[13.5px]">
                   <thead>
                     <tr className="border-b border-black/[0.08] text-[#6e6e73] dark:border-white/[0.08] dark:text-[#b4b4bd]">
                       <th className="px-4 py-3.5 text-start font-medium">{isFa ? 'ویژگی' : 'Specification'}</th>
-                      <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">{isFa ? 'دسکتاپ آفلاین و شبکه دفتر' : 'Desktop + LAN'}</th>
-                      <th className="px-4 py-3.5 text-start font-semibold text-[#0071e3] dark:text-[#2997ff]">{isFa ? 'نسخه ابری حرفه‌ای (Pro)' : 'Pro Cloud'}</th>
-                      <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">{isFa ? 'سازمانی / اختصاصی' : 'Enterprise / Self-Hosted'}</th>
+                      <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">{isFa ? 'رایگان (Free)' : 'Free'}</th>
+                      <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">{isFa ? 'پرو (آفلاین)' : 'Pro (Offline)'}</th>
+                      <th className="px-4 py-3.5 text-start font-semibold text-[#0071e3] dark:text-[#2997ff]">{isFa ? 'کلود (Cloud)' : 'Cloud'}</th>
+                      <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">{isFa ? 'استقرار اختصاصی (Self-Hosted)' : 'Self-Hosted'}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-black/[0.06] bg-white dark:divide-white/[0.08] dark:bg-[#141417]">
                     {DEPLOYMENT_MATRIX.map((row) => (
                       <tr key={row.id}>
                         <td className="px-4 py-3.5 font-medium text-[#1d1d1f] dark:text-[#fafafa]">{row.attribute[locale]}</td>
-                        <td className="px-4 py-3.5 text-[#6e6e73] dark:text-[#b4b4bd]">{row.desktop[locale]}</td>
+                        <td className="px-4 py-3.5 text-[#6e6e73] dark:text-[#b4b4bd]">{row.free[locale]}</td>
+                        <td className="px-4 py-3.5 text-[#6e6e73] dark:text-[#b4b4bd]">{row.proLan[locale]}</td>
                         <td className="px-4 py-3.5 font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">{row.cloud[locale]}</td>
                         <td className="px-4 py-3.5 text-[#6e6e73] dark:text-[#b4b4bd]">{row.enterprise[locale]}</td>
                       </tr>
@@ -457,8 +459,8 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                       body: 'پوشه‌بندی و نگهداری فایل‌ها متصل به مشتریان، قراردادها، پروژه‌ها و کالاها روی دیسک محلی یا فضای ابری S3 با رعایت کامل سطح دسترسی.',
                     },
                     {
-                      title: 'API، وب‌هوک‌ها، Docker و سرور MCP',
-                      body: 'کلیدهای API با مجوز محدود، ۵ رویداد وب‌هوک برای n8n و پنل پیامکی، فرم‌های جذب سرنخ، نصب اختصاصی Docker و ۶ ابزار سرور MCP.',
+                      title: 'API، وب‌هوک‌ها و یکپارچه‌سازی سازمانی',
+                      body: 'کلیدهای API با مجوز محدود، ۵ رویداد وب‌هوک برای اتوماسیون، فرم‌های جذب سرنخ، استقرار اختصاصی متناسب با نیاز سازمان و اتصال به ابزارهای هوشمند.',
                     },
                   ]
                 : [
@@ -483,8 +485,8 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                       body: 'Folder-structured versioned storage linked to customers, contracts, projects, and SKUs, supporting local disk or S3-compatible object storage with strict permissions.',
                     },
                     {
-                      title: 'API Keys, Webhooks, Docker & MCP Server',
-                      body: 'Scoped API Keys, 5 outbound webhook triggers for n8n/Zapier, public CRM lead forms, Docker / Coolify hosting, and 6 live JSON-RPC MCP tools.',
+                      title: 'API Keys, Webhooks & Custom Deployment',
+                      body: 'Scoped API Keys, 5 outbound webhook triggers for automation tools, public CRM lead forms, custom enterprise deployment, and AI agent integrations.',
                     },
                   ]
               ).map((item) => (

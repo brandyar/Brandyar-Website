@@ -91,6 +91,10 @@ interface PublicPlan {
   extraSeatAnnualEurCents: number;
   trialDays?: number;
   isPopular?: boolean;
+  annualOnly?: boolean;
+  maxDevicesPerUser?: number;
+  graceDays?: number;
+  customPricing?: boolean;
 }
 
 interface PlansPayload {
@@ -126,10 +130,10 @@ const FALLBACK_PLANS: PublicPlan[] = [
     code: 'free',
     slug: 'free',
     name: 'Free Offline Desktop',
-    nameFa: 'دسکتاپ آفلاین رایگان',
+    nameFa: 'رایگان (Free)',
     nameEn: 'Free Offline Desktop',
-    includedSeats: 3,
-    maxSeats: 3,
+    includedSeats: 1,
+    maxSeats: 1,
     priceMonthlyIrt: 0,
     priceAnnualIrt: 0,
     extraSeatMonthlyIrt: 0,
@@ -143,52 +147,88 @@ const FALLBACK_PLANS: PublicPlan[] = [
     extraSeatMonthlyEurCents: 0,
     extraSeatAnnualEurCents: 0,
     trialDays: 0,
+    annualOnly: false,
+    maxDevicesPerUser: 1,
+    graceDays: 0,
+    isPopular: false,
+  },
+  {
+    code: 'pro_lan',
+    slug: 'pro_lan',
+    name: 'Pro (Offline)',
+    nameFa: 'پرو (آفلاین)',
+    nameEn: 'Pro (Offline)',
+    includedSeats: 10,
+    maxSeats: 25,
+    priceMonthlyIrt: 1490000,
+    priceAnnualIrt: 14900000,
+    extraSeatMonthlyIrt: 150000,
+    extraSeatAnnualIrt: 1500000,
+    priceMonthlyUsdCents: 2900,
+    priceAnnualUsdCents: 29000,
+    extraSeatMonthlyUsdCents: 300,
+    extraSeatAnnualUsdCents: 3000,
+    priceMonthlyEurCents: 2700,
+    priceAnnualEurCents: 27000,
+    extraSeatMonthlyEurCents: 280,
+    extraSeatAnnualEurCents: 2800,
+    trialDays: 0,
+    annualOnly: false,
+    maxDevicesPerUser: 1,
+    graceDays: 14,
     isPopular: false,
   },
   {
     code: 'pro',
     slug: 'pro',
-    name: 'Pro Cloud',
-    nameFa: 'ابر حرفه‌ای (Pro)',
-    nameEn: 'Pro Cloud',
-    includedSeats: 3,
-    maxSeats: 50,
-    priceMonthlyIrt: 1490000,
-    priceAnnualIrt: 14900000,
+    name: 'Cloud',
+    nameFa: 'کلود (Cloud)',
+    nameEn: 'Cloud',
+    includedSeats: 10,
+    maxSeats: 500,
+    priceMonthlyIrt: 2490000,
+    priceAnnualIrt: 24900000,
     extraSeatMonthlyIrt: 250000,
     extraSeatAnnualIrt: 2500000,
-    priceMonthlyUsdCents: 2900,
-    priceAnnualUsdCents: 29000,
+    priceMonthlyUsdCents: 4900,
+    priceAnnualUsdCents: 49000,
     extraSeatMonthlyUsdCents: 500,
     extraSeatAnnualUsdCents: 5000,
-    priceMonthlyEurCents: 2700,
-    priceAnnualEurCents: 27000,
+    priceMonthlyEurCents: 4500,
+    priceAnnualEurCents: 45000,
     extraSeatMonthlyEurCents: 450,
     extraSeatAnnualEurCents: 4500,
     trialDays: 30,
+    annualOnly: false,
+    maxDevicesPerUser: 2,
+    graceDays: 0,
     isPopular: true,
   },
   {
     code: 'enterprise',
     slug: 'enterprise',
-    name: 'Enterprise',
-    nameFa: 'سازمانی (Enterprise)',
-    nameEn: 'Enterprise',
+    name: 'Self-Hosted & Enterprise',
+    nameFa: 'استقرار اختصاصی (Self-Hosted)',
+    nameEn: 'Self-Hosted & Enterprise',
     includedSeats: 10,
     maxSeats: 500,
-    priceMonthlyIrt: 5900000,
-    priceAnnualIrt: 59000000,
-    extraSeatMonthlyIrt: 200000,
-    extraSeatAnnualIrt: 2000000,
-    priceMonthlyUsdCents: 11900,
-    priceAnnualUsdCents: 119000,
-    extraSeatMonthlyUsdCents: 400,
-    extraSeatAnnualUsdCents: 4000,
-    priceMonthlyEurCents: 10900,
-    priceAnnualEurCents: 109000,
-    extraSeatMonthlyEurCents: 350,
-    extraSeatAnnualEurCents: 3500,
+    priceMonthlyIrt: 0,
+    priceAnnualIrt: 0,
+    extraSeatMonthlyIrt: 0,
+    extraSeatAnnualIrt: 0,
+    priceMonthlyUsdCents: 0,
+    priceAnnualUsdCents: 0,
+    extraSeatMonthlyUsdCents: 0,
+    extraSeatAnnualUsdCents: 0,
+    priceMonthlyEurCents: 0,
+    priceAnnualEurCents: 0,
+    extraSeatMonthlyEurCents: 0,
+    extraSeatAnnualEurCents: 0,
     trialDays: 0,
+    annualOnly: false,
+    maxDevicesPerUser: 2,
+    graceDays: 0,
+    customPricing: true,
     isPopular: false,
   },
 ];
@@ -285,6 +325,20 @@ function normalizePlan(raw: Record<string, unknown>, fallback: PublicPlan): Publ
       fallback.extraSeatAnnualEurCents,
     ),
     trialDays: num(raw.trialDays ?? raw.trial_days, fallback.trialDays ?? 0),
+    annualOnly:
+      fallback.code === 'pro_lan'
+        ? false
+        : typeof raw.annualOnly === 'boolean'
+          ? raw.annualOnly
+          : typeof raw.annual_only === 'boolean'
+            ? raw.annual_only
+            : fallback.annualOnly,
+    maxDevicesPerUser: num(
+      raw.maxDevicesPerUser ?? raw.max_devices_per_user ?? raw.maxConcurrentSessions,
+      fallback.maxDevicesPerUser ?? 1,
+    ),
+    graceDays: num(raw.graceDays ?? raw.grace_days, fallback.graceDays ?? 0),
+    customPricing: fallback.code === 'enterprise' ? true : fallback.customPricing,
     isPopular:
       typeof raw.isPopular === 'boolean'
         ? raw.isPopular
@@ -392,15 +446,32 @@ async function getBillingPlans(): Promise<PlansPayload> {
       throw new Error('Empty plans array');
     }
 
+    const canonicalKey = (rawKey: unknown): string => {
+      const cleaned = String(rawKey || '')
+        .toLowerCase()
+        .replace(/^plan[_-]/, '')
+        .replace(/-/g, '_');
+      if (cleaned === 'pro_lan' || cleaned === 'prolan' || cleaned === 'lan') return 'pro_lan';
+      if (cleaned === 'free' || cleaned === 'free_solo' || cleaned === 'solo') return 'free';
+      if (cleaned === 'pro' || cleaned === 'pro_cloud' || cleaned === 'cloud') return 'pro';
+      if (cleaned === 'enterprise' || cleaned === 'self_hosted') return 'enterprise';
+      return cleaned;
+    };
+
     const findMatch = (code: string) =>
       rawPlans.find((item) => {
-        const key = String(item.code || item.slug || item.id || '').toLowerCase();
-        return key === code || key.includes(code);
+        const candidates = [item.code, item.slug, item.id].map(canonicalKey);
+        return candidates.includes(code);
       });
 
     const mergedPlans = FALLBACK_PLANS.map((fb) => {
       const matched = findMatch(fb.code);
-      return matched ? normalizePlan(matched, fb) : fb;
+      if (!matched) return fb;
+      if (fb.code === 'enterprise') {
+        return fb;
+      }
+      const normalized = normalizePlan(matched, fb);
+      return { ...normalized, code: fb.code, slug: fb.slug };
     });
 
     const payload: PlansPayload = {

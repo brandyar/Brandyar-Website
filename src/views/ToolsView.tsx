@@ -212,7 +212,7 @@ export function ToolsView({ locale, routeId, plans, onNavigate }: ToolsViewProps
               onNavigate={onNavigate}
               className="emil-press inline-flex min-h-[46px] items-center justify-center rounded-full bg-white/10 px-6 text-[15px] font-medium text-white ring-1 ring-white/[0.12] hover:bg-white/15"
             >
-              {isFa ? 'دانلود دسکتاپ رایگان (تا ۳ کاربر)' : 'Download Free Desktop (3 Seats)'}
+              {isFa ? 'دانلود دسکتاپ رایگان (Free)' : 'Download Free Desktop'}
             </AppLink>
           </div>
         </div>
