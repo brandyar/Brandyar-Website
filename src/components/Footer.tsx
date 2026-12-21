@@ -52,8 +52,8 @@ export function Footer({
             </AppLink>
             <p className="mt-3 max-w-xs text-[13.5px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
-                ? 'نرم‌افزار یکپارچه مدیریت کسب‌وکار برای فروش، مشتریان، انبار، پروژه و حسابداری دوبل؛ در نسخه ابری، آفلاین و تحت شبکه دفتر.'
-                : 'One calm business platform for CRM, Sales, Inventory, Projects, and Double-Entry Finance across Cloud, Desktop Offline, or Office LAN.'}
+                ? 'فروش، مشتریان، انبار، پروژه و حسابداری دوبل در یک نرم‌افزار؛ روی کامپیوتر، شبکه دفتر یا کلود.'
+                : 'CRM, sales, inventory, projects, and accounting in one app—on desktop, office LAN, or cloud.'}
             </p>
             <p className="mt-4 text-[12px] text-[#86868b] tabular-nums dark:text-[#8e8e98]">
               {isFa ? 'دسکتاپ' : 'Desktop'}{' '}
@@ -116,7 +116,7 @@ export function Footer({
               </li>
               <li>
                 <AppLink locale={locale} routeId="module-offline-lan" onNavigate={onNavigate} className={linkClass}>
-                  {isFa ? 'آفلاین و شبکه دفتر' : 'Offline & Office LAN'}
+                  {isFa ? 'محلی و شبکه دفتر' : 'Desktop & Office LAN'}
                 </AppLink>
               </li>
             </ul>
@@ -125,12 +125,12 @@ export function Footer({
           {/* Free Edition, Industries & Comparisons */}
           <div>
             <h4 className="text-[12.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-              {isFa ? 'نسخه رایگان و راهکارها' : 'Free, Industries & Compare'}
+              {isFa ? 'شروع رایگان و راهکارها' : 'Free, Industries & Compare'}
             </h4>
             <ul className="mt-3.5 space-y-2.5 text-[13px]">
               <li>
                 <AppLink locale={locale} routeId="free" onNavigate={onNavigate} className={linkClass}>
-                  {isFa ? 'نسخه رایگان همیشگی' : 'Free Business Software'}
+                  {isFa ? 'پلن شروع رایگان' : 'Free Business Software'}
                 </AppLink>
               </li>
               <li>
@@ -211,7 +211,7 @@ export function Footer({
               </li>
               <li>
                 <AppLink locale={locale} routeId="deploy-self-hosted" onNavigate={onNavigate} className={linkClass}>
-                  {isFa ? 'سرور اختصاصی (Self-Hosted)' : 'Self-Hosted Enterprise'}
+                  {isFa ? 'استقرار اختصاصی' : 'Self-Hosted Enterprise'}
                 </AppLink>
               </li>
               <li>
@@ -311,7 +311,7 @@ export function Footer({
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-black/[0.06] pt-6 text-[12px] dark:border-white/[0.08] sm:flex-row sm:items-center">
           <p>
             {isFa
-              ? '© برندیار (Brandyar). تمامی حقوق محفوظ است.'
+              ? '© برندیار. تمامی حقوق محفوظ است.'
               : '© Brandyar. All rights reserved.'}
           </p>
 

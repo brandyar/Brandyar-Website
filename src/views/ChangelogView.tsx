@@ -30,20 +30,20 @@ const RELEASE_HISTORY: ReleaseEntry[] = [
     },
     summary: {
       en: 'Brandyar v1.0.9 unifies daily work and customer follow-ups in a dedicated Tasks & Calendar hub, upgrades Row-Level Data Scope to 3 server-enforced levels (own, department, or all), introduces real-time multi-user sync with zero page refresh, and adds direct manual invoicing plus editable Customer Value (LTV).',
-      fa: 'نسخه ۱.۰.۹ برندیار کارتابل مرکزی وظایف و تقویم رنگی (شمسی و میلادی) را معرفی می‌کند، محدوده مشاهده داده را به ۳ سطح (فرد، دپارتمان، کل سازمان) ارتقا می‌دهد و همگام‌سازی لحظه‌ای چندکاربره، صدور فاکتور مستقیم بدون انبار و ویرایش ارزش مشتری (LTV) را در اختیار تیم‌ها قرار می‌دهد.',
+      fa: 'نسخه ۱.۰.۹ کارتابل مرکزی وظایف و تقویم رنگی را معرفی می‌کند، دسترسی داده‌ها را به ۳ سطح (فرد، دپارتمان، کل شرکت) ارتقا می‌دهد و همگام‌سازی زنده چندکاربره، صدور فاکتور مستقیم بدون انبار و ویرایش ارزش مشتری را اضافه می‌کند.',
     },
     highlights: {
       en: [
-        'Central Tasks, Follow-ups & Smart Calendar: List, Kanban, and color-coded Jalali/Gregorian Calendar with Task Inspector, contextual quick follow-ups, "Delegated by Me", and one-step "Complete & Schedule Next Follow-up"',
-        '3-Level Row-Level Data Scope (Own, HR Department, All Organization) enforced server-side across lists, tasks, global search, CSV exports, and AI Copilot, with creator-safe task deletion',
-        'Real-Time Multi-User Sync: Changes made by teammates appear live across Pro Cloud and Office LAN with zero manual page refreshes',
-        'Direct Manual / Ad-Hoc Invoicing (no Inventory catalog required), Editable Customer Value (LTV), and direct Won Deal to Quote / Sales Order conversion',
+        'Central Tasks, Follow-ups & Smart Calendar: List, Kanban, and color-coded Jalali/Gregorian Calendar with Task Inspector, quick follow-ups, "Delegated by Me", and "Complete & Schedule Next"',
+        '3-Level Data Scope (Own, HR Department, All Organization) enforced server-side across lists, tasks, global search, CSV exports, and AI Copilot, with creator-safe task deletion',
+        'Real-Time Multi-User Sync: Team changes appear live across Cloud and Office LAN without refreshing the page',
+        'Direct Manual Invoicing (no inventory catalog required), Editable Customer Value (LTV), and 1-click Won Deal to Quote / Order conversion',
       ],
       fa: [
-        'کارتابل مرکزی وظایف، پیگیری‌ها و تقویم رنگی (شمسی/میلادی) در سه نمای لیست، کانبان و تقویم با تب «سپرده‌شده توسط من»، ثبت سریع پیگیری و زنجیره «تکمیل و پیگیری بعدی»',
-        'محدوده مشاهده داده در ۳ سطح (فقط خودش، دپارتمان خودش متصل به منابع انسانی، کل سازمان) با اعمال روی سرور در لیست‌ها، وظایف، جستجو، اکسل و دستیار هوش مصنوعی',
-        'همگام‌سازی لحظه‌ای چندکاربره: تغییرات همکاران هم در نسخه ابری و هم روی شبکه داخلی دفتر (LAN) به‌صورت زنده و بدون نیاز به رفرش صفحه نمایش داده می‌شود',
-        'صدور فاکتور مستقیم و دستی بدون نیاز به تعریف قبلی کالا در انبار + امکان ویرایش ارزش مشتری (LTV) و تبدیل مستقیم معامله برنده به پیش‌فاکتور یا سفارش',
+        'کارتابل مرکزی وظایف، پیگیری‌ها و تقویم رنگی در سه نمای لیست، کانبان و تقویم با تب «سپرده‌شده توسط من»، ثبت سریع پیگیری و زنجیره «تکمیل و پیگیری بعدی»',
+        'دسترسی ۳ سطحی داده‌ها (فقط خودش، دپارتمان خودش، کل شرکت) با اعمال روی سرور در لیست‌ها، وظایف، جستجو، اکسل و دستیار هوشمند',
+        'همگام‌سازی زنده چندکاربره: تغییرات همکاران هم در کلود و هم روی شبکه داخلی دفتر بدون رفرش صفحه نمایش داده می‌شود',
+        'صدور فاکتور مستقیم و دستی بدون نیاز به تعریف قبلی کالا در انبار + امکان ویرایش ارزش مشتری و تبدیل معامله برنده به پیش‌فاکتور یا سفارش',
       ],
     },
   },
@@ -53,11 +53,11 @@ const RELEASE_HISTORY: ReleaseEntry[] = [
     tag: { en: 'Desktop, LAN & Sync', fa: 'دسکتاپ، شبکه دفتر و انتقال' },
     title: {
       en: 'Faster Office LAN synchronization & reliable Cloud ↔ Offline transfers',
-      fa: 'بهبود سرعت شبکه داخلی دفتر (LAN) و پایداری انتقال دوطرفه ابری و آفلاین',
+      fa: 'بهبود سرعت شبکه داخلی دفتر و پایداری انتقال بین کلود و دسکتاپ',
     },
     summary: {
-      en: 'Focused on rock-solid local performance for Windows, macOS, and Linux offices over Wi-Fi LAN (legacy v1.0.9 and earlier 2–3 seat setups retain their access), plus smoother workspace transfers to and from Pro Cloud.',
-      fa: 'تمرکز این نسخه روی پایداری بیشتر در دفاتر استفاده‌کننده از شبکه داخلی دفتر (نصب‌های قدیمی‌تر نسخه ۱.۰.۹ و قبل‌تر با ۲ یا ۳ کاربر دسترسی خود را حفظ می‌کنند) و انتقال مطمئن‌تر اطلاعات بین نسخه دسکتاپ و نسخه ابری بوده است.',
+      en: 'Focused on rock-solid local performance for Windows, macOS, and Linux offices over Wi-Fi LAN (legacy v1.0.9 and earlier 2–3 seat setups retain their access), plus smoother workspace transfers to and from Cloud.',
+      fa: 'تمرکز این نسخه روی پایداری بیشتر در دفاتر استفاده‌کننده از شبکه داخلی دفتر (نصب‌های قدیمی‌تر نسخه ۱.۰.۹ و قبل‌تر با ۲ یا ۳ کاربر دسترسی خود را حفظ می‌کنند) و انتقال مطمئن‌تر اطلاعات بین دسکتاپ و کلود بوده است.',
     },
     highlights: {
       en: [
@@ -67,9 +67,9 @@ const RELEASE_HISTORY: ReleaseEntry[] = [
         'Updated signed desktop installers for Windows, macOS (Apple Silicon & Intel), and Linux',
       ],
       fa: [
-        'اتصال مجدد سریع‌تر سیستم‌های همکار به کامپیوتر میزبان در شبکه داخلی دفتر (LAN)',
+        'اتصال مجدد سریع‌تر سیستم‌های همکار به کامپیوتر میزبان در شبکه داخلی دفتر',
         'تقویت اعمال تفکیک دسترسی کارشناسان فروش در جستجوها، گزارش‌ها و دستیار هوشمند',
-        'بهبود فرآیند انتقال دوطرفه اطلاعات میان نسخه آفلاین دسکتاپ و نسخه ابری Pro',
+        'بهبود انتقال دوطرفه اطلاعات میان نسخه دسکتاپ و کلود',
         'به‌روزرسانی نصاب‌های رسمی و امضاشده برای ویندوز، مک (Apple Silicon و Intel) و لینوکس',
       ],
     },
@@ -144,7 +144,7 @@ const RELEASE_HISTORY: ReleaseEntry[] = [
       en: [
         '14 toggleable workspace features with 5 ready-to-use onboarding templates',
         'Combined product + service orders updating warehouse stock, projects, and accounting together',
-        '12 double-entry finance tools enforcing strict Debit === Credit balance',
+        '12 double-entry finance tools keeping every journal entry balanced',
         'HR Payroll supporting Fixed Salary, Pure Commission, and Base + Tiered Commission',
       ],
       fa: [

@@ -193,18 +193,18 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
     const proLanPlan = plans.find((p) => p.code === 'pro_lan');
     const proPlan = plans.find((p) => p.code === 'pro');
 
-    let recommendedName = isFa ? 'کلود (Cloud)' : 'Brandyar Cloud';
+    let recommendedName = isFa ? 'کلود' : 'Brandyar Cloud';
     let brandyarAnnual = 0;
 
     let isEnterprise = false;
     if (seats === 1 && preferOffline) {
       recommendedName = isFa
-        ? 'شروع (۱ کاربر محلی · رایگان)'
+        ? 'شروع · ۱ کاربر محلی رایگان'
         : 'Start (1 local seat · Free)';
       brandyarAnnual = 0;
     } else if (seats <= (proLanPlan?.maxSeats ?? 25) && preferOffline) {
       recommendedName = isFa
-        ? 'پرو (LAN · ۱۰ تا ۲۵ کاربر)'
+        ? 'پرو LAN · ۱۰ تا ۲۵ کاربر'
         : 'Brandyar Pro (LAN · 10–25 seats)';
       const included = proLanPlan?.includedSeats ?? 10;
       const extraSeats = Math.max(0, seats - included);
@@ -247,7 +247,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
       }
     } else {
       isEnterprise = true;
-      recommendedName = isFa ? 'استقرار اختصاصی (Self-Hosted)' : 'Self-Hosted Enterprise';
+      recommendedName = isFa ? 'استقرار اختصاصی' : 'Self-Hosted Enterprise';
       brandyarAnnual = 0;
     }
 

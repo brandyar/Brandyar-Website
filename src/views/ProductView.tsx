@@ -431,7 +431,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
               {/* 5 Real Triggers */}
               <div className="mt-16">
                 <h2 className="text-[26px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
-                  {isFa ? '۵ رویداد کلیدی (Triggers)' : '5 Real Workspace Event Triggers'}
+                  {isFa ? '۵ رویداد کلیدی اتوماسیون' : '5 Workspace Event Triggers'}
                 </h2>
                 <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {AUTOMATION_TRIGGERS.map((trigger) => (
@@ -701,7 +701,7 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                     },
                     {
                       kicker: 'زیرساخت، فایل‌ها و انتقال اطلاعات',
-                      title: 'استقرار اختصاصی (Self-Hosted)، دامنه اختصاصی و انتقال ابری/آفلاین',
+                      title: 'استقرار اختصاصی، دامنه اختصاصی و انتقال کلود و دسکتاپ',
                       items: [
                         'استقرار اختصاصی روی زیرساخت خودتان یا هر مدل متناسب با نیاز سازمان شما',
                         'نگهداری فایل‌ها در فضای اختصاصی شرکت + تنظیم قالب ایمیل‌های اختصاصی',

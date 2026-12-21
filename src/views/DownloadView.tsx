@@ -71,14 +71,14 @@ export function DownloadView({
 
           <h1 className="mx-auto mt-4 max-w-3xl text-[36px] font-semibold leading-[1.08] tracking-tight sm:text-[54px]">
             {isFa
-              ? 'نسخه دسکتاپ سریع و کاملاً آفلاین برای کامپیوتر شما.'
-              : 'Fast, 100% Offline Desktop App for Your Computer.'}
+              ? 'نسخه دسکتاپ سریع و آفلاین برای کامپیوتر شما.'
+              : 'Fast, offline desktop app for your computer.'}
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-[1.6] text-[#a1a1a6]">
             {isFa
-              ? 'پلن شروع (Start) برای ۱ کاربر روی یک سیستم محلی همیشه رایگان است. برای کار هم‌زمان ۱۰ تا ۲۵ نفر روی شبکه داخلی دفتر می‌توانید لایسنس امضاشده پرو (LAN) را به‌صورت ماهانه یا سالانه فعال کنید.'
-              : 'Run Start free forever for 1 user on a single local PC with zero setup. Activate a signed monthly or annual Pro (LAN) license whenever 10 to 25 teammates need real-time Office LAN collaboration.'}
+              ? 'پلن شروع برای ۱ کاربر روی یک سیستم همیشه رایگان است. وقتی تیم شما به ۱۰ تا ۲۵ نفر رسید، با لایسنس پرو LAN روی شبکه دفتر هم‌زمان کار کنید.'
+              : 'Start is free forever for 1 user on one computer. When your team needs Office LAN sharing, activate a monthly or annual Pro (LAN) license for 10 to 25 seats.'}
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -222,10 +222,10 @@ export function DownloadView({
 
             <div className="rounded-[16px] bg-white p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] lg:col-span-6">
               <p className="text-[12.5px] font-semibold text-[#6e6e73] dark:text-[#b4b4bd]">
-                {isFa ? 'کار آفلاین و شبکه داخلی دفتر' : 'Offline & Office LAN'}
+                {isFa ? 'کار محلی و شبکه داخلی دفتر' : 'Desktop & Office LAN'}
               </p>
               <h3 className="mt-2 text-[22px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                {isFa ? 'اجرای کامل روی سیستم شما بدون نیاز به اینترنت' : 'Local-first without compromises'}
+                {isFa ? 'اجرای کامل روی سیستم شما بدون نیاز به اینترنت' : 'Runs right on your machine'}
               </h3>
 
               <ul className="mt-5 space-y-4 text-[14.5px] leading-relaxed text-[#1d1d1f] dark:text-[#e4e4e7]">
@@ -233,24 +233,24 @@ export function DownloadView({
                   <HardDrive className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#2997ff]" />
                   <span>
                     {isFa
-                      ? 'ذخیره‌سازی سریع و مطمئن روی کامپیوتر خودتان بدون نیاز به نصب هیچ نرم‌افزار یا سرور جانبی.'
-                      : 'Built-in local storage on your machine with zero manual setup required.'}
+                      ? 'ذخیره‌سازی مستقیم روی کامپیوتر خودتان بدون نیاز به نصب سرور جداگانه.'
+                      : 'Stores data directly on your computer—no separate server to install.'}
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Network className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#2997ff]" />
                   <span>
                     {isFa
-                      ? 'همکاری تیمی محلی روی وای‌فای یا شبکه داخلی دفتر با لایسنس پرو (LAN) — پایه ۱۰ کاربر تا ۲۵ کاربر با پرداخت ماهانه یا سالانه (امضاشده Ed25519).'
-                      : 'Local Office LAN collaboration for 10 to 25 seats with a signed monthly or annual Pro (LAN) license key (Ed25519 / BYL1).'}
+                      ? 'همکاری هم‌زمان ۱۰ تا ۲۵ نفر روی وای‌فای یا شبکه دفتر با لایسنس ماهانه یا سالانه پرو LAN.'
+                      : 'Collaborate over office Wi-Fi or LAN for 10 to 25 seats with a signed monthly or annual Pro (LAN) license.'}
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#2997ff]" />
                   <span>
                     {isFa
-                      ? 'بکاپ کامل در هر زمان + انتقال ایمن و دوطرفه اطلاعات بین نسخه آفلاین و ابری.'
-                      : 'Full local backups anytime plus confirmed Cloud ↔ Offline workspace transfer.'}
+                      ? 'پشتیبان‌گیری در هر زمان و انتقال کامل اطلاعات بین دسکتاپ و کلود.'
+                      : 'Local backups anytime, plus full workspace transfer between Desktop and Cloud.'}
                   </span>
                 </li>
               </ul>

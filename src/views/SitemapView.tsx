@@ -73,26 +73,26 @@ export function SitemapView({ locale, onNavigate }: SitemapViewProps) {
     },
     {
       routeId: 'module-offline-lan',
-      label: { fa: 'نرم‌افزار آفلاین و شبکه داخلی دفتر', en: 'Offline Desktop & Office LAN' },
-      note: { fa: 'شروع (۱ کاربر محلی) و پرو (LAN) ۱۰ تا ۲۵ کاربر', en: 'Start (1 local seat) & Pro (LAN) 10–25 seats' },
+      label: { fa: 'نرم‌افزار محلی و شبکه داخلی دفتر', en: 'Desktop & Office LAN' },
+      note: { fa: 'شروع ۱ نفره و پرو LAN برای ۱۰ تا ۲۵ کاربر', en: 'Start (1 local seat) & Pro (LAN) 10–25 seats' },
     },
     {
       routeId: 'deploy-self-hosted',
-      label: { fa: 'استقرار روی سرور اختصاصی (Self-Hosted)', en: 'Self-Hosted Enterprise Deployment' },
-      note: { fa: 'استقرار اختصاصی (Self-Hosted) یا متناسب با نیاز سازمان', en: 'Self-hosted or custom Enterprise deployment' },
+      label: { fa: 'استقرار اختصاصی روی سرور شما', en: 'Self-Hosted Enterprise Deployment' },
+      note: { fa: 'استقرار اختصاصی یا متناسب با نیاز سازمان', en: 'Self-hosted or custom Enterprise deployment' },
     },
     {
       routeId: 'security',
       label: { fa: 'امنیت، تفکیک داده و مالکیت اطلاعات', en: 'Security, Role Privacy & Data Sovereignty' },
-      note: { fa: 'محدوده مشاهده داده ۳ سطحی (فرد، دپارتمان، کل سازمان) و گزارش کامل تغییرات', en: 'Server-enforced 3-level Row-Level Data Scope (own, dept, all) & audit trail' },
+      note: { fa: 'دسترسی ۳ سطحی داده‌ها (فرد، دپارتمان، کل شرکت) و تاریخچه تغییرات', en: 'Server-enforced 3-level data scope (own, dept, all) & audit trail' },
     },
   ];
 
   const freeEditionLinks: SitemapLinkItem[] = [
     {
       routeId: 'free',
-      label: { fa: 'نسخه رایگان همیشگی برندیار', en: 'Free Business Software Hub' },
-      note: { fa: 'CRM، حسابداری و انبارداری شروع (رایگان) + پرو (LAN)', en: 'Forever-free Start Desktop + Pro (LAN) & Cloud trial' },
+      label: { fa: 'پلن شروع رایگان همیشگی برندیار', en: 'Free Business Software Hub' },
+      note: { fa: 'CRM، حسابداری و انبارداری رایگان + پرو LAN', en: 'Forever-free Start Desktop + Pro (LAN) & Cloud trial' },
     },
     {
       routeId: 'free-crm',

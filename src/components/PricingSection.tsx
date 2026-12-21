@@ -166,7 +166,7 @@ export function PricingSection({
               : 'Start'
             : isProLan
               ? isFa
-                ? 'پرو (LAN)'
+                ? 'پرو LAN'
                 : 'Pro (LAN)'
               : isFa
                 ? 'کلود'
@@ -178,7 +178,7 @@ export function PricingSection({
               : 'Free Forever · 1 Local Seat'
             : isProLan
               ? isFa
-                ? 'شبکه داخلی دفتر (LAN) · ۱۰ تا ۲۵ کاربر'
+                ? 'شبکه داخلی دفتر · ۱۰ تا ۲۵ کاربر'
                 : 'Office LAN · 10 to 25 Seats'
               : isFa
                 ? 'محبوب‌ترین · ۱۰ تا ۵۰۰ کاربر'
@@ -265,8 +265,8 @@ export function PricingSection({
                       >
                         {isFree
                           ? isFa
-                            ? '۱ کاربر فعال روی یک سیستم محلی (بدون شبکه LAN)'
-                            : '1 active user · 1 local PC (no LAN)'
+                            ? '۱ کاربر روی یک سیستم محلی، بدون شبکه دفتر'
+                            : '1 user · 1 local PC (no LAN)'
                           : cycle === 'annual'
                             ? isFa
                               ? `معادل ${formatMoney(monthlyEquivalent, activeCurrency, locale)} در ماه · ۲ ماه رایگان در پرداخت سالانه`
@@ -321,7 +321,7 @@ export function PricingSection({
                     onNavigate={onNavigate}
                     className="emil-press flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#1d1d1f] px-4 text-[13.5px] font-medium text-white hover:bg-[#333336] dark:bg-white/[0.1] dark:text-[#fafafa] dark:ring-1 dark:ring-white/[0.14] dark:hover:bg-white/[0.16]"
                   >
-                    {isFa ? 'شروع رایگان (دانلود دسکتاپ)' : 'Start Free on Desktop'}
+                    {isFa ? 'شروع رایگان و دانلود' : 'Start Free on Desktop'}
                   </AppLink>
                 ) : isProLan ? (
                   <AppLink
@@ -330,7 +330,7 @@ export function PricingSection({
                     onNavigate={onNavigate}
                     className="emil-press flex min-h-[44px] w-full items-center justify-center rounded-full bg-white px-4 text-[13.5px] font-medium text-[#1d1d1f] ring-1 ring-black/15 hover:bg-[#f5f5f7] dark:bg-white/[0.08] dark:text-[#fafafa] dark:ring-white/[0.14] dark:hover:bg-white/[0.14]"
                   >
-                    {isFa ? 'تهیه لایسنس پرو (LAN)' : 'Get Pro (LAN) License'}
+                    {isFa ? 'تهیه لایسنس پرو LAN' : 'Get Pro (LAN) License'}
                   </AppLink>
                 ) : (
                   <a
@@ -378,7 +378,7 @@ export function PricingSection({
                 >
                   {(
                     [
-                      { id: 'pro_lan', label: isFa ? 'پرو (LAN)' : 'Pro (LAN)' },
+                      { id: 'pro_lan', label: isFa ? 'پرو LAN' : 'Pro (LAN)' },
                       { id: 'pro', label: isFa ? 'کلود' : 'Cloud' },
                     ] as const
                   ).map((opt) => (
@@ -470,11 +470,11 @@ export function PricingSection({
                   <span>
                     {calcMode === 'pro_lan'
                       ? isFa
-                        ? 'سقف شبکه داخلی (LAN): ۲۵ کاربر'
+                        ? 'سقف شبکه دفتر: ۲۵ کاربر'
                         : 'Office LAN ceiling: 25 seats'
                       : isFa
-                        ? 'مقیاس‌پذیر تا ۵۰۰ کاربر ابری'
-                        : 'Scales up to 500 Cloud seats'}
+                        ? 'تا ۵۰۰ کاربر در کلود'
+                        : 'Up to 500 Cloud seats'}
                   </span>
                 </div>
               </div>
@@ -486,7 +486,7 @@ export function PricingSection({
                 <p className="text-[12.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
                   {calcMode === 'pro_lan'
                     ? isFa
-                      ? `پرو (LAN) · ${formatLocalizedNumber(clampedSeats, locale)} کاربر`
+                      ? `پرو LAN · ${formatLocalizedNumber(clampedSeats, locale)} کاربر`
                       : `Pro (LAN) · ${clampedSeats} seats`
                     : isFa
                       ? `کلود · ${formatLocalizedNumber(clampedSeats, locale)} کاربر`
@@ -542,7 +542,7 @@ export function PricingSection({
                     onNavigate={onNavigate}
                     className="emil-press flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#1d1d1f] px-5 text-[13.5px] font-medium text-white hover:bg-[#333336] dark:bg-white/[0.12] dark:text-[#fafafa] dark:ring-1 dark:ring-white/[0.14] dark:hover:bg-white/[0.18]"
                   >
-                    {isFa ? 'درخواست لایسنس پرو (LAN)' : 'Request Pro (LAN) License'}
+                    {isFa ? 'درخواست لایسنس پرو LAN' : 'Request Pro (LAN) License'}
                   </AppLink>
                 )}
               </div>
@@ -554,12 +554,12 @@ export function PricingSection({
         <div className="flex flex-col items-start justify-between gap-4 border-t border-black/[0.07] bg-black/[0.02] px-6 py-5 dark:border-white/[0.08] dark:bg-white/[0.025] sm:flex-row sm:items-center sm:px-8 lg:px-9">
           <div>
             <h4 className="text-[15.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-              {isFa ? 'استقرار اختصاصی (Self-Hosted)' : 'Self-Hosted Deployment'}
+              {isFa ? 'استقرار اختصاصی' : 'Self-Hosted Deployment'}
             </h4>
             <p className="mt-1 text-[13.5px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
-                ? 'استقرار اختصاصی روی زیرساخت خودتان یا هر مدل متناسب با نیاز سازمان شما با شرایط توافقی.'
-                : 'Dedicated self-hosted deployment or any model tailored to your organization, priced by agreement.'}
+                ? 'استقرار روی سرور خودتان یا مدل اختصاصی متناسب با سازمان شما، با شرایط توافقی.'
+                : 'Deploy on your own servers or in a setup tailored to your company. Custom terms.'}
             </p>
           </div>
           <a
@@ -584,8 +584,8 @@ export function PricingSection({
         }`}
       >
         {isFa
-          ? 'تضمین کاربران قبلی: نصب‌های قبلی دسکتاپ (نسخه ۱.۰.۹ و قبل‌تر) که ۲ یا ۳ کاربر فعال داشته‌اند، هنگام بروزرسانی به‌طور خودکار ظرفیت و دسترسی شبکه داخلی دفتر خود را حفظ می‌کنند.'
-          : 'Grandfathering guarantee: Pre-existing Desktop installations (v1.0.9 and earlier) with 2 or 3 active users automatically retain their existing seats and Office LAN access when upgrading.'}
+          ? 'کاربران نسخه‌های ۱.۰.۹ و قبل‌تر دسکتاپ با ۲ یا ۳ کاربر فعال، پس از بروزرسانی نیز ظرفیت و دسترسی شبکه دفتر خود را حفظ می‌کنند.'
+          : 'Already on Desktop v1.0.9 or earlier with 2–3 active users? Your seats and Office LAN access stay intact when you update.'}
       </p>
     </div>
   );

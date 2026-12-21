@@ -55,8 +55,8 @@ export function AboutView({ locale, onNavigate }: AboutViewProps) {
         },
         {
           num: '04.',
-          title: 'Server-Authoritative Privacy & Editorial Calm',
-          body: 'Quiet, uncluttered usability paired with strict Debit === Credit double-entry accounting, server-enforced sales rep privacy across UI and AI Copilot, and immutable audit trails.',
+          title: 'Simple Interface, Serious Controls',
+          body: 'A clean, calm interface that teams actually enjoy using—backed by true double-entry accounting, server-enforced data privacy across the app and AI Copilot, and a complete audit log.',
         },
       ];
 

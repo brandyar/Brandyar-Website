@@ -66,11 +66,11 @@ export function SolutionsView({
           kicker: 'ادامه کار بدون نیاز به اینترنت',
           title: 'کار صددرصد آفلاین و همگام‌سازی لحظه‌ای شبکه داخلی دفتر',
           summary:
-            'قطع اینترنت نباید فروش، صدور فاکتور، انبار و حسابداری شرکت را متوقف کند. نسخه دسکتاپ برندیار بدون نیاز به اینترنت و بدون نصب هیچ سرور جداگانه‌ای کار می‌کند و روی شبکه داخلی دفتر (LAN) تغییرات همکاران به‌صورت زنده و بدون نیاز به رفرش صفحه نمایش داده می‌شود.',
+            'قطع اینترنت نباید فروش، صدور فاکتور، انبار و حسابداری شرکت را متوقف کند. نسخه دسکتاپ برندیار بدون نیاز به اینترنت و سرور جداگانه کار می‌کند و روی شبکه داخلی دفتر تغییرات همکاران به‌صورت زنده و بدون رفرش نمایش داده می‌شود.',
           points: [
-            'همگام‌سازی لحظه‌ای چندکاربره: تغییرات همکاران روی شبکه داخلی دفتر (پرو LAN) و کلود بدون رفرش صفحه نمایش داده می‌شود',
-            'شروع تک‌کاربره رایگان (شروع) یا لایسنس امضاشده پرو (LAN) (۱۰ تا ۲۵ کاربر، ماهانه یا سالانه با ۱۴ روز دوره تنفس)',
-            'انتقال کامل و دوطرفه اطلاعات هر زمان قصد مهاجرت به نسخه ابری (یا برگشت به آفلاین) را داشتید',
+            'همگام‌سازی زنده چندکاربره: تغییرات همکاران روی شبکه دفتر و کلود بدون رفرش صفحه دیده می‌شود',
+            'شروع تک‌کاربره رایگان یا لایسنس پرو LAN (۱۰ تا ۲۵ کاربر، ماهانه یا سالانه با ۱۴ روز دوره تنفس)',
+            'انتقال کامل و دوطرفه اطلاعات هر زمان قصد مهاجرت به کلود یا برگشت به دسکتاپ را داشتید',
           ],
           ctaRoute: 'download' as RouteId,
           ctaLabel: 'دانلود رایگان نسخه دسکتاپ',
@@ -158,11 +158,11 @@ export function SolutionsView({
           kicker: 'Financial Rigor, Direct Invoicing & Regional Tax',
           title: 'Replace Fragile Spreadsheets with 12-Part Double-Entry Finance',
           summary:
-            'Brandyar delivers 12 complete Finance tools, including direct manual/ad-hoc invoicing without pre-entering inventory products, Bank/Cash/POS Treasury, 6-state Checks, Chart of Accounts, immutable General Ledger (Debit === Credit), live P&L, Balance Sheet, and multi-currency FX.',
+            'Brandyar includes 12 financial tools: direct manual invoicing without pre-entering inventory items, bank/cash/POS treasury, 6-state checks, Chart of Accounts, balanced General Ledger, live P&L, Balance Sheet, and multi-currency FX.',
           points: [
-            'Issue direct manual/ad-hoc invoices without pre-entering inventory products, plus editable customer value (LTV), ideal for service teams',
-            'Automatic balanced journal postings on order confirmation, settlements, returns, and vendor bills',
-            'Server-side PEPPOL BIS 3.0 UBL 2.1 XML, EU Reverse Charge, UAE TRN & KSA ZATCA TLV QR',
+            'Issue direct manual invoices without pre-entering inventory products, plus editable customer value (LTV) for service teams',
+            'Automatic balanced journal entries when orders confirm, invoices settle, or bills are recorded',
+            'Built-in PEPPOL BIS 3.0 UBL 2.1 XML, EU Reverse Charge, UAE TRN, and KSA ZATCA QR',
           ],
           ctaRoute: 'product-modules' as RouteId,
           ctaLabel: 'Inspect 12 Finance tools',

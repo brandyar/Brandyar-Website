@@ -28,18 +28,18 @@ export function PricingView({
         <div className="mx-auto mb-12 max-w-[780px] px-5 text-center sm:px-8">
           <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
             {isFa
-              ? 'قیمت‌گذاری شفاف · ۱۰ کاربر پایه در پرو (LAN) و کلود · ۲ ماه رایگان در پرداخت سالانه'
-              : 'Transparent Pricing · 10 Base Seats on Pro (LAN) & Cloud · 2 Months Free Annually'}
+              ? 'تعرفه شفاف · ۱۰ کاربر پایه · ۲ ماه رایگان در پرداخت سالانه'
+              : 'Simple Pricing · 10 Base Seats · 2 Months Free Annually'}
           </p>
           <h1 className="mt-3 text-[36px] font-semibold leading-[1.1] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[54px]">
             {isFa
-              ? 'با پلن شروع رایگان آغاز کنید؛ با رشد تیم مقیاس‌پذیر شوید.'
-              : 'Start free locally. Scale to Office LAN or Cloud as you grow.'}
+              ? 'با پلن شروع رایگان آغاز کنید؛ با رشد تیم ارتقا دهید.'
+              : 'Start free on your computer. Upgrade as your team grows.'}
           </h1>
           <p className="mt-5 text-[17px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
             {isFa
-              ? '۳ پلن شفاف (شروع، پرو LAN تا ۲۵ کاربر، کلود تا ۵۰۰ کاربر) به همراه محاسبه‌گر سازمانی برای ۱۰ کاربر به بالا و استقرار اختصاصی توافقی.'
-              : 'Three transparent tiers—Start (1 seat), Pro (LAN, 10–25 seats), and Cloud (10–500 seats)—plus an Enterprise calculator and custom Self-Hosted deployment.'}
+              ? 'سه پلن روشن: شروع رایگان، پرو LAN تا ۲۵ کاربر، و کلود تا ۵۰۰ کاربر؛ به‌همراه ماشین‌حساب تیمی و استقرار اختصاصی.'
+              : 'Three clear plans—Start (free for 1), Pro (LAN, 10–25 seats), and Cloud (10–500 seats)—plus an Enterprise seat calculator and Self-Hosted option.'}
           </p>
         </div>
 
@@ -57,17 +57,17 @@ export function PricingView({
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
           <div className="max-w-2xl">
             <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
-              {isFa ? 'مسیر رشد طبیعی بدون اجبار به اشتراک' : 'Zero-Friction Upgrade Path'}
+              {isFa ? 'ارتقا فقط وقتی لازم شد' : 'Upgrade When Ready'}
             </p>
             <h2 className="mt-2.5 text-[28px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[36px]">
               {isFa
-                ? 'چه زمانی تیم‌ها از پلن شروع به پرو (LAN) یا کلود ارتقا می‌دهند؟'
-                : 'Four natural moments when teams upgrade from Start.'}
+                ? 'چه زمانی تیم‌ها از پلن شروع ارتقا می‌دهند؟'
+                : 'When teams move up from Start.'}
             </h2>
             <p className="mt-3 text-[15.5px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
-                ? 'پلن شروع برای استفاده تک‌کاربره هیچ تاریخ انقضایی ندارد. هر زمان تیم شما بزرگ‌تر شد، با لایسنس پرو (LAN) (ماهانه یا سالانه، ۱۰ کاربر پایه تا ۲۵ نفر) در شبکه دفتر کار کنید یا به نسخه کلود منتقل شوید.'
-                : 'Start stays free forever for single-PC use. Whenever your team grows, activate a monthly or annual Pro (LAN) license over office Wi-Fi or transfer your entire workspace to Cloud in one click.'}
+                ? 'پلن شروع برای استفاده تک‌کاربره هیچ تاریخ انقضایی ندارد. هر زمان تیم شما بزرگ‌تر شد، لایسنس پرو LAN بگیرید یا فضای کاری خود را به کلود منتقل کنید.'
+                : 'Start never expires for solo use. When your team grows, activate Pro (LAN) on your office network or move your workspace to Cloud.'}
             </p>
           </div>
 
@@ -76,45 +76,45 @@ export function PricingView({
               ? [
                   {
                     step: '۰۱',
-                    title: 'اضافه کردن همکاران روی شبکه داخلی دفتر',
-                    body: 'وقتی می‌خواهید ۱۰ تا ۲۵ همکار بدون وابستگی به اینترنت با لایسنس ماهانه یا سالانه امضاشده در دفتر هم‌زمان کار کنند.',
+                    title: 'اضافه کردن همکاران در دفتر',
+                    body: 'وقتی ۱۰ تا ۲۵ همکار می‌خواهند بدون نیاز به اینترنت روی شبکه داخلی دفتر هم‌زمان کار کنند.',
                   },
                   {
                     step: '۰۲',
-                    title: 'دسترسی خارج از دفتر و فروشگاه آنلاین',
-                    body: 'وقتی نیاز به دسترسی موبایل و وب، فروشگاه ۵ قالبه متصل به انبار، پورتال مشتری و لینک پرداخت آنلاین زیبال دارید.',
+                    title: 'کار خارج از دفتر و فروشگاه آنلاین',
+                    body: 'وقتی دسترسی از موبایل و وب، فروشگاه ۵ قالبه متصل به انبار، پنل مشتری و لینک پرداخت آنلاین می‌خواهید.',
                   },
                   {
                     step: '۰۳',
-                    title: 'گسترش تیم فروش و کنترل شعب',
-                    body: 'وقتی مدیر فروش نیاز به محدوده مشاهده داده ۳ سطحی (خودش، دپارتمان، کل سازمان) و محاسبه پورسانت پلکانی دارد.',
+                    title: 'گسترش تیم فروش و شعب',
+                    body: 'وقتی مدیر فروش دسترسی ۳ سطحی (فرد، دپارتمان، کل شرکت) و محاسبه پورسانت پلکانی می‌خواهد.',
                   },
                   {
                     step: '۰۴',
-                    title: 'دستیار هوشمند، وب‌هوک و اتصال سامانه‌ها',
-                    body: 'وقتی می‌خواهید گزارش‌گیری با دستیار هوشمند (۱۸ ابزار)، اتصال به اتوماسیون و API را برای تیم فعال کنید.',
+                    title: 'دستیار هوشمند و اتصال ابزارها',
+                    body: 'وقتی گزارش‌گیری سریع با دستیار هوشمند، وب‌هوک‌های اتوماسیون و API را برای تیم فعال می‌کنید.',
                   },
                 ]
               : [
                   {
                     step: '01',
-                    title: 'Adding teammates on Office LAN',
-                    body: 'Activate a signed monthly or annual Pro (LAN) license to connect 10 to 25 teammates over office Wi-Fi or Ethernet.',
+                    title: 'Adding teammates in the office',
+                    body: 'Activate a monthly or annual Pro (LAN) license so 10 to 25 people can work together over office Wi-Fi.',
                   },
                   {
                     step: '02',
-                    title: 'Remote teams & Online Storefront',
-                    body: 'Move to Cloud for anywhere access, 5-theme inventory-synced storefront, Client Portal, and Stripe/PayPal links.',
+                    title: 'Remote work & online store',
+                    body: 'Move to Cloud for anywhere access, a live-stock 5-theme store, Client Portal, and Stripe or PayPal links.',
                   },
                   {
                     step: '03',
-                    title: 'Scaling multi-rep sales & branches',
-                    body: 'Manage distributed reps with 3-level Row-Level Data Scope (own, department, or all) and automated tiered commission payroll.',
+                    title: 'Growing sales teams & branches',
+                    body: 'Give managers 3-level data scope (own, department, or all) and automatic tiered sales commissions.',
                   },
                   {
                     step: '04',
-                    title: 'Activating AI Copilot, Webhooks & API',
-                    body: 'Connect the 18-tool permission-aware AI Copilot, n8n/Zapier webhooks, and Scoped API keys across your team.',
+                    title: 'AI Copilot, webhooks & API',
+                    body: 'Turn on the 18-tool AI Copilot, n8n/Zapier webhooks, and scoped API keys for your workspace.',
                   },
                 ]
             ).map((trigger) => (
@@ -155,13 +155,13 @@ export function PricingView({
                     {isFa ? 'شروع' : 'Start'}
                   </th>
                   <th className="px-4 py-4 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                    {isFa ? 'پرو (LAN)' : 'Pro (LAN)'}
+                    {isFa ? 'پرو LAN' : 'Pro (LAN)'}
                   </th>
                   <th className="px-4 py-4 text-start font-semibold text-[#0071e3] dark:text-[#2997ff]">
                     {isFa ? 'کلود' : 'Cloud'}
                   </th>
                   <th className="px-4 py-4 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                    {isFa ? 'استقرار اختصاصی (Self-Hosted)' : 'Self-Hosted'}
+                    {isFa ? 'استقرار اختصاصی' : 'Self-Hosted'}
                   </th>
                 </tr>
               </thead>
@@ -186,9 +186,7 @@ export function PricingView({
         <div className="mx-auto max-w-[840px] px-5 sm:px-8">
           <div className="text-center">
             <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
-              {isFa
-                ? `${new Intl.NumberFormat('fa-IR').format(FAQ_ITEMS.length)} پرسش و پاسخ واقعی`
-                : `${FAQ_ITEMS.length} Authentic Questions & Answers`}
+              {isFa ? 'سوالات پرتکرار' : 'FAQ'}
             </p>
             <h2 className="mt-2 text-[30px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[38px]">
               {isFa ? 'سوالات متداول درباره تعرفه و امکانات' : 'Frequently Asked Questions'}

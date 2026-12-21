@@ -95,7 +95,7 @@ function getCoreModuleChildren(locale: SupportedLocale): { routeId: RouteId; lab
       { routeId: 'module-projects-contracts', label: 'پروژه و قرارداد', desc: 'کانبان، زمان‌سنج و قسط‌بندی' },
       { routeId: 'module-hr-payroll', label: 'حقوق و پورسانت', desc: 'پورسانت پلکانی و فیش حقوقی' },
       { routeId: 'module-storefront', label: 'فروشگاه آنلاین', desc: '۵ قالب متصل به انبار' },
-      { routeId: 'module-offline-lan', label: 'محلی و شبکه دفتر', desc: 'شروع (۱ نفر) و پرو (LAN)' },
+      { routeId: 'module-offline-lan', label: 'محلی و شبکه دفتر', desc: 'شروع ۱ نفره و پرو LAN' },
     ];
   }
   return [
@@ -534,7 +534,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                 : 'text-[#6e6e73] dark:text-[#b4b4bd]'
             }`}
           >
-            {isFa ? 'شروع (رایگان)' : 'Start'}
+            {isFa ? 'شروع' : 'Start'}
           </AppLink>
 
           <AppLink
@@ -772,7 +772,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                 onNavigate={navigateAndClose}
                 className="flex min-h-[44px] items-center rounded-xl px-2 text-[15px] font-medium text-[#1d1d1f] hover:bg-[#f5f5f7] dark:text-[#fafafa] dark:hover:bg-white/[0.06]"
               >
-                {isFa ? 'شروع (رایگان)' : 'Start (Free)'}
+                {isFa ? 'شروع' : 'Start'}
               </AppLink>
               <AppLink
                 locale={locale}
