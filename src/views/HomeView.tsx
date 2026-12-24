@@ -231,8 +231,8 @@ export function HomeView({
           <div className="mx-auto max-w-[820px] text-center">
             <p className="emil-hero-stagger emil-stagger-1 text-[13.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
-                ? 'نرم‌افزار یکپارچه کسب‌وکار · شروع، پرو LAN، کلود و استقرار اختصاصی'
-                : 'Business OS · Start, Pro (LAN), Cloud & Self-Hosted'}
+                ? 'سیستم‌عامل کسب‌وکار · ماژولار و قابل توسعه'
+                : 'Business OS · Modular & Built to Grow'}
             </p>
 
             <h1 className="emil-hero-stagger emil-stagger-2 mt-4 text-[38px] font-semibold leading-[1.1] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[56px]">
@@ -243,8 +243,8 @@ export function HomeView({
 
             <p className="emil-hero-stagger emil-stagger-3 mx-auto mt-6 max-w-[700px] text-[17.5px] leading-[1.72] text-[#6e6e73] dark:text-[#b4b4bd]">
               {isFa
-                ? 'رایگان شروع کنید، آفلاین کار کنید و با سرعت خودتان رشد کنید. هر زمان آماده بودید، تیم خود را روی شبکه داخلی دفتر اضافه کنید یا به کلود بروید.'
-                : "Start free, work offline, and grow at your own pace. Add your team over Office LAN or move to the cloud whenever you're ready."}
+                ? 'از مدیریت مشتریان و فروش تا موجودی، مالی و عملیات کسب‌وکار؛ همه را در یک سیستم یکپارچه مدیریت کنید. رایگان و آفلاین شروع کنید و هر زمان آماده بودید، به شبکه داخلی یا کلود گسترش دهید.'
+                : "From CRM and sales to inventory, finance, and daily operations—run it all in one connected system. Start free offline, and expand to Office LAN or the cloud whenever you're ready."}
             </p>
 
             {/* Primary PLG CTA stack: Free Desktop Download + 30-Day Cloud Trial below */}
