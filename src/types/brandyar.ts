@@ -1,4 +1,6 @@
-export type Lang = 'fa' | 'en';
+import type { LocalizedRecord, SupportedLocale } from '../i18n/config';
+
+export type Lang = SupportedLocale;
 
 export type PageId = 'home' | 'modules' | 'download' | 'demo';
 
@@ -58,10 +60,8 @@ export interface PlansPayload {
   fetchedAt: string;
 }
 
-export interface BilingualText {
-  fa: string;
-  en: string;
-}
+export type BilingualText = LocalizedRecord<string>;
+export type LocalizedStringList = LocalizedRecord<string[]>;
 
 export interface FlowStepItem {
   id: string;
@@ -70,7 +70,7 @@ export interface FlowStepItem {
   title: BilingualText;
   shortLabel: BilingualText;
   summary: BilingualText;
-  highlights: { fa: string[]; en: string[] };
+  highlights: LocalizedStringList;
   screenshot: ScreenshotKey;
   secondaryScreenshot?: ScreenshotKey;
   windowLabel: BilingualText;
@@ -82,7 +82,7 @@ export interface DeploymentModeItem {
   title: BilingualText;
   subtitle: BilingualText;
   description: BilingualText;
-  points: { fa: string[]; en: string[] };
+  points: LocalizedStringList;
   ctaLabel: BilingualText;
   ctaAction: 'download' | 'cloud' | 'demo';
   featured?: boolean;
@@ -103,8 +103,8 @@ export interface AudienceTabItem {
   headline: BilingualText;
   description: BilingualText;
   painPoint: BilingualText;
-  capabilities: { fa: string[]; en: string[] };
-  modulesUsed: { fa: string[]; en: string[] };
+  capabilities: LocalizedStringList;
+  modulesUsed: LocalizedStringList;
   screenshot: ScreenshotKey;
 }
 
@@ -116,8 +116,8 @@ export interface ModuleDetailItem {
   tagline: BilingualText;
   editionNote?: BilingualText;
   description: BilingualText;
-  subSections: { fa: string[]; en: string[] };
-  capabilities: { fa: string[]; en: string[] };
+  subSections: LocalizedStringList;
+  capabilities: LocalizedStringList;
   screenshot?: ScreenshotKey;
 }
 

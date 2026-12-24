@@ -5,7 +5,9 @@ import type { ThemeMode } from '../hooks/useTheme';
 import {
   ENABLED_LOCALES,
   LOCALE_REGISTRY,
+  pickLocale,
   resolveRouteForLocale,
+  type LocalizedRecord,
   type RouteId,
   type SupportedLocale,
 } from '../i18n/config';
@@ -21,65 +23,86 @@ interface NavbarProps {
 
 interface NavChild {
   routeId: RouteId;
-  label: { fa: string; en: string };
-  desc: { fa: string; en: string };
+  label: LocalizedRecord<string>;
+  desc: LocalizedRecord<string>;
 }
 
 const PRODUCT_CHILDREN: NavChild[] = [
   {
     routeId: 'product-overview',
-    label: { fa: 'نمای کلی', en: 'Overview' },
+    label: { fa: 'نمای کلی', en: 'Overview', de: 'Überblick', it: 'Panoramica', es: 'Resumen' },
     desc: {
       fa: 'چرخه متصل سرنخ تا حسابداری',
       en: 'Connected flow, local or cloud',
+      de: 'Vernetzter Ablauf, lokal & Cloud',
+      it: 'Flusso connesso, locale o cloud',
+      es: 'Flujo conectado, local o cloud',
     },
   },
   {
     routeId: 'product-modules',
-    label: { fa: 'امکانات', en: 'Features' },
+    label: { fa: 'امکانات', en: 'Features', de: 'Funktionen', it: 'Funzionalità', es: 'Funciones' },
     desc: {
       fa: '۱۴ بخش یکپارچه در یک سیستم',
       en: '14 unified business modules',
+      de: '14 integrierte Geschäftsmodule',
+      it: '14 moduli aziendali integrati',
+      es: '14 módulos empresariales unidos',
     },
   },
   {
     routeId: 'product-automation',
-    label: { fa: 'اتوماسیون', en: 'Automation' },
+    label: { fa: 'اتوماسیون', en: 'Automation', de: 'Automatisierung', it: 'Automazioni', es: 'Automatización' },
     desc: {
       fa: 'قوانین خودکار و وب‌هوک‌ها',
       en: 'Smart rules, triggers & webhooks',
+      de: 'Regeln, Auslöser & Webhooks',
+      it: 'Regole, trigger e webhook',
+      es: 'Reglas, disparadores y webhooks',
     },
   },
   {
     routeId: 'product-ai',
-    label: { fa: 'هوش مصنوعی', en: 'AI & Copilot' },
+    label: { fa: 'هوش مصنوعی', en: 'AI & Copilot', de: 'KI & Copilot', it: 'AI e Copilot', es: 'IA y Copilot' },
     desc: {
       fa: 'دستیار هوشمند و سرور MCP',
       en: '18 AI tools & MCP server',
+      de: '18 KI-Tools & MCP-Server',
+      it: '18 strumenti AI e server MCP',
+      es: '18 herramientas IA y servidor MCP',
     },
   },
   {
     routeId: 'product-integrations',
-    label: { fa: 'یکپارچه‌سازی‌ها', en: 'Integrations' },
+    label: { fa: 'یکپارچه‌سازی‌ها', en: 'Integrations', de: 'Integrationen', it: 'Integrazioni', es: 'Integraciones' },
     desc: {
       fa: 'زیبال، مؤدیان و کلیدهای API',
       en: 'Stripe, PayPal, API & e-invoicing',
+      de: 'Stripe, PayPal, API & E-Rechnung',
+      it: 'Stripe, PayPal, API ed e-fattura',
+      es: 'Stripe, PayPal, API y factura-e',
     },
   },
   {
     routeId: 'security',
-    label: { fa: 'امنیت و دسترسی', en: 'Security & Privacy' },
+    label: { fa: 'امنیت و دسترسی', en: 'Security & Privacy', de: 'Sicherheit & Datenschutz', it: 'Sicurezza e Privacy', es: 'Seguridad y Privacidad' },
     desc: {
       fa: 'تفکیک سطوح و گزارش تغییرات',
       en: 'Row-level scope & audit logs',
+      de: '3-Stufen-Zugriff & Audit-Logs',
+      it: 'Permessi a 3 livelli e log audit',
+      es: 'Privacidad 3 niveles y auditoría',
     },
   },
   {
     routeId: 'deploy-self-hosted',
-    label: { fa: 'استقرار اختصاصی', en: 'Self-Hosted' },
+    label: { fa: 'استقرار اختصاصی', en: 'Self-Hosted', de: 'Self-Hosted', it: 'Self-Hosted', es: 'Self-Hosted' },
     desc: {
       fa: 'نصب روی سرور سازمان شما',
       en: 'Private enterprise deployment',
+      de: 'Betrieb auf eigener Infrastruktur',
+      it: 'Installazione su server dedicato',
+      es: 'Despliegue en tu infraestructura',
     },
   },
 ];
@@ -98,6 +121,45 @@ function getCoreModuleChildren(locale: SupportedLocale): { routeId: RouteId; lab
       { routeId: 'module-offline-lan', label: 'محلی و شبکه دفتر', desc: 'شروع ۱ نفره و پرو LAN' },
     ];
   }
+  if (locale === 'de') {
+    return [
+      { routeId: 'module-crm', label: 'CRM & Pipeline', desc: 'Kundenakte 360° & Kanban' },
+      { routeId: 'module-sales-invoicing', label: 'Vertrieb & Rechnungen', desc: 'Angebote, Aufträge & Belege' },
+      { routeId: 'module-accounting', label: 'Buchhaltung', desc: 'Doppelte Buchführung & Kasse' },
+      { routeId: 'module-global-invoicing', label: 'E-Rechnung & Steuern', desc: 'PEPPOL UBL, EU-USt & ZATCA' },
+      { routeId: 'module-inventory', label: 'Lagerverwaltung', desc: 'Mehrlager-Bestand & Kardex' },
+      { routeId: 'module-projects-contracts', label: 'Projekte & Verträge', desc: 'Kanban, Zeiten & Meilensteine' },
+      { routeId: 'module-hr-payroll', label: 'HR & Provisionen', desc: 'Staffelprovision & Abrechnung' },
+      { routeId: 'module-storefront', label: 'Onlineshop', desc: '5 Themes live am Lager' },
+      { routeId: 'module-offline-lan', label: 'Lokal & Büronetz (LAN)', desc: 'Start (1 Platz) & Pro (LAN)' },
+    ];
+  }
+  if (locale === 'it') {
+    return [
+      { routeId: 'module-crm', label: 'CRM e Pipeline', desc: 'Cliente 360° e bacheca Kanban' },
+      { routeId: 'module-sales-invoicing', label: 'Vendite e Fatture', desc: 'Preventivi, ordini e fatturazione' },
+      { routeId: 'module-accounting', label: 'Contabilità', desc: 'Partita doppia e tesoreria' },
+      { routeId: 'module-global-invoicing', label: 'Fattura Elettronica', desc: 'PEPPOL UBL, IVA UE e ZATCA' },
+      { routeId: 'module-inventory', label: 'Magazzino', desc: 'Multi-deposito e movimenti' },
+      { routeId: 'module-projects-contracts', label: 'Progetti e Contratti', desc: 'Kanban, ore e traguardi' },
+      { routeId: 'module-hr-payroll', label: 'HR e Provvigioni', desc: 'Scaglioni vendite e cedolini' },
+      { routeId: 'module-storefront', label: 'Store Online', desc: '5 temi sincronizzati live' },
+      { routeId: 'module-offline-lan', label: 'Locale e Rete LAN', desc: 'Start (1 utente) e Pro (LAN)' },
+    ];
+  }
+  if (locale === 'es') {
+    return [
+      { routeId: 'module-crm', label: 'CRM y Embudo', desc: 'Cliente 360° y ventas Kanban' },
+      { routeId: 'module-sales-invoicing', label: 'Ventas y Facturación', desc: 'Presupuestos, pedidos y facturas' },
+      { routeId: 'module-accounting', label: 'Contabilidad', desc: 'Partida doble y tesorería' },
+      { routeId: 'module-global-invoicing', label: 'Factura Electrónica', desc: 'PEPPOL UBL, IVA UE y ZATCA' },
+      { routeId: 'module-inventory', label: 'Inventario', desc: 'Stock multialmacén y kárdex' },
+      { routeId: 'module-projects-contracts', label: 'Proyectos y Contratos', desc: 'Kanban, tiempos e hitos' },
+      { routeId: 'module-hr-payroll', label: 'RR. HH. y Comisiones', desc: 'Comisiones escalonadas y nómina' },
+      { routeId: 'module-storefront', label: 'Tienda Online', desc: '5 temas conectados al stock' },
+      { routeId: 'module-offline-lan', label: 'Local y Red LAN', desc: 'Start (1 usuario) y Pro (LAN)' },
+    ];
+  }
   return [
     { routeId: 'module-crm', label: 'CRM & Pipeline', desc: 'Customer 360° & Kanban deals' },
     { routeId: 'module-sales-invoicing', label: 'Sales & Invoicing', desc: 'Orders, quotes & auto-invoicing' },
@@ -114,42 +176,57 @@ function getCoreModuleChildren(locale: SupportedLocale): { routeId: RouteId; lab
 const DOCS_CHILDREN: NavChild[] = [
   {
     routeId: 'docs-api',
-    label: { fa: 'مرجع API', en: 'API Reference' },
+    label: { fa: 'مرجع API', en: 'API Reference', de: 'API-Referenz', it: 'Riferimento API', es: 'Referencia API' },
     desc: {
       fa: 'کلیدهای API و سرور MCP',
       en: 'Scoped keys, endpoints & MCP',
+      de: 'API-Schlüssel, Endpunkte & MCP',
+      it: 'Chiavi API, endpoint e MCP',
+      es: 'Claves API, endpoints y MCP',
     },
   },
   {
     routeId: 'docs-documentation',
-    label: { fa: 'راهنمای فنی', en: 'Documentation' },
+    label: { fa: 'راهنمای فنی', en: 'Documentation', de: 'Dokumentation', it: 'Documentazione', es: 'Documentación' },
     desc: {
       fa: 'نصب دسکتاپ، LAN و انتقال',
       en: 'Setup, LAN sync & migration',
+      de: 'Einrichtung, LAN & Transfer',
+      it: 'Configurazione, LAN e migrazione',
+      es: 'Instalación, LAN y migración',
     },
   },
   {
     routeId: 'docs-ecosystem',
-    label: { fa: 'اکوسیستم', en: 'Ecosystem' },
+    label: { fa: 'اکوسیستم', en: 'Ecosystem', de: 'Ökosystem', it: 'Ecosistema', es: 'Ecosistema' },
     desc: {
       fa: 'دسکتاپ، فروشگاه و پنل مشتری',
       en: 'Desktop, storefront & portal',
+      de: 'Desktop, Shop & Kundenportal',
+      it: 'Desktop, store e portale clienti',
+      es: 'Escritorio, tienda y portal',
     },
   },
   {
     routeId: 'tools',
-    label: { fa: 'ابزارهای رایگان', en: 'Free Calculators' },
+    label: { fa: 'ابزارهای رایگان', en: 'Free Calculators', de: 'Kostenlose Rechner', it: 'Calcolatori Gratis', es: 'Calculadoras Gratis' },
     desc: {
       fa: 'محاسبه‌گر پورسانت و مالیات',
       en: 'Commission, VAT & cost tools',
+      de: 'Provision, USt & Kostenrechner',
+      it: 'Provvigioni, IVA e risparmio',
+      es: 'Comisiones, IVA y ahorro',
     },
   },
   {
     routeId: 'changelog',
-    label: { fa: 'تاریخچه نسخه‌ها', en: 'Changelog' },
+    label: { fa: 'تاریخچه نسخه‌ها', en: 'Changelog', de: 'Änderungsprotokoll', it: 'Novità', es: 'Novedades' },
     desc: {
       fa: 'آخرین آپدیت‌های برندیار',
       en: 'Latest releases & updates',
+      de: 'Aktuelle Releases & Updates',
+      it: 'Ultimi rilasci e aggiornamenti',
+      es: 'Últimas versiones y mejoras',
     },
   },
 ];
@@ -161,6 +238,33 @@ function getIndustrySolutionChildren(locale: SupportedLocale): { routeId: RouteI
       { routeId: 'solution-wholesale', label: 'پخش و بازرگانی', desc: 'چندانباره، چک و فروش B2B' },
       { routeId: 'solution-agencies', label: 'آژانس‌ها و خدمات', desc: 'قرارداد مرحله‌ای و پنل مشتری' },
       { routeId: 'solution-retail', label: 'فروشگاه‌ها', desc: 'فروش آنلاین متصل به انبار' },
+    ];
+  }
+  if (locale === 'de') {
+    return [
+      { routeId: 'solution-sales-teams', label: 'Vertriebsteams', desc: 'Datenschutz & Staffelprovision' },
+      { routeId: 'solution-wholesale', label: 'Großhandel & B2B', desc: 'Mehrlager-Bestand & Einkauf' },
+      { routeId: 'solution-agencies', label: 'Agenturen & Services', desc: 'Meilensteine, Zeiten & Portal' },
+      { routeId: 'solution-retail', label: 'Handel & Shops', desc: 'Onlineshop live am Lager' },
+      { routeId: 'solution-international', label: 'International & Export', desc: 'Mehrwährung FX & E-Rechnung' },
+    ];
+  }
+  if (locale === 'it') {
+    return [
+      { routeId: 'solution-sales-teams', label: 'Team Vendite', desc: 'Privacy agenti e provvigioni' },
+      { routeId: 'solution-wholesale', label: 'Ingrosso e B2B', desc: 'Magazzino multi-sede e ordini' },
+      { routeId: 'solution-agencies', label: 'Agenzie e Servizi', desc: 'Traguardi, ore e portale clienti' },
+      { routeId: 'solution-retail', label: 'Negozi e Retail', desc: 'Store sincronizzato alle scorte' },
+      { routeId: 'solution-international', label: 'Internazionale ed Export', desc: 'Multi-valuta FX ed e-fattura' },
+    ];
+  }
+  if (locale === 'es') {
+    return [
+      { routeId: 'solution-sales-teams', label: 'Equipos de Ventas', desc: 'Privacidad y comisiones' },
+      { routeId: 'solution-wholesale', label: 'Mayoristas y B2B', desc: 'Stock multialmacén y compras' },
+      { routeId: 'solution-agencies', label: 'Agencias y Servicios', desc: 'Hitos, tiempos y portal cliente' },
+      { routeId: 'solution-retail', label: 'Comercio y Tiendas', desc: 'Tienda conectada al inventario' },
+      { routeId: 'solution-international', label: 'Internacional y Export', desc: 'Multidivisa FX y factura-e' },
     ];
   }
   return [
@@ -181,6 +285,30 @@ function getComparisonChildren(locale: SupportedLocale): { routeId: RouteId; lab
       { routeId: 'compare-all-in-one', label: 'یکپارچه یا جداگانه' },
     ];
   }
+  if (locale === 'de') {
+    return [
+      { routeId: 'compare-spreadsheets', label: 'vs. Tabellen' },
+      { routeId: 'compare-offline-vs-cloud', label: 'Lokal vs. Cloud' },
+      { routeId: 'compare-odoo', label: 'vs. Odoo' },
+      { routeId: 'compare-zoho', label: 'vs. Zoho' },
+    ];
+  }
+  if (locale === 'it') {
+    return [
+      { routeId: 'compare-spreadsheets', label: 'vs Fogli di calcolo' },
+      { routeId: 'compare-offline-vs-cloud', label: 'Locale vs Cloud' },
+      { routeId: 'compare-odoo', label: 'vs Odoo' },
+      { routeId: 'compare-zoho', label: 'vs Zoho' },
+    ];
+  }
+  if (locale === 'es') {
+    return [
+      { routeId: 'compare-spreadsheets', label: 'vs Hojas de cálculo' },
+      { routeId: 'compare-offline-vs-cloud', label: 'Local vs Cloud' },
+      { routeId: 'compare-odoo', label: 'vs Odoo' },
+      { routeId: 'compare-zoho', label: 'vs Zoho' },
+    ];
+  }
   return [
     { routeId: 'compare-spreadsheets', label: 'vs Spreadsheets' },
     { routeId: 'compare-offline-vs-cloud', label: 'Local vs Cloud' },
@@ -189,9 +317,134 @@ function getComparisonChildren(locale: SupportedLocale): { routeId: RouteId; lab
   ];
 }
 
+const UI = {
+  homeAria: {
+    fa: 'برندیار | صفحه اصلی',
+    en: 'Brandyar | Home',
+    de: 'Brandyar | Startseite',
+    it: 'Brandyar | Home',
+    es: 'Brandyar | Inicio',
+  },
+  navAria: {
+    fa: 'ناوبری اصلی',
+    en: 'Primary navigation',
+    de: 'Hauptnavigation',
+    it: 'Navigazione principale',
+    es: 'Navegación principal',
+  },
+  product: { fa: 'محصول', en: 'Product', de: 'Produkt', it: 'Prodotto', es: 'Producto' },
+  platformCap: {
+    fa: 'پلتفرم و امکانات',
+    en: 'Platform & Capabilities',
+    de: 'Plattform & Funktionen',
+    it: 'Piattaforma e Funzioni',
+    es: 'Plataforma y Capacidades',
+  },
+  corePages: {
+    fa: 'صفحات تخصصی امکانات',
+    en: 'Core Feature Pages',
+    de: 'Kernmodule im Detail',
+    it: 'Moduli principali',
+    es: 'Módulos principales',
+  },
+  solutions: { fa: 'راهکارها', en: 'Solutions', de: 'Lösungen', it: 'Soluzioni', es: 'Soluciones' },
+  byType: {
+    fa: 'بر اساس نوع کسب‌وکار',
+    en: 'By Business Type',
+    de: 'Nach Geschäftsmodell',
+    it: 'Per tipo di azienda',
+    es: 'Por tipo de negocio',
+  },
+  byNeed: {
+    fa: 'بر اساس نیاز کسب‌وکار',
+    en: 'By Business Need',
+    de: 'Nach Anforderung',
+    it: 'Per esigenza aziendale',
+    es: 'Por necesidad',
+  },
+  compare: { fa: 'مقایسه‌ها:', en: 'Compare:', de: 'Vergleich:', it: 'Confronta:', es: 'Comparar:' },
+  docs: { fa: 'مستندات', en: 'Docs', de: 'Doku', it: 'Documenti', es: 'Docs' },
+  start: { fa: 'شروع', en: 'Start', de: 'Start', it: 'Start', es: 'Start' },
+  pricing: { fa: 'قیمت‌گذاری', en: 'Pricing', de: 'Preise', it: 'Prezzi', es: 'Precios' },
+  toLightAria: {
+    fa: 'تغییر به حالت روشن',
+    en: 'Switch to light mode',
+    de: 'Zum hellen Modus wechseln',
+    it: 'Passa al tema chiaro',
+    es: 'Cambiar a modo claro',
+  },
+  toDarkAria: {
+    fa: 'تغییر به حالت تیره',
+    en: 'Switch to dark mode',
+    de: 'Zum dunklen Modus wechseln',
+    it: 'Passa al tema scuro',
+    es: 'Cambiar a modo oscuro',
+  },
+  lightMode: { fa: 'حالت روشن', en: 'Light mode', de: 'Heller Modus', it: 'Tema chiaro', es: 'Modo claro' },
+  darkMode: { fa: 'حالت تیره', en: 'Dark mode', de: 'Dunkler Modus', it: 'Tema scuro', es: 'Modo oscuro' },
+  selectLang: {
+    fa: 'انتخاب زبان',
+    en: 'Select language',
+    de: 'Sprache wählen',
+    it: 'Seleziona lingua',
+    es: 'Seleccionar idioma',
+  },
+  tryCloud: {
+    fa: 'تست رایگان ابری',
+    en: 'Try Cloud Free',
+    de: 'Cloud testen',
+    it: 'Prova Cloud',
+    es: 'Probar Cloud',
+  },
+  menu: { fa: 'منو', en: 'Menu', de: 'Menü', it: 'Menu', es: 'Menú' },
+  solByTypeMob: {
+    fa: 'راهکارها · بر اساس نوع کسب‌وکار',
+    en: 'Solutions · By Business Type',
+    de: 'Lösungen · Nach Geschäftsmodell',
+    it: 'Soluzioni · Per tipo di azienda',
+    es: 'Soluciones · Por tipo de negocio',
+  },
+  compareBrandyar: {
+    fa: 'مقایسه برندیار',
+    en: 'Compare Brandyar',
+    de: 'Brandyar vergleichen',
+    it: 'Confronta Brandyar',
+    es: 'Comparar Brandyar',
+  },
+  solByNeedMob: {
+    fa: 'راهکارها · بر اساس نیاز کسب‌وکار',
+    en: 'Solutions · By Business Need',
+    de: 'Lösungen · Nach Anforderung',
+    it: 'Soluzioni · Per esigenza',
+    es: 'Soluciones · Por necesidad',
+  },
+  coreFeaturesMob: {
+    fa: 'امکانات اصلی',
+    en: 'Core Features',
+    de: 'Kernmodule',
+    it: 'Moduli principali',
+    es: 'Módulos principales',
+  },
+  downloadDesktop: {
+    fa: 'دانلود نسخه دسکتاپ',
+    en: 'Download Desktop',
+    de: 'Desktop herunterladen',
+    it: 'Scarica Desktop',
+    es: 'Descargar Escritorio',
+  },
+  startTrialMob: {
+    fa: 'شروع ۳۰ روز تست رایگان ابری',
+    en: 'Start 30-Day Free Cloud Trial',
+    de: '30 Tage kostenlos in der Cloud testen',
+    it: 'Inizia la prova Cloud gratis di 30 giorni',
+    es: 'Empezar prueba Cloud gratis de 30 días',
+  },
+};
+
 export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }: NavbarProps) {
   const isFa = locale === 'fa';
   const isDark = theme === 'dark';
+  const t = (rec: LocalizedRecord<string>) => pickLocale(rec, locale);
   const [openMenu, setOpenMenu] = useState<'product' | 'solutions' | 'docs' | 'lang' | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -261,7 +514,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
           routeId="home"
           onNavigate={navigateAndClose}
           aria-current={activeRoute === 'home' ? 'page' : undefined}
-          aria-label={isFa ? 'برندیار | صفحه اصلی' : 'Brandyar | Home'}
+          aria-label={t(UI.homeAria)}
           className="emil-press-sm inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:opacity-75"
         >
           <img
@@ -273,7 +526,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
 
         {/* Zone 2: Exact 5-item IA navigation */}
         <nav
-          aria-label={isFa ? 'ناوبری اصلی' : 'Primary navigation'}
+          aria-label={t(UI.navAria)}
           className="hidden items-center gap-7 lg:flex"
         >
           {/* Product Dropdown */}
@@ -288,7 +541,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                   : 'text-[#6e6e73] dark:text-[#b4b4bd]'
               }`}
             >
-              <span>{isFa ? 'محصول' : 'Product'}</span>
+              <span>{t(UI.product)}</span>
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform duration-[180ms] ease-[var(--ease-out)] ${
                   openMenu === 'product' ? 'rotate-180' : ''
@@ -301,7 +554,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                 <div className="grid grid-cols-2 gap-5">
                   <div>
                     <p className="px-3 pb-2 text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
-                      {isFa ? 'پلتفرم و امکانات' : 'Platform & Capabilities'}
+                      {t(UI.platformCap)}
                     </p>
                     <div className="flex flex-col gap-0.5">
                       {PRODUCT_CHILDREN.map((child) => (
@@ -317,10 +570,10 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                           }`}
                         >
                           <span className="block text-[13.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                            {child.label[locale]}
+                            {t(child.label)}
                           </span>
                           <span className="mt-0.5 line-clamp-1 block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                            {child.desc[locale]}
+                            {t(child.desc)}
                           </span>
                         </AppLink>
                       ))}
@@ -329,7 +582,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
 
                   <div className="border-s border-black/[0.06] ps-4 dark:border-white/[0.08]">
                     <p className="px-3 pb-2 text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
-                      {isFa ? 'صفحات تخصصی امکانات' : 'Core Feature Pages'}
+                      {t(UI.corePages)}
                     </p>
                     <div className="flex flex-col gap-0.5">
                       {coreModuleChildren.map((mod) => (
@@ -359,7 +612,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
             )}
           </div>
 
-          {/* Solutions 2-Column Mega-Dropdown with Real Business Types & Real Business Needs */}
+          {/* Solutions 2-Column Mega-Dropdown */}
           <div className="relative">
             <button
               type="button"
@@ -371,7 +624,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                   : 'text-[#6e6e73] dark:text-[#b4b4bd]'
               }`}
             >
-              <span>{isFa ? 'راهکارها' : 'Solutions'}</span>
+              <span>{t(UI.solutions)}</span>
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform duration-[180ms] ease-[var(--ease-out)] ${
                   openMenu === 'solutions' ? 'rotate-180' : ''
@@ -382,7 +635,6 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
             {openMenu === 'solutions' && (
               <div className="emil-popover-start absolute start-0 top-full mt-2 w-[640px] rounded-[14px] border border-black/[0.08] bg-white/98 p-3 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_28px_rgba(0,0,0,0.1)] backdrop-blur-2xl dark:border-white/[0.1] dark:bg-[#111114]/98 dark:shadow-[0_1px_2px_rgba(0,0,0,0.45),0_14px_32px_rgba(0,0,0,0.55)]">
                 <div className="grid grid-cols-2 gap-5">
-                  {/* Column 1: Dedicated Industry Solution Pages */}
                   <div>
                     <AppLink
                       locale={locale}
@@ -390,7 +642,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                       onNavigate={navigateAndClose}
                       className="block px-3 pb-2 text-[12px] font-semibold text-[#86868b] transition-colors hover:text-[#0071e3] dark:text-[#8e8e98] dark:hover:text-[#2997ff]"
                     >
-                      {isFa ? 'بر اساس نوع کسب‌وکار' : 'By Business Type'}
+                      {t(UI.byType)}
                     </AppLink>
                     <div className="flex flex-col gap-0.5">
                       {industryChildren.map((ind) => (
@@ -416,7 +668,6 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                     </div>
                   </div>
 
-                  {/* Column 2: By Business Need */}
                   <div className="border-s border-black/[0.06] ps-4 dark:border-white/[0.08]">
                     <AppLink
                       locale={locale}
@@ -424,7 +675,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                       onNavigate={navigateAndClose}
                       className="block px-3 pb-2 text-[12px] font-semibold text-[#86868b] transition-colors hover:text-[#0071e3] dark:text-[#8e8e98] dark:hover:text-[#2997ff]"
                     >
-                      {isFa ? 'بر اساس نیاز کسب‌وکار' : 'By Business Need'}
+                      {t(UI.byNeed)}
                     </AppLink>
                     <div className="flex flex-col gap-0.5">
                       {BUSINESS_NEEDS_MENU.map((needItem) => (
@@ -437,10 +688,10 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                           className="block rounded-[8px] px-3 py-2 transition-colors hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
                         >
                           <span className="block text-[13.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                            {needItem.label[locale]}
+                            {t(needItem.label)}
                           </span>
                           <span className="mt-0.5 line-clamp-1 block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                            {needItem.shortDesc[locale]}
+                            {t(needItem.shortDesc)}
                           </span>
                         </AppLink>
                       ))}
@@ -452,7 +703,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                 <div className="mt-3.5 border-t border-black/[0.06] px-3 pt-3 dark:border-white/[0.08]">
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
                     <span className="text-[11.5px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
-                      {isFa ? 'مقایسه‌ها:' : 'Compare:'}
+                      {t(UI.compare)}
                     </span>
                     {comparisonChildren.map((cmp) => (
                       <AppLink
@@ -487,7 +738,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                   : 'text-[#6e6e73] dark:text-[#b4b4bd]'
               }`}
             >
-              <span>{isFa ? 'مستندات' : 'Docs'}</span>
+              <span>{t(UI.docs)}</span>
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform duration-[180ms] ease-[var(--ease-out)] ${
                   openMenu === 'docs' ? 'rotate-180' : ''
@@ -511,10 +762,10 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                       }`}
                     >
                       <span className="block text-[13.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                        {child.label[locale]}
+                        {t(child.label)}
                       </span>
                       <span className="mt-0.5 line-clamp-1 block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                        {child.desc[locale]}
+                        {t(child.desc)}
                       </span>
                     </AppLink>
                   ))}
@@ -534,7 +785,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                 : 'text-[#6e6e73] dark:text-[#b4b4bd]'
             }`}
           >
-            {isFa ? 'شروع' : 'Start'}
+            {t(UI.start)}
           </AppLink>
 
           <AppLink
@@ -548,7 +799,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                 : 'text-[#6e6e73] dark:text-[#b4b4bd]'
             }`}
           >
-            {isFa ? 'قیمت‌گذاری' : 'Pricing'}
+            {t(UI.pricing)}
           </AppLink>
         </nav>
 
@@ -557,24 +808,8 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={
-              isDark
-                ? isFa
-                  ? 'تغییر به حالت روشن'
-                  : 'Switch to light mode'
-                : isFa
-                  ? 'تغییر به حالت تیره'
-                  : 'Switch to dark mode'
-            }
-            title={
-              isDark
-                ? isFa
-                  ? 'حالت روشن'
-                  : 'Light mode'
-                : isFa
-                  ? 'حالت تیره'
-                  : 'Dark mode'
-            }
+            aria-label={isDark ? t(UI.toLightAria) : t(UI.toDarkAria)}
+            title={isDark ? t(UI.lightMode) : t(UI.darkMode)}
             className="emil-press-sm inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#6e6e73] hover:bg-[#f5f5f7] hover:text-[#1d1d1f] sm:h-9 sm:w-9 dark:text-[#b4b4bd] dark:hover:bg-white/[0.08] dark:hover:text-[#fafafa]"
           >
             {isDark ? (
@@ -588,7 +823,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
             <button
               type="button"
               aria-expanded={openMenu === 'lang'}
-              aria-label={isFa ? 'انتخاب زبان' : 'Select language'}
+              aria-label={t(UI.selectLang)}
               onClick={() => setOpenMenu(openMenu === 'lang' ? null : 'lang')}
               className="emil-press-sm inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-medium text-[#6e6e73] hover:bg-[#f5f5f7] hover:text-[#1d1d1f] sm:min-h-[36px] dark:text-[#b4b4bd] dark:hover:bg-white/[0.08] dark:hover:text-[#fafafa]"
             >
@@ -627,14 +862,14 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
             rel="noopener noreferrer"
             className="emil-press ms-1 hidden shrink-0 whitespace-nowrap rounded-full bg-[#0071e3] px-4 py-1.5 text-[13px] font-medium text-white hover:bg-[#0077ed] dark:bg-white dark:text-[#09090b] dark:hover:bg-[#e4e4e7] sm:inline-flex"
           >
-            {isFa ? 'تست رایگان ابری' : 'Try Cloud Free'}
+            {t(UI.tryCloud)}
           </a>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
-            aria-label={isFa ? 'منو' : 'Menu'}
+            aria-label={t(UI.menu)}
             className="emil-press-sm inline-flex h-10 w-10 items-center justify-center rounded-full text-[#1d1d1f] hover:bg-[#f5f5f7] dark:text-[#fafafa] dark:hover:bg-white/[0.08] lg:hidden"
           >
             {mobileOpen ? (
@@ -652,7 +887,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
           <div className="space-y-6">
             <div>
               <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
-                {isFa ? 'محصول' : 'Product'}
+                {t(UI.product)}
               </p>
               <div className="mt-1.5 flex flex-col">
                 {PRODUCT_CHILDREN.map((child) => (
@@ -663,7 +898,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                     onNavigate={navigateAndClose}
                     className="flex min-h-[44px] items-center rounded-xl px-2 text-[15px] font-medium text-[#1d1d1f] hover:bg-[#f5f5f7] dark:text-[#fafafa] dark:hover:bg-white/[0.06]"
                   >
-                    {child.label[locale]}
+                    {t(child.label)}
                   </AppLink>
                 ))}
               </div>
@@ -671,7 +906,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
 
             <div>
               <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
-                {isFa ? 'راهکارها · بر اساس نوع کسب‌وکار' : 'Solutions · By Business Type'}
+                {t(UI.solByTypeMob)}
               </p>
               <div className="mt-1.5 flex flex-col">
                 {industryChildren.map((ind) => (
@@ -690,7 +925,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
 
             <div>
               <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
-                {isFa ? 'مقایسه برندیار' : 'Compare Brandyar'}
+                {t(UI.compareBrandyar)}
               </p>
               <div className="mt-1.5 flex flex-col">
                 {comparisonChildren.map((cmp) => (
@@ -709,7 +944,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
 
             <div>
               <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
-                {isFa ? 'راهکارها · بر اساس نیاز کسب‌وکار' : 'Solutions · By Business Need'}
+                {t(UI.solByNeedMob)}
               </p>
               <div className="mt-1.5 flex flex-col">
                 {BUSINESS_NEEDS_MENU.map((n) => (
@@ -721,7 +956,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                     onNavigate={navigateAndClose}
                     className="flex min-h-[44px] items-center rounded-xl px-2 text-[15px] font-medium text-[#1d1d1f] hover:bg-[#f5f5f7] dark:text-[#fafafa] dark:hover:bg-white/[0.06]"
                   >
-                    {n.label[locale]}
+                    {t(n.label)}
                   </AppLink>
                 ))}
               </div>
@@ -729,7 +964,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
 
             <div>
               <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
-                {isFa ? 'مستندات' : 'Docs'}
+                {t(UI.docs)}
               </p>
               <div className="mt-1.5 flex flex-col">
                 {DOCS_CHILDREN.map((child) => (
@@ -740,7 +975,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                     onNavigate={navigateAndClose}
                     className="flex min-h-[44px] items-center rounded-xl px-2 text-[15px] font-medium text-[#1d1d1f] hover:bg-[#f5f5f7] dark:text-[#fafafa] dark:hover:bg-white/[0.06]"
                   >
-                    {child.label[locale]}
+                    {t(child.label)}
                   </AppLink>
                 ))}
               </div>
@@ -748,7 +983,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
 
             <div>
               <p className="px-2 text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
-                {isFa ? 'امکانات اصلی' : 'Core Features'}
+                {t(UI.coreFeaturesMob)}
               </p>
               <div className="mt-1.5 flex flex-col">
                 {coreModuleChildren.map((mod) => (
@@ -772,7 +1007,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                 onNavigate={navigateAndClose}
                 className="flex min-h-[44px] items-center rounded-xl px-2 text-[15px] font-medium text-[#1d1d1f] hover:bg-[#f5f5f7] dark:text-[#fafafa] dark:hover:bg-white/[0.06]"
               >
-                {isFa ? 'شروع' : 'Start'}
+                {t(UI.start)}
               </AppLink>
               <AppLink
                 locale={locale}
@@ -780,7 +1015,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                 onNavigate={navigateAndClose}
                 className="flex min-h-[44px] items-center rounded-xl px-2 text-[15px] font-medium text-[#1d1d1f] hover:bg-[#f5f5f7] dark:text-[#fafafa] dark:hover:bg-white/[0.06]"
               >
-                {isFa ? 'قیمت‌گذاری' : 'Pricing'}
+                {t(UI.pricing)}
               </AppLink>
               <AppLink
                 locale={locale}
@@ -788,7 +1023,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                 onNavigate={navigateAndClose}
                 className="flex min-h-[44px] items-center rounded-xl px-2 text-[15px] font-medium text-[#1d1d1f] hover:bg-[#f5f5f7] dark:text-[#fafafa] dark:hover:bg-white/[0.06]"
               >
-                {isFa ? 'دانلود نسخه دسکتاپ' : 'Download Desktop'}
+                {t(UI.downloadDesktop)}
               </AppLink>
             </div>
 
@@ -799,7 +1034,7 @@ export function Navbar({ locale, activeRoute, theme, onToggleTheme, onNavigate }
                 rel="noopener noreferrer"
                 className="flex min-h-[46px] w-full items-center justify-center rounded-full bg-[#0071e3] px-5 text-[14.5px] font-medium text-white dark:bg-white dark:text-[#09090b]"
               >
-                {isFa ? 'شروع ۳۰ روز تست رایگان ابری' : 'Start 30-Day Free Cloud Trial'}
+                {t(UI.startTrialMob)}
               </a>
             </div>
           </div>

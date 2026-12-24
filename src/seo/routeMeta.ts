@@ -28,6 +28,7 @@ import {
   type RouteId,
   type SupportedLocale,
 } from '../i18n/config';
+import { EU_ROUTE_SEO, type EuLocale } from './euRouteMeta';
 
 export interface RouteSeoEntry {
   title: LocalizedRecord<string>;
@@ -1263,6 +1264,35 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
 };
 
+for (const [routeKey, locales] of Object.entries(EU_ROUTE_SEO)) {
+  const entry = ROUTE_SEO[routeKey as RouteId];
+  if (!entry || !locales) continue;
+  for (const loc of ['de', 'it', 'es'] as EuLocale[]) {
+    const fields = locales[loc];
+    if (!fields) continue;
+    entry.title[loc] = fields.title;
+    entry.description[loc] = fields.description;
+    entry.keywords[loc] = fields.keywords;
+    entry.h1[loc] = fields.h1;
+    entry.summary[loc] = fields.summary;
+    entry.breadcrumb[loc] = fields.breadcrumb;
+  }
+}
+
+export function getRouteSeo(routeId: RouteId, locale: SupportedLocale) {
+  const entry = ROUTE_SEO[routeId];
+  return {
+    title: pickLocale(entry.title, locale),
+    description: pickLocale(entry.description, locale),
+    keywords: pickLocale(entry.keywords, locale),
+    h1: pickLocale(entry.h1, locale),
+    summary: pickLocale(entry.summary, locale),
+    breadcrumb: pickLocale(entry.breadcrumb, locale),
+    parent: entry.parent,
+    priority: entry.priority,
+  };
+}
+
 export function escapeHtml(text: string): string {
   return text
     .replace(/&/g, '&amp;')
@@ -1315,41 +1345,83 @@ export function buildStructuredData(
     '@type': 'SoftwareApplication',
     name: siteName,
     applicationCategory: 'BusinessApplication',
-    applicationSubCategory:
-      locale === 'fa'
-        ? 'CRM، حسابداری دوبل، انبارداری چندانباره، منابع انسانی، پورسانت فروش و فروشگاه‌ساز'
-        : 'CRM, Double-Entry Accounting, Multi-Warehouse Inventory, Commission Payroll, Storefront',
+    applicationSubCategory: pickLocale(
+      {
+        fa: 'CRM، حسابداری دوبل، انبارداری چندانباره، منابع انسانی، پورسانت فروش و فروشگاه‌ساز',
+        en: 'CRM, Double-Entry Accounting, Multi-Warehouse Inventory, Commission Payroll, Storefront',
+        de: 'CRM, Doppelte Buchführung, Mehrlager-Bestandsführung, Provisionsabrechnung, Onlineshop',
+        it: 'CRM, Contabilità in Partita Doppia, Magazzino Multi-Sede, Provvigioni, Storefront',
+        es: 'CRM, Contabilidad de Partida Doble, Inventario Multialmacén, Comisiones, Tienda Online',
+      },
+      locale,
+    ),
     operatingSystem: 'Windows, macOS, Linux, Web',
-    softwareVersion: releaseVersion || '1.0.7',
+    softwareVersion: releaseVersion || '1.0.9',
     url: canonicalUrl,
     image: logoUrl,
     description: pickLocale(seo.description, locale),
     keywords: pickLocale(seo.keywords, locale),
     inLanguage: LOCALE_REGISTRY[locale].htmlLang,
-    featureList:
-      locale === 'fa'
-        ? [
-            'کارتابل مرکزی وظایف، پیگیری‌ها و تقویم رنگی (شمسی/میلادی) با تب «سپرده‌شده توسط من» و همگام‌سازی زنده چندکاربره',
-            'CRM با پرونده کامل مشتری، ارزش مشتری قابل ویرایش (LTV) و محدوده مشاهده داده ۳ سطحی (فرد، دپارتمان، کل سازمان)',
-            'فروش هم‌زمان کالا و خدمات، صدور فاکتور مستقیم بدون انبار و به‌روزرسانی خودکار انبار، پروژه و دفتر کل',
-            '۱۲ بخش حسابداری دوبل، خزانه‌داری، مدیریت ۶ مرحله‌ای چک صیادی، درگاه زیبال و شناسه ۲۲ کاراکتری سامانه مؤدیان',
-            'انبارداری چندانباره، کاردکس گردش کالا، انتقال بین انبارها و سفارش خرید',
-            'منابع انسانی با ۳ مدل پرداخت و محاسبه خودکار پورسانت پلکانی فروش و فیش حقوقی قابل چاپ',
-            'فروشگاه‌ساز بومی با ۵ قالب آماده متصل به انبار و پورتال اختصاصی مشتریان',
-            '۱۸ ابزار عملیاتی دستیار هوشمند با رعایت کامل دسترسی ۳ سطحی، سرور MCP با ۶ ابزار و ۵ رویداد وب‌هوک',
-            'اپلیکیشن دسکتاپ آفلاین رایگان همیشگی (۱ کاربر)، پرو (LAN) شبکه داخلی دفتر (۱۰ تا ۲۵ کاربر، ماهانه یا سالانه)، کلود (۱۰ تا ۵۰۰ کاربر، ۳۰ روز تست رایگان) و استقرار اختصاصی (توافقی)',
-          ]
-        : [
-            'Central Tasks, Follow-ups & color-coded Smart Calendar (List, Kanban, Calendar) with real-time multi-user sync',
-            'Customer 360° CRM with editable Customer Value (LTV) and server-enforced 3-level Row-Level Data Scope (own, department, or all)',
-            'Combined product & service orders, direct manual invoicing without catalog setup, and automatic stock, project & ledger updates',
-            '12-part double-entry accounting, Bank/Cash/POS Treasury, 6-state Checks, FX Gain/Loss, PEPPOL BIS 3.0 UBL XML, ZATCA TLV QR, Stripe & PayPal',
-            'Multi-warehouse inventory Kardex, inter-warehouse transfers, low-stock alerts, and Purchase Orders',
-            'HR Commission Payroll with flat, marginal, and non-marginal sales tiers and printable payslips',
-            'Zero-plugin 5-theme Storefront Builder synced live to inventory plus Customer Portal',
-            '18 audited permission-aware AI Copilot tools, 6-tool JSON-RPC MCP Server, and 5 automation webhook triggers',
-            'Start (1 local seat forever), Pro (LAN, 10–25 seats monthly/annual Ed25519 license), Cloud (10–500 seats, 30-day free trial), and custom Self-Hosted Enterprise',
-          ],
+    featureList: pickLocale(
+      {
+        fa: [
+          'کارتابل مرکزی وظایف، پیگیری‌ها و تقویم رنگی (شمسی/میلادی) با تب «سپرده‌شده توسط من» و همگام‌سازی زنده چندکاربره',
+          'CRM با پرونده کامل مشتری، ارزش مشتری قابل ویرایش (LTV) و محدوده مشاهده داده ۳ سطحی (فرد، دپارتمان، کل سازمان)',
+          'فروش هم‌زمان کالا و خدمات، صدور فاکتور مستقیم بدون انبار و به‌روزرسانی خودکار انبار، پروژه و دفتر کل',
+          '۱۲ بخش حسابداری دوبل، خزانه‌داری، مدیریت ۶ مرحله‌ای چک صیادی، درگاه زیبال و شناسه ۲۲ کاراکتری سامانه مؤدیان',
+          'انبارداری چندانباره، کاردکس گردش کالا، انتقال بین انبارها و سفارش خرید',
+          'منابع انسانی با ۳ مدل پرداخت و محاسبه خودکار پورسانت پلکانی فروش و فیش حقوقی قابل چاپ',
+          'فروشگاه‌ساز بومی با ۵ قالب آماده متصل به انبار و پورتال اختصاصی مشتریان',
+          '۱۸ ابزار عملیاتی دستیار هوشمند با رعایت کامل دسترسی ۳ سطحی، سرور MCP با ۶ ابزار و ۵ رویداد وب‌هوک',
+          'اپلیکیشن دسکتاپ آفلاین رایگان همیشگی (۱ کاربر)، پرو (LAN) شبکه داخلی دفتر (۱۰ تا ۲۵ کاربر، ماهانه یا سالانه)، کلود (۱۰ تا ۵۰۰ کاربر، ۳۰ روز تست رایگان) و استقرار اختصاصی (توافقی)',
+        ],
+        en: [
+          'Central Tasks, Follow-ups & color-coded Smart Calendar (List, Kanban, Calendar) with real-time multi-user sync',
+          'Customer 360° CRM with editable Customer Value (LTV) and server-enforced 3-level Row-Level Data Scope (own, department, or all)',
+          'Combined product & service orders, direct manual invoicing without catalog setup, and automatic stock, project & ledger updates',
+          '12-part double-entry accounting, Bank/Cash/POS Treasury, 6-state Checks, FX Gain/Loss, PEPPOL BIS 3.0 UBL XML, ZATCA TLV QR, Stripe & PayPal',
+          'Multi-warehouse inventory Kardex, inter-warehouse transfers, low-stock alerts, and Purchase Orders',
+          'HR Commission Payroll with flat, marginal, and non-marginal sales tiers and printable payslips',
+          'Zero-plugin 5-theme Storefront Builder synced live to inventory plus Customer Portal',
+          '18 audited permission-aware AI Copilot tools, 6-tool JSON-RPC MCP Server, and 5 automation webhook triggers',
+          'Start (1 local seat forever), Pro (LAN, 10–25 seats monthly/annual license), Cloud (10–500 seats, 30-day free trial), and custom Self-Hosted Enterprise',
+        ],
+        de: [
+          'Zentrale Aufgaben, Wiedervorlagen & farbcodierter Kalender (Liste, Kanban, Kalender) mit Echtzeit-Synchronisierung',
+          'Kundenakte 360° CRM mit bearbeitbarem Kundenwert (LTV) und serverseitigem 3-Stufen-Datenschutz (eigen, Abteilung, Unternehmen)',
+          'Kombinierte Produkt- & Dienstleistungsaufträge, Direktrechnung ohne Katalog und automatische Bestands-, Projekt- & Buchungsupdates',
+          '12 Finanzmodule mit doppelter Buchführung, Kasse/Bank/POS, Fremdwährungskursgewinnen, EU-PEPPOL UBL XML, Stripe & PayPal',
+          'Mehrlager-Bestandsführung mit Lagerkartei (Kardex), Umlagerungen, Mindestbestandswarnungen und Einkaufsbestellungen',
+          'HR & Provisionsabrechnung mit festen und gestaffelten Provisionsmodellen direkt auf der Lohnabrechnung',
+          'Integrierter Onlineshop mit 5 Themes in Echtzeit mit dem Lager verknüpft sowie Kundenportal',
+          '18 berechtigungsgesteuerte KI-Copilot-Werkzeuge, 6-Tool-MCP-Server und 5 Automatisierungs-Webhooks',
+          'Start (1 lokaler Platz dauerhaft kostenlos), Pro (LAN, 10–25 Plätze im Büronetzwerk), Cloud (10–500 Plätze, 30 Tage kostenlos testen) und Self-Hosted Enterprise',
+        ],
+        it: [
+          'Attività centrali, follow-up e calendario a colori (Lista, Kanban, Calendario) con sincronizzazione live multiutente',
+          'CRM con anagrafica clienti 360°, valore cliente (LTV) modificabile e visibilità a 3 livelli (proprio, reparto, azienda)',
+          'Ordini misti di prodotti e servizi, fatturazione diretta senza catalogo e aggiornamento automatico di magazzino, progetti e contabilità',
+          '12 strumenti finanziari con partita doppia, tesoreria banca/cassa/POS, cambi valutari, PEPPOL UBL XML, Stripe e PayPal',
+          'Magazzino multi-sede con scheda movimenti, trasferimenti tra depositi, avvisi scorta minima e ordini fornitori',
+          'HR e calcolo automatico delle provvigioni fisse o a scaglioni direttamente nei cedolini',
+          'Storefront integrato con 5 temi collegato al magazzino live e Portale Clienti dedicato',
+          '18 strumenti AI Copilot con rispetto dei permessi, server MCP a 6 strumenti e 5 trigger webhook',
+          'Start (1 utente locale gratis per sempre), Pro (LAN, 10–25 utenti in rete d’ufficio), Cloud (10–500 utenti, 30 giorni di prova) ed Enterprise dedicato',
+        ],
+        es: [
+          'Tareas centrales, seguimientos y calendario por colores (Lista, Kanban, Calendario) con sincronización en tiempo real',
+          'CRM con ficha de cliente 360°, valor del cliente (LTV) editable y privacidad en 3 niveles (propio, departamento, empresa)',
+          'Pedidos combinados de productos y servicios, factura directa sin catálogo y actualización automática de stock, proyectos y libros',
+          '12 herramientas financieras con partida doble, tesorería banco/caja/TPV, diferencias de cambio, PEPPOL UBL XML, Stripe y PayPal',
+          'Inventario multialmacén con kárdex de movimientos, traslados, alertas de stock mínimo y órdenes de compra',
+          'RR. HH. y cálculo automático de comisiones fijas o escalonadas integrado en nóminas imprimibles',
+          'Tienda online integrada con 5 temas conectada al stock en vivo y Portal de Clientes',
+          '18 herramientas de AI Copilot con control de permisos, servidor MCP de 6 herramientas y 5 webhooks de automatización',
+          'Start (1 usuario local gratis para siempre), Pro (LAN, 10–25 usuarios en red de oficina), Cloud (10–500 usuarios, prueba de 30 días) y Enterprise propio',
+        ],
+      },
+      locale,
+    ),
     offers:
       locale === 'fa'
         ? [
@@ -1372,26 +1444,89 @@ export function buildStructuredData(
               priceCurrency: 'IRR',
             },
           ]
-        : [
-            {
-              '@type': 'Offer',
-              name: 'Start (1 local seat free forever, no LAN)',
-              price: '0',
-              priceCurrency: 'USD',
-            },
-            {
-              '@type': 'Offer',
-              name: 'Pro (LAN · 10 included seats, up to 25, monthly or annual)',
-              price: '29',
-              priceCurrency: 'USD',
-            },
-            {
-              '@type': 'Offer',
-              name: 'Cloud (10 included seats, up to 500, 30-day free trial)',
-              price: '49',
-              priceCurrency: 'USD',
-            },
-          ],
+        : locale === 'de'
+          ? [
+              {
+                '@type': 'Offer',
+                name: 'Start (1 lokaler Benutzer, dauerhaft kostenlos, ohne LAN)',
+                price: '0',
+                priceCurrency: 'EUR',
+              },
+              {
+                '@type': 'Offer',
+                name: 'Pro (LAN · 10 Benutzer inklusive, bis 25, monatlich oder jährlich)',
+                price: '27',
+                priceCurrency: 'EUR',
+              },
+              {
+                '@type': 'Offer',
+                name: 'Cloud (10 Benutzer inklusive, bis 500, 30 Tage kostenlos testen)',
+                price: '45',
+                priceCurrency: 'EUR',
+              },
+            ]
+          : locale === 'it'
+            ? [
+                {
+                  '@type': 'Offer',
+                  name: 'Start (1 utente locale gratis per sempre, senza LAN)',
+                  price: '0',
+                  priceCurrency: 'EUR',
+                },
+                {
+                  '@type': 'Offer',
+                  name: 'Pro (LAN · 10 utenti inclusi, fino a 25, mensile o annuale)',
+                  price: '27',
+                  priceCurrency: 'EUR',
+                },
+                {
+                  '@type': 'Offer',
+                  name: 'Cloud (10 utenti inclusi, fino a 500, prova gratuita di 30 giorni)',
+                  price: '45',
+                  priceCurrency: 'EUR',
+                },
+              ]
+            : locale === 'es'
+              ? [
+                  {
+                    '@type': 'Offer',
+                    name: 'Start (1 usuario local gratis para siempre, sin LAN)',
+                    price: '0',
+                    priceCurrency: 'EUR',
+                  },
+                  {
+                    '@type': 'Offer',
+                    name: 'Pro (LAN · 10 usuarios incluidos, hasta 25, mensual o anual)',
+                    price: '27',
+                    priceCurrency: 'EUR',
+                  },
+                  {
+                    '@type': 'Offer',
+                    name: 'Cloud (10 usuarios incluidos, hasta 500, prueba gratis de 30 días)',
+                    price: '45',
+                    priceCurrency: 'EUR',
+                  },
+                ]
+              : [
+                  {
+                    '@type': 'Offer',
+                    name: 'Start (1 local seat free forever, no LAN)',
+                    price: '0',
+                    priceCurrency: 'USD',
+                  },
+                  {
+                    '@type': 'Offer',
+                    name: 'Pro (LAN · 10 included seats, up to 25, monthly or annual)',
+                    price: '29',
+                    priceCurrency: 'USD',
+                  },
+                  {
+                    '@type': 'Offer',
+                    name: 'Cloud (10 included seats, up to 500, 30-day free trial)',
+                    price: '49',
+                    priceCurrency: 'USD',
+                  },
+                ],
   };
 
   const breadcrumbItems: Array<Record<string, unknown>> = [
@@ -1441,10 +1576,10 @@ export function buildStructuredData(
       '@type': 'FAQPage',
       mainEntity: selectedFaqs.map((item) => ({
         '@type': 'Question',
-        name: item.question[locale],
+        name: pickLocale(item.question, locale),
         acceptedAnswer: {
           '@type': 'Answer',
-          text: item.answer[locale],
+          text: pickLocale(item.answer, locale),
         },
       })),
     });
@@ -1482,13 +1617,22 @@ export function buildStructuredData(
     schemas.push({
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      name: locale === 'fa' ? 'امکانات یکپارچه برندیار' : 'All 14 Brandyar Workspace Features',
+      name: pickLocale(
+        {
+          fa: 'امکانات یکپارچه برندیار',
+          en: 'All 14 Brandyar Workspace Features',
+          de: 'Alle 14 integrierten Brandyar-Module',
+          it: 'Tutti i 14 moduli integrati di Brandyar',
+          es: 'Los 14 módulos integrados de Brandyar',
+        },
+        locale,
+      ),
       numberOfItems: MODULES_INVENTORY.length,
       itemListElement: MODULES_INVENTORY.map((mod, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
-        name: mod.name[locale],
-        description: mod.description[locale],
+        name: pickLocale(mod.name, locale),
+        description: pickLocale(mod.description, locale),
       })),
     });
   }
@@ -1497,15 +1641,21 @@ export function buildStructuredData(
     schemas.push({
       '@context': 'https://schema.org',
       '@type': 'HowTo',
-      name:
-        locale === 'fa'
-          ? 'چرخه ۵ مرحله‌ای از ثبت سرنخ تا سند حسابداری و پورسانت فروش در برندیار'
-          : 'Five-Stage Connected Business Flow from Lead Capture to Double-Entry Ledger & Payroll',
+      name: pickLocale(
+        {
+          fa: 'چرخه ۵ مرحله‌ای از ثبت سرنخ تا سند حسابداری و پورسانت فروش در برندیار',
+          en: 'Five-Stage Connected Business Flow from Lead Capture to Double-Entry Ledger & Payroll',
+          de: '5-stufiger Geschäftsprozess vom Lead bis zur doppelten Buchführung und Provisionsabrechnung',
+          it: 'Flusso aziendale in 5 fasi dal lead alla contabilità in partita doppia e provvigioni',
+          es: 'Flujo empresarial en 5 etapas desde el lead hasta la contabilidad y comisiones',
+        },
+        locale,
+      ),
       step: CONNECTED_FLOW_STEPS.map((step, idx) => ({
         '@type': 'HowToStep',
         position: idx + 1,
-        name: step.title[locale],
-        text: step.summary[locale],
+        name: pickLocale(step.title, locale),
+        text: pickLocale(step.summary, locale),
       })),
     });
   }
@@ -1580,8 +1730,8 @@ export function renderSeoHeadTags(
 }
 
 function renderRouteSpecificCrawlerSections(locale: SupportedLocale, routeId: RouteId): string {
-  const isFa = locale === 'fa';
   const sections: string[] = [];
+  const t = (rec: LocalizedRecord<string>) => pickLocale(rec, locale);
 
   if (isSeoLandingRoute(routeId)) {
     const content = getSeoPageContent(routeId, locale);
@@ -1616,7 +1766,7 @@ function renderRouteSpecificCrawlerSections(locale: SupportedLocale, routeId: Ro
     );
 
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? 'پرسش‌های متداول' : 'Frequently Asked Questions')}</h2><dl>${content.faqs
+      `<section><h2>${escapeHtml(t({ fa: 'پرسش‌های متداول', en: 'Frequently Asked Questions', de: 'Häufig gestellte Fragen', it: 'Domande frequenti', es: 'Preguntas frecuentes' }))}</h2><dl>${content.faqs
         .map(
           (f) =>
             `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`,
@@ -1629,117 +1779,117 @@ function renderRouteSpecificCrawlerSections(locale: SupportedLocale, routeId: Ro
 
   if (routeId === 'home') {
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? 'جایگزین ۶ ابزار پراکنده' : 'Replaces Six Disconnected Tools')}</h2><ul>${REPLACED_TOOLS.map(
+      `<section><h2>${escapeHtml(t({ fa: 'جایگزین ۶ ابزار پراکنده', en: 'Replaces Six Disconnected Tools', de: 'Ersetzt sechs getrennte Tools', it: 'Sostituisce sei strumenti separati', es: 'Reemplaza seis herramientas separadas' }))}</h2><ul>${REPLACED_TOOLS.map(
         (r) =>
-          `<li><strong>${escapeHtml(r.category[locale])}:</strong> ${escapeHtml(r.unifiedAfter[locale])}</li>`,
+          `<li><strong>${escapeHtml(pickLocale(r.category, locale))}:</strong> ${escapeHtml(pickLocale(r.unifiedAfter, locale))}</li>`,
       ).join('')}</ul></section>`,
     );
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? 'یک ثبت. پنج به‌روزرسانی خودکار.' : 'Confirm Once. Five Automatic Updates.')}</h2><ol>${CONNECTED_FLOW_STEPS.map(
+      `<section><h2>${escapeHtml(t({ fa: 'یک ثبت. پنج به‌روزرسانی خودکار.', en: 'Confirm Once. Five Automatic Updates.', de: 'Einmal bestätigen. Fünf automatische Updates.', it: 'Conferma una volta. Cinque aggiornamenti automatici.', es: 'Confirma una vez. Cinco actualizaciones automáticas.' }))}</h2><ol>${CONNECTED_FLOW_STEPS.map(
         (s) =>
-          `<li><strong>${escapeHtml(s.title[locale])}:</strong> ${escapeHtml(s.summary[locale])}</li>`,
+          `<li><strong>${escapeHtml(pickLocale(s.title, locale))}:</strong> ${escapeHtml(pickLocale(s.summary, locale))}</li>`,
       ).join('')}</ol></section>`,
     );
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? `${MODULES_INVENTORY.length} بخش امکانات یکپارچه در یک فضای کاری` : `${MODULES_INVENTORY.length} Toggleable Features in One Workspace`)}</h2><ul>${MODULES_INVENTORY.map(
+      `<section><h2>${escapeHtml(t({ fa: `${MODULES_INVENTORY.length} بخش امکانات یکپارچه در یک فضای کاری`, en: `${MODULES_INVENTORY.length} Toggleable Features in One Workspace`, de: `${MODULES_INVENTORY.length} zuschaltbare Module in einem Arbeitsbereich`, it: `${MODULES_INVENTORY.length} moduli attivabili in un unico workspace`, es: `${MODULES_INVENTORY.length} módulos activables en un solo espacio` }))}</h2><ul>${MODULES_INVENTORY.map(
         (m) =>
-          `<li><strong>${escapeHtml(m.name[locale])}:</strong> ${escapeHtml(m.tagline[locale])}</li>`,
+          `<li><strong>${escapeHtml(pickLocale(m.name, locale))}:</strong> ${escapeHtml(pickLocale(m.tagline, locale))}</li>`,
       ).join('')}</ul></section>`,
     );
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? '۴ نسخه استقرار با مالکیت کامل اطلاعات' : 'Four Editions with Full Data Ownership')}</h2><ul>${DEPLOYMENT_MODES.map(
+      `<section><h2>${escapeHtml(t({ fa: '۴ نسخه استقرار با مالکیت کامل اطلاعات', en: 'Four Editions with Full Data Ownership', de: 'Vier Editionen mit voller Datenhoheit', it: 'Quattro edizioni con piena proprietà dei dati', es: 'Cuatro ediciones con control total de tus datos' }))}</h2><ul>${DEPLOYMENT_MODES.map(
         (d) =>
-          `<li><strong>${escapeHtml(d.title[locale])}</strong> (${escapeHtml(d.eyebrow[locale])}): ${escapeHtml(d.description[locale])}</li>`,
+          `<li><strong>${escapeHtml(pickLocale(d.title, locale))}</strong> (${escapeHtml(pickLocale(d.eyebrow, locale))}): ${escapeHtml(pickLocale(d.description, locale))}</li>`,
       ).join('')}</ul></section>`,
     );
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? 'سوالات متداول' : 'Frequently Asked Questions')}</h2><dl>${FAQ_ITEMS.slice(
+      `<section><h2>${escapeHtml(t({ fa: 'سوالات متداول', en: 'Frequently Asked Questions', de: 'Häufig gestellte Fragen', it: 'Domande frequenti', es: 'Preguntas frecuentes' }))}</h2><dl>${FAQ_ITEMS.slice(
         0,
         6,
       )
         .map(
           (f) =>
-            `<dt>${escapeHtml(f.question[locale])}</dt><dd>${escapeHtml(f.answer[locale])}</dd>`,
+            `<dt>${escapeHtml(pickLocale(f.question, locale))}</dt><dd>${escapeHtml(pickLocale(f.answer, locale))}</dd>`,
         )
         .join('')}</dl></section>`,
     );
   } else if (routeId === 'product-overview') {
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? 'چرخه ۵ مرحله‌ای متصل' : 'Five Connected Operational Stages')}</h2><ol>${CONNECTED_FLOW_STEPS.map(
+      `<section><h2>${escapeHtml(t({ fa: 'چرخه ۵ مرحله‌ای متصل', en: 'Five Connected Operational Stages', de: 'Fünf vernetzte Prozessphasen', it: 'Cinque fasi operative connesse', es: 'Cinco etapas operativas conectadas' }))}</h2><ol>${CONNECTED_FLOW_STEPS.map(
         (s) =>
-          `<li><h3>${escapeHtml(s.title[locale])}</h3><p>${escapeHtml(s.summary[locale])}</p></li>`,
+          `<li><h3>${escapeHtml(pickLocale(s.title, locale))}</h3><p>${escapeHtml(pickLocale(s.summary, locale))}</p></li>`,
       ).join('')}</ol></section>`,
     );
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? '۵ قالب آماده شروع کار' : '5 Built-In Starter Templates')}</h2><ul>${ONBOARDING_TEMPLATES.map(
-        (t) =>
-          `<li><strong>${escapeHtml(t.name[locale])}:</strong> ${escapeHtml(t.includedModules[locale])}</li>`,
+      `<section><h2>${escapeHtml(t({ fa: '۵ قالب آماده شروع کار', en: '5 Built-In Starter Templates', de: '5 fertige Startvorlagen', it: '5 modelli pronti per iniziare', es: '5 plantillas listas para empezar' }))}</h2><ul>${ONBOARDING_TEMPLATES.map(
+        (tp) =>
+          `<li><strong>${escapeHtml(pickLocale(tp.name, locale))}:</strong> ${escapeHtml(pickLocale(tp.includedModules, locale))}</li>`,
       ).join('')}</ul></section>`,
     );
   } else if (routeId === 'product-modules') {
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? `فهرست کامل ${MODULES_INVENTORY.length} بخش امکانات برندیار` : `Complete Directory of ${MODULES_INVENTORY.length} Production Features`)}</h2>${MODULES_INVENTORY.map(
+      `<section><h2>${escapeHtml(t({ fa: `فهرست کامل ${MODULES_INVENTORY.length} بخش امکانات برندیار`, en: `Complete Directory of ${MODULES_INVENTORY.length} Production Features`, de: `Übersicht aller ${MODULES_INVENTORY.length} Brandyar-Module`, it: `Elenco completo dei ${MODULES_INVENTORY.length} moduli Brandyar`, es: `Directorio completo de los ${MODULES_INVENTORY.length} módulos de Brandyar` }))}</h2>${MODULES_INVENTORY.map(
         (m) =>
-          `<article><h3>${escapeHtml(m.name[locale])}</h3><p>${escapeHtml(m.description[locale])}</p><ul>${m.capabilities[locale]
+          `<article><h3>${escapeHtml(pickLocale(m.name, locale))}</h3><p>${escapeHtml(pickLocale(m.description, locale))}</p><ul>${pickLocale(m.capabilities, locale)
             .map((c) => `<li>${escapeHtml(c)}</li>`)
             .join('')}</ul></article>`,
       ).join('')}</section>`,
     );
   } else if (routeId === 'product-automation') {
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? '۵ رویداد واقعی اتوماسیون' : '5 Workspace Event Triggers')}</h2><ul>${AUTOMATION_TRIGGERS.map(
-        (t) =>
-          `<li><code>${escapeHtml(t.event)}</code>: <strong>${escapeHtml(t.title[locale])}</strong>, ${escapeHtml(t.description[locale])}</li>`,
+      `<section><h2>${escapeHtml(t({ fa: '۵ رویداد واقعی اتوماسیون', en: '5 Workspace Event Triggers', de: '5 Automatisierungs-Auslöser', it: '5 trigger di automazione', es: '5 disparadores de automatización' }))}</h2><ul>${AUTOMATION_TRIGGERS.map(
+        (tr) =>
+          `<li><code>${escapeHtml(tr.event)}</code>: <strong>${escapeHtml(pickLocale(tr.title, locale))}</strong>, ${escapeHtml(pickLocale(tr.description, locale))}</li>`,
       ).join('')}</ul></section>`,
     );
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? '۳ اقدام خودکار' : '3 Automation Actions')}</h2><ul>${AUTOMATION_ACTIONS.map(
+      `<section><h2>${escapeHtml(t({ fa: '۳ اقدام خودکار', en: '3 Automation Actions', de: '3 automatische Aktionen', it: '3 azioni automatiche', es: '3 acciones automáticas' }))}</h2><ul>${AUTOMATION_ACTIONS.map(
         (a) =>
-          `<li><code>${escapeHtml(a.action)}</code>: <strong>${escapeHtml(a.title[locale])}</strong>, ${escapeHtml(a.description[locale])}</li>`,
+          `<li><code>${escapeHtml(a.action)}</code>: <strong>${escapeHtml(pickLocale(a.title, locale))}</strong>, ${escapeHtml(pickLocale(a.description, locale))}</li>`,
       ).join('')}</ul></section>`,
     );
   } else if (routeId === 'product-ai') {
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? '۱۸ ابزار عملیاتی دستیار هوشمند (با رعایت سطح دسترسی)' : '18 Audited Permission-Aware AI Copilot Tools')}</h2><ul>${AI_COPILOT_TOOLS.map(
-        (t) =>
-          `<li><code>${escapeHtml(t.name)}</code>: ${escapeHtml(t.description[locale])}</li>`,
+      `<section><h2>${escapeHtml(t({ fa: '۱۸ ابزار عملیاتی دستیار هوشمند (با رعایت سطح دسترسی)', en: '18 Audited Permission-Aware AI Copilot Tools', de: '18 berechtigungsgesteuerte KI-Copilot-Werkzeuge', it: '18 strumenti AI Copilot con controllo permessi', es: '18 herramientas AI Copilot con control de permisos' }))}</h2><ul>${AI_COPILOT_TOOLS.map(
+        (tool) =>
+          `<li><code>${escapeHtml(tool.name)}</code>: ${escapeHtml(pickLocale(tool.description, locale))}</li>`,
       ).join('')}</ul></section>`,
     );
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? '۶ ابزار سرور JSON-RPC MCP' : '6 Live JSON-RPC MCP Server Tools')}</h2><ul>${MCP_TOOLS.map(
-        (t) => `<li><code>${escapeHtml(t.name)}</code>: ${escapeHtml(t.purpose[locale])}</li>`,
+      `<section><h2>${escapeHtml(t({ fa: '۶ ابزار سرور JSON-RPC MCP', en: '6 Live JSON-RPC MCP Server Tools', de: '6 JSON-RPC-MCP-Server-Werkzeuge', it: '6 strumenti server JSON-RPC MCP', es: '6 herramientas del servidor JSON-RPC MCP' }))}</h2><ul>${MCP_TOOLS.map(
+        (tool) => `<li><code>${escapeHtml(tool.name)}</code>: ${escapeHtml(pickLocale(tool.purpose, locale))}</li>`,
       ).join('')}</ul></section>`,
     );
   } else if (routeId === 'solutions-business-type') {
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? 'راهکارها بر اساس نوع کسب‌وکار' : 'Industry Playbooks')}</h2>${AUDIENCE_TABS.map(
+      `<section><h2>${escapeHtml(t({ fa: 'راهکارها بر اساس نوع کسب‌وکار', en: 'Industry Playbooks', de: 'Lösungen nach Geschäftsmodell', it: 'Soluzioni per tipo di azienda', es: 'Soluciones por tipo de negocio' }))}</h2>${AUDIENCE_TABS.map(
         (a) =>
-          `<article><h3>${escapeHtml(a.label[locale])}: ${escapeHtml(a.headline[locale])}</h3><p>${escapeHtml(a.description[locale])}</p></article>`,
+          `<article><h3>${escapeHtml(pickLocale(a.label, locale))}: ${escapeHtml(pickLocale(a.headline, locale))}</h3><p>${escapeHtml(pickLocale(a.description, locale))}</p></article>`,
       ).join('')}</section>`,
     );
   } else if (routeId === 'docs-ecosystem') {
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? '۵ قالب آماده فروشگاه آنلاین' : '5 Built-In Storefront Themes')}</h2><ul>${STOREFRONT_THEMES.map(
-        (t) =>
-          `<li><strong>${escapeHtml(t.name[locale])}:</strong> ${escapeHtml(t.style[locale])} (${escapeHtml(t.bestFor[locale])})</li>`,
+      `<section><h2>${escapeHtml(t({ fa: '۵ قالب آماده فروشگاه آنلاین', en: '5 Built-In Storefront Themes', de: '5 integrierte Shop-Themes', it: '5 temi integrati per lo storefront', es: '5 temas integrados para tienda online' }))}</h2><ul>${STOREFRONT_THEMES.map(
+        (th) =>
+          `<li><strong>${escapeHtml(pickLocale(th.name, locale))}:</strong> ${escapeHtml(pickLocale(th.style, locale))} (${escapeHtml(pickLocale(th.bestFor, locale))})</li>`,
       ).join('')}</ul></section>`,
     );
   } else if (routeId === 'pricing' || routeId === 'about') {
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? `${FAQ_ITEMS.length} پرسش و پاسخ واقعی درباره برندیار` : `${FAQ_ITEMS.length} Frequently Asked Questions`)}</h2><dl>${FAQ_ITEMS.map(
+      `<section><h2>${escapeHtml(t({ fa: `${FAQ_ITEMS.length} پرسش و پاسخ واقعی درباره برندیار`, en: `${FAQ_ITEMS.length} Frequently Asked Questions`, de: `${FAQ_ITEMS.length} häufig gestellte Fragen zu Brandyar`, it: `${FAQ_ITEMS.length} domande frequenti su Brandyar`, es: `${FAQ_ITEMS.length} preguntas frecuentes sobre Brandyar` }))}</h2><dl>${FAQ_ITEMS.map(
         (f) =>
-          `<dt>${escapeHtml(f.question[locale])}</dt><dd>${escapeHtml(f.answer[locale])}</dd>`,
+          `<dt>${escapeHtml(pickLocale(f.question, locale))}</dt><dd>${escapeHtml(pickLocale(f.answer, locale))}</dd>`,
       ).join('')}</dl></section>`,
     );
   } else if (routeId === 'docs-api') {
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? 'ابزارهای سرور MCP و وب‌هوک‌ها' : 'MCP Tools & Automation Webhooks')}</h2><ul>${MCP_TOOLS.map(
-        (t) => `<li><code>${escapeHtml(t.name)}</code>: ${escapeHtml(t.purpose[locale])}</li>`,
+      `<section><h2>${escapeHtml(t({ fa: 'ابزارهای سرور MCP و وب‌هوک‌ها', en: 'MCP Tools & Automation Webhooks', de: 'MCP-Werkzeuge & Automatisierungs-Webhooks', it: 'Strumenti MCP e webhook di automazione', es: 'Herramientas MCP y webhooks de automatización' }))}</h2><ul>${MCP_TOOLS.map(
+        (tool) => `<li><code>${escapeHtml(tool.name)}</code>: ${escapeHtml(pickLocale(tool.purpose, locale))}</li>`,
       ).join('')}</ul></section>`,
     );
   } else if (routeId === 'changelog') {
     sections.push(
-      `<section><h2>${escapeHtml(isFa ? 'انتشارهای رسمی و تغییرات برندیار' : 'Official Brandyar Releases & Updates')}</h2><ul><li><strong>v1.0.9:</strong> ${escapeHtml(isFa ? 'کارتابل مرکزی وظایف و تقویم هوشمند، محدوده مشاهده داده در ۳ سطح (خودش، دپارتمان، کل سازمان)، همگام‌سازی زنده چندکاربره، صدور فاکتور دستی و ارزش مشتری قابل ویرایش' : 'Central Tasks & Smart Calendar, 3-level Row-Level Data Scope (own/department/all), real-time multi-user sync (Cloud & Office LAN), direct manual invoicing, and editable customer value (LTV)')}</li><li><strong>v1.0.7:</strong> ${escapeHtml(isFa ? 'ثبات بیشتر شبکه داخلی دفتر، انتقال دوطرفه ابری و بخش‌های امکانات یکپارچه' : 'Office LAN stability, bidirectional Cloud transfer, and modular toggleable features')}</li><li><strong>v1.0.6:</strong> ${escapeHtml(isFa ? '۱۸ ابزار دستیار هوشمند با رعایت دسترسی، ۶ ابزار سرور MCP و ۵ قالب فروشگاه‌ساز' : '18 permission-aware AI Copilot tools, 6 MCP server tools, and 5-theme Storefront Builder')}</li><li><strong>v1.0.5:</strong> ${escapeHtml(isFa ? 'تکمیل ۱۲ بخش حسابداری دوبل، چک صیادی، سامانه مؤدیان و پورسانت پلکانی' : 'Complete 12-part double-entry accounting, PEPPOL UBL XML, ZATCA QR, and tiered commission payroll')}</li></ul></section>`,
+      `<section><h2>${escapeHtml(t({ fa: 'انتشارهای رسمی و تغییرات برندیار', en: 'Official Brandyar Releases & Updates', de: 'Offizielle Brandyar-Releases & Updates', it: 'Rilasci e aggiornamenti ufficiali di Brandyar', es: 'Lanzamientos y actualizaciones oficiales de Brandyar' }))}</h2><ul><li><strong>v1.0.9:</strong> ${escapeHtml(t({ fa: 'کارتابل مرکزی وظایف و تقویم هوشمند، محدوده مشاهده داده در ۳ سطح (خودش، دپارتمان، کل سازمان)، همگام‌سازی زنده چندکاربره، صدور فاکتور دستی و ارزش مشتری قابل ویرایش', en: 'Central Tasks & Smart Calendar, 3-level Row-Level Data Scope (own/department/all), real-time multi-user sync (Cloud & Office LAN), direct manual invoicing, and editable customer value (LTV)', de: 'Zentrale Aufgaben & Kalender, 3-Stufen-Datenschutz (eigen/Abteilung/alle), Echtzeit-Synchronisierung in Cloud & Büronetzwerk (LAN), Direktrechnung und bearbeitbarer Kundenwert (LTV)', it: 'Attività centrali e calendario, visibilità a 3 livelli (proprio/reparto/tutti), sincronizzazione live in Cloud e LAN, fatturazione diretta e valore cliente modificabile (LTV)', es: 'Tareas centrales y calendario, privacidad en 3 niveles (propio/departamento/todos), sincronización en tiempo real en Cloud y LAN, factura directa y valor del cliente editable (LTV)' }))}</li><li><strong>v1.0.7:</strong> ${escapeHtml(t({ fa: 'ثبات بیشتر شبکه داخلی دفتر، انتقال دوطرفه ابری و بخش‌های امکانات یکپارچه', en: 'Office LAN stability, bidirectional Cloud transfer, and modular toggleable features', de: 'Stabileres Büronetzwerk (LAN), bidirektionaler Cloud-Transfer und zuschaltbare Module', it: 'Maggiore stabilità LAN in ufficio, trasferimento Cloud bidirezionale e moduli attivabili', es: 'Mayor estabilidad en red LAN, transferencia bidireccional con Cloud y módulos activables' }))}</li><li><strong>v1.0.6:</strong> ${escapeHtml(t({ fa: '۱۸ ابزار دستیار هوشمند با رعایت دسترسی، ۶ ابزار سرور MCP و ۵ قالب فروشگاه‌ساز', en: '18 permission-aware AI Copilot tools, 6 MCP server tools, and 5-theme Storefront Builder', de: '18 berechtigungsgesteuerte KI-Copilot-Werkzeuge, 6 MCP-Tools und Onlineshop mit 5 Themes', it: '18 strumenti AI Copilot con controllo permessi, 6 strumenti MCP e storefront a 5 temi', es: '18 herramientas AI Copilot con permisos, 6 herramientas MCP y tienda online con 5 temas' }))}</li><li><strong>v1.0.5:</strong> ${escapeHtml(t({ fa: 'تکمیل ۱۲ بخش حسابداری دوبل، چک صیادی، سامانه مؤدیان و پورسانت پلکانی', en: 'Complete 12-part double-entry accounting, PEPPOL UBL XML, ZATCA QR, and tiered commission payroll', de: 'Vollständige 12-teilige doppelte Buchführung, PEPPOL UBL XML, ZATCA QR und gestaffelte Provisionsabrechnung', it: 'Contabilità in partita doppia a 12 moduli, PEPPOL UBL XML, ZATCA QR e provvigioni a scaglioni', es: 'Contabilidad completa de partida doble en 12 módulos, PEPPOL UBL XML, ZATCA QR y comisiones escalonadas' }))}</li></ul></section>`,
     );
   }
 

@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, Plus, RotateCcw, Trash2 } from 'lucide-react';
-import type { SupportedLocale } from '../../i18n/config';
+import {
+  LOCALE_REGISTRY,
+  pickLocale,
+  type LocalizedRecord,
+  type SupportedLocale,
+} from '../../i18n/config';
 
 type VatMode = 'forward' | 'reverse';
 type GlobalCurrency = 'USD' | 'EUR' | 'GBP' | 'AED' | 'SAR';
@@ -17,26 +22,79 @@ interface InvoiceVatCalculatorProps {
   locale: SupportedLocale;
 }
 
-const GLOBAL_PRESETS: { label: string; rate: number }[] = [
-  { label: 'EU Reverse Charge (0%)', rate: 0 },
-  { label: 'UAE VAT (5%)', rate: 5 },
-  { label: 'US Sales Tax (8.25%)', rate: 8.25 },
-  { label: 'KSA ZATCA (15%)', rate: 15 },
-  { label: 'Germany VAT (19%)', rate: 19 },
-  { label: 'UK / EU Standard (20%)', rate: 20 },
-];
+const PRESETS_BY_LOCALE: Record<SupportedLocale, { label: string; rate: number }[]> = {
+  fa: [
+    { label: 'ارزش‌افزوده رسمی (۱۰٪)', rate: 10 },
+    { label: 'معاف از مالیات (۰٪)', rate: 0 },
+    { label: 'نرخ ۹٪', rate: 9 },
+  ],
+  en: [
+    { label: 'EU Reverse Charge (0%)', rate: 0 },
+    { label: 'UAE VAT (5%)', rate: 5 },
+    { label: 'US Sales Tax (8.25%)', rate: 8.25 },
+    { label: 'KSA ZATCA (15%)', rate: 15 },
+    { label: 'Germany VAT (19%)', rate: 19 },
+    { label: 'UK / EU Standard (20%)', rate: 20 },
+  ],
+  de: [
+    { label: 'EU Reverse Charge (0 %)', rate: 0 },
+    { label: 'Ermäßigt DE (7 %)', rate: 7 },
+    { label: 'Schweiz MwSt (8,1 %)', rate: 8.1 },
+    { label: 'Deutschland Regel (19 %)', rate: 19 },
+    { label: 'Österreich / EU (20 %)', rate: 20 },
+  ],
+  it: [
+    { label: 'Reverse Charge UE (0%)', rate: 0 },
+    { label: 'IVA ridotta IT (4%)', rate: 4 },
+    { label: 'IVA ridotta IT (10%)', rate: 10 },
+    { label: 'IVA ordinaria IT (22%)', rate: 22 },
+    { label: 'Germania (19%)', rate: 19 },
+  ],
+  es: [
+    { label: 'Inversión sujeto pasivo (0 %)', rate: 0 },
+    { label: 'IVA superreducido (4 %)', rate: 4 },
+    { label: 'IVA reducido ES (10 %)', rate: 10 },
+    { label: 'IVA general ES (21 %)', rate: 21 },
+    { label: 'Alemania (19 %)', rate: 19 },
+  ],
+};
 
-const FA_PRESETS: { label: string; rate: number }[] = [
-  { label: 'ارزش‌افزوده رسمی (۱۰٪)', rate: 10 },
-  { label: 'معاف از مالیات (۰٪)', rate: 0 },
-  { label: 'نرخ ۹٪', rate: 9 },
-];
+function getDefaultVatRate(locale: SupportedLocale): number {
+  if (locale === 'fa') return 10;
+  if (locale === 'de') return 19;
+  if (locale === 'it') return 22;
+  if (locale === 'es') return 21;
+  return 20;
+}
+
+function getDefaultCurrency(locale: SupportedLocale): GlobalCurrency {
+  if (locale === 'de' || locale === 'it' || locale === 'es') return 'EUR';
+  return 'USD';
+}
 
 function getInitialItems(locale: SupportedLocale): InvoiceLineItem[] {
   if (locale === 'fa') {
     return [
       { id: 'l1', name: 'تجهیزات سخت‌افزاری (بسته فروشگاهی)', qty: 2, unitPrice: 12_500_000, unitCost: 8_800_000 },
       { id: 'l2', name: 'خدمات نصب، راه‌اندازی و آموزش', qty: 1, unitPrice: 5_000_000, unitCost: 1_500_000 },
+    ];
+  }
+  if (locale === 'de') {
+    return [
+      { id: 'l1', name: 'Gewerbe-Hardwarepaket', qty: 3, unitPrice: 650, unitCost: 390 },
+      { id: 'l2', name: 'Einrichtung & Inbetriebnahme', qty: 1, unitPrice: 450, unitCost: 140 },
+    ];
+  }
+  if (locale === 'it') {
+    return [
+      { id: 'l1', name: 'Kit hardware commerciale', qty: 3, unitPrice: 650, unitCost: 390 },
+      { id: 'l2', name: 'Servizio di installazione e avvio', qty: 1, unitPrice: 450, unitCost: 140 },
+    ];
+  }
+  if (locale === 'es') {
+    return [
+      { id: 'l1', name: 'Kit de equipamiento comercial', qty: 3, unitPrice: 650, unitCost: 390 },
+      { id: 'l2', name: 'Servicio de instalación y puesta en marcha', qty: 1, unitPrice: 450, unitCost: 140 },
     ];
   }
   return [
@@ -50,7 +108,7 @@ function formatAmount(amount: number, locale: SupportedLocale, currency: GlobalC
   if (locale === 'fa') {
     return `${new Intl.NumberFormat('fa-IR').format(Math.round(safe))} تومان`;
   }
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat(LOCALE_REGISTRY[locale].bcp47, {
     style: 'currency',
     currency,
     minimumFractionDigits: 2,
@@ -59,7 +117,7 @@ function formatAmount(amount: number, locale: SupportedLocale, currency: GlobalC
 }
 
 function formatPct(val: number, locale: SupportedLocale): string {
-  const num = new Intl.NumberFormat(locale === 'fa' ? 'fa-IR' : 'en-US', {
+  const num = new Intl.NumberFormat(LOCALE_REGISTRY[locale].bcp47, {
     maximumFractionDigits: 2,
   }).format(val);
   return locale === 'fa' ? `${num}٪` : `${num}%`;
@@ -67,15 +125,18 @@ function formatPct(val: number, locale: SupportedLocale): string {
 
 export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
   const isFa = locale === 'fa';
+  const t = (rec: LocalizedRecord<string>) => pickLocale(rec, locale);
+
   const [vatMode, setVatMode] = useState<VatMode>('forward');
-  const [currency, setCurrency] = useState<GlobalCurrency>('USD');
-  const [vatRate, setVatRate] = useState<number>(() => (locale === 'fa' ? 10 : 20));
+  const [currency, setCurrency] = useState<GlobalCurrency>(() => getDefaultCurrency(locale));
+  const [vatRate, setVatRate] = useState<number>(() => getDefaultVatRate(locale));
   const [discountPct, setDiscountPct] = useState<number>(0);
   const [items, setItems] = useState<InvoiceLineItem[]>(() => getInitialItems(locale));
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    setVatRate(locale === 'fa' ? 10 : 20);
+    setVatRate(getDefaultVatRate(locale));
+    setCurrency(getDefaultCurrency(locale));
     setDiscountPct(0);
     setVatMode('forward');
     setItems(getInitialItems(locale));
@@ -104,7 +165,6 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
       vatAmount = (netAmount * rate) / 100;
       grandTotal = netAmount + vatAmount;
     } else {
-      // Reverse mode: entered prices already include VAT
       grandTotal = afterDiscount;
       netAmount = rate > 0 ? grandTotal / (1 + rate / 100) : grandTotal;
       vatAmount = grandTotal - netAmount;
@@ -142,7 +202,13 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
       ...prev,
       {
         id: `l${Date.now()}`,
-        name: isFa ? 'قلم جدید فاکتور' : 'New Line Item',
+        name: t({
+          fa: 'قلم جدید فاکتور',
+          en: 'New Line Item',
+          de: 'Neue Position',
+          it: 'Nuova riga',
+          es: 'Nueva línea',
+        }),
         qty: 1,
         unitPrice: isFa ? 2_500_000 : 250,
         unitCost: isFa ? 1_500_000 : 120,
@@ -156,37 +222,55 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
   };
 
   const resetDefaults = () => {
-    setVatRate(isFa ? 10 : 20);
+    setVatRate(getDefaultVatRate(locale));
     setDiscountPct(0);
     setVatMode('forward');
-    setCurrency('USD');
+    setCurrency(getDefaultCurrency(locale));
     setItems(getInitialItems(locale));
   };
 
   const handleCopy = () => {
-    const lines = isFa
-      ? [
-          'خلاصه محاسبه فاکتور و مالیات ارزش‌افزوده',
-          ...items.map(
-            (i, idx) =>
-              `${idx + 1}. ${i.name} (${i.qty} عدد): ${formatAmount(i.qty * i.unitPrice, locale, currency)}`,
-          ),
-          `مبلغ خالص مشمول مالیات: ${formatAmount(calc.netAmount, locale, currency)}`,
-          `مالیات ارزش‌افزوده (${formatPct(vatRate, locale)}): ${formatAmount(calc.vatAmount, locale, currency)}`,
-          `مبلغ قابل پرداخت نهایی: ${formatAmount(calc.grandTotal, locale, currency)}`,
-          `سود ناخالص: ${formatAmount(calc.grossProfit, locale, currency)} (حاشیه سود ${formatPct(calc.marginPct, locale)})`,
-        ]
-      : [
-          `Invoice & VAT Summary (${currency})`,
-          ...items.map(
-            (i, idx) =>
-              `${idx + 1}. ${i.name} (x${i.qty}): ${formatAmount(i.qty * i.unitPrice, locale, currency)}`,
-          ),
-          `Net Taxable Subtotal: ${formatAmount(calc.netAmount, locale, currency)}`,
-          `VAT / Tax (${vatRate}%): ${formatAmount(calc.vatAmount, locale, currency)}`,
-          `Grand Total Payable: ${formatAmount(calc.grandTotal, locale, currency)}`,
-          `Gross Profit: ${formatAmount(calc.grossProfit, locale, currency)} (${formatPct(calc.marginPct, locale)} margin)`,
-        ];
+    const lines = [
+      t({
+        fa: 'خلاصه محاسبه فاکتور و مالیات ارزش‌افزوده',
+        en: `Invoice & VAT Summary (${currency})`,
+        de: `Rechnungs- & MwSt-Übersicht (${currency})`,
+        it: `Riepilogo Fattura e IVA (${currency})`,
+        es: `Resumen de Factura e IVA (${currency})`,
+      }),
+      ...items.map(
+        (i, idx) =>
+          `${idx + 1}. ${i.name} (x${i.qty}): ${formatAmount(i.qty * i.unitPrice, locale, currency)}`,
+      ),
+      `${t({
+        fa: 'مبلغ خالص مشمول مالیات',
+        en: 'Net Taxable Subtotal',
+        de: 'Nettobetrag',
+        it: 'Imponibile netto',
+        es: 'Base imponible neta',
+      })}: ${formatAmount(calc.netAmount, locale, currency)}`,
+      `${t({
+        fa: 'مالیات ارزش‌افزوده',
+        en: 'VAT / Tax',
+        de: 'MwSt',
+        it: 'IVA',
+        es: 'IVA',
+      })} (${formatPct(vatRate, locale)}): ${formatAmount(calc.vatAmount, locale, currency)}`,
+      `${t({
+        fa: 'مبلغ قابل پرداخت نهایی',
+        en: 'Grand Total Payable',
+        de: 'Gesamtbetrag brutto',
+        it: 'Totale da pagare',
+        es: 'Total a pagar',
+      })}: ${formatAmount(calc.grandTotal, locale, currency)}`,
+      `${t({
+        fa: 'سود ناخالص',
+        en: 'Gross Profit',
+        de: 'Rohgewinn',
+        it: 'Utile lordo',
+        es: 'Beneficio bruto',
+      })}: ${formatAmount(calc.grossProfit, locale, currency)} (${formatPct(calc.marginPct, locale)})`,
+    ];
 
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard.writeText(lines.join('\n')).catch(() => {});
@@ -195,7 +279,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
     window.setTimeout(() => setCopied(false), 2000);
   };
 
-  const presets = isFa ? FA_PRESETS : GLOBAL_PRESETS;
+  const presets = PRESETS_BY_LOCALE[locale];
 
   return (
     <div className="grid gap-8 lg:grid-cols-12">
@@ -204,7 +288,13 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
         <div className="rounded-[16px] border border-black/[0.08] bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-[18px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
-              {isFa ? 'تنظیمات مالیات ارزش‌افزوده و تخفیف' : 'VAT Mode, Currency & Tax Presets'}
+              {t({
+                fa: 'تنظیمات مالیات ارزش‌افزوده و تخفیف',
+                en: 'VAT Mode, Currency & Tax Presets',
+                de: 'MwSt-Modus, Währung & Steuersätze',
+                it: 'Modalità IVA, valuta e aliquote',
+                es: 'Modo de IVA, divisa y tipos impositivos',
+              })}
             </h2>
             <button
               type="button"
@@ -212,14 +302,22 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
               className="emil-press-sm inline-flex items-center gap-1.5 rounded-full bg-[#f5f5f7] px-3 py-1.5 text-[12.5px] font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:bg-white/[0.08] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span>{isFa ? 'بازنشانی' : 'Reset'}</span>
+              <span>
+                {t({ fa: 'بازنشانی', en: 'Reset', de: 'Zurücksetzen', it: 'Ripristina', es: 'Restablecer' })}
+              </span>
             </button>
           </div>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div>
               <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
-                {isFa ? 'جهت محاسبه مالیات' : 'Calculation Direction'}
+                {t({
+                  fa: 'جهت محاسبه مالیات',
+                  en: 'Calculation Direction',
+                  de: 'Berechnungsrichtung',
+                  it: 'Direzione di calcolo',
+                  es: 'Sentido del cálculo',
+                })}
               </span>
               <div className="mt-2 grid grid-cols-2 rounded-[12px] bg-[#f5f5f7] p-1 ring-1 ring-black/[0.06] dark:bg-white/[0.06] dark:ring-white/[0.08]">
                 <button
@@ -231,7 +329,13 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
                       : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                   }`}
                 >
-                  {isFa ? 'مستقیم (افزودن)' : 'Forward (Add VAT)'}
+                  {t({
+                    fa: 'مستقیم (افزودن)',
+                    en: 'Forward (Add VAT)',
+                    de: 'Netto → Brutto',
+                    it: 'Aggiungi IVA',
+                    es: 'Añadir IVA',
+                  })}
                 </button>
                 <button
                   type="button"
@@ -242,7 +346,13 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
                       : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                   }`}
                 >
-                  {isFa ? 'معکوس (استخراج)' : 'Reverse (Extract)'}
+                  {t({
+                    fa: 'معکوس (استخراج)',
+                    en: 'Reverse (Extract)',
+                    de: 'Brutto → Netto',
+                    it: 'Scorporo IVA',
+                    es: 'Extraer IVA',
+                  })}
                 </button>
               </div>
             </div>
@@ -250,10 +360,16 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
             {!isFa ? (
               <div>
                 <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
-                  Invoice Currency
+                  {t({
+                    fa: 'ارز فاکتور',
+                    en: 'Invoice Currency',
+                    de: 'Rechnungswährung',
+                    it: 'Valuta fattura',
+                    es: 'Divisa de factura',
+                  })}
                 </span>
                 <div className="mt-2 grid grid-cols-5 rounded-[12px] bg-[#f5f5f7] p-1 ring-1 ring-black/[0.06] dark:bg-white/[0.06] dark:ring-white/[0.08]">
-                  {(['USD', 'EUR', 'GBP', 'AED', 'SAR'] as GlobalCurrency[]).map((cur) => (
+                  {(['EUR', 'USD', 'GBP', 'AED', 'SAR'] as GlobalCurrency[]).map((cur) => (
                     <button
                       key={cur}
                       type="button"
@@ -284,7 +400,13 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
           {/* One-Click Presets */}
           <div className="mt-5">
             <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
-              {isFa ? 'نرخ‌های آماده مالیات ارزش‌افزوده' : 'Regional VAT & Tax Presets'}
+              {t({
+                fa: 'نرخ‌های آماده مالیات ارزش‌افزوده',
+                en: 'Regional VAT & Tax Presets',
+                de: 'Steuersatz-Vorlagen',
+                it: 'Aliquote IVA preimpostate',
+                es: 'Tipos de IVA rápidos',
+              })}
             </span>
             <div className="mt-2 flex flex-wrap gap-2">
               {presets.map((p) => (
@@ -307,7 +429,13 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <label className="block">
               <span className="block text-[13px] font-medium text-[#1d1d1f] dark:text-[#fafafa]">
-                {isFa ? 'نرخ مالیات ارزش‌افزوده (٪)' : 'Custom VAT / Tax Rate (%)'}
+                {t({
+                  fa: 'نرخ مالیات ارزش‌افزوده (٪)',
+                  en: 'Custom VAT / Tax Rate (%)',
+                  de: 'Individueller Steuersatz (%)',
+                  it: 'Aliquota IVA personalizzata (%)',
+                  es: 'Tipo de IVA personalizado (%)',
+                })}
               </span>
               <input
                 type="number"
@@ -322,7 +450,13 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
             </label>
             <label className="block">
               <span className="block text-[13px] font-medium text-[#1d1d1f] dark:text-[#fafafa]">
-                {isFa ? 'تخفیف کل فاکتور (٪)' : 'Invoice Discount (%)'}
+                {t({
+                  fa: 'تخفیف کل فاکتور (٪)',
+                  en: 'Invoice Discount (%)',
+                  de: 'Rechnungsrabatt (%)',
+                  it: 'Sconto fattura (%)',
+                  es: 'Descuento de factura (%)',
+                })}
               </span>
               <input
                 type="number"
@@ -343,16 +477,30 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
           <div className="flex items-center justify-between gap-3">
             <div>
               <h3 className="text-[16px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                {isFa ? 'اقلام فاکتور (کالا و خدمات)' : 'Invoice Line Items'}
+                {t({
+                  fa: 'اقلام فاکتور (کالا و خدمات)',
+                  en: 'Invoice Line Items',
+                  de: 'Rechnungspositionen',
+                  it: 'Righe fattura',
+                  es: 'Líneas de factura',
+                })}
               </h3>
               <p className="mt-0.5 text-[12.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
                 {vatMode === 'reverse'
-                  ? isFa
-                    ? 'قیمت‌های واردشده شامل مالیات فرض می‌شوند و سیستم ارزش‌افزوده را از آن‌ها استخراج می‌کند.'
-                    : 'Entered unit prices are treated as VAT-inclusive gross amounts.'
-                  : isFa
-                    ? 'بهای تمام‌شده اختیاری است و برای محاسبه دقیق سود و حاشیه سود استفاده می‌شود.'
-                    : 'Optional unit cost lets you inspect exact Gross Profit Margin and Markup.'}
+                  ? t({
+                      fa: 'قیمت‌های واردشده شامل مالیات فرض می‌شوند و سیستم ارزش‌افزوده را از آن‌ها استخراج می‌کند.',
+                      en: 'Entered unit prices are treated as VAT-inclusive gross amounts.',
+                      de: 'Eingegebene Einzelpreise werden als Bruttopreise inkl. MwSt behandelt.',
+                      it: 'I prezzi inseriti sono considerati lordi IVA inclusa per lo scorporo.',
+                      es: 'Los precios introducidos se tratan como importes brutos con IVA incluido.',
+                    })
+                  : t({
+                      fa: 'بهای تمام‌شده اختیاری است و برای محاسبه دقیق سود و حاشیه سود استفاده می‌شود.',
+                      en: 'Optional unit cost lets you inspect exact Gross Profit Margin and Markup.',
+                      de: 'Der optionale Einkaufspreis zeigt Ihnen Rohgewinn, Marge und Aufschlag genau an.',
+                      it: 'Il costo unitario opzionale permette di calcolare margine lordo e ricarico.',
+                      es: 'El coste unitario opcional permite ver el margen bruto y el recargo exactos.',
+                    })}
               </p>
             </div>
             <button
@@ -361,7 +509,15 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
               className="emil-press-sm inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#1d1d1f] px-3.5 py-1.5 text-[12.5px] font-medium text-white hover:bg-[#333336] dark:bg-white dark:text-[#09090b] dark:hover:bg-[#e4e4e7]"
             >
               <Plus className="h-3.5 w-3.5" />
-              <span>{isFa ? 'ردیف جدید' : 'Add Item'}</span>
+              <span>
+                {t({
+                  fa: 'ردیف جدید',
+                  en: 'Add Item',
+                  de: 'Position',
+                  it: 'Aggiungi riga',
+                  es: 'Añadir línea',
+                })}
+              </span>
             </button>
           </div>
 
@@ -373,7 +529,13 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
               >
                 <label className="col-span-12 sm:col-span-5">
                   <span className="block text-[11px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                    {isFa ? 'شرح کالا یا خدمت' : 'Description'}
+                    {t({
+                      fa: 'شرح کالا یا خدمت',
+                      en: 'Description',
+                      de: 'Beschreibung',
+                      it: 'Descrizione',
+                      es: 'Descripción',
+                    })}
                   </span>
                   <input
                     type="text"
@@ -384,7 +546,7 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
                 </label>
                 <label className="col-span-3 sm:col-span-2">
                   <span className="block text-[11px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                    {isFa ? 'تعداد' : 'Qty'}
+                    {t({ fa: 'تعداد', en: 'Qty', de: 'Menge', it: 'Q.tà', es: 'Cant.' })}
                   </span>
                   <input
                     type="number"
@@ -398,7 +560,13 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
                 </label>
                 <label className="col-span-4 sm:col-span-2">
                   <span className="block text-[11px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                    {isFa ? 'قیمت فروش' : 'Unit Price'}
+                    {t({
+                      fa: 'قیمت فروش',
+                      en: 'Unit Price',
+                      de: 'Einzelpreis',
+                      it: 'Prezzo',
+                      es: 'Precio',
+                    })}
                   </span>
                   <input
                     type="number"
@@ -414,7 +582,13 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
                 </label>
                 <label className="col-span-4 sm:col-span-2">
                   <span className="block text-[11px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                    {isFa ? 'بهای تمام‌شده' : 'Unit Cost'}
+                    {t({
+                      fa: 'بهای تمام‌شده',
+                      en: 'Unit Cost',
+                      de: 'Einkauf',
+                      it: 'Costo',
+                      es: 'Coste',
+                    })}
                   </span>
                   <input
                     type="number"
@@ -433,7 +607,13 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
                     type="button"
                     onClick={() => removeItem(item.id)}
                     disabled={items.length <= 1}
-                    aria-label={isFa ? 'حذف ردیف' : 'Remove item'}
+                    aria-label={t({
+                      fa: 'حذف ردیف',
+                      en: 'Remove item',
+                      de: 'Position entfernen',
+                      it: 'Rimuovi riga',
+                      es: 'Eliminar línea',
+                    })}
                     className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#6e6e73] hover:bg-black/[0.06] hover:text-[#1d1d1f] disabled:opacity-30 sm:h-9 sm:w-9 dark:text-[#b4b4bd] dark:hover:bg-white/[0.08] dark:hover:text-[#fafafa]"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -450,7 +630,13 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
         <div className="rounded-[16px] bg-[#1d1d1f] p-7 text-white sm:p-8 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.12]">
           <div className="flex items-center justify-between gap-3">
             <p className="text-[12.5px] font-medium text-[#a1a1a6]">
-              {isFa ? 'مبلغ قابل پرداخت نهایی' : 'Grand Total Payable'}
+              {t({
+                fa: 'مبلغ قابل پرداخت نهایی',
+                en: 'Grand Total Payable',
+                de: 'Gesamtbetrag brutto',
+                it: 'Totale da pagare',
+                es: 'Total a pagar',
+              })}
             </p>
             <button
               type="button"
@@ -463,7 +649,11 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
               ) : (
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />
               )}
-              <span>{copied ? (isFa ? 'کپی شد' : 'Copied') : isFa ? 'کپی خلاصه' : 'Copy'}</span>
+              <span>
+                {copied
+                  ? t({ fa: 'کپی شد', en: 'Copied', de: 'Kopiert', it: 'Copiato', es: 'Copiado' })
+                  : t({ fa: 'کپی خلاصه', en: 'Copy', de: 'Kopieren', it: 'Copia', es: 'Copiar' })}
+              </span>
             </button>
           </div>
 
@@ -475,17 +665,33 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
           </p>
           <p className="mt-1 text-[13px] text-[#a1a1a6]">
             {vatMode === 'reverse'
-              ? isFa
-                ? `شامل ${formatAmount(calc.vatAmount, locale, currency)} ارزش‌افزوده استخراج‌شده`
-                : `Includes ${formatAmount(calc.vatAmount, locale, currency)} extracted VAT`
-              : isFa
-                ? `مالیات ارزش‌افزوده ${formatPct(vatRate, locale)} روی مبلغ خالص اعمال شده است`
-                : `${vatRate}% VAT added to net taxable subtotal`}
+              ? t({
+                  fa: `شامل ${formatAmount(calc.vatAmount, locale, currency)} ارزش‌افزوده استخراج‌شده`,
+                  en: `Includes ${formatAmount(calc.vatAmount, locale, currency)} extracted VAT`,
+                  de: `Enthält ${formatAmount(calc.vatAmount, locale, currency)} herausgerechnete MwSt`,
+                  it: `Include ${formatAmount(calc.vatAmount, locale, currency)} di IVA scorporata`,
+                  es: `Incluye ${formatAmount(calc.vatAmount, locale, currency)} de IVA desglosado`,
+                })
+              : t({
+                  fa: `مالیات ارزش‌افزوده ${formatPct(vatRate, locale)} روی مبلغ خالص اعمال شده است`,
+                  en: `${vatRate}% VAT added to net taxable subtotal`,
+                  de: `${formatPct(vatRate, locale)} MwSt auf den Nettobetrag aufgeschlagen`,
+                  it: `IVA al ${formatPct(vatRate, locale)} aggiunta all’imponibile netto`,
+                  es: `${formatPct(vatRate, locale)} de IVA añadido sobre la base imponible`,
+                })}
           </p>
 
           <dl className="mt-6 space-y-3 border-t border-white/10 pt-5 text-[14px]">
             <div className="flex items-center justify-between">
-              <dt className="text-[#a1a1a6]">{isFa ? 'جمع اقلام' : 'Line Subtotal'}</dt>
+              <dt className="text-[#a1a1a6]">
+                {t({
+                  fa: 'جمع اقلام',
+                  en: 'Line Subtotal',
+                  de: 'Zwischensumme',
+                  it: 'Subtotale righe',
+                  es: 'Subtotal líneas',
+                })}
+              </dt>
               <dd className="font-medium tabular-nums">
                 {formatAmount(calc.rawSubtotal, locale, currency)}
               </dd>
@@ -493,7 +699,13 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
             {calc.discountAmount > 0 && (
               <div className="flex items-center justify-between">
                 <dt className="text-[#a1a1a6]">
-                  {isFa ? `تخفیف (${formatPct(discountPct, locale)})` : `Discount (${discountPct}%)`}
+                  {t({
+                    fa: `تخفیف (${formatPct(discountPct, locale)})`,
+                    en: `Discount (${discountPct}%)`,
+                    de: `Rabatt (${formatPct(discountPct, locale)})`,
+                    it: `Sconto (${formatPct(discountPct, locale)})`,
+                    es: `Descuento (${formatPct(discountPct, locale)})`,
+                  })}
                 </dt>
                 <dd className="font-medium text-[#ff9f0a] tabular-nums">
                   {formatAmount(calc.discountAmount, locale, currency)}
@@ -501,14 +713,28 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
               </div>
             )}
             <div className="flex items-center justify-between">
-              <dt className="text-[#a1a1a6]">{isFa ? 'مبلغ خالص مشمول مالیات' : 'Net Taxable Base'}</dt>
+              <dt className="text-[#a1a1a6]">
+                {t({
+                  fa: 'مبلغ خالص مشمول مالیات',
+                  en: 'Net Taxable Base',
+                  de: 'Nettobetrag',
+                  it: 'Imponibile netto',
+                  es: 'Base imponible neta',
+                })}
+              </dt>
               <dd className="font-medium tabular-nums">
                 {formatAmount(calc.netAmount, locale, currency)}
               </dd>
             </div>
             <div className="flex items-center justify-between">
               <dt className="text-[#a1a1a6]">
-                {isFa ? `مالیات بر ارزش‌افزوده (${formatPct(vatRate, locale)})` : `VAT / Tax (${vatRate}%)`}
+                {t({
+                  fa: `مالیات بر ارزش‌افزوده (${formatPct(vatRate, locale)})`,
+                  en: `VAT / Tax (${vatRate}%)`,
+                  de: `MwSt (${formatPct(vatRate, locale)})`,
+                  it: `IVA (${formatPct(vatRate, locale)})`,
+                  es: `IVA (${formatPct(vatRate, locale)})`,
+                })}
               </dt>
               <dd className="font-semibold text-[#2997ff] tabular-nums">
                 {formatAmount(calc.vatAmount, locale, currency)}
@@ -520,18 +746,34 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
         {/* Gross Margin & Markup Card */}
         <div className="rounded-[16px] border border-black/[0.08] bg-[#f5f5f7] p-6 dark:border-white/[0.08] dark:bg-[#111114]">
           <h3 className="text-[15px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-            {isFa ? 'تحلیل سود ناخالص و حاشیه سود فاکتور' : 'Profitability & Margin Analysis'}
+            {t({
+              fa: 'تحلیل سود ناخالص و حاشیه سود فاکتور',
+              en: 'Profitability & Margin Analysis',
+              de: 'Gewinn- & Margenanalyse',
+              it: 'Analisi margine e redditività',
+              es: 'Análisis de rentabilidad y margen',
+            })}
           </h3>
           <p className="mt-1 text-[12.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
-            {isFa
-              ? 'محاسبه‌شده بر اساس فروش خالص (بدون مالیات) منهای بهای تمام‌شده کالاها.'
-              : 'Computed strictly on net revenue (excluding VAT) minus total unit cost.'}
+            {t({
+              fa: 'محاسبه‌شده بر اساس فروش خالص (بدون مالیات) منهای بهای تمام‌شده کالاها.',
+              en: 'Computed strictly on net revenue (excluding VAT) minus total unit cost.',
+              de: 'Berechnet auf Basis des Nettoumsatzes (ohne MwSt) abzüglich der Gesamtkosten.',
+              it: 'Calcolato sui ricavi netti (IVA esclusa) meno il costo totale dei prodotti.',
+              es: 'Calculado sobre los ingresos netos (sin IVA) menos el coste total.',
+            })}
           </p>
 
           <div className="mt-4 grid grid-cols-2 gap-3">
             <div className="rounded-[10px] bg-white p-4 dark:bg-[#18181c] dark:ring-1 dark:ring-white/[0.08]">
               <span className="block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                {isFa ? 'حاشیه سود (Margin)' : 'Gross Margin'}
+                {t({
+                  fa: 'حاشیه سود (Margin)',
+                  en: 'Gross Margin',
+                  de: 'Rohgewinnmarge',
+                  it: 'Margine lordo',
+                  es: 'Margen bruto',
+                })}
               </span>
               <span className="mt-1 block text-[24px] font-semibold text-[#1d1d1f] tabular-nums dark:text-[#fafafa]">
                 {formatPct(calc.marginPct, locale)}
@@ -539,7 +781,13 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
             </div>
             <div className="rounded-[10px] bg-white p-4 dark:bg-[#18181c] dark:ring-1 dark:ring-white/[0.08]">
               <span className="block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                {isFa ? 'درصد افزایش قیمت (Markup)' : 'Markup on Cost'}
+                {t({
+                  fa: 'درصد افزایش قیمت (Markup)',
+                  en: 'Markup on Cost',
+                  de: 'Aufschlag (Markup)',
+                  it: 'Ricarico (Markup)',
+                  es: 'Recargo (Markup)',
+                })}
               </span>
               <span className="mt-1 block text-[24px] font-semibold text-[#1d1d1f] tabular-nums dark:text-[#fafafa]">
                 {formatPct(calc.markupPct, locale)}
@@ -550,7 +798,13 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
           <dl className="mt-4 space-y-2 border-t border-black/[0.08] pt-4 text-[13.5px] dark:border-white/[0.08]">
             <div className="flex items-center justify-between">
               <dt className="text-[#6e6e73] dark:text-[#b4b4bd]">
-                {isFa ? 'جمع بهای تمام‌شده' : 'Total Cost of Goods'}
+                {t({
+                  fa: 'جمع بهای تمام‌شده',
+                  en: 'Total Cost of Goods',
+                  de: 'Gesamteinkaufskosten',
+                  it: 'Costo totale merci',
+                  es: 'Coste total',
+                })}
               </dt>
               <dd className="font-medium text-[#1d1d1f] tabular-nums dark:text-[#fafafa]">
                 {formatAmount(calc.totalCost, locale, currency)}
@@ -558,7 +812,13 @@ export function InvoiceVatCalculator({ locale }: InvoiceVatCalculatorProps) {
             </div>
             <div className="flex items-center justify-between">
               <dt className="text-[#6e6e73] dark:text-[#b4b4bd]">
-                {isFa ? 'سود ناخالص این فاکتور' : 'Gross Profit'}
+                {t({
+                  fa: 'سود ناخالص این فاکتور',
+                  en: 'Gross Profit',
+                  de: 'Rohgewinn',
+                  it: 'Utile lordo',
+                  es: 'Beneficio bruto',
+                })}
               </dt>
               <dd className="font-semibold text-[#0071e3] tabular-nums dark:text-[#2997ff]">
                 {formatAmount(calc.grossProfit, locale, currency)}

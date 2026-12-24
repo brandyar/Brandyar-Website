@@ -100,7 +100,15 @@ export default function App() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-[#0071e3] focus:px-4 focus:py-2 focus:text-[13.5px] focus:font-medium focus:text-white dark:focus:bg-white dark:focus:text-[#09090b]"
       >
-        {locale === 'fa' ? 'پرش به محتوای اصلی' : 'Skip to main content'}
+        {locale === 'fa'
+          ? 'پرش به محتوای اصلی'
+          : locale === 'de'
+            ? 'Zum Hauptinhalt springen'
+            : locale === 'it'
+              ? 'Vai al contenuto principale'
+              : locale === 'es'
+                ? 'Saltar al contenido principal'
+                : 'Skip to main content'}
       </a>
       <Navbar
         locale={locale}

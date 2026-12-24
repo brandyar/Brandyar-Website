@@ -58,6 +58,7 @@ export function useDocumentSeo(
 
     // Sync hreflang alternates strictly for supported locales of this route
     document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((n) => n.remove());
+    document.head.querySelectorAll('meta[property="og:locale:alternate"]').forEach((n) => n.remove());
     const routeLocales = getRouteLocales(routeId);
     for (const code of routeLocales) {
       const link = document.createElement('link');
@@ -65,6 +66,13 @@ export function useDocumentSeo(
       link.hreflang = code;
       link.href = `${origin}${buildLocalePath(code, routeId)}`;
       document.head.appendChild(link);
+
+      if (code !== locale) {
+        const ogAlt = document.createElement('meta');
+        ogAlt.setAttribute('property', 'og:locale:alternate');
+        ogAlt.setAttribute('content', LOCALE_REGISTRY[code].ogLocale);
+        document.head.appendChild(ogAlt);
+      }
     }
     if (routeLocales.includes(DEFAULT_LOCALE)) {
       const xDefault = document.createElement('link');

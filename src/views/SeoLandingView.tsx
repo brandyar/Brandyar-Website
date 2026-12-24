@@ -17,134 +17,399 @@ interface SubnavItem {
   label: string;
 }
 
-function getSubnavConfig(
-  kind: 'free' | 'module' | 'solution' | 'compare' | 'deploy',
-  locale: SupportedLocale,
-): { groupLabel: string; items: SubnavItem[] } {
-  const isFa = locale === 'fa';
+type LandingKind = 'free' | 'module' | 'solution' | 'compare' | 'deploy';
 
-  if (kind === 'free') {
-    return {
-      groupLabel: isFa ? 'نسخه رایگان' : 'Free Forever',
-      items: isFa
-        ? [
-            { id: 'free', label: 'نمای کلی رایگان' },
-            { id: 'free-crm', label: 'CRM رایگان' },
-            { id: 'free-accounting', label: 'حسابداری رایگان' },
-            { id: 'free-inventory', label: 'انبارداری رایگان' },
-          ]
-        : [
-            { id: 'free', label: 'Free Suite' },
-            { id: 'free-crm', label: 'Free CRM' },
-            { id: 'free-accounting', label: 'Free Accounting' },
-            { id: 'free-inventory', label: 'Free Inventory' },
-          ],
-    };
+const SUBNAV_COPY: Record<
+  SupportedLocale,
+  Record<LandingKind, { groupLabel: string; items: SubnavItem[] }>
+> = {
+  en: {
+    free: {
+      groupLabel: 'Free Forever',
+      items: [
+        { id: 'free', label: 'Free Suite' },
+        { id: 'free-crm', label: 'Free CRM' },
+        { id: 'free-accounting', label: 'Free Accounting' },
+        { id: 'free-inventory', label: 'Free Inventory' },
+      ],
+    },
+    deploy: {
+      groupLabel: 'Deployment & Security',
+      items: [
+        { id: 'module-offline-lan', label: 'Offline & LAN' },
+        { id: 'deploy-self-hosted', label: 'Self-Hosted' },
+        { id: 'security', label: 'Security & Privacy' },
+        { id: 'compare-offline-vs-cloud', label: 'Offline vs Cloud' },
+      ],
+    },
+    solution: {
+      groupLabel: 'Industry Solutions',
+      items: [
+        { id: 'solution-sales-teams', label: 'Sales Teams' },
+        { id: 'solution-wholesale', label: 'Wholesale & B2B' },
+        { id: 'solution-agencies', label: 'Agencies & Services' },
+        { id: 'solution-retail', label: 'Retail & Online Stores' },
+        { id: 'solution-international', label: 'International & Export' },
+      ],
+    },
+    compare: {
+      groupLabel: 'Compare',
+      items: [
+        { id: 'compare-spreadsheets', label: 'vs Spreadsheets' },
+        { id: 'compare-offline-vs-cloud', label: 'Offline vs Cloud' },
+        { id: 'compare-odoo', label: 'vs Odoo' },
+        { id: 'compare-zoho', label: 'vs Zoho' },
+      ],
+    },
+    module: {
+      groupLabel: 'Core Features',
+      items: [
+        { id: 'module-crm', label: 'CRM' },
+        { id: 'module-sales-invoicing', label: 'Sales & Invoicing' },
+        { id: 'module-accounting', label: 'Accounting' },
+        { id: 'module-global-invoicing', label: 'PEPPOL & ZATCA' },
+        { id: 'module-inventory', label: 'Inventory' },
+        { id: 'module-projects-contracts', label: 'Projects & Contracts' },
+        { id: 'module-hr-payroll', label: 'HR & Commissions' },
+        { id: 'module-storefront', label: 'Storefront' },
+        { id: 'module-offline-lan', label: 'Offline & LAN' },
+      ],
+    },
+  },
+  fa: {
+    free: {
+      groupLabel: 'نسخه رایگان',
+      items: [
+        { id: 'free', label: 'نمای کلی رایگان' },
+        { id: 'free-crm', label: 'CRM رایگان' },
+        { id: 'free-accounting', label: 'حسابداری رایگان' },
+        { id: 'free-inventory', label: 'انبارداری رایگان' },
+      ],
+    },
+    deploy: {
+      groupLabel: 'استقرار و امنیت',
+      items: [
+        { id: 'module-offline-lan', label: 'آفلاین و شبکه LAN' },
+        { id: 'deploy-self-hosted', label: 'سرور اختصاصی' },
+        { id: 'security', label: 'امنیت و تفکیک داده' },
+        { id: 'compare-offline-vs-cloud', label: 'مقایسه آفلاین و ابری' },
+      ],
+    },
+    solution: {
+      groupLabel: 'راهکارهای اصناف',
+      items: [
+        { id: 'solution-sales-teams', label: 'تیم‌های فروش' },
+        { id: 'solution-wholesale', label: 'پخش و عمده‌فروشی' },
+        { id: 'solution-agencies', label: 'آژانس و خدماتی' },
+        { id: 'solution-retail', label: 'فروشگاه و آنلاین‌شاپ' },
+      ],
+    },
+    compare: {
+      groupLabel: 'مقایسه‌ها',
+      items: [
+        { id: 'compare-spreadsheets', label: 'جایگزین اکسل' },
+        { id: 'compare-offline-vs-cloud', label: 'آفلاین در برابر ابری' },
+        { id: 'compare-wordpress-store', label: 'در برابر وردپرس و ووکامرس' },
+        { id: 'compare-all-in-one', label: 'یکپارچه در برابر جداگانه' },
+      ],
+    },
+    module: {
+      groupLabel: 'امکانات اصلی',
+      items: [
+        { id: 'module-crm', label: 'CRM فارسی' },
+        { id: 'module-sales-invoicing', label: 'فروش و فاکتور' },
+        { id: 'module-accounting', label: 'حسابداری دوبل' },
+        { id: 'module-checks-moadian', label: 'چک صیادی و مؤدیان' },
+        { id: 'module-inventory', label: 'انبارداری' },
+        { id: 'module-projects-contracts', label: 'پروژه و قرارداد' },
+        { id: 'module-hr-payroll', label: 'پورسانت و حقوق' },
+        { id: 'module-storefront', label: 'فروشگاه‌ساز' },
+        { id: 'module-offline-lan', label: 'آفلاین و LAN' },
+      ],
+    },
+  },
+  de: {
+    free: {
+      groupLabel: 'Start (Kostenlos)',
+      items: [
+        { id: 'free', label: 'Kostenlose Suite' },
+        { id: 'free-crm', label: 'Kostenloses CRM' },
+        { id: 'free-accounting', label: 'Kostenlose Buchhaltung' },
+        { id: 'free-inventory', label: 'Kostenlose Lagerverwaltung' },
+      ],
+    },
+    deploy: {
+      groupLabel: 'Betrieb & Sicherheit',
+      items: [
+        { id: 'module-offline-lan', label: 'Offline & LAN' },
+        { id: 'deploy-self-hosted', label: 'Self-Hosted' },
+        { id: 'security', label: 'Sicherheit & Datenschutz' },
+        { id: 'compare-offline-vs-cloud', label: 'Offline vs. Cloud' },
+      ],
+    },
+    solution: {
+      groupLabel: 'Branchenlösungen',
+      items: [
+        { id: 'solution-sales-teams', label: 'Vertriebsteams' },
+        { id: 'solution-wholesale', label: 'Großhandel & B2B' },
+        { id: 'solution-agencies', label: 'Agenturen & Beratung' },
+        { id: 'solution-retail', label: 'Einzelhandel & Shop' },
+        { id: 'solution-international', label: 'International & Export' },
+      ],
+    },
+    compare: {
+      groupLabel: 'Vergleiche',
+      items: [
+        { id: 'compare-spreadsheets', label: 'vs. Tabellen' },
+        { id: 'compare-offline-vs-cloud', label: 'Offline vs. Cloud' },
+        { id: 'compare-odoo', label: 'vs. Odoo' },
+        { id: 'compare-zoho', label: 'vs. Zoho' },
+      ],
+    },
+    module: {
+      groupLabel: 'Kernmodule',
+      items: [
+        { id: 'module-crm', label: 'CRM' },
+        { id: 'module-sales-invoicing', label: 'Vertrieb & Rechnung' },
+        { id: 'module-accounting', label: 'Buchhaltung' },
+        { id: 'module-global-invoicing', label: 'PEPPOL & ZATCA' },
+        { id: 'module-inventory', label: 'Lagerbestand' },
+        { id: 'module-projects-contracts', label: 'Projekte & Verträge' },
+        { id: 'module-hr-payroll', label: 'HR & Provisionen' },
+        { id: 'module-storefront', label: 'Online-Shop' },
+        { id: 'module-offline-lan', label: 'Offline & LAN' },
+      ],
+    },
+  },
+  it: {
+    free: {
+      groupLabel: 'Start (Gratis)',
+      items: [
+        { id: 'free', label: 'Suite gratuita' },
+        { id: 'free-crm', label: 'CRM gratuito' },
+        { id: 'free-accounting', label: 'Contabilità gratuita' },
+        { id: 'free-inventory', label: 'Magazzino gratuito' },
+      ],
+    },
+    deploy: {
+      groupLabel: 'Installazione e sicurezza',
+      items: [
+        { id: 'module-offline-lan', label: 'Offline e LAN' },
+        { id: 'deploy-self-hosted', label: 'Self-Hosted' },
+        { id: 'security', label: 'Sicurezza e privacy' },
+        { id: 'compare-offline-vs-cloud', label: 'Offline vs Cloud' },
+      ],
+    },
+    solution: {
+      groupLabel: 'Soluzioni per settore',
+      items: [
+        { id: 'solution-sales-teams', label: 'Team commerciali' },
+        { id: 'solution-wholesale', label: 'Ingrosso e B2B' },
+        { id: 'solution-agencies', label: 'Agenzie e servizi' },
+        { id: 'solution-retail', label: 'Negozi e online' },
+        { id: 'solution-international', label: 'Export e internazionale' },
+      ],
+    },
+    compare: {
+      groupLabel: 'Confronti',
+      items: [
+        { id: 'compare-spreadsheets', label: 'vs Excel e fogli' },
+        { id: 'compare-offline-vs-cloud', label: 'Offline vs Cloud' },
+        { id: 'compare-odoo', label: 'vs Odoo' },
+        { id: 'compare-zoho', label: 'vs Zoho' },
+      ],
+    },
+    module: {
+      groupLabel: 'Moduli principali',
+      items: [
+        { id: 'module-crm', label: 'CRM' },
+        { id: 'module-sales-invoicing', label: 'Vendite e fatture' },
+        { id: 'module-accounting', label: 'Contabilità' },
+        { id: 'module-global-invoicing', label: 'PEPPOL e ZATCA' },
+        { id: 'module-inventory', label: 'Magazzino' },
+        { id: 'module-projects-contracts', label: 'Progetti e contratti' },
+        { id: 'module-hr-payroll', label: 'HR e provvigioni' },
+        { id: 'module-storefront', label: 'Negozio online' },
+        { id: 'module-offline-lan', label: 'Offline e LAN' },
+      ],
+    },
+  },
+  es: {
+    free: {
+      groupLabel: 'Start (Gratis)',
+      items: [
+        { id: 'free', label: 'Suite gratuita' },
+        { id: 'free-crm', label: 'CRM gratis' },
+        { id: 'free-accounting', label: 'Contabilidad gratis' },
+        { id: 'free-inventory', label: 'Inventario gratis' },
+      ],
+    },
+    deploy: {
+      groupLabel: 'Despliegue y seguridad',
+      items: [
+        { id: 'module-offline-lan', label: 'Offline y LAN' },
+        { id: 'deploy-self-hosted', label: 'Self-Hosted' },
+        { id: 'security', label: 'Seguridad y privacidad' },
+        { id: 'compare-offline-vs-cloud', label: 'Offline vs Cloud' },
+      ],
+    },
+    solution: {
+      groupLabel: 'Soluciones por sector',
+      items: [
+        { id: 'solution-sales-teams', label: 'Equipos comerciales' },
+        { id: 'solution-wholesale', label: 'Mayoristas y B2B' },
+        { id: 'solution-agencies', label: 'Agencias y servicios' },
+        { id: 'solution-retail', label: 'Comercio y tienda' },
+        { id: 'solution-international', label: 'Exportación y global' },
+      ],
+    },
+    compare: {
+      groupLabel: 'Comparativas',
+      items: [
+        { id: 'compare-spreadsheets', label: 'vs Hojas de cálculo' },
+        { id: 'compare-offline-vs-cloud', label: 'Offline vs Cloud' },
+        { id: 'compare-odoo', label: 'vs Odoo' },
+        { id: 'compare-zoho', label: 'vs Zoho' },
+      ],
+    },
+    module: {
+      groupLabel: 'Módulos clave',
+      items: [
+        { id: 'module-crm', label: 'CRM' },
+        { id: 'module-sales-invoicing', label: 'Ventas y facturas' },
+        { id: 'module-accounting', label: 'Contabilidad' },
+        { id: 'module-global-invoicing', label: 'PEPPOL y ZATCA' },
+        { id: 'module-inventory', label: 'Inventario' },
+        { id: 'module-projects-contracts', label: 'Proyectos y contratos' },
+        { id: 'module-hr-payroll', label: 'RR. HH. y comisiones' },
+        { id: 'module-storefront', label: 'Tienda online' },
+        { id: 'module-offline-lan', label: 'Offline y LAN' },
+      ],
+    },
+  },
+};
+
+const LANDING_UI: Record<
+  SupportedLocale,
+  {
+    defaultColA: string;
+    defaultColB: string;
+    downloadFreeDesktop: string;
+    tryCloudShort: string;
+    startCloudTrial: string;
+    downloadFreeOffline: string;
+    compareEyebrow: string;
+    freeEyebrow: string;
+    whatMatters: string;
+    beforeLabel: string;
+    withBrandyarLabel: string;
+    faqEyebrow: string;
+    faqHeading: string;
+    closingDownload: string;
+    closingTrial: string;
   }
-
-  if (kind === 'deploy') {
-    return {
-      groupLabel: isFa ? 'استقرار و امنیت' : 'Deployment & Security',
-      items: isFa
-        ? [
-            { id: 'module-offline-lan', label: 'آفلاین و شبکه LAN' },
-            { id: 'deploy-self-hosted', label: 'سرور اختصاصی' },
-            { id: 'security', label: 'امنیت و تفکیک داده' },
-            { id: 'compare-offline-vs-cloud', label: 'مقایسه آفلاین و ابری' },
-          ]
-        : [
-            { id: 'module-offline-lan', label: 'Offline & LAN' },
-            { id: 'deploy-self-hosted', label: 'Self-Hosted' },
-            { id: 'security', label: 'Security & Privacy' },
-            { id: 'compare-offline-vs-cloud', label: 'Offline vs Cloud' },
-          ],
-    };
-  }
-
-  if (kind === 'solution') {
-    return {
-      groupLabel: isFa ? 'راهکارهای اصناف' : 'Industry Solutions',
-      items: isFa
-        ? [
-            { id: 'solution-sales-teams', label: 'تیم‌های فروش' },
-            { id: 'solution-wholesale', label: 'پخش و عمده‌فروشی' },
-            { id: 'solution-agencies', label: 'آژانس و خدماتی' },
-            { id: 'solution-retail', label: 'فروشگاه و آنلاین‌شاپ' },
-          ]
-        : [
-            { id: 'solution-sales-teams', label: 'Sales Teams' },
-            { id: 'solution-wholesale', label: 'Wholesale & B2B' },
-            { id: 'solution-agencies', label: 'Agencies & Services' },
-            { id: 'solution-retail', label: 'Retail & Online Stores' },
-            { id: 'solution-international', label: 'International & Export' },
-          ],
-    };
-  }
-
-  if (kind === 'compare') {
-    return {
-      groupLabel: isFa ? 'مقایسه‌ها' : 'Compare',
-      items: isFa
-        ? [
-            { id: 'compare-spreadsheets', label: 'جایگزین اکسل' },
-            { id: 'compare-offline-vs-cloud', label: 'آفلاین در برابر ابری' },
-            { id: 'compare-wordpress-store', label: 'در برابر وردپرس و ووکامرس' },
-            { id: 'compare-all-in-one', label: 'یکپارچه در برابر جداگانه' },
-          ]
-        : [
-            { id: 'compare-spreadsheets', label: 'vs Spreadsheets' },
-            { id: 'compare-offline-vs-cloud', label: 'Offline vs Cloud' },
-            { id: 'compare-odoo', label: 'vs Odoo' },
-            { id: 'compare-zoho', label: 'vs Zoho' },
-          ],
-    };
-  }
-
-  return {
-    groupLabel: isFa ? 'امکانات اصلی' : 'Core Features',
-    items: isFa
-      ? [
-          { id: 'module-crm', label: 'CRM فارسی' },
-          { id: 'module-sales-invoicing', label: 'فروش و فاکتور' },
-          { id: 'module-accounting', label: 'حسابداری دوبل' },
-          { id: 'module-checks-moadian', label: 'چک صیادی و مؤدیان' },
-          { id: 'module-inventory', label: 'انبارداری' },
-          { id: 'module-projects-contracts', label: 'پروژه و قرارداد' },
-          { id: 'module-hr-payroll', label: 'پورسانت و حقوق' },
-          { id: 'module-storefront', label: 'فروشگاه‌ساز' },
-          { id: 'module-offline-lan', label: 'آفلاین و LAN' },
-        ]
-      : [
-          { id: 'module-crm', label: 'CRM' },
-          { id: 'module-sales-invoicing', label: 'Sales & Invoicing' },
-          { id: 'module-accounting', label: 'Accounting' },
-          { id: 'module-global-invoicing', label: 'PEPPOL & ZATCA' },
-          { id: 'module-inventory', label: 'Inventory' },
-          { id: 'module-projects-contracts', label: 'Projects & Contracts' },
-          { id: 'module-hr-payroll', label: 'HR & Commissions' },
-          { id: 'module-storefront', label: 'Storefront' },
-          { id: 'module-offline-lan', label: 'Offline & LAN' },
-        ],
-  };
-}
+> = {
+  en: {
+    defaultColA: 'Brandyar Start (Free)',
+    defaultColB: 'Typical "Free" Trials',
+    downloadFreeDesktop: 'Download Free Desktop',
+    tryCloudShort: 'Try Cloud Free (30 Days)',
+    startCloudTrial: 'Start 30-Day Free Cloud Trial',
+    downloadFreeOffline: 'Download Free Offline App',
+    compareEyebrow: 'Transparent Side-by-Side',
+    freeEyebrow: 'Zero Hidden Limits',
+    whatMatters: 'What Matters',
+    beforeLabel: 'Before',
+    withBrandyarLabel: 'With Brandyar',
+    faqEyebrow: 'Frequently Asked Questions',
+    faqHeading: 'Clear answers before you start',
+    closingDownload: 'Download Start (Free)',
+    closingTrial: 'Start 30-Day Free Cloud Trial',
+  },
+  fa: {
+    defaultColA: 'برندیار شروع (رایگان)',
+    defaultColB: 'نرم‌افزارهای به‌ظاهر رایگان',
+    downloadFreeDesktop: 'دانلود رایگان نسخه دسکتاپ',
+    tryCloudShort: 'تست رایگان ۳۰ روزه ابری',
+    startCloudTrial: 'شروع ۳۰ روز تست رایگان ابری',
+    downloadFreeOffline: 'دانلود نسخه رایگان آفلاین',
+    compareEyebrow: 'مقایسه شفاف و منصفانه',
+    freeEyebrow: 'شفافیت کامل در نسخه رایگان',
+    whatMatters: 'معیار مقایسه',
+    beforeLabel: 'چالش رایج',
+    withBrandyarLabel: 'با برندیار',
+    faqEyebrow: 'پرسش‌های متداول',
+    faqHeading: 'پاسخ شفاف به سوالات رایج شما',
+    closingDownload: 'دانلود دسکتاپ شروع (رایگان)',
+    closingTrial: 'شروع ۳۰ روز تست رایگان ابری',
+  },
+  de: {
+    defaultColA: 'Brandyar Start (Kostenlos)',
+    defaultColB: 'Typische „Gratis“-Testversionen',
+    downloadFreeDesktop: 'Kostenlos für Desktop laden',
+    tryCloudShort: 'Cloud 30 Tage gratis testen',
+    startCloudTrial: '30 Tage Cloud kostenlos testen',
+    downloadFreeOffline: 'Kostenlose Offline-App laden',
+    compareEyebrow: 'Transparenter Direktvergleich',
+    freeEyebrow: 'Keine versteckten Limits',
+    whatMatters: 'Worauf es ankommt',
+    beforeLabel: 'Vorher',
+    withBrandyarLabel: 'Mit Brandyar',
+    faqEyebrow: 'Häufige Fragen',
+    faqHeading: 'Klare Antworten vor dem Start',
+    closingDownload: 'Start (Kostenlos) laden',
+    closingTrial: '30 Tage Cloud kostenlos testen',
+  },
+  it: {
+    defaultColA: 'Brandyar Start (Gratis)',
+    defaultColB: 'Tipiche versioni «gratis» limitate',
+    downloadFreeDesktop: 'Scarica Desktop gratis',
+    tryCloudShort: 'Prova Cloud gratis (30 giorni)',
+    startCloudTrial: 'Inizia 30 giorni di prova Cloud',
+    downloadFreeOffline: 'Scarica app offline gratuita',
+    compareEyebrow: 'Confronto diretto e trasparente',
+    freeEyebrow: 'Zero limiti nascosti',
+    whatMatters: 'Cosa conta davvero',
+    beforeLabel: 'Prima',
+    withBrandyarLabel: 'Con Brandyar',
+    faqEyebrow: 'Domande frequenti',
+    faqHeading: 'Risposte chiare prima di iniziare',
+    closingDownload: 'Scarica Start (Gratis)',
+    closingTrial: 'Inizia 30 giorni di prova Cloud',
+  },
+  es: {
+    defaultColA: 'Brandyar Start (Gratis)',
+    defaultColB: 'Pruebas «gratuitas» habituales',
+    downloadFreeDesktop: 'Descargar Desktop gratis',
+    tryCloudShort: 'Probar Cloud gratis (30 días)',
+    startCloudTrial: 'Empezar prueba Cloud de 30 días',
+    downloadFreeOffline: 'Descargar app offline gratis',
+    compareEyebrow: 'Comparativa directa y transparente',
+    freeEyebrow: 'Sin límites ocultos',
+    whatMatters: 'Lo que importa',
+    beforeLabel: 'Antes',
+    withBrandyarLabel: 'Con Brandyar',
+    faqEyebrow: 'Preguntas frecuentes',
+    faqHeading: 'Respuestas claras antes de empezar',
+    closingDownload: 'Descargar Start (Gratis)',
+    closingTrial: 'Empezar prueba Cloud de 30 días',
+  },
+};
 
 export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewProps) {
-  const isFa = locale === 'fa';
-  const ArrowIcon = isFa ? ArrowLeft : ArrowRight;
+  const isRtl = locale === 'fa';
+  const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
   const spec = SEO_LANDING_PAGES[routeId];
   const content = getSeoPageContent(routeId, locale);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const ui = LANDING_UI[locale];
 
   const isFreePage = spec.kind === 'free';
   const isComparePage = spec.kind === 'compare';
-  const subnav = getSubnavConfig(spec.kind, locale);
+  const subnav = SUBNAV_COPY[locale][spec.kind];
 
-  const colAHeader =
-    content.comparisonColA ||
-    (isFa ? 'برندیار رایگان (دسکتاپ و شبکه دفتر)' : 'Brandyar Forever-Free');
-  const colBHeader =
-    content.comparisonColB ||
-    (isFa ? 'نرم‌افزارهای به‌ظاهر رایگان' : 'Typical "Free" Trials');
+  const colAHeader = content.comparisonColA || ui.defaultColA;
+  const colBHeader = content.comparisonColB || ui.defaultColB;
 
   return (
     <div className="bg-white dark:bg-[#09090b]">
@@ -200,7 +465,7 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
                     className="emil-press inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#0071e3] px-6 text-[14.5px] font-medium text-white hover:bg-[#0077ed] dark:bg-white dark:text-[#09090b] dark:hover:bg-[#e4e4e7]"
                   >
                     <Download className="h-4 w-4" />
-                    <span>{isFa ? 'دانلود رایگان نسخه دسکتاپ' : 'Download Free Desktop'}</span>
+                    <span>{ui.downloadFreeDesktop}</span>
                   </AppLink>
                   <a
                     href={CLOUD_APP_URL}
@@ -208,7 +473,7 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
                     rel="noopener noreferrer"
                     className="emil-press inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#f5f5f7] px-6 text-[14.5px] font-medium text-[#1d1d1f] hover:bg-[#e8e8ed] dark:bg-white/[0.08] dark:text-[#fafafa] dark:ring-1 dark:ring-white/[0.1] dark:hover:bg-white/[0.14]"
                   >
-                    {isFa ? 'تست رایگان ۳۰ روزه ابری' : 'Try Pro Cloud Free (30 Days)'}
+                    {ui.tryCloudShort}
                   </a>
                 </>
               ) : (
@@ -219,7 +484,7 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
                     rel="noopener noreferrer"
                     className="emil-press inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#0071e3] px-6 text-[14.5px] font-medium text-white hover:bg-[#0077ed] dark:bg-white dark:text-[#09090b] dark:hover:bg-[#e4e4e7]"
                   >
-                    {isFa ? 'شروع ۳۰ روز تست رایگان ابری' : 'Start 30-Day Free Cloud Trial'}
+                    {ui.startCloudTrial}
                   </a>
                   <AppLink
                     locale={locale}
@@ -228,7 +493,7 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
                     className="emil-press inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#f5f5f7] px-6 text-[14.5px] font-medium text-[#1d1d1f] hover:bg-[#e8e8ed] dark:bg-white/[0.08] dark:text-[#fafafa] dark:ring-1 dark:ring-white/[0.1] dark:hover:bg-white/[0.14]"
                   >
                     <Download className="h-4 w-4" />
-                    <span>{isFa ? 'دانلود نسخه رایگان آفلاین' : 'Download Free Offline App'}</span>
+                    <span>{ui.downloadFreeOffline}</span>
                   </AppLink>
                 </>
               )}
@@ -262,13 +527,7 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
           <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
             <div className="max-w-2xl">
               <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
-                {isComparePage
-                  ? isFa
-                    ? 'مقایسه شفاف و منصفانه'
-                    : 'Transparent Side-by-Side'
-                  : isFa
-                    ? 'شفافیت کامل در نسخه رایگان'
-                    : 'Zero Hidden Limits'}
+                {isComparePage ? ui.compareEyebrow : ui.freeEyebrow}
               </p>
               <h2 className="mt-2 text-[28px] font-semibold leading-tight tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[38px]">
                 {content.freeComparisonHeading}
@@ -285,7 +544,7 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
                 <table className="w-full min-w-[640px] border-collapse text-start">
                   <thead>
                     <tr className="border-b border-black/[0.08] bg-[#f5f5f7] text-[13px] font-semibold text-[#1d1d1f] dark:border-white/[0.08] dark:bg-[#18181c] dark:text-[#fafafa]">
-                      <th className="px-6 py-4 text-start">{isFa ? 'معیار مقایسه' : 'What Matters'}</th>
+                      <th className="px-6 py-4 text-start">{ui.whatMatters}</th>
                       <th className="px-6 py-4 text-start text-[#0071e3] dark:text-[#2997ff]">{colAHeader}</th>
                       <th className="px-6 py-4 text-start text-[#6e6e73] dark:text-[#b4b4bd]">{colBHeader}</th>
                     </tr>
@@ -334,7 +593,7 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
                   </h3>
                   <div className="mt-5 border-t border-black/[0.06] pt-4 dark:border-white/[0.08]">
                     <p className="text-[12px] font-semibold text-[#86868b] dark:text-[#8e8e98]">
-                      {isFa ? 'چالش رایج' : 'Before'}
+                      {ui.beforeLabel}
                     </p>
                     <p className="mt-1.5 text-[14px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
                       {item.before}
@@ -343,7 +602,7 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
                 </div>
                 <div className="mt-5 border-t border-black/[0.06] pt-4 dark:border-white/[0.08]">
                   <p className="text-[12px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
-                    {isFa ? 'با برندیار' : 'With Brandyar'}
+                    {ui.withBrandyarLabel}
                   </p>
                   <p className="mt-1.5 text-[14.5px] leading-[1.68] text-[#1d1d1f] dark:text-[#e4e4e7]">{item.after}</p>
                 </div>
@@ -422,10 +681,10 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
       <section className="bg-white py-16 dark:bg-[#09090b] sm:py-24">
         <div className="mx-auto max-w-[820px] px-5 sm:px-8">
           <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
-            {isFa ? 'پرسش‌های متداول' : 'Frequently Asked Questions'}
+            {ui.faqEyebrow}
           </p>
           <h2 className="mt-2 text-[28px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[36px]">
-            {isFa ? 'پاسخ شفاف به سوالات رایج شما' : 'Clear answers before you start'}
+            {ui.faqHeading}
           </h2>
 
           <div className="mt-8 divide-y divide-black/[0.08] border-y border-black/[0.08] dark:divide-white/[0.08] dark:border-white/[0.08]">
@@ -480,7 +739,7 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
                   onNavigate={onNavigate}
                   className="emil-press inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#0071e3] px-6 text-[14.5px] font-medium text-white hover:bg-[#0077ed] dark:bg-white dark:text-[#09090b] dark:hover:bg-[#e4e4e7]"
                 >
-                  {isFa ? 'دانلود دسکتاپ شروع (رایگان)' : 'Download Start (Free)'}
+                  {ui.closingDownload}
                 </AppLink>
                 <a
                   href={CLOUD_APP_URL}
@@ -488,7 +747,7 @@ export function SeoLandingView({ locale, routeId, onNavigate }: SeoLandingViewPr
                   rel="noopener noreferrer"
                   className="emil-press inline-flex min-h-[46px] items-center justify-center rounded-full bg-white/12 px-6 text-[14.5px] font-medium text-white hover:bg-white/20"
                 >
-                  {isFa ? 'شروع ۳۰ روز تست رایگان ابری' : 'Start 30-Day Free Cloud Trial'}
+                  {ui.closingTrial}
                 </a>
               </div>
             </div>

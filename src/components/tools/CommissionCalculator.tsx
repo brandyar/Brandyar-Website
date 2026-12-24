@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, Plus, RotateCcw, Trash2 } from 'lucide-react';
-import type { SupportedLocale } from '../../i18n/config';
+import {
+  LOCALE_REGISTRY,
+  pickLocale,
+  type LocalizedRecord,
+  type SupportedLocale,
+} from '../../i18n/config';
 
 type CompModel = 'base-plus' | 'pure-commission';
 type EngineMode = 'marginal' | 'non-marginal' | 'flat';
@@ -42,20 +47,27 @@ function getDefaults(locale: SupportedLocale) {
   };
 }
 
+function getCurrencyCode(locale: SupportedLocale): 'IRT' | 'USD' | 'EUR' {
+  if (locale === 'fa') return 'IRT';
+  if (locale === 'en') return 'USD';
+  return 'EUR';
+}
+
 function formatMoney(amount: number, locale: SupportedLocale): string {
   const safe = Number.isFinite(amount) ? Math.round(amount) : 0;
   if (locale === 'fa') {
     return `${new Intl.NumberFormat('fa-IR').format(safe)} تومان`;
   }
-  return new Intl.NumberFormat('en-US', {
+  const currency = getCurrencyCode(locale);
+  return new Intl.NumberFormat(LOCALE_REGISTRY[locale].bcp47, {
     style: 'currency',
-    currency: 'USD',
+    currency: currency === 'IRT' ? 'USD' : currency,
     maximumFractionDigits: 0,
   }).format(safe);
 }
 
 function formatNumber(val: number, locale: SupportedLocale): string {
-  return new Intl.NumberFormat(locale === 'fa' ? 'fa-IR' : 'en-US', {
+  return new Intl.NumberFormat(LOCALE_REGISTRY[locale].bcp47, {
     maximumFractionDigits: 2,
   }).format(val);
 }
@@ -114,7 +126,6 @@ function computeCommission(
     return { totalCommission, rows };
   }
 
-  // Marginal (progressive)
   let totalCommission = 0;
   const rows = sorted.map((tier, idx) => {
     const next = sorted[idx + 1];
@@ -138,6 +149,9 @@ function computeCommission(
 
 export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
   const isFa = locale === 'fa';
+  const curCode = getCurrencyCode(locale);
+  const t = (rec: LocalizedRecord<string>) => pickLocale(rec, locale);
+
   const [compModel, setCompModel] = useState<CompModel>('base-plus');
   const [engineMode, setEngineMode] = useState<EngineMode>('marginal');
   const [baseSalary, setBaseSalary] = useState(() => getDefaults(locale).baseSalary);
@@ -177,7 +191,7 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
 
   const updateTier = (id: string, field: 'minSales' | 'rate', value: number) => {
     setTiers((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, [field]: Number.isFinite(value) ? value : 0 } : t)),
+      prev.map((tier) => (tier.id === id ? { ...tier, [field]: Number.isFinite(value) ? value : 0 } : tier)),
     );
   };
 
@@ -192,7 +206,7 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
 
   const removeTier = (id: string) => {
     if (tiers.length <= 1) return;
-    setTiers((prev) => prev.filter((t) => t.id !== id));
+    setTiers((prev) => prev.filter((tier) => tier.id !== id));
   };
 
   const resetDefaults = () => {
@@ -206,37 +220,76 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
     setEngineMode('marginal');
   };
 
-  const handleCopySummary = () => {
-    const modeLabel =
-      engineMode === 'marginal'
-        ? isFa
-          ? 'پلکانی تصاعدی'
-          : 'Marginal Tiered'
-        : engineMode === 'non-marginal'
-          ? isFa
-            ? 'کل فروش (پلکانی)'
-            : 'Non-Marginal (Cliff)'
-          : isFa
-            ? 'نرخ ثابت'
-            : 'Flat Rate';
+  const modeLabels: Record<EngineMode, LocalizedRecord<string>> = {
+    marginal: {
+      fa: 'پلکانی تصاعدی',
+      en: 'Marginal',
+      de: 'Progressiv',
+      it: 'Progressiva',
+      es: 'Progresiva',
+    },
+    'non-marginal': {
+      fa: 'کل فروش',
+      en: 'Cliff',
+      de: 'Gesamtstufe',
+      it: 'A scatto',
+      es: 'Total',
+    },
+    flat: {
+      fa: 'ثابت',
+      en: 'Flat',
+      de: 'Fest',
+      it: 'Fissa',
+      es: 'Fija',
+    },
+  };
 
-    const lines = isFa
-      ? [
-          `خلاصه محاسبه حقوق و پورسانت فروش (${modeLabel})`,
-          `فروش ماهانه: ${formatMoney(monthlySales, locale)}`,
-          `حقوق پایه: ${formatMoney(effectiveBase, locale)}`,
-          `پورسانت کسب‌شده (${formatNumber(effectiveRate, locale)}٪ موثر): ${formatMoney(activeResult.totalCommission, locale)}`,
-          `کسر مساعده: ${formatMoney(cleanAdvances, locale)}`,
-          `خالص پرداختی نهایی: ${formatMoney(netPay, locale)}`,
-        ]
-      : [
-          `Sales Commission & Payslip Summary (${modeLabel})`,
-          `Monthly Sales: ${formatMoney(monthlySales, locale)}`,
-          `Base Salary: ${formatMoney(effectiveBase, locale)}`,
-          `Earned Commission (${formatNumber(effectiveRate, locale)}% effective): ${formatMoney(activeResult.totalCommission, locale)}`,
-          `Salary Advances Deducted: ${formatMoney(cleanAdvances, locale)}`,
-          `Net Take-Home Payout: ${formatMoney(netPay, locale)}`,
-        ];
+  const handleCopySummary = () => {
+    const modeLabel = t(modeLabels[engineMode]);
+    const lines = [
+      `${t({
+        fa: 'خلاصه محاسبه حقوق و پورسانت فروش',
+        en: 'Sales Commission & Payslip Summary',
+        de: 'Zusammenfassung Provision & Abrechnung',
+        it: 'Riepilogo provvigioni e cedolino',
+        es: 'Resumen de comisiones y nómina',
+      })} (${modeLabel})`,
+      `${t({
+        fa: 'فروش ماهانه',
+        en: 'Monthly Sales',
+        de: 'Monatsumsatz',
+        it: 'Vendite mensili',
+        es: 'Ventas mensuales',
+      })}: ${formatMoney(monthlySales, locale)}`,
+      `${t({
+        fa: 'حقوق پایه',
+        en: 'Base Salary',
+        de: 'Fixgehalt',
+        it: 'Stipendio base',
+        es: 'Salario base',
+      })}: ${formatMoney(effectiveBase, locale)}`,
+      `${t({
+        fa: 'پورسانت کسب‌شده',
+        en: 'Earned Commission',
+        de: 'Verdiente Provision',
+        it: 'Provvigione maturata',
+        es: 'Comisión generada',
+      })} (${formatNumber(effectiveRate, locale)}%): ${formatMoney(activeResult.totalCommission, locale)}`,
+      `${t({
+        fa: 'کسر مساعده',
+        en: 'Salary Advances Deducted',
+        de: 'Abgezogene Vorschüsse',
+        it: 'Anticipi detratti',
+        es: 'Anticipos deducidos',
+      })}: ${formatMoney(cleanAdvances, locale)}`,
+      `${t({
+        fa: 'خالص پرداختی نهایی',
+        en: 'Net Take-Home Payout',
+        de: 'Auszahlungsbetrag',
+        it: 'Netto da corrispondere',
+        es: 'Neto a pagar',
+      })}: ${formatMoney(netPay, locale)}`,
+    ];
 
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard.writeText(lines.join('\n')).catch(() => {});
@@ -252,7 +305,13 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
         <div className="rounded-[16px] border border-black/[0.08] bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-[18px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
-              {isFa ? 'تنظیمات فروش و مدل پرداخت' : 'Compensation & Sales Inputs'}
+              {t({
+                fa: 'تنظیمات فروش و مدل پرداخت',
+                en: 'Compensation & Sales Inputs',
+                de: 'Vergütung & Umsatzdaten',
+                it: 'Parametri vendite e compenso',
+                es: 'Datos de ventas y remuneración',
+              })}
             </h2>
             <button
               type="button"
@@ -260,7 +319,15 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
               className="emil-press-sm inline-flex items-center gap-1.5 rounded-full bg-[#f5f5f7] px-3 py-1.5 text-[12.5px] font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:bg-white/[0.08] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span>{isFa ? 'بازنشانی' : 'Reset'}</span>
+              <span>
+                {t({
+                  fa: 'بازنشانی',
+                  en: 'Reset',
+                  de: 'Zurücksetzen',
+                  it: 'Ripristina',
+                  es: 'Restablecer',
+                })}
+              </span>
             </button>
           </div>
 
@@ -268,7 +335,13 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <div>
               <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
-                {isFa ? 'ساختار حقوقی' : 'Compensation Model'}
+                {t({
+                  fa: 'ساختار حقوقی',
+                  en: 'Compensation Model',
+                  de: 'Vergütungsmodell',
+                  it: 'Modello retributivo',
+                  es: 'Modelo retributivo',
+                })}
               </span>
               <div className="mt-2 grid grid-cols-2 rounded-[12px] bg-[#f5f5f7] p-1 ring-1 ring-black/[0.06] dark:bg-white/[0.06] dark:ring-white/[0.08]">
                 <button
@@ -280,7 +353,13 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                       : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                   }`}
                 >
-                  {isFa ? 'ثابت + پورسانت' : 'Base + Comm.'}
+                  {t({
+                    fa: 'ثابت + پورسانت',
+                    en: 'Base + Comm.',
+                    de: 'Fixum + Prov.',
+                    it: 'Fisso + Provv.',
+                    es: 'Base + Com.',
+                  })}
                 </button>
                 <button
                   type="button"
@@ -291,34 +370,40 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                       : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                   }`}
                 >
-                  {isFa ? 'فقط پورسانت' : 'Pure Comm.'}
+                  {t({
+                    fa: 'فقط پورسانت',
+                    en: 'Pure Comm.',
+                    de: 'Reine Prov.',
+                    it: 'Solo Provv.',
+                    es: 'Solo Com.',
+                  })}
                 </button>
               </div>
             </div>
 
             <div>
               <span className="block text-[12.5px] font-medium text-[#6e6e73] dark:text-[#b4b4bd]">
-                {isFa ? 'روش محاسبه پورسانت' : 'Commission Engine'}
+                {t({
+                  fa: 'روش محاسبه پورسانت',
+                  en: 'Commission Engine',
+                  de: 'Provisionsmodell',
+                  it: 'Metodo di calcolo',
+                  es: 'Método de cálculo',
+                })}
               </span>
               <div className="mt-2 grid grid-cols-3 rounded-[12px] bg-[#f5f5f7] p-1 ring-1 ring-black/[0.06] dark:bg-white/[0.06] dark:ring-white/[0.08]">
-                {(
-                  [
-                    { id: 'marginal', en: 'Marginal', fa: 'پلکانی تصاعدی' },
-                    { id: 'non-marginal', en: 'Cliff', fa: 'کل فروش' },
-                    { id: 'flat', en: 'Flat', fa: 'ثابت' },
-                  ] as const
-                ).map((opt) => (
+                {(['marginal', 'non-marginal', 'flat'] as EngineMode[]).map((mode) => (
                   <button
-                    key={opt.id}
+                    key={mode}
                     type="button"
-                    onClick={() => setEngineMode(opt.id)}
+                    onClick={() => setEngineMode(mode)}
                     className={`emil-segment rounded-[9px] px-2 py-2 text-[12px] ${
-                      engineMode === opt.id
+                      engineMode === mode
                         ? 'bg-white font-semibold text-[#1d1d1f] shadow-xs dark:bg-white/[0.15] dark:text-[#fafafa]'
                         : 'font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                     }`}
                   >
-                    {isFa ? opt.fa : opt.en}
+                    {t(modeLabels[mode])}
                   </button>
                 ))}
               </div>
@@ -329,7 +414,15 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
             <label className="block sm:col-span-2">
               <div className="flex items-center justify-between text-[13px] font-medium text-[#1d1d1f] dark:text-[#fafafa]">
-                <span>{isFa ? 'فروش قطعی ماهانه (تومان)' : 'Confirmed Monthly Sales (USD)'}</span>
+                <span>
+                  {t({
+                    fa: 'فروش قطعی ماهانه (تومان)',
+                    en: `Confirmed Monthly Sales (${curCode})`,
+                    de: `Bestätigter Monatsumsatz (${curCode})`,
+                    it: `Vendite mensili confermate (${curCode})`,
+                    es: `Ventas mensuales confirmadas (${curCode})`,
+                  })}
+                </span>
                 <span className="tabular-nums text-[#0071e3] dark:text-[#2997ff]">
                   {formatMoney(monthlySales, locale)}
                 </span>
@@ -350,7 +443,13 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                 step={isFa ? 10_000_000 : 1000}
                 value={Math.min(monthlySales, isFa ? 1_500_000_000 : 200000)}
                 onChange={(e) => setMonthlySales(Number(e.target.value))}
-                aria-label={isFa ? 'اسلایدر فروش ماهانه' : 'Monthly sales slider'}
+                aria-label={t({
+                  fa: 'اسلایدر فروش ماهانه',
+                  en: 'Monthly sales slider',
+                  de: 'Regler Monatsumsatz',
+                  it: 'Cursore vendite mensili',
+                  es: 'Control deslizante de ventas mensuales',
+                })}
                 className="brandyar-slider mt-3 w-full cursor-pointer accent-[#0071e3] dark:accent-[#2997ff]"
               />
             </label>
@@ -358,7 +457,13 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
             {compModel === 'base-plus' && (
               <label className="block">
                 <span className="block text-[13px] font-medium text-[#1d1d1f] dark:text-[#fafafa]">
-                  {isFa ? 'حقوق پایه ماهانه (تومان)' : 'Monthly Base Salary (USD)'}
+                  {t({
+                    fa: 'حقوق پایه ماهانه (تومان)',
+                    en: `Monthly Base Salary (${curCode})`,
+                    de: `Monatliches Fixgehalt (${curCode})`,
+                    it: `Stipendio fisso mensile (${curCode})`,
+                    es: `Salario base mensual (${curCode})`,
+                  })}
                 </span>
                 <input
                   type="number"
@@ -374,7 +479,13 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
 
             <label className={compModel === 'pure-commission' ? 'block sm:col-span-2' : 'block'}>
               <span className="block text-[13px] font-medium text-[#1d1d1f] dark:text-[#fafafa]">
-                {isFa ? 'مساعده یا کسورات ماهانه (تومان)' : 'Salary Advances / Deductions (USD)'}
+                {t({
+                  fa: 'مساعده یا کسورات ماهانه (تومان)',
+                  en: `Salary Advances / Deductions (${curCode})`,
+                  de: `Vorschüsse / Abzüge (${curCode})`,
+                  it: `Anticipi / Trattenute (${curCode})`,
+                  es: `Anticipos / Deducciones (${curCode})`,
+                })}
               </span>
               <input
                 type="number"
@@ -394,12 +505,22 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
           {engineMode === 'flat' ? (
             <div>
               <h3 className="text-[16px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                {isFa ? 'درصد پورسانت ثابت روی کل فروش' : 'Flat Commission Rate on Total Sales'}
+                {t({
+                  fa: 'درصد پورسانت ثابت روی کل فروش',
+                  en: 'Flat Commission Rate on Total Sales',
+                  de: 'Fester Provisionssatz auf den Gesamtumsatz',
+                  it: 'Aliquota provvigionale fissa sul totale',
+                  es: 'Porcentaje fijo sobre las ventas totales',
+                })}
               </h3>
               <p className="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                {isFa
-                  ? 'تمام فروش ماهانه کارشناس بدون پله‌بندی در این درصد ضرب می‌شود.'
-                  : 'All confirmed monthly sales earn this single flat percentage.'}
+                {t({
+                  fa: 'تمام فروش ماهانه کارشناس بدون پله‌بندی در این درصد ضرب می‌شود.',
+                  en: 'All confirmed monthly sales earn this single flat percentage.',
+                  de: 'Der gesamte bestätigte Monatsumsatz wird einheitlich mit diesem Satz vergütet.',
+                  it: 'Tutte le vendite confermate del mese maturano questa percentuale fissa.',
+                  es: 'Todas las ventas confirmadas del mes generan este porcentaje único.',
+                })}
               </p>
               <div className="mt-4 flex items-center gap-3">
                 <input
@@ -419,16 +540,30 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h3 className="text-[16px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                    {isFa ? 'پله‌های پورسانت فروش' : 'Commission Brackets'}
+                    {t({
+                      fa: 'پله‌های پورسانت فروش',
+                      en: 'Commission Brackets',
+                      de: 'Provisionsstufen',
+                      it: 'Scaglioni provvigionali',
+                      es: 'Tramos de comisión',
+                    })}
                   </h3>
                   <p className="mt-0.5 text-[13px] text-[#6e6e73] dark:text-[#b4b4bd]">
                     {engineMode === 'marginal'
-                      ? isFa
-                        ? 'در حالت پلکانی تصاعدی، فقط سهم فروش هر پله با درصد آن پله محاسبه می‌شود.'
-                        : 'Marginal mode applies each rate only to the revenue slice inside that bracket.'
-                      : isFa
-                        ? 'در حالت کل فروش، با عبور از سقف پله جدید، کل فروش ماهانه با درصد بالاتر حساب می‌شود.'
-                        : 'Non-Marginal (cliff) mode multiplies your entire monthly sales by the highest tier reached.'}
+                      ? t({
+                          fa: 'در حالت پلکانی تصاعدی، فقط سهم فروش هر پله با درصد آن پله محاسبه می‌شود.',
+                          en: 'Marginal mode applies each rate only to the revenue slice inside that bracket.',
+                          de: 'Im progressiven Modus gilt jeder Satz nur für den Umsatzanteil innerhalb der jeweiligen Stufe.',
+                          it: 'In modalità progressiva ogni aliquota si applica solo alla quota di vendite nello scaglione.',
+                          es: 'En modo progresivo cada porcentaje se aplica solo al tramo de ventas correspondiente.',
+                        })
+                      : t({
+                          fa: 'در حالت کل فروش، با عبور از سقف پله جدید، کل فروش ماهانه با درصد بالاتر حساب می‌شود.',
+                          en: 'Non-Marginal (cliff) mode multiplies your entire monthly sales by the highest tier reached.',
+                          de: 'Bei der Gesamtstufe wird der gesamte Monatsumsatz mit dem Satz der höchsten erreichten Stufe multipliziert.',
+                          it: 'In modalità a scatto l’intero fatturato mensile viene moltiplicato per l’aliquota dello scaglione raggiunto.',
+                          es: 'En modo escalón total, todas las ventas del mes se multiplican por el porcentaje del tramo más alto alcanzado.',
+                        })}
                   </p>
                 </div>
                 <button
@@ -437,7 +572,15 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                   className="emil-press-sm inline-flex items-center gap-1.5 rounded-full bg-[#1d1d1f] px-3.5 py-1.5 text-[12.5px] font-medium text-white hover:bg-[#333336] dark:bg-white dark:text-[#09090b] dark:hover:bg-[#e4e4e7]"
                 >
                   <Plus className="h-3.5 w-3.5" />
-                  <span>{isFa ? 'افزودن پله' : 'Add Tier'}</span>
+                  <span>
+                    {t({
+                      fa: 'افزودن پله',
+                      en: 'Add Tier',
+                      de: 'Stufe hinzufügen',
+                      it: 'Aggiungi scaglione',
+                      es: 'Añadir tramo',
+                    })}
+                  </span>
                 </button>
               </div>
 
@@ -449,12 +592,24 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                   >
                     <div className="col-span-12 sm:col-span-2">
                       <span className="text-[12.5px] font-semibold text-[#6e6e73] tabular-nums dark:text-[#b4b4bd]">
-                        {isFa ? `پله ${formatNumber(idx + 1, locale)}` : `Tier ${idx + 1}`}
+                        {t({
+                          fa: `پله ${formatNumber(idx + 1, locale)}`,
+                          en: `Tier ${idx + 1}`,
+                          de: `Stufe ${idx + 1}`,
+                          it: `Fascia ${idx + 1}`,
+                          es: `Tramo ${idx + 1}`,
+                        })}
                       </span>
                     </div>
                     <label className="col-span-7 sm:col-span-5">
                       <span className="block text-[11px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                        {isFa ? 'از مبلغ فروش (تومان)' : 'From Sales (USD)'}
+                        {t({
+                          fa: 'از مبلغ فروش (تومان)',
+                          en: `From Sales (${curCode})`,
+                          de: `Ab Umsatz (${curCode})`,
+                          it: `Da vendite (${curCode})`,
+                          es: `Desde ventas (${curCode})`,
+                        })}
                       </span>
                       <input
                         type="number"
@@ -468,7 +623,13 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                     </label>
                     <label className="col-span-3 sm:col-span-3">
                       <span className="block text-[11px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                        {isFa ? 'درصد پورسانت' : 'Rate (%)'}
+                        {t({
+                          fa: 'درصد پورسانت',
+                          en: 'Rate (%)',
+                          de: 'Satz (%)',
+                          it: 'Aliquota (%)',
+                          es: 'Tasa (%)',
+                        })}
                       </span>
                       <input
                         type="number"
@@ -486,7 +647,13 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                         type="button"
                         onClick={() => removeTier(tier.id)}
                         disabled={tiers.length <= 1}
-                        aria-label={isFa ? 'حذف پله' : 'Remove tier'}
+                        aria-label={t({
+                          fa: 'حذف پله',
+                          en: 'Remove tier',
+                          de: 'Stufe entfernen',
+                          it: 'Rimuovi scaglione',
+                          es: 'Eliminar tramo',
+                        })}
                         className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#6e6e73] hover:bg-black/[0.06] hover:text-[#1d1d1f] disabled:opacity-30 sm:h-9 sm:w-9 dark:text-[#b4b4bd] dark:hover:bg-white/[0.08] dark:hover:text-[#fafafa]"
                       >
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -505,7 +672,13 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
         <div className="rounded-[16px] bg-[#1d1d1f] p-7 text-white sm:p-8 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.12]">
           <div className="flex items-center justify-between gap-3">
             <p className="text-[12.5px] font-medium text-[#a1a1a6]">
-              {isFa ? 'خالص پرداختی فیش حقوقی' : 'Estimated Net Payslip'}
+              {t({
+                fa: 'خالص پرداختی فیش حقوقی',
+                en: 'Estimated Net Payslip',
+                de: 'Voraussichtliche Auszahlung',
+                it: 'Netto stimato in cedolino',
+                es: 'Neto estimado a pagar',
+              })}
             </p>
             <button
               type="button"
@@ -518,7 +691,11 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
               ) : (
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />
               )}
-              <span>{copied ? (isFa ? 'کپی شد' : 'Copied') : isFa ? 'کپی خلاصه' : 'Copy'}</span>
+              <span>
+                {copied
+                  ? t({ fa: 'کپی شد', en: 'Copied', de: 'Kopiert', it: 'Copiato', es: 'Copiado' })
+                  : t({ fa: 'کپی خلاصه', en: 'Copy', de: 'Kopieren', it: 'Copia', es: 'Copiar' })}
+              </span>
             </button>
           </div>
 
@@ -529,28 +706,64 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
             {formatMoney(netPay, locale)}
           </p>
           <p className="mt-1 text-[13px] text-[#a1a1a6] tabular-nums">
-            {isFa
-              ? `نرخ مؤثر پورسانت: ${formatNumber(effectiveRate, locale)}٪ از کل فروش`
-              : `Effective commission rate: ${formatNumber(effectiveRate, locale)}% of total sales`}
+            {t({
+              fa: `نرخ مؤثر پورسانت: ${formatNumber(effectiveRate, locale)}٪ از کل فروش`,
+              en: `Effective commission rate: ${formatNumber(effectiveRate, locale)}% of total sales`,
+              de: `Effektiver Provisionssatz: ${formatNumber(effectiveRate, locale)} % vom Gesamtumsatz`,
+              it: `Aliquota effettiva: ${formatNumber(effectiveRate, locale)}% sulle vendite totali`,
+              es: `Tasa efectiva de comisión: ${formatNumber(effectiveRate, locale)} % de ventas`,
+            })}
           </p>
 
           <dl className="mt-6 space-y-3 border-t border-white/10 pt-5 text-[14px]">
             <div className="flex items-center justify-between">
-              <dt className="text-[#a1a1a6]">{isFa ? 'حقوق پایه ماهانه' : 'Base Salary'}</dt>
+              <dt className="text-[#a1a1a6]">
+                {t({
+                  fa: 'حقوق پایه ماهانه',
+                  en: 'Base Salary',
+                  de: 'Fixgehalt',
+                  it: 'Stipendio base',
+                  es: 'Salario base',
+                })}
+              </dt>
               <dd className="font-medium tabular-nums">{formatMoney(effectiveBase, locale)}</dd>
             </div>
             <div className="flex items-center justify-between">
-              <dt className="text-[#a1a1a6]">{isFa ? 'پورسانت کسب‌شده' : 'Earned Commission'}</dt>
+              <dt className="text-[#a1a1a6]">
+                {t({
+                  fa: 'پورسانت کسب‌شده',
+                  en: 'Earned Commission',
+                  de: 'Verdiente Provision',
+                  it: 'Provvigione maturata',
+                  es: 'Comisión generada',
+                })}
+              </dt>
               <dd className="font-semibold text-[#2997ff] tabular-nums">
                 {formatMoney(activeResult.totalCommission, locale)}
               </dd>
             </div>
             <div className="flex items-center justify-between">
-              <dt className="text-[#a1a1a6]">{isFa ? 'جمع ناخالص' : 'Gross Total'}</dt>
+              <dt className="text-[#a1a1a6]">
+                {t({
+                  fa: 'جمع ناخالص',
+                  en: 'Gross Total',
+                  de: 'Gesamtbrutto',
+                  it: 'Totale lordo',
+                  es: 'Total bruto',
+                })}
+              </dt>
               <dd className="font-medium tabular-nums">{formatMoney(grossPay, locale)}</dd>
             </div>
             <div className="flex items-center justify-between">
-              <dt className="text-[#a1a1a6]">{isFa ? 'کسر مساعده و کسورات' : 'Advances Deducted'}</dt>
+              <dt className="text-[#a1a1a6]">
+                {t({
+                  fa: 'کسر مساعده و کسورات',
+                  en: 'Advances Deducted',
+                  de: 'Abgezogene Vorschüsse',
+                  it: 'Anticipi detratti',
+                  es: 'Anticipos deducidos',
+                })}
+              </dt>
               <dd className="font-medium text-[#ff9f0a] tabular-nums">
                 {cleanAdvances > 0
                   ? `${isFa ? '' : '-'}${formatMoney(cleanAdvances, locale)}`
@@ -563,7 +776,13 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
         {/* Tier Breakdown Table */}
         <div className="rounded-[16px] border border-black/[0.08] bg-[#f5f5f7] p-6 dark:border-white/[0.08] dark:bg-[#111114]">
           <h3 className="text-[15px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-            {isFa ? 'تفکیک محاسبه در هر پله' : 'Bracket-by-Bracket Breakdown'}
+            {t({
+              fa: 'تفکیک محاسبه در هر پله',
+              en: 'Bracket-by-Bracket Breakdown',
+              de: 'Aufschlüsselung je Stufe',
+              it: 'Dettaglio scaglione per scaglione',
+              es: 'Desglose tramo por tramo',
+            })}
           </h3>
           <div className="mt-4 space-y-2.5">
             {activeResult.rows.map((row) => (
@@ -578,12 +797,20 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-medium text-[#1d1d1f] tabular-nums dark:text-[#fafafa]">
                     {row.to === null
-                      ? isFa
-                        ? `بالاتر از ${formatMoney(row.from, locale)}`
-                        : `Above ${formatMoney(row.from, locale)}`
-                      : isFa
-                        ? `${formatMoney(row.from, locale)} تا ${formatMoney(row.to, locale)}`
-                        : `${formatMoney(row.from, locale)} to ${formatMoney(row.to, locale)}`}
+                      ? t({
+                          fa: `بالاتر از ${formatMoney(row.from, locale)}`,
+                          en: `Above ${formatMoney(row.from, locale)}`,
+                          de: `Über ${formatMoney(row.from, locale)}`,
+                          it: `Oltre ${formatMoney(row.from, locale)}`,
+                          es: `Más de ${formatMoney(row.from, locale)}`,
+                        })
+                      : t({
+                          fa: `${formatMoney(row.from, locale)} تا ${formatMoney(row.to, locale)}`,
+                          en: `${formatMoney(row.from, locale)} to ${formatMoney(row.to, locale)}`,
+                          de: `${formatMoney(row.from, locale)} bis ${formatMoney(row.to, locale)}`,
+                          it: `${formatMoney(row.from, locale)} – ${formatMoney(row.to, locale)}`,
+                          es: `${formatMoney(row.from, locale)} a ${formatMoney(row.to, locale)}`,
+                        })}
                   </span>
                   <span className="font-semibold text-[#0071e3] tabular-nums dark:text-[#2997ff]">
                     {formatNumber(row.rate, locale)}%
@@ -591,7 +818,14 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
                 </div>
                 <div className="mt-1.5 flex items-center justify-between text-[12.5px] text-[#6e6e73] tabular-nums dark:text-[#b4b4bd]">
                   <span>
-                    {isFa ? 'سهم فروش:' : 'Sales slice:'} {formatMoney(row.salesInBracket, locale)}
+                    {t({
+                      fa: 'سهم فروش:',
+                      en: 'Sales slice:',
+                      de: 'Umsatzanteil:',
+                      it: 'Quota vendite:',
+                      es: 'Tramo de ventas:',
+                    })}{' '}
+                    {formatMoney(row.salesInBracket, locale)}
                   </span>
                   <span className="font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                     {formatMoney(row.commission, locale)}
@@ -604,14 +838,20 @@ export function CommissionCalculator({ locale }: CommissionCalculatorProps) {
           {/* Instant 3-Model Comparison */}
           <div className="mt-5 border-t border-black/[0.08] pt-4 dark:border-white/[0.08]">
             <p className="text-[12px] font-semibold text-[#6e6e73] dark:text-[#b4b4bd]">
-              {isFa ? 'مقایسه سریع هر ۳ مدل روی همین رقم فروش:' : 'Compare all 3 models on this sales volume:'}
+              {t({
+                fa: 'مقایسه سریع هر ۳ مدل روی همین رقم فروش:',
+                en: 'Compare all 3 models on this sales volume:',
+                de: 'Alle 3 Modelle für diesen Umsatz vergleichen:',
+                it: 'Confronta i 3 modelli su questo fatturato:',
+                es: 'Compara los 3 modelos con este volumen:',
+              })}
             </p>
             <div className="mt-2.5 grid grid-cols-3 gap-2 text-center">
               {(
                 [
-                  { id: 'marginal', label: isFa ? 'پلکانی تصاعدی' : 'Marginal', val: comparison.marginal },
-                  { id: 'non-marginal', label: isFa ? 'کل فروش' : 'Cliff', val: comparison.nonMarginal },
-                  { id: 'flat', label: isFa ? 'نرخ ثابت' : 'Flat', val: comparison.flat },
+                  { id: 'marginal', label: t(modeLabels.marginal), val: comparison.marginal },
+                  { id: 'non-marginal', label: t(modeLabels['non-marginal']), val: comparison.nonMarginal },
+                  { id: 'flat', label: t(modeLabels.flat), val: comparison.flat },
                 ] as const
               ).map((item) => (
                 <button

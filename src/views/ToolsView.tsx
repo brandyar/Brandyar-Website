@@ -6,7 +6,13 @@ import { InvoiceVatCalculator } from '../components/tools/InvoiceVatCalculator';
 import { StackSavingsCalculator } from '../components/tools/StackSavingsCalculator';
 import { CLOUD_APP_URL } from '../data/content';
 import { getToolPageCopy, getToolsHubCards } from '../data/toolsContent';
-import type { RouteId, SupportedLocale, ToolRouteId } from '../i18n/config';
+import {
+  pickLocale,
+  type LocalizedRecord,
+  type RouteId,
+  type SupportedLocale,
+  type ToolRouteId,
+} from '../i18n/config';
 import type { PublicPlan } from '../types/brandyar';
 
 interface ToolsViewProps {
@@ -16,16 +22,53 @@ interface ToolsViewProps {
   onNavigate: (routeId: RouteId, hash?: string, targetLocale?: SupportedLocale) => void;
 }
 
-const TOOL_SUBNAV: { routeId: ToolRouteId; label: { en: string; fa: string } }[] = [
-  { routeId: 'tools', label: { en: 'All Free Tools', fa: 'همه ابزارها' } },
-  { routeId: 'tool-commission', label: { en: 'Sales Commission', fa: 'پورسانت پلکانی فروش' } },
-  { routeId: 'tool-invoice-vat', label: { en: 'Invoice & VAT', fa: 'فاکتور و ارزش‌افزوده' } },
-  { routeId: 'tool-stack-savings', label: { en: 'SaaS Savings', fa: 'صرفه‌جویی هزینه' } },
+const TOOL_SUBNAV: { routeId: ToolRouteId; label: LocalizedRecord<string> }[] = [
+  {
+    routeId: 'tools',
+    label: {
+      en: 'All Free Tools',
+      fa: 'همه ابزارها',
+      de: 'Alle Rechner',
+      it: 'Tutti gli strumenti',
+      es: 'Todas las herramientas',
+    },
+  },
+  {
+    routeId: 'tool-commission',
+    label: {
+      en: 'Sales Commission',
+      fa: 'پورسانت پلکانی فروش',
+      de: 'Vertriebsprovision',
+      it: 'Provvigioni vendite',
+      es: 'Comisiones de ventas',
+    },
+  },
+  {
+    routeId: 'tool-invoice-vat',
+    label: {
+      en: 'Invoice & VAT',
+      fa: 'فاکتور و ارزش‌افزوده',
+      de: 'Rechnung & MwSt',
+      it: 'Fattura e IVA',
+      es: 'Factura e IVA',
+    },
+  },
+  {
+    routeId: 'tool-stack-savings',
+    label: {
+      en: 'SaaS Savings',
+      fa: 'صرفه‌جویی هزینه',
+      de: 'SaaS-Ersparnis',
+      it: 'Risparmio SaaS',
+      es: 'Ahorro SaaS',
+    },
+  },
 ];
 
 export function ToolsView({ locale, routeId, plans, onNavigate }: ToolsViewProps) {
   const isFa = locale === 'fa';
   const ArrowIcon = isFa ? ArrowLeft : ArrowRight;
+  const t = (rec: LocalizedRecord<string>) => pickLocale(rec, locale);
   const copy = getToolPageCopy(routeId, locale);
   const hubCards = getToolsHubCards(locale);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
@@ -37,11 +80,25 @@ export function ToolsView({ locale, routeId, plans, onNavigate }: ToolsViewProps
         <div className="mx-auto flex max-w-[1120px] items-center gap-6 overflow-x-auto px-5 py-3 sm:px-8">
           <span className="inline-flex shrink-0 items-center gap-1.5 text-[12.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
             <Calculator className="h-3.5 w-3.5 text-[#0071e3] dark:text-[#2997ff]" />
-            <span>{isFa ? 'ابزارهای رایگان' : 'Free Tools'}</span>
+            <span>
+              {t({
+                fa: 'ابزارهای رایگان',
+                en: 'Free Tools',
+                de: 'Kostenlose Tools',
+                it: 'Strumenti gratuiti',
+                es: 'Herramientas gratis',
+              })}
+            </span>
           </span>
           <span className="h-3.5 w-px shrink-0 bg-black/15 dark:bg-white/15" aria-hidden="true" />
           <nav
-            aria-label={isFa ? 'ابزارهای آنلاین رایگان' : 'Free online calculators'}
+            aria-label={t({
+              fa: 'ابزارهای آنلاین رایگان',
+              en: 'Free online calculators',
+              de: 'Kostenlose Online-Rechner',
+              it: 'Calcolatori online gratuiti',
+              es: 'Calculadoras online gratuitas',
+            })}
             className="flex items-center gap-6"
           >
             {TOOL_SUBNAV.map((item) => (
@@ -56,7 +113,7 @@ export function ToolsView({ locale, routeId, plans, onNavigate }: ToolsViewProps
                     : 'text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]'
                 }`}
               >
-                {item.label[locale]}
+                {t(item.label)}
               </AppLink>
             ))}
           </nav>
@@ -154,7 +211,13 @@ export function ToolsView({ locale, routeId, plans, onNavigate }: ToolsViewProps
       <section className="border-t border-black/[0.06] bg-[#f5f5f7] py-20 sm:py-24 dark:border-white/[0.06] dark:bg-[#0f0f11]">
         <div className="mx-auto max-w-[820px] px-5 sm:px-8">
           <h2 className="text-[28px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[34px]">
-            {isFa ? 'پرسش‌های متداول درباره این ابزار' : 'Frequently Asked Questions'}
+            {t({
+              fa: 'پرسش‌های متداول درباره این ابزار',
+              en: 'Frequently Asked Questions',
+              de: 'Häufige Fragen zu diesem Rechner',
+              it: 'Domande frequenti su questo strumento',
+              es: 'Preguntas frecuentes sobre esta herramienta',
+            })}
           </h2>
           <div className="mt-8 divide-y divide-black/[0.08] border-y border-black/[0.08] dark:divide-white/[0.08] dark:border-white/[0.08]">
             {copy.faqs.map((faq, idx) => {
@@ -204,7 +267,13 @@ export function ToolsView({ locale, routeId, plans, onNavigate }: ToolsViewProps
               rel="noopener noreferrer"
               className="emil-press inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#0071e3] px-6 text-[15px] font-medium text-white hover:bg-[#0077ed] dark:bg-white dark:text-[#09090b] dark:hover:bg-[#e4e4e7]"
             >
-              {isFa ? 'شروع ۳۰ روز تست رایگان ابری' : 'Start 30-Day Free Cloud Trial'}
+              {t({
+                fa: 'شروع ۳۰ روز تست رایگان ابری',
+                en: 'Start 30-Day Free Cloud Trial',
+                de: '30 Tage kostenlos in der Cloud testen',
+                it: 'Prova Cloud gratis per 30 giorni',
+                es: 'Prueba Cloud gratis 30 días',
+              })}
             </a>
             <AppLink
               locale={locale}
@@ -212,7 +281,13 @@ export function ToolsView({ locale, routeId, plans, onNavigate }: ToolsViewProps
               onNavigate={onNavigate}
               className="emil-press inline-flex min-h-[46px] items-center justify-center rounded-full bg-white/10 px-6 text-[15px] font-medium text-white ring-1 ring-white/[0.12] hover:bg-white/15"
             >
-              {isFa ? 'دانلود دسکتاپ شروع (رایگان)' : 'Download Start (Free)'}
+              {t({
+                fa: 'دانلود دسکتاپ شروع',
+                en: 'Download Start (Free)',
+                de: 'Start (Kostenlos) laden',
+                it: 'Scarica Start (Gratis)',
+                es: 'Descargar Start (Gratis)',
+              })}
             </AppLink>
           </div>
         </div>

@@ -1,11 +1,12 @@
-export type SupportedLocale = 'en' | 'fa';
-export type FutureLocale = SupportedLocale | 'es';
+export type SupportedLocale = 'en' | 'fa' | 'de' | 'it' | 'es';
+export type FutureLocale = SupportedLocale;
 
 export interface LocaleConfig {
   code: SupportedLocale;
-  /** URL path prefix: '' for root default locale (en), '/fa' for Persian, '/es' for future Spanish */
+  /** URL path prefix: '' for root default locale (en), '/fa', '/de', '/it', '/es' */
   pathPrefix: string;
   htmlLang: string;
+  bcp47: string;
   ogLocale: string;
   dir: 'rtl' | 'ltr';
   nativeLabel: string;
@@ -16,8 +17,8 @@ export interface LocaleConfig {
 
 /**
  * Extensible URL-based locale registry.
- * English ('en') lives on the clean root URL (e.g. '/', '/pricing', '/crm', '/free').
- * Additional locales mount under '/:code' (e.g. '/fa', '/fa/pricing', '/fa/crm', '/fa/free').
+ * English ('en') lives on the clean root URL (e.g. '/', '/pricing', '/features/crm', '/free').
+ * Additional locales mount under '/:code' (e.g. '/fa', '/de', '/it', '/es').
  */
 export const DEFAULT_LOCALE: SupportedLocale = 'en';
 
@@ -26,6 +27,7 @@ export const LOCALE_REGISTRY: Record<SupportedLocale, LocaleConfig> = {
     code: 'en',
     pathPrefix: '',
     htmlLang: 'en-US',
+    bcp47: 'en-US',
     ogLocale: 'en_US',
     dir: 'ltr',
     nativeLabel: 'English',
@@ -33,10 +35,47 @@ export const LOCALE_REGISTRY: Record<SupportedLocale, LocaleConfig> = {
     defaultCurrency: 'USD',
     calendar: 'gregorian',
   },
+  de: {
+    code: 'de',
+    pathPrefix: '/de',
+    htmlLang: 'de-DE',
+    bcp47: 'de-DE',
+    ogLocale: 'de_DE',
+    dir: 'ltr',
+    nativeLabel: 'Deutsch',
+    shortLabel: 'DE',
+    defaultCurrency: 'EUR',
+    calendar: 'gregorian',
+  },
+  it: {
+    code: 'it',
+    pathPrefix: '/it',
+    htmlLang: 'it-IT',
+    bcp47: 'it-IT',
+    ogLocale: 'it_IT',
+    dir: 'ltr',
+    nativeLabel: 'Italiano',
+    shortLabel: 'IT',
+    defaultCurrency: 'EUR',
+    calendar: 'gregorian',
+  },
+  es: {
+    code: 'es',
+    pathPrefix: '/es',
+    htmlLang: 'es-ES',
+    bcp47: 'es-ES',
+    ogLocale: 'es_ES',
+    dir: 'ltr',
+    nativeLabel: 'Español',
+    shortLabel: 'ES',
+    defaultCurrency: 'EUR',
+    calendar: 'gregorian',
+  },
   fa: {
     code: 'fa',
     pathPrefix: '/fa',
     htmlLang: 'fa-IR',
+    bcp47: 'fa-IR',
     ogLocale: 'fa_IR',
     dir: 'rtl',
     nativeLabel: 'فارسی',
@@ -51,7 +90,10 @@ export const ENABLED_LOCALES: LocaleConfig[] = Object.values(LOCALE_REGISTRY);
 export type LocalizedRecord<T = string> = {
   en: T;
   fa: T;
-} & Partial<Record<Exclude<FutureLocale, SupportedLocale>, T>>;
+  de?: T;
+  it?: T;
+  es?: T;
+};
 
 export function isSupportedLocale(value: string | undefined): value is SupportedLocale {
   return Boolean(value && Object.prototype.hasOwnProperty.call(LOCALE_REGISTRY, value));
@@ -60,6 +102,8 @@ export function isSupportedLocale(value: string | undefined): value is Supported
 export function pickLocale<T>(record: LocalizedRecord<T>, locale: SupportedLocale): T {
   return record[locale] ?? record.en ?? record.fa;
 }
+
+export const L = pickLocale;
 
 export type SeoLandingRouteId =
   | 'free'
@@ -221,22 +265,24 @@ export const ROUTE_SLUGS: Record<RouteId, string> = {
 };
 
 /**
- * Market-specific routes exist strictly in one locale to preserve
- * zero cross-market leakage across Iran (FA) and Global (EN).
+ * Market-specific routes exist strictly in their target markets to preserve
+ * zero cross-market leakage across Iran (FA) and Global/EU (EN, DE, IT, ES).
  */
-const SINGLE_LOCALE_ROUTES: Partial<Record<RouteId, SupportedLocale>> = {
-  'module-checks-moadian': 'fa',
-  'module-global-invoicing': 'en',
-  'solution-international': 'en',
-  'compare-wordpress-store': 'fa',
-  'compare-all-in-one': 'fa',
-  'compare-odoo': 'en',
-  'compare-zoho': 'en',
+const GLOBAL_LOCALES: SupportedLocale[] = ['en', 'de', 'it', 'es'];
+
+const ROUTE_ALLOWED_LOCALES: Partial<Record<RouteId, SupportedLocale[]>> = {
+  'module-checks-moadian': ['fa'],
+  'compare-wordpress-store': ['fa'],
+  'compare-all-in-one': ['fa'],
+  'module-global-invoicing': GLOBAL_LOCALES,
+  'solution-international': GLOBAL_LOCALES,
+  'compare-odoo': GLOBAL_LOCALES,
+  'compare-zoho': GLOBAL_LOCALES,
 };
 
 export function getRouteLocales(routeId: RouteId): SupportedLocale[] {
-  const only = SINGLE_LOCALE_ROUTES[routeId];
-  if (only) return [only];
+  const allowed = ROUTE_ALLOWED_LOCALES[routeId];
+  if (allowed) return allowed;
   return ENABLED_LOCALES.map((l) => l.code);
 }
 
@@ -244,7 +290,7 @@ export function getRouteLocales(routeId: RouteId): SupportedLocale[] {
  * Maps market-specific routes cleanly when switching language in Navbar/Footer.
  */
 export function resolveRouteForLocale(routeId: RouteId, targetLocale: SupportedLocale): RouteId {
-  if (targetLocale === 'en') {
+  if (targetLocale !== 'fa') {
     if (routeId === 'module-checks-moadian') return 'module-global-invoicing';
     if (routeId === 'compare-wordpress-store') return 'compare-odoo';
     if (routeId === 'compare-all-in-one') return 'compare-zoho';
@@ -419,13 +465,20 @@ export function parsePathname(pathname: string): ParsedRoute {
   const isKnownAlias = Object.prototype.hasOwnProperty.call(ALIAS_MAP, normalizedRemainder);
   const routeId: RouteId = isKnownAlias ? ALIAS_MAP[normalizedRemainder] : 'home';
 
-  // Enforce single-locale market routes cleanly with a 301 redirect
-  const requiredLocale = SINGLE_LOCALE_ROUTES[routeId];
-  if (requiredLocale && requiredLocale !== locale) {
-    const targetPath = buildLocalePath(requiredLocale, routeId);
+  // Enforce market-specific route locales cleanly with a 301 redirect
+  const allowedLocales = ROUTE_ALLOWED_LOCALES[routeId];
+  if (allowedLocales && !allowedLocales.includes(locale)) {
+    const mappedRouteId = resolveRouteForLocale(routeId, locale);
+    const targetLocale = allowedLocales.includes(locale)
+      ? locale
+      : mappedRouteId !== routeId
+        ? locale
+        : allowedLocales[0];
+    const targetRoute = mappedRouteId !== routeId ? mappedRouteId : routeId;
+    const targetPath = buildLocalePath(targetLocale, targetRoute);
     return {
-      locale: requiredLocale,
-      routeId,
+      locale: targetLocale,
+      routeId: targetRoute,
       canonicalPath: targetPath,
       redirectPath: targetPath,
     };

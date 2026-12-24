@@ -1,4 +1,5 @@
 import type { SeoLandingRouteId, SupportedLocale } from '../i18n/config';
+import { getEuSeoPageContent } from '../i18n/euSeoPages';
 import { SEO_COMPARE_PAGES } from './seoComparePages';
 import {
   SEO_FREE_PAGES,
@@ -32,6 +33,10 @@ export function getSeoPageContent(
   routeId: SeoLandingRouteId,
   locale: SupportedLocale,
 ): SeoPageLocaleContent {
+  if (locale === 'de' || locale === 'it' || locale === 'es') {
+    const euContent = getEuSeoPageContent(routeId, locale);
+    if (euContent) return euContent;
+  }
   const spec = SEO_LANDING_PAGES[routeId];
   return (spec.locales[locale] ?? spec.locales.en ?? spec.locales.fa) as SeoPageLocaleContent;
 }

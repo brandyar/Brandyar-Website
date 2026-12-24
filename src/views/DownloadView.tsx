@@ -12,7 +12,12 @@ import {
   formatReleaseDate,
   getPlatformInstallerUrl,
 } from '../hooks/useBrandyarData';
-import type { RouteId, SupportedLocale } from '../i18n/config';
+import {
+  pickLocale,
+  type LocalizedRecord,
+  type RouteId,
+  type SupportedLocale,
+} from '../i18n/config';
 import type { PlatformKey, ReleaseManifest } from '../types/brandyar';
 
 interface DownloadViewProps {
@@ -30,6 +35,116 @@ const ALL_PLATFORMS: PlatformKey[] = [
   'linux-x86_64',
 ];
 
+const DL = {
+  brandDesk: {
+    fa: 'نسخه دسکتاپ برندیار',
+    en: 'Brandyar Desktop',
+    de: 'Brandyar Desktop',
+    it: 'Brandyar Desktop',
+    es: 'Brandyar Escritorio',
+  },
+  h1: {
+    fa: 'نسخه دسکتاپ سریع و آفلاین برای کامپیوتر شما.',
+    en: 'Fast, offline desktop app for your computer.',
+    de: 'Schnelle Offline-Desktop-App für Ihren Computer.',
+    it: 'App desktop veloce e offline per il tuo computer.',
+    es: 'App de escritorio rápida y offline para tu ordenador.',
+  },
+  sub: {
+    fa: 'پلن شروع برای ۱ کاربر روی یک سیستم همیشه رایگان است. وقتی تیم شما به ۱۰ تا ۲۵ نفر رسید، با لایسنس پرو LAN روی شبکه دفتر هم‌زمان کار کنید.',
+    en: 'Start is free forever for 1 user on one computer. When your team needs Office LAN sharing, activate a monthly or annual Pro (LAN) license for 10 to 25 seats.',
+    de: 'Start ist dauerhaft kostenlos für 1 Benutzer auf einem Computer. Für Teams von 10 bis 25 Personen im Büronetzwerk aktivieren Sie einfach eine Pro (LAN)-Lizenz.',
+    it: 'Start è gratis per sempre per 1 utente su un computer. Quando il team cresce fino a 25 persone in ufficio, attiva una licenza Pro (LAN) mensile o annuale.',
+    es: 'Start es gratis para siempre para 1 usuario en un ordenador. Cuando tu equipo crezca de 10 a 25 personas en oficina, activa una licencia Pro (LAN).',
+  },
+  allFiles: {
+    fa: 'آرشیو کامل انتشار',
+    en: 'All Release Files',
+    de: 'Alle Release-Dateien',
+    it: 'Tutti i file del rilascio',
+    es: 'Todos los archivos',
+  },
+  allPlatforms: {
+    fa: 'تمام سیستم‌عامل‌ها',
+    en: 'All Official Platforms',
+    de: 'Alle offiziellen Plattformen',
+    it: 'Tutte le piattaforme ufficiali',
+    es: 'Todas las plataformas oficiales',
+  },
+  allPlatformsSub: {
+    fa: 'فایل‌های نصب رسمی و امضاشده مستقیم از سرور dl.brandyar.com',
+    en: 'Direct signed installers fetched live from dl.brandyar.com',
+    de: 'Signierte Original-Installer direkt von dl.brandyar.com',
+    it: 'Installer ufficiali firmati direttamente da dl.brandyar.com',
+    es: 'Instaladores oficiales firmados directamente desde dl.brandyar.com',
+  },
+  checking: {
+    fa: 'در حال بررسی…',
+    en: 'Checking…',
+    de: 'Wird geprüft…',
+    it: 'Verifica…',
+    es: 'Comprobando…',
+  },
+  detected: { fa: 'سیستم شما', en: 'Detected', de: 'Erkannt', it: 'Rilevato', es: 'Detectado' },
+  downloadWord: { fa: 'دانلود', en: 'Download', de: 'Herunterladen', it: 'Scarica', es: 'Descargar' },
+  notesTitle: {
+    fa: 'جزئیات این انتشار',
+    en: 'What’s in this release',
+    de: 'Neu in dieser Version',
+    it: 'Novità di questo rilascio',
+    es: 'Novedades de esta versión',
+  },
+  lanEyebrow: {
+    fa: 'کار محلی و شبکه داخلی دفتر',
+    en: 'Desktop & Office LAN',
+    de: 'Desktop & Büronetzwerk (LAN)',
+    it: 'Desktop e Rete d’ufficio (LAN)',
+    es: 'Escritorio y Red de Oficina (LAN)',
+  },
+  lanTitle: {
+    fa: 'اجرای کامل روی سیستم شما بدون نیاز به اینترنت',
+    en: 'Runs right on your machine',
+    de: 'Läuft direkt auf Ihrem Computer',
+    it: 'Funziona direttamente sul tuo computer',
+    es: 'Funciona directamente en tu equipo',
+  },
+  pt1: {
+    fa: 'ذخیره‌سازی مستقیم روی کامپیوتر خودتان بدون نیاز به نصب سرور جداگانه.',
+    en: 'Stores data directly on your computer—no separate server to install.',
+    de: 'Speichert Daten lokal auf Ihrem Computer – ohne separate Server-Installation.',
+    it: 'Salva i dati direttamente sul tuo computer, senza alcun server da installare.',
+    es: 'Guarda los datos en tu ordenador sin necesidad de instalar un servidor aparte.',
+  },
+  pt2: {
+    fa: 'همکاری هم‌زمان ۱۰ تا ۲۵ نفر روی وای‌فای یا شبکه دفتر با لایسنس ماهانه یا سالانه پرو LAN.',
+    en: 'Collaborate over office Wi-Fi or LAN for 10 to 25 seats with a signed monthly or annual Pro (LAN) license.',
+    de: 'Arbeiten Sie mit 10 bis 25 Kollegen live über Büro-WLAN oder LAN mit einer Pro (LAN)-Lizenz.',
+    it: 'Collabora con 10–25 colleghi su Wi-Fi o rete LAN aziendale con una licenza Pro (LAN).',
+    es: 'Colabora con 10 a 25 compañeros en Wi-Fi o red LAN con una licencia mensual o anual Pro (LAN).',
+  },
+  pt3: {
+    fa: 'پشتیبان‌گیری در هر زمان و انتقال کامل اطلاعات بین دسکتاپ و کلود.',
+    en: 'Local backups anytime, plus full workspace transfer between Desktop and Cloud.',
+    de: 'Lokale Backups jederzeit sowie vollständiger Transfer zwischen Desktop und Cloud.',
+    it: 'Backup locali in qualsiasi momento e trasferimento completo tra Desktop e Cloud.',
+    es: 'Copias de seguridad locales cuando quieras y transferencia completa entre Escritorio y Cloud.',
+  },
+  tryCloud: {
+    fa: 'شروع ۳۰ روز تست رایگان ابری',
+    en: 'Try Pro Cloud Free',
+    de: 'Cloud 30 Tage kostenlos testen',
+    it: 'Prova Cloud gratis 30 giorni',
+    es: 'Probar Cloud gratis 30 días',
+  },
+  lanDocs: {
+    fa: 'راهنمای اشتراک شبکه دفتر',
+    en: 'Read LAN Setup Docs',
+    de: 'LAN-Anleitung lesen',
+    it: 'Guida configurazione LAN',
+    es: 'Ver guía de red LAN',
+  },
+};
+
 export function DownloadView({
   locale,
   release,
@@ -38,9 +153,44 @@ export function DownloadView({
   onNavigate,
 }: DownloadViewProps) {
   const isFa = locale === 'fa';
+  const t = (rec: LocalizedRecord<string>) => pickLocale(rec, locale);
   const primaryMeta = PLATFORM_META[detectedOS];
+  const primaryName = t(primaryMeta.name);
   const primaryUrl = getPlatformInstallerUrl(release, detectedOS);
   const formattedDate = formatReleaseDate(release.pub_date, locale);
+
+  const primaryCtaText =
+    locale === 'fa'
+      ? `دانلود برای ${primaryName} (v${release.version})`
+      : locale === 'de'
+        ? `Für ${primaryName} laden (v${release.version})`
+        : locale === 'it'
+          ? `Scarica per ${primaryName} (v${release.version})`
+          : locale === 'es'
+            ? `Descargar para ${primaryName} (v${release.version})`
+            : `Download for ${primaryName} (v${release.version})`;
+
+  const detectedOsText =
+    locale === 'fa'
+      ? `تشخیص خودکار سیستم‌عامل: ${primaryName} (${primaryMeta.ext})`
+      : locale === 'de'
+        ? `Automatisch erkanntes System: ${primaryName} (${primaryMeta.ext})`
+        : locale === 'it'
+          ? `Sistema operativo rilevato: ${primaryName} (${primaryMeta.ext})`
+          : locale === 'es'
+            ? `Sistema detectado automáticamente: ${primaryName} (${primaryMeta.ext})`
+            : `Auto-detected OS: ${primaryName} (${primaryMeta.ext})`;
+
+  const releaseNotesKicker =
+    locale === 'fa'
+      ? `یادداشت‌های انتشار · نسخه ${release.version}`
+      : locale === 'de'
+        ? `Versionshinweise · v${release.version}`
+        : locale === 'it'
+          ? `Note di rilascio · v${release.version}`
+          : locale === 'es'
+            ? `Notas de la versión · v${release.version}`
+            : `Release Notes · v${release.version}`;
 
   return (
     <div className="bg-white dark:bg-[#09090b]">
@@ -48,37 +198,21 @@ export function DownloadView({
       <section className="bg-black py-24 text-white dark:border-b dark:border-white/[0.08] dark:bg-[#050507] sm:py-32">
         <div className="mx-auto max-w-[920px] px-5 text-center sm:px-8">
           <p className="text-[13px] font-medium text-[#a1a1a6] tabular-nums">
-            {isFa ? (
-              <>
-                <span>نسخه دسکتاپ برندیار</span>
-                <span aria-hidden="true"> · </span>
-                <span dir="ltr" className="font-mono-code text-white">
-                  v{release.version}
-                </span>
-                <span aria-hidden="true"> · </span>
-                <span>{formattedDate}</span>
-              </>
-            ) : (
-              <>
-                <span>Brandyar Desktop</span>
-                <span aria-hidden="true"> · </span>
-                <span className="font-mono-code text-white">v{release.version}</span>
-                <span aria-hidden="true"> · </span>
-                <span>{formattedDate}</span>
-              </>
-            )}
+            <span>{t(DL.brandDesk)}</span>
+            <span aria-hidden="true"> · </span>
+            <span dir="ltr" className="font-mono-code text-white">
+              v{release.version}
+            </span>
+            <span aria-hidden="true"> · </span>
+            <span>{formattedDate}</span>
           </p>
 
           <h1 className="mx-auto mt-4 max-w-3xl text-[36px] font-semibold leading-[1.08] tracking-tight sm:text-[54px]">
-            {isFa
-              ? 'نسخه دسکتاپ سریع و آفلاین برای کامپیوتر شما.'
-              : 'Fast, offline desktop app for your computer.'}
+            {t(DL.h1)}
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-[1.6] text-[#a1a1a6]">
-            {isFa
-              ? 'پلن شروع برای ۱ کاربر روی یک سیستم همیشه رایگان است. وقتی تیم شما به ۱۰ تا ۲۵ نفر رسید، با لایسنس پرو LAN روی شبکه دفتر هم‌زمان کار کنید.'
-              : 'Start is free forever for 1 user on one computer. When your team needs Office LAN sharing, activate a monthly or annual Pro (LAN) license for 10 to 25 seats.'}
+            {t(DL.sub)}
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -89,11 +223,7 @@ export function DownloadView({
               className="emil-press inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#0071e3] px-7 py-3 text-[15px] font-medium text-white hover:bg-[#0077ed] dark:bg-white dark:text-[#09090b] dark:hover:bg-[#e4e4e7]"
             >
               <Download className="h-4 w-4 shrink-0" />
-              <span className="whitespace-nowrap tabular-nums">
-                {isFa
-                  ? `دانلود برای ${primaryMeta.name.fa} (v${release.version})`
-                  : `Download for ${primaryMeta.name.en} (v${release.version})`}
-              </span>
+              <span className="whitespace-nowrap tabular-nums">{primaryCtaText}</span>
             </a>
 
             <a
@@ -102,16 +232,12 @@ export function DownloadView({
               rel="noopener noreferrer"
               className="emil-press inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#272729] px-6 py-3 text-[14.5px] font-medium text-white hover:bg-[#333336] dark:bg-white/[0.08] dark:ring-1 dark:ring-white/[0.12] dark:hover:bg-white/[0.14]"
             >
-              <span>{isFa ? 'آرشیو کامل انتشار' : 'All Release Files'}</span>
+              <span>{t(DL.allFiles)}</span>
               <ExternalLink className="h-4 w-4 shrink-0" />
             </a>
           </div>
 
-          <p className="mt-4 text-[12.5px] text-[#86868b]">
-            {isFa
-              ? `تشخیص خودکار سیستم‌عامل: ${primaryMeta.name.fa} (${primaryMeta.ext})`
-              : `Auto-detected OS: ${primaryMeta.name.en} (${primaryMeta.ext})`}
-          </p>
+          <p className="mt-4 text-[12.5px] text-[#86868b]">{detectedOsText}</p>
         </div>
       </section>
 
@@ -121,16 +247,14 @@ export function DownloadView({
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="text-[28px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[34px]">
-                {isFa ? 'تمام سیستم‌عامل‌ها' : 'All Official Platforms'}
+                {t(DL.allPlatforms)}
               </h2>
               <p className="mt-2 text-[15px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                {isFa
-                  ? 'فایل‌های نصب رسمی و امضاشده مستقیم از سرور dl.brandyar.com'
-                  : 'Direct signed installers fetched live from dl.brandyar.com'}
+                {t(DL.allPlatformsSub)}
               </p>
             </div>
             <span dir="ltr" className="font-mono-code text-[12.5px] text-[#86868b] tabular-nums dark:text-[#8e8e98]">
-              {releaseLoading ? 'Checking…' : `dl.brandyar.com/${release.version}`}
+              {releaseLoading ? t(DL.checking) : `dl.brandyar.com/${release.version}`}
             </span>
           </div>
 
@@ -159,14 +283,14 @@ export function DownloadView({
                             : 'text-[#86868b] dark:text-[#8e8e98]'
                         }`}
                       >
-                        {isDetected ? (isFa ? 'سیستم شما' : 'Detected') : meta.ext}
+                        {isDetected ? t(DL.detected) : meta.ext}
                       </span>
                     </div>
                     <h3 className="mt-4 text-[18px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                      {meta.name[locale]}
+                      {t(meta.name)}
                     </h3>
-                    <p className="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#b4b4bd]">{meta.arch[locale]}</p>
-                    <p className="mt-3 text-[12px] text-[#86868b] dark:text-[#8e8e98]">{meta.requirement[locale]}</p>
+                    <p className="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#b4b4bd]">{t(meta.arch)}</p>
+                    <p className="mt-3 text-[12px] text-[#86868b] dark:text-[#8e8e98]">{t(meta.requirement)}</p>
                   </div>
 
                   <div className="mt-6">
@@ -181,7 +305,9 @@ export function DownloadView({
                       }`}
                     >
                       <Download className="h-3.5 w-3.5" />
-                      <span>{isFa ? `دانلود ${meta.ext}` : `Download ${meta.ext}`}</span>
+                      <span>
+                        {isFa ? `${t(DL.downloadWord)} ${meta.ext}` : `${t(DL.downloadWord)} ${meta.ext}`}
+                      </span>
                     </a>
                   </div>
                 </div>
@@ -193,12 +319,10 @@ export function DownloadView({
           <div className="mt-10 grid gap-6 lg:grid-cols-12">
             <div className="rounded-[16px] bg-white p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] lg:col-span-6">
               <p className="text-[12.5px] font-semibold text-[#0071e3] tabular-nums dark:text-[#2997ff]">
-                {isFa
-                  ? `یادداشت‌های انتشار · نسخه ${release.version}`
-                  : `Release Notes · v${release.version}`}
+                {releaseNotesKicker}
               </p>
               <h3 className="mt-2 text-[22px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                {isFa ? 'جزئیات این انتشار' : 'What’s in this release'}
+                {t(DL.notesTitle)}
               </h3>
               <div className="mt-4 whitespace-pre-line rounded-[16px] bg-[#f5f5f7] p-5 text-[14.5px] leading-[1.7] text-[#1d1d1f] dark:bg-[#18181c] dark:text-[#e4e4e7] dark:ring-1 dark:ring-white/[0.06]">
                 {release.notes.split(/(https?:\/\/[^\s]+)/g).map((part, idx) =>
@@ -222,36 +346,24 @@ export function DownloadView({
 
             <div className="rounded-[16px] bg-white p-8 dark:bg-[#111114] dark:ring-1 dark:ring-white/[0.08] lg:col-span-6">
               <p className="text-[12.5px] font-semibold text-[#6e6e73] dark:text-[#b4b4bd]">
-                {isFa ? 'کار محلی و شبکه داخلی دفتر' : 'Desktop & Office LAN'}
+                {t(DL.lanEyebrow)}
               </p>
               <h3 className="mt-2 text-[22px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                {isFa ? 'اجرای کامل روی سیستم شما بدون نیاز به اینترنت' : 'Runs right on your machine'}
+                {t(DL.lanTitle)}
               </h3>
 
               <ul className="mt-5 space-y-4 text-[14.5px] leading-relaxed text-[#1d1d1f] dark:text-[#e4e4e7]">
                 <li className="flex items-start gap-3">
                   <HardDrive className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#2997ff]" />
-                  <span>
-                    {isFa
-                      ? 'ذخیره‌سازی مستقیم روی کامپیوتر خودتان بدون نیاز به نصب سرور جداگانه.'
-                      : 'Stores data directly on your computer—no separate server to install.'}
-                  </span>
+                  <span>{t(DL.pt1)}</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Network className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#2997ff]" />
-                  <span>
-                    {isFa
-                      ? 'همکاری هم‌زمان ۱۰ تا ۲۵ نفر روی وای‌فای یا شبکه دفتر با لایسنس ماهانه یا سالانه پرو LAN.'
-                      : 'Collaborate over office Wi-Fi or LAN for 10 to 25 seats with a signed monthly or annual Pro (LAN) license.'}
-                  </span>
+                  <span>{t(DL.pt2)}</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#2997ff]" />
-                  <span>
-                    {isFa
-                      ? 'پشتیبان‌گیری در هر زمان و انتقال کامل اطلاعات بین دسکتاپ و کلود.'
-                      : 'Local backups anytime, plus full workspace transfer between Desktop and Cloud.'}
-                  </span>
+                  <span>{t(DL.pt3)}</span>
                 </li>
               </ul>
 
@@ -262,7 +374,7 @@ export function DownloadView({
                   rel="noopener noreferrer"
                   className="font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
                 >
-                  {isFa ? 'شروع ۳۰ روز تست رایگان ابری' : 'Try Pro Cloud Free'}
+                  {t(DL.tryCloud)}
                 </a>
                 <AppLink
                   locale={locale}
@@ -270,7 +382,7 @@ export function DownloadView({
                   onNavigate={onNavigate}
                   className="font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]"
                 >
-                  {isFa ? 'راهنمای اشتراک شبکه دفتر' : 'Read LAN Setup Docs'}
+                  {t(DL.lanDocs)}
                 </AppLink>
               </div>
             </div>

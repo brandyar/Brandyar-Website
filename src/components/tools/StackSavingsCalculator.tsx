@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Check, RotateCcw } from 'lucide-react';
-import type { SupportedLocale } from '../../i18n/config';
+import {
+  LOCALE_REGISTRY,
+  pickLocale,
+  type LocalizedRecord,
+  type SupportedLocale,
+} from '../../i18n/config';
 import type { PublicPlan } from '../../types/brandyar';
 
 interface StackToolOption {
@@ -78,6 +83,183 @@ function getDefaultTools(locale: SupportedLocale): StackToolOption[] {
     ];
   }
 
+  if (locale === 'de') {
+    return [
+      {
+        id: 'crm',
+        label: 'Separates CRM & Pipeline',
+        sublabel: 'Monatliches Abo pro Nutzer',
+        billingType: 'per-seat',
+        defaultCost: 25,
+        hoursSavedPerWeek: 2.5,
+        enabled: true,
+      },
+      {
+        id: 'accounting',
+        label: 'Buchhaltung & Faktura',
+        sublabel: 'Monatliches Firmenabo',
+        billingType: 'flat',
+        defaultCost: 45,
+        hoursSavedPerWeek: 3,
+        enabled: true,
+      },
+      {
+        id: 'inventory',
+        label: 'Lager- & Warenwirtschafts-Add-on',
+        sublabel: 'Monatliche Gebühr für Bestände & Einkauf',
+        billingType: 'flat',
+        defaultCost: 65,
+        hoursSavedPerWeek: 2,
+        enabled: true,
+      },
+      {
+        id: 'storefront',
+        label: 'Online-Shop + Sync-Plugins',
+        sublabel: 'Shop-Tarif plus Schnittstellen-Erweiterungen',
+        billingType: 'flat',
+        defaultCost: 55,
+        hoursSavedPerWeek: 2.5,
+        enabled: true,
+      },
+      {
+        id: 'projects',
+        label: 'Projekt- & Zeiterfassungs-App',
+        sublabel: 'Monatliches Abo pro Nutzer',
+        billingType: 'per-seat',
+        defaultCost: 12,
+        hoursSavedPerWeek: 1.5,
+        enabled: false,
+      },
+      {
+        id: 'hr',
+        label: 'Provisions- & Lohn-Tool',
+        sublabel: 'Monatliches Zusatzpaket',
+        billingType: 'flat',
+        defaultCost: 39,
+        hoursSavedPerWeek: 1.5,
+        enabled: false,
+      },
+    ];
+  }
+
+  if (locale === 'it') {
+    return [
+      {
+        id: 'crm',
+        label: 'CRM e pipeline dedicati',
+        sublabel: 'Abbonamento mensile per utente',
+        billingType: 'per-seat',
+        defaultCost: 25,
+        hoursSavedPerWeek: 2.5,
+        enabled: true,
+      },
+      {
+        id: 'accounting',
+        label: 'Contabilità e fatturazione Cloud',
+        sublabel: 'Abbonamento aziendale mensile',
+        billingType: 'flat',
+        defaultCost: 45,
+        hoursSavedPerWeek: 3,
+        enabled: true,
+      },
+      {
+        id: 'inventory',
+        label: 'Gestionale magazzino e ordini',
+        sublabel: 'Canone mensile giacenze e fornitori',
+        billingType: 'flat',
+        defaultCost: 65,
+        hoursSavedPerWeek: 2,
+        enabled: true,
+      },
+      {
+        id: 'storefront',
+        label: 'E-commerce + plugin di sincronizzazione',
+        sublabel: 'Piano negozio più connettori magazzino',
+        billingType: 'flat',
+        defaultCost: 55,
+        hoursSavedPerWeek: 2.5,
+        enabled: true,
+      },
+      {
+        id: 'projects',
+        label: 'App progetti e tracciamento ore',
+        sublabel: 'Abbonamento mensile per utente',
+        billingType: 'per-seat',
+        defaultCost: 12,
+        hoursSavedPerWeek: 1.5,
+        enabled: false,
+      },
+      {
+        id: 'hr',
+        label: 'Strumento provvigioni e paghe',
+        sublabel: 'Modulo mensile dedicato',
+        billingType: 'flat',
+        defaultCost: 39,
+        hoursSavedPerWeek: 1.5,
+        enabled: false,
+      },
+    ];
+  }
+
+  if (locale === 'es') {
+    return [
+      {
+        id: 'crm',
+        label: 'CRM y embudo de ventas',
+        sublabel: 'Suscripción mensual por usuario',
+        billingType: 'per-seat',
+        defaultCost: 25,
+        hoursSavedPerWeek: 2.5,
+        enabled: true,
+      },
+      {
+        id: 'accounting',
+        label: 'Contabilidad y facturación Cloud',
+        sublabel: 'Suscripción mensual de empresa',
+        billingType: 'flat',
+        defaultCost: 45,
+        hoursSavedPerWeek: 3,
+        enabled: true,
+      },
+      {
+        id: 'inventory',
+        label: 'Módulo de inventario y almacén',
+        sublabel: 'Herramienta mensual de stock y compras',
+        billingType: 'flat',
+        defaultCost: 65,
+        hoursSavedPerWeek: 2,
+        enabled: true,
+      },
+      {
+        id: 'storefront',
+        label: 'Tienda online + plugins de enlace',
+        sublabel: 'Plan e-commerce más conectores de inventario',
+        billingType: 'flat',
+        defaultCost: 55,
+        hoursSavedPerWeek: 2.5,
+        enabled: true,
+      },
+      {
+        id: 'projects',
+        label: 'App de proyectos y control horario',
+        sublabel: 'Suscripción mensual por usuario',
+        billingType: 'per-seat',
+        defaultCost: 12,
+        hoursSavedPerWeek: 1.5,
+        enabled: false,
+      },
+      {
+        id: 'hr',
+        label: 'Herramienta de comisiones y nómina',
+        sublabel: 'Complemento mensual dedicado',
+        billingType: 'flat',
+        defaultCost: 39,
+        hoursSavedPerWeek: 1.5,
+        enabled: false,
+      },
+    ];
+  }
+
   return [
     {
       id: 'crm',
@@ -136,20 +318,27 @@ function getDefaultTools(locale: SupportedLocale): StackToolOption[] {
   ];
 }
 
+function isEuroLocale(locale: SupportedLocale): boolean {
+  return locale === 'de' || locale === 'it' || locale === 'es';
+}
+
 function formatMoney(amount: number, locale: SupportedLocale): string {
   const safe = Number.isFinite(amount) ? Math.round(amount) : 0;
   if (locale === 'fa') {
     return `${new Intl.NumberFormat('fa-IR').format(safe)} تومان`;
   }
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat(LOCALE_REGISTRY[locale].bcp47, {
     style: 'currency',
-    currency: 'USD',
+    currency: isEuroLocale(locale) ? 'EUR' : 'USD',
     maximumFractionDigits: 0,
   }).format(safe);
 }
 
 export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculatorProps) {
   const isFa = locale === 'fa';
+  const useEur = isEuroLocale(locale);
+  const t = (rec: LocalizedRecord<string>) => pickLocale(rec, locale);
+
   const [seats, setSeats] = useState<number>(6);
   const [preferOffline, setPreferOffline] = useState<boolean>(false);
   const [annualBilling, setAnnualBilling] = useState<boolean>(true);
@@ -161,14 +350,14 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
 
   const toggleTool = (id: string) => {
     setTools((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, enabled: !t.enabled } : t)),
+      prev.map((item) => (item.id === id ? { ...item, enabled: !item.enabled } : item)),
     );
   };
 
   const updateCost = (id: string, nextCost: number) => {
     setTools((prev) =>
-      prev.map((t) =>
-        t.id === id ? { ...t, defaultCost: Math.max(0, Number.isFinite(nextCost) ? nextCost : 0) } : t,
+      prev.map((item) =>
+        item.id === id ? { ...item, defaultCost: Math.max(0, Number.isFinite(nextCost) ? nextCost : 0) } : item,
       ),
     );
   };
@@ -181,31 +370,44 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
   };
 
   const calc = useMemo(() => {
-    const activeTools = tools.filter((t) => t.enabled);
-    const currentMonthly = activeTools.reduce((sum, t) => {
-      return sum + (t.billingType === 'per-seat' ? t.defaultCost * seats : t.defaultCost);
+    const activeTools = tools.filter((item) => item.enabled);
+    const currentMonthly = activeTools.reduce((sum, item) => {
+      return sum + (item.billingType === 'per-seat' ? item.defaultCost * seats : item.defaultCost);
     }, 0);
     const currentAnnual = currentMonthly * 12;
-    const weeklyHoursSaved = activeTools.reduce((sum, t) => sum + t.hoursSavedPerWeek, 0);
+    const weeklyHoursSaved = activeTools.reduce((sum, item) => sum + item.hoursSavedPerWeek, 0);
     const annualHoursSaved = Math.round(weeklyHoursSaved * 50);
 
-    // Determine exact Brandyar cost from live plans
     const proLanPlan = plans.find((p) => p.code === 'pro_lan');
     const proPlan = plans.find((p) => p.code === 'pro');
 
-    let recommendedName = isFa ? 'کلود' : 'Brandyar Cloud';
+    let recommendedName = t({
+      fa: 'کلود',
+      en: 'Brandyar Cloud',
+      de: 'Brandyar Cloud',
+      it: 'Brandyar Cloud',
+      es: 'Brandyar Cloud',
+    });
     let brandyarAnnual = 0;
 
     let isEnterprise = false;
     if (seats === 1 && preferOffline) {
-      recommendedName = isFa
-        ? 'شروع · ۱ کاربر محلی رایگان'
-        : 'Start (1 local seat · Free)';
+      recommendedName = t({
+        fa: 'شروع · ۱ کاربر محلی رایگان',
+        en: 'Start (1 local seat · Free)',
+        de: 'Start (1 lokaler Platz · Kostenlos)',
+        it: 'Start (1 utente locale · Gratis)',
+        es: 'Start (1 usuario local · Gratis)',
+      });
       brandyarAnnual = 0;
     } else if (seats <= (proLanPlan?.maxSeats ?? 25) && preferOffline) {
-      recommendedName = isFa
-        ? 'پرو LAN · ۱۰ تا ۲۵ کاربر'
-        : 'Brandyar Pro (LAN · 10–25 seats)';
+      recommendedName = t({
+        fa: 'پرو LAN · ۱۰ تا ۲۵ کاربر',
+        en: 'Brandyar Pro (LAN · 10–25 seats)',
+        de: 'Brandyar Pro (LAN · 10–25 Nutzer)',
+        it: 'Brandyar Pro (LAN · 10–25 utenti)',
+        es: 'Brandyar Pro (LAN · 10–25 usuarios)',
+      });
       const included = proLanPlan?.includedSeats ?? 10;
       const extraSeats = Math.max(0, seats - included);
       if (isFa) {
@@ -213,6 +415,14 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
         const extraM = proLanPlan?.extraSeatMonthlyIrt ?? 150_000;
         const baseA = proLanPlan?.priceAnnualIrt ?? 14_900_000;
         const extraA = proLanPlan?.extraSeatAnnualIrt ?? 1_500_000;
+        brandyarAnnual = annualBilling
+          ? baseA + extraSeats * extraA
+          : (baseM + extraSeats * extraM) * 12;
+      } else if (useEur) {
+        const baseM = (proLanPlan?.priceMonthlyEurCents ?? 2700) / 100;
+        const extraM = (proLanPlan?.extraSeatMonthlyEurCents ?? 280) / 100;
+        const baseA = (proLanPlan?.priceAnnualEurCents ?? 27000) / 100;
+        const extraA = (proLanPlan?.extraSeatAnnualEurCents ?? 2800) / 100;
         brandyarAnnual = annualBilling
           ? baseA + extraSeats * extraA
           : (baseM + extraSeats * extraM) * 12;
@@ -236,6 +446,14 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
         brandyarAnnual = annualBilling
           ? baseA + extraSeats * extraA
           : (baseM + extraSeats * extraM) * 12;
+      } else if (useEur) {
+        const baseM = (proPlan?.priceMonthlyEurCents ?? 4500) / 100;
+        const extraM = (proPlan?.extraSeatMonthlyEurCents ?? 450) / 100;
+        const baseA = (proPlan?.priceAnnualEurCents ?? 45000) / 100;
+        const extraA = (proPlan?.extraSeatAnnualEurCents ?? 4500) / 100;
+        brandyarAnnual = annualBilling
+          ? baseA + extraSeats * extraA
+          : (baseM + extraSeats * extraM) * 12;
       } else {
         const baseM = (proPlan?.priceMonthlyUsdCents ?? 4900) / 100;
         const extraM = (proPlan?.extraSeatMonthlyUsdCents ?? 500) / 100;
@@ -247,7 +465,13 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
       }
     } else {
       isEnterprise = true;
-      recommendedName = isFa ? 'استقرار اختصاصی' : 'Self-Hosted Enterprise';
+      recommendedName = t({
+        fa: 'استقرار اختصاصی',
+        en: 'Self-Hosted Enterprise',
+        de: 'Self-Hosted Enterprise',
+        it: 'Self-Hosted Enterprise',
+        es: 'Self-Hosted Enterprise',
+      });
       brandyarAnnual = 0;
     }
 
@@ -270,7 +494,9 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
       annualHoursSaved,
       isEnterprise,
     };
-  }, [tools, seats, preferOffline, annualBilling, plans, isFa]);
+  }, [tools, seats, preferOffline, annualBilling, plans, isFa, useEur, locale]);
+
+  const currencyLabel = useEur ? 'EUR' : 'USD';
 
   return (
     <div className="grid gap-8 lg:grid-cols-12">
@@ -279,7 +505,13 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
         <div className="rounded-[16px] border border-black/[0.08] bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-[18px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa]">
-              {isFa ? 'اندازه تیم و مدل استفاده' : 'Team Size & Billing Preference'}
+              {t({
+                fa: 'اندازه تیم و مدل استفاده',
+                en: 'Team Size & Billing Preference',
+                de: 'Teamgröße & Abrechnungsmodell',
+                it: 'Dimensione team e fatturazione',
+                es: 'Tamaño del equipo y modalidad',
+              })}
             </h2>
             <button
               type="button"
@@ -287,15 +519,31 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
               className="emil-press-sm inline-flex items-center gap-1.5 rounded-full bg-[#f5f5f7] px-3 py-1.5 text-[12.5px] font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:bg-white/[0.08] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span>{isFa ? 'بازنشانی' : 'Reset'}</span>
+              <span>
+                {t({ fa: 'بازنشانی', en: 'Reset', de: 'Zurücksetzen', it: 'Ripristina', es: 'Restablecer' })}
+              </span>
             </button>
           </div>
 
           <div className="mt-6">
             <div className="flex items-center justify-between text-[14px] font-medium text-[#1d1d1f] dark:text-[#fafafa]">
-              <span>{isFa ? 'تعداد کاربران فعال تیم' : 'Active Team Seats'}</span>
+              <span>
+                {t({
+                  fa: 'تعداد کاربران فعال تیم',
+                  en: 'Active Team Seats',
+                  de: 'Aktive Team-Arbeitsplätze',
+                  it: 'Utenti attivi del team',
+                  es: 'Usuarios activos del equipo',
+                })}
+              </span>
               <span className="text-[18px] font-semibold text-[#0071e3] tabular-nums dark:text-[#2997ff]">
-                {isFa ? `${new Intl.NumberFormat('fa-IR').format(seats)} کاربر` : `${seats} seats`}
+                {t({
+                  fa: `${new Intl.NumberFormat('fa-IR').format(seats)} کاربر`,
+                  en: `${seats} seats`,
+                  de: `${seats} Nutzer`,
+                  it: `${seats} utenti`,
+                  es: `${seats} usuarios`,
+                })}
               </span>
             </div>
             <input
@@ -304,13 +552,43 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
               max={60}
               value={seats}
               onChange={(e) => setSeats(Number(e.target.value))}
-              aria-label={isFa ? 'تعداد کاربران تیم' : 'Team seats'}
+              aria-label={t({
+                fa: 'تعداد کاربران تیم',
+                en: 'Team seats',
+                de: 'Team-Nutzer',
+                it: 'Utenti del team',
+                es: 'Usuarios del equipo',
+              })}
               className="brandyar-slider mt-3 w-full cursor-pointer accent-[#0071e3] dark:accent-[#2997ff]"
             />
             <div className="mt-1.5 flex justify-between text-[11.5px] text-[#86868b] tabular-nums dark:text-[#8e8e98]">
-              <span>{isFa ? '۱ کاربر (رایگان)' : '1 seat (Free)'}</span>
-              <span>{isFa ? '۱۰ تا ۲۵ (پرو LAN)' : '10–25 (Pro LAN)'}</span>
-              <span>{isFa ? 'تا ۵۰۰ کلود' : 'Up to 500 Cloud'}</span>
+              <span>
+                {t({
+                  fa: '۱ کاربر (رایگان)',
+                  en: '1 seat (Free)',
+                  de: '1 Nutzer (Gratis)',
+                  it: '1 utente (Gratis)',
+                  es: '1 usuario (Gratis)',
+                })}
+              </span>
+              <span>
+                {t({
+                  fa: '۱۰ تا ۲۵ (پرو LAN)',
+                  en: '10–25 (Pro LAN)',
+                  de: '10–25 (Pro LAN)',
+                  it: '10–25 (Pro LAN)',
+                  es: '10–25 (Pro LAN)',
+                })}
+              </span>
+              <span>
+                {t({
+                  fa: 'تا ۵۰۰ کلود',
+                  en: 'Up to 500 Cloud',
+                  de: 'Bis 500 Cloud',
+                  it: 'Fino a 500 Cloud',
+                  es: 'Hasta 500 Cloud',
+                })}
+              </span>
             </div>
           </div>
 
@@ -326,10 +604,22 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
             >
               <div>
                 <span className="block text-[13.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                  {isFa ? 'پرداخت سالانه برندیار' : 'Annual Billing'}
+                  {t({
+                    fa: 'پرداخت سالانه برندیار',
+                    en: 'Annual Billing',
+                    de: 'Jährliche Abrechnung',
+                    it: 'Fatturazione annuale',
+                    es: 'Facturación anual',
+                  })}
                 </span>
                 <span className="mt-0.5 block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                  {isFa ? '۲ ماه رایگان روی کل کاربران' : '2 months free across all seats'}
+                  {t({
+                    fa: '۲ ماه رایگان روی کل کاربران',
+                    en: '2 months free across all seats',
+                    de: '2 Monate gratis für alle Nutzer',
+                    it: '2 mesi gratis su tutti gli utenti',
+                    es: '2 meses gratis en todos los usuarios',
+                  })}
                 </span>
               </div>
               <span
@@ -355,10 +645,22 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
             >
               <div>
                 <span className="block text-[13.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                  {isFa ? 'حالت محلی / شبکه دفتر (شروع / پرو LAN)' : 'Local / LAN (Start / Pro LAN)'}
+                  {t({
+                    fa: 'حالت محلی / شبکه دفتر (شروع / پرو LAN)',
+                    en: 'Local / LAN (Start / Pro LAN)',
+                    de: 'Lokal / LAN (Start / Pro LAN)',
+                    it: 'Locale / LAN (Start / Pro LAN)',
+                    es: 'Local / LAN (Start / Pro LAN)',
+                  })}
                 </span>
                 <span className="mt-0.5 block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                  {isFa ? '۱ کاربر رایگان یا ۱۰ تا ۲۵ کاربر LAN' : '1 seat free or 10–25 seats LAN'}
+                  {t({
+                    fa: '۱ کاربر رایگان یا ۱۰ تا ۲۵ کاربر LAN',
+                    en: '1 seat free or 10–25 seats LAN',
+                    de: '1 Nutzer gratis oder 10–25 im LAN',
+                    it: '1 utente gratis o 10–25 in LAN',
+                    es: '1 usuario gratis o 10–25 en LAN',
+                  })}
                 </span>
               </div>
               <span
@@ -377,12 +679,22 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
         {/* Fragmented Tools List */}
         <div className="rounded-[16px] border border-black/[0.08] bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111114]">
           <h3 className="text-[16px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-            {isFa ? 'نرم‌افزارهایی که الان جداگانه پرداخت می‌کنید' : 'Disconnected Tools You Currently Pay For'}
+            {t({
+              fa: 'نرم‌افزارهایی که الان جداگانه پرداخت می‌کنید',
+              en: 'Disconnected Tools You Currently Pay For',
+              de: 'Getrennte Tools, die Sie aktuell bezahlen',
+              it: 'Strumenti separati che paghi attualmente',
+              es: 'Herramientas separadas que pagas hoy',
+            })}
           </h3>
           <p className="mt-1 text-[13px] text-[#6e6e73] dark:text-[#b4b4bd]">
-            {isFa
-              ? 'هر ابزاری را تیک بزنید و در صورت نیاز مبلغ ماهانه واقعی خودتان را ویرایش کنید.'
-              : 'Toggle the apps in your current stack and adjust their monthly cost to match your real bills.'}
+            {t({
+              fa: 'هر ابزاری را تیک بزنید و در صورت نیاز مبلغ ماهانه واقعی خودتان را ویرایش کنید.',
+              en: 'Toggle the apps in your current stack and adjust their monthly cost to match your real bills.',
+              de: 'Wählen Sie Ihre aktuellen Abos aus und passen Sie die monatlichen Beträge an Ihre echten Rechnungen an.',
+              it: 'Seleziona gli strumenti che usi oggi e regola i costi mensili in base alle tue fatture reali.',
+              es: 'Activa las apps que utilizas y ajusta sus costes mensuales para reflejar tus facturas reales.',
+            })}
           </p>
 
           <div className="mt-5 space-y-3">
@@ -433,12 +745,20 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
                   />
                   <span className="text-[11.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
                     {tool.billingType === 'per-seat'
-                      ? isFa
-                        ? 'تومان / کاربر'
-                        : 'USD / seat'
-                      : isFa
-                        ? 'تومان / ماه'
-                        : 'USD / mo'}
+                      ? t({
+                          fa: 'تومان / کاربر',
+                          en: `${currencyLabel} / seat`,
+                          de: `${currencyLabel} / Nutzer`,
+                          it: `${currencyLabel} / utente`,
+                          es: `${currencyLabel} / usuario`,
+                        })
+                      : t({
+                          fa: 'تومان / ماه',
+                          en: `${currencyLabel} / mo`,
+                          de: `${currencyLabel} / Mon.`,
+                          it: `${currencyLabel} / mese`,
+                          es: `${currencyLabel} / mes`,
+                        })}
                   </span>
                 </div>
               </div>
@@ -452,56 +772,100 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
         <div className="rounded-[16px] bg-[#1d1d1f] p-7 text-white sm:p-8 dark:bg-[#141417] dark:ring-1 dark:ring-white/[0.12]">
           <p className="text-[12.5px] font-medium text-[#a1a1a6]">
             {calc.isEnterprise
-              ? isFa
-                ? 'پیشنهاد اختصاصی برای سازمان شما'
-                : 'Tailored Enterprise Quote'
-              : isFa
-                ? 'برآورد صرفه‌جویی سالانه شما با برندیار'
-                : 'Estimated Annual Cash Savings'}
+              ? t({
+                  fa: 'پیشنهاد اختصاصی برای سازمان شما',
+                  en: 'Tailored Enterprise Quote',
+                  de: 'Individuelles Enterprise-Angebot',
+                  it: 'Offerta Enterprise su misura',
+                  es: 'Propuesta Enterprise a medida',
+                })
+              : t({
+                  fa: 'برآورد صرفه‌جویی سالانه شما با برندیار',
+                  en: 'Estimated Annual Cash Savings',
+                  de: 'Geschätzte jährliche Ersparnis',
+                  it: 'Risparmio annuo stimato',
+                  es: 'Ahorro anual estimado',
+                })}
           </p>
           <p
             aria-live="polite"
             className="mt-3 text-[34px] font-semibold tracking-tight text-[#30d158] tabular-nums sm:text-[42px]"
           >
             {calc.isEnterprise
-              ? isFa
-                ? 'توافقی'
-                : 'Custom'
+              ? t({
+                  fa: 'توافقی',
+                  en: 'Custom',
+                  de: 'Auf Anfrage',
+                  it: 'Su misura',
+                  es: 'A medida',
+                })
               : formatMoney(calc.annualSavings, locale)}
           </p>
           <p className="mt-1.5 text-[13.5px] text-[#a1a1a6] tabular-nums">
             {calc.isEnterprise
-              ? isFa
-                ? 'بسته به مدل استقرار و نیاز سازمان شما محاسبه می‌شود — برای دریافت پیشنهاد تماس بگیرید.'
-                : 'Tailored to your deployment model and organization needs — contact us for a custom quote.'
-              : isFa
-                ? `معادل ${formatMoney(calc.monthlySavings, locale)} در ماه (${new Intl.NumberFormat('fa-IR').format(calc.savingsPct)}٪ کاهش هزینه)`
-                : `${formatMoney(calc.monthlySavings, locale)} saved per month (${calc.savingsPct}% lower software spend)`}
+              ? t({
+                  fa: 'بسته به مدل استقرار و نیاز سازمان شما محاسبه می‌شود — برای دریافت پیشنهاد تماس بگیرید.',
+                  en: 'Tailored to your deployment model and organization needs — contact us for a custom quote.',
+                  de: 'Passend zu Ihrem Betriebsmodell — sprechen Sie uns für ein individuelles Angebot an.',
+                  it: 'Calibrato sulle esigenze della tua azienda — contattaci per una proposta dedicata.',
+                  es: 'Adaptado a tu modelo de despliegue — contáctanos para una propuesta a medida.',
+                })
+              : t({
+                  fa: `معادل ${formatMoney(calc.monthlySavings, locale)} در ماه (${new Intl.NumberFormat('fa-IR').format(calc.savingsPct)}٪ کاهش هزینه)`,
+                  en: `${formatMoney(calc.monthlySavings, locale)} saved per month (${calc.savingsPct}% lower software spend)`,
+                  de: `${formatMoney(calc.monthlySavings, locale)} pro Monat gespart (${calc.savingsPct} % weniger Kosten)`,
+                  it: `${formatMoney(calc.monthlySavings, locale)} risparmiati al mese (${calc.savingsPct}% in meno)`,
+                  es: `${formatMoney(calc.monthlySavings, locale)} ahorrados al mes (${calc.savingsPct} % menos gasto)`,
+                })}
           </p>
 
           <dl className="mt-6 space-y-3.5 border-t border-white/10 pt-5 text-[14px]">
             <div className="flex items-center justify-between gap-2">
               <dt className="text-[#a1a1a6]">
-                {isFa
-                  ? `جمع سالانه ${new Intl.NumberFormat('fa-IR').format(calc.activeCount)} ابزار جداگانه`
-                  : `Current Annual Stack (${calc.activeCount} apps)`}
+                {t({
+                  fa: `جمع سالانه ${new Intl.NumberFormat('fa-IR').format(calc.activeCount)} ابزار جداگانه`,
+                  en: `Current Annual Stack (${calc.activeCount} apps)`,
+                  de: `Aktuelle Jahreskosten (${calc.activeCount} Tools)`,
+                  it: `Spesa annua attuale (${calc.activeCount} app)`,
+                  es: `Gasto anual actual (${calc.activeCount} apps)`,
+                })}
               </dt>
               <dd className="font-medium text-white tabular-nums">
                 {formatMoney(calc.currentAnnual, locale)}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <dt className="text-[#a1a1a6]">{isFa ? 'هزینه سالانه برندیار' : 'Brandyar Annual Cost'}</dt>
+              <dt className="text-[#a1a1a6]">
+                {t({
+                  fa: 'هزینه سالانه برندیار',
+                  en: 'Brandyar Annual Cost',
+                  de: 'Brandyar Jahreskosten',
+                  it: 'Costo annuo Brandyar',
+                  es: 'Coste anual Brandyar',
+                })}
+              </dt>
               <dd className="font-semibold text-[#2997ff] tabular-nums">
                 {calc.isEnterprise
-                  ? isFa
-                    ? 'تماس بگیرید'
-                    : 'Contact us'
+                  ? t({
+                      fa: 'تماس بگیرید',
+                      en: 'Contact us',
+                      de: 'Kontakt aufnehmen',
+                      it: 'Contattaci',
+                      es: 'Contáctanos',
+                    })
                   : formatMoney(calc.brandyarAnnual, locale)}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <dt className="text-[#a1a1a6]">{isFa ? 'نسخه پیشنهادی' : 'Recommended Edition'}</dt>
+              <dt className="text-[#a1a1a6]">
+                {t({
+                  fa: 'نسخه پیشنهادی',
+                  en: 'Recommended Edition',
+                  de: 'Empfohlene Edition',
+                  it: 'Edizione consigliata',
+                  es: 'Edición recomendada',
+                })}
+              </dt>
               <dd className="text-end text-[13px] font-medium text-white">
                 {calc.recommendedName}
               </dd>
@@ -512,17 +876,31 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
         {/* Hidden Operational Time Saved */}
         <div className="rounded-[16px] border border-black/[0.08] bg-[#f5f5f7] p-6 dark:border-white/[0.08] dark:bg-[#111114]">
           <p className="text-[12.5px] font-semibold text-[#0071e3] dark:text-[#2997ff]">
-            {isFa ? 'فراتر از هزینه اشتراک' : 'Beyond Direct Subscription Spend'}
+            {t({
+              fa: 'فراتر از هزینه اشتراک',
+              en: 'Beyond Direct Subscription Spend',
+              de: 'Mehr als reine Lizenzkosten',
+              it: 'Oltre il costo degli abbonamenti',
+              es: 'Más allá del coste de licencias',
+            })}
           </p>
           <h3 className="mt-2 text-[22px] font-semibold tracking-tight text-[#1d1d1f] tabular-nums dark:text-[#fafafa]">
-            {isFa
-              ? `حدود ${new Intl.NumberFormat('fa-IR').format(calc.annualHoursSaved)} ساعت صرفه‌جویی در سال`
-              : `~${new Intl.NumberFormat('en-US').format(calc.annualHoursSaved)} team hours saved per year`}
+            {t({
+              fa: `حدود ${new Intl.NumberFormat('fa-IR').format(calc.annualHoursSaved)} ساعت صرفه‌جویی در سال`,
+              en: `~${new Intl.NumberFormat('en-US').format(calc.annualHoursSaved)} team hours saved per year`,
+              de: `~${new Intl.NumberFormat('de-DE').format(calc.annualHoursSaved)} gesparte Teamstunden pro Jahr`,
+              it: `~${new Intl.NumberFormat('it-IT').format(calc.annualHoursSaved)} ore di team risparmiate l’anno`,
+              es: `~${new Intl.NumberFormat('es-ES').format(calc.annualHoursSaved)} horas de equipo ahorradas al año`,
+            })}
           </h3>
           <p className="mt-2 text-[14px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">
-            {isFa
-              ? 'با حذف کپی کردن دستی فاکتورها بین CRM و حسابداری، رفع مغایرت موجودی انبار و محاسبه دستی پورسانت در اکسل، زمان قابل توجهی برای فروش و رشد کسب‌وکار آزاد می‌شود.'
-              : 'Eliminating manual re-entry between CRM, inventory, storefront, accounting, and month-end commission sheets gives your team back weeks of productive time every year.'}
+            {t({
+              fa: 'با حذف کپی کردن دستی فاکتورها بین CRM و حسابداری، رفع مغایرت موجودی انبار و محاسبه دستی پورسانت در اکسل، زمان قابل توجهی برای فروش و رشد کسب‌وکار آزاد می‌شود.',
+              en: 'Eliminating manual re-entry between CRM, inventory, storefront, accounting, and month-end commission sheets gives your team back weeks of productive time every year.',
+              de: 'Ohne manuelles Übertragen zwischen CRM, Lager, Shop, Buchhaltung und Provisionslisten gewinnt Ihr Team jedes Jahr wertvolle Arbeitswochen zurück.',
+              it: 'Eliminando il doppio inserimento tra CRM, magazzino, e-commerce, contabilità e fogli provvigioni il tuo team recupera settimane di lavoro ogni anno.',
+              es: 'Al eliminar la carga duplicada entre CRM, inventario, tienda, contabilidad y hojas de comisiones, tu equipo recupera semanas de trabajo productivo cada año.',
+            })}
           </p>
         </div>
       </div>

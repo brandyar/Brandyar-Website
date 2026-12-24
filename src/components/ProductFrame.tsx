@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Expand, X } from 'lucide-react';
 import { BRANDYAR_SCREENSHOTS } from '../data/screenshots';
-import type { SupportedLocale } from '../i18n/config';
+import { pickLocale, type SupportedLocale } from '../i18n/config';
 import type { ScreenshotKey } from '../types/brandyar';
 
 interface ProductFrameProps {
@@ -68,12 +68,12 @@ export function ProductFrame({
               className={`block w-full text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071e3] dark:focus-visible:outline-[#2997ff] ${
                 allowZoom ? 'cursor-zoom-in' : 'cursor-default'
               }`}
-              aria-label={asset.title[locale]}
+              aria-label={pickLocale(asset.title, locale)}
             >
               <img
                 key={screenshotKey}
                 src={asset.src}
-                alt={asset.alt[locale]}
+                alt={pickLocale(asset.alt, locale)}
                 loading={priority ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchPriority={priority ? 'high' : undefined}
@@ -85,7 +85,7 @@ export function ProductFrame({
           ) : (
             <div className="flex aspect-[16/9] w-full flex-col items-center justify-center bg-[#f5f5f7] p-8 text-center dark:bg-[#111114]">
               <p className="text-base font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                {asset.title[locale]}
+                {pickLocale(asset.title, locale)}
               </p>
               <p className="font-mono-code mt-1 text-xs text-[#6e6e73] dark:text-[#b4b4bd]">
                 {asset.pathLabel}
@@ -97,7 +97,16 @@ export function ProductFrame({
             <button
               type="button"
               onClick={() => setZoomOpen(true)}
-              aria-label={locale === 'fa' ? 'بزرگ‌نمایی تصویر' : 'Inspect full resolution'}
+              aria-label={pickLocale(
+                {
+                  fa: 'بزرگ‌نمایی تصویر',
+                  en: 'Inspect full resolution',
+                  de: 'In voller Auflösung ansehen',
+                  it: 'Visualizza a piena risoluzione',
+                  es: 'Ver en resolución completa',
+                },
+                locale,
+              )}
               className="emil-hover-reveal emil-press-sm absolute bottom-3.5 end-3.5 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/65 text-white backdrop-blur-md hover:bg-black/80"
             >
               <Expand className="h-4 w-4" aria-hidden="true" />
@@ -111,7 +120,7 @@ export function ProductFrame({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={asset.title[locale]}
+          aria-label={pickLocale(asset.title, locale)}
           onClick={() => setZoomOpen(false)}
           className="emil-modal-backdrop fixed inset-0 z-50 flex items-center justify-center overscroll-contain bg-black/85 p-4 backdrop-blur-md sm:p-8"
         >
@@ -120,12 +129,21 @@ export function ProductFrame({
             className="emil-modal-surface relative max-h-[92vh] w-full max-w-[1380px] overflow-hidden rounded-[16px] bg-[#161617] ring-1 ring-white/15 shadow-[0_2px_4px_rgba(0,0,0,0.4),0_20px_48px_rgba(0,0,0,0.6)]"
           >
             <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3 text-white">
-              <p className="min-w-0 truncate text-sm font-medium">{asset.title[locale]}</p>
+              <p className="min-w-0 truncate text-sm font-medium">{pickLocale(asset.title, locale)}</p>
               <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={() => setZoomOpen(false)}
-                aria-label={locale === 'fa' ? 'بستن' : 'Close'}
+                aria-label={pickLocale(
+                  {
+                    fa: 'بستن',
+                    en: 'Close',
+                    de: 'Schließen',
+                    it: 'Chiudi',
+                    es: 'Cerrar',
+                  },
+                  locale,
+                )}
                 className="emil-press-sm inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -134,7 +152,7 @@ export function ProductFrame({
             <div className="max-h-[calc(92vh-64px)] overflow-auto overscroll-contain bg-white dark:bg-[#09090b]">
               <img
                 src={asset.src}
-                alt={asset.alt[locale]}
+                alt={pickLocale(asset.alt, locale)}
                 decoding="async"
                 referrerPolicy="no-referrer"
                 className="block h-auto w-full"

@@ -8,6 +8,7 @@ import type {
   DeploymentModeItem,
   FaqItem,
   FlowStepItem,
+  LocalizedStringList,
   McpToolItem,
   ModuleDetailItem,
   OnboardingTemplateItem,
@@ -15,6 +16,24 @@ import type {
   ReplacedToolItem,
   StorefrontThemeItem,
 } from '../types/brandyar';
+import {
+  EU_AI_COPILOT_TOOLS,
+  EU_ARCHITECTURE_STATS,
+  EU_AUDIENCE_TABS,
+  EU_AUTOMATION_ACTIONS,
+  EU_AUTOMATION_TRIGGERS,
+  EU_BUSINESS_NEEDS_MENU,
+  EU_CONNECTED_FLOW_STEPS,
+  EU_DEPLOYMENT_MATRIX,
+  EU_DEPLOYMENT_MODES,
+  EU_MCP_TOOLS,
+  EU_ONBOARDING_TEMPLATES,
+  EU_PLAN_HIGHLIGHTS,
+  EU_PLATFORM_META,
+  EU_REPLACED_TOOLS,
+  EU_STOREFRONT_THEMES,
+} from '../i18n/euContentCore';
+import { EU_FAQ_ITEMS, EU_MODULES_INVENTORY } from '../i18n/euContentModules';
 
 export const CLOUD_APP_URL = 'https://my.brandyar.com';
 
@@ -1544,7 +1563,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
-export const PLAN_HIGHLIGHTS: Record<string, { fa: string[]; en: string[] }> = {
+export const PLAN_HIGHLIGHTS: Record<string, LocalizedStringList> = {
   free: {
     fa: [
       '۱ کاربر روی کامپیوتر محلی، بدون شبکه دفتر',
@@ -1604,3 +1623,132 @@ export const PLAN_HIGHLIGHTS: Record<string, { fa: string[]; en: string[] }> = {
     ],
   },
 };
+
+function mergeEu<T>(target: { en: T; fa: T; de?: T; it?: T; es?: T }, src?: Record<'de' | 'it' | 'es', T>) {
+  if (!src) return;
+  target.de = src.de;
+  target.it = src.it;
+  target.es = src.es;
+}
+
+(Object.keys(PLATFORM_META) as PlatformKey[]).forEach((k) => {
+  const eu = EU_PLATFORM_META[k];
+  mergeEu(PLATFORM_META[k].name, eu?.name);
+  mergeEu(PLATFORM_META[k].shortName, eu?.shortName);
+  mergeEu(PLATFORM_META[k].arch, eu?.arch);
+  mergeEu(PLATFORM_META[k].requirement, eu?.requirement);
+});
+
+ARCHITECTURE_STATS.forEach((stat, idx) => {
+  const eu = EU_ARCHITECTURE_STATS[idx];
+  mergeEu(stat.value, eu?.value);
+  mergeEu(stat.label, eu?.label);
+});
+
+REPLACED_TOOLS.forEach((item) => {
+  const eu = EU_REPLACED_TOOLS[item.id];
+  mergeEu(item.category, eu?.category);
+  mergeEu(item.fragmentedBefore, eu?.fragmentedBefore);
+  mergeEu(item.unifiedAfter, eu?.unifiedAfter);
+});
+
+ONBOARDING_TEMPLATES.forEach((item) => {
+  const eu = EU_ONBOARDING_TEMPLATES[item.id];
+  mergeEu(item.name, eu?.name);
+  mergeEu(item.audience, eu?.audience);
+  mergeEu(item.includedModules, eu?.includedModules);
+});
+
+CONNECTED_FLOW_STEPS.forEach((step) => {
+  const eu = EU_CONNECTED_FLOW_STEPS[step.id];
+  mergeEu(step.title, eu?.title);
+  mergeEu(step.shortLabel, eu?.shortLabel);
+  mergeEu(step.summary, eu?.summary);
+  mergeEu(step.highlights, eu?.highlights);
+  mergeEu(step.windowLabel, eu?.windowLabel);
+});
+
+DEPLOYMENT_MODES.forEach((mode) => {
+  const eu = EU_DEPLOYMENT_MODES[mode.id];
+  mergeEu(mode.eyebrow, eu?.eyebrow);
+  mergeEu(mode.title, eu?.title);
+  mergeEu(mode.subtitle, eu?.subtitle);
+  mergeEu(mode.description, eu?.description);
+  mergeEu(mode.points, eu?.points);
+  mergeEu(mode.ctaLabel, eu?.ctaLabel);
+});
+
+DEPLOYMENT_MATRIX.forEach((row) => {
+  const eu = EU_DEPLOYMENT_MATRIX[row.id];
+  mergeEu(row.attribute, eu?.attribute);
+  mergeEu(row.free, eu?.free);
+  mergeEu(row.proLan, eu?.proLan);
+  mergeEu(row.cloud, eu?.cloud);
+  mergeEu(row.enterprise, eu?.enterprise);
+});
+
+AUDIENCE_TABS.forEach((tab) => {
+  const eu = EU_AUDIENCE_TABS[tab.id];
+  mergeEu(tab.label, eu?.label);
+  mergeEu(tab.headline, eu?.headline);
+  mergeEu(tab.painPoint, eu?.painPoint);
+  mergeEu(tab.description, eu?.description);
+  mergeEu(tab.capabilities, eu?.capabilities);
+  mergeEu(tab.modulesUsed, eu?.modulesUsed);
+});
+
+BUSINESS_NEEDS_MENU.forEach((item) => {
+  const eu = EU_BUSINESS_NEEDS_MENU[item.id];
+  mergeEu(item.label, eu?.label);
+  mergeEu(item.shortDesc, eu?.shortDesc);
+});
+
+STOREFRONT_THEMES.forEach((theme) => {
+  const eu = EU_STOREFRONT_THEMES[theme.id];
+  mergeEu(theme.name, eu?.name);
+  mergeEu(theme.style, eu?.style);
+  mergeEu(theme.bestFor, eu?.bestFor);
+});
+
+AI_COPILOT_TOOLS.forEach((tool) => {
+  mergeEu(tool.description, EU_AI_COPILOT_TOOLS[tool.name]);
+});
+
+MCP_TOOLS.forEach((tool) => {
+  mergeEu(tool.purpose, EU_MCP_TOOLS[tool.name]);
+});
+
+AUTOMATION_TRIGGERS.forEach((tr) => {
+  const eu = EU_AUTOMATION_TRIGGERS[tr.event];
+  mergeEu(tr.title, eu?.title);
+  mergeEu(tr.description, eu?.description);
+});
+
+AUTOMATION_ACTIONS.forEach((ac) => {
+  const eu = EU_AUTOMATION_ACTIONS[ac.action];
+  mergeEu(ac.title, eu?.title);
+  mergeEu(ac.description, eu?.description);
+});
+
+MODULES_INVENTORY.forEach((mod) => {
+  const eu = EU_MODULES_INVENTORY[mod.id];
+  mergeEu(mod.name, eu?.name);
+  mergeEu(mod.shortName, eu?.shortName);
+  mergeEu(mod.tagline, eu?.tagline);
+  mergeEu(mod.description, eu?.description);
+  mergeEu(mod.subSections, eu?.subSections);
+  mergeEu(mod.capabilities, eu?.capabilities);
+  if (mod.editionNote && eu?.editionNote) {
+    mergeEu(mod.editionNote, eu.editionNote);
+  }
+});
+
+FAQ_ITEMS.forEach((faq) => {
+  const eu = EU_FAQ_ITEMS[faq.id];
+  mergeEu(faq.question, eu?.question);
+  mergeEu(faq.answer, eu?.answer);
+});
+
+Object.keys(PLAN_HIGHLIGHTS).forEach((key) => {
+  mergeEu(PLAN_HIGHLIGHTS[key], EU_PLAN_HIGHLIGHTS[key]);
+});

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { LOCALE_REGISTRY } from '../i18n/config';
 import type {
   BillingCycle,
   CurrencyCode,
@@ -61,7 +62,7 @@ export const CLIENT_FALLBACK_PLANS: PublicPlan[] = [
   {
     code: 'pro_lan',
     slug: 'pro_lan',
-    nameFa: 'پرو (LAN)',
+    nameFa: 'پرو LAN',
     nameEn: 'Pro (LAN)',
     includedSeats: 10,
     maxSeats: 25,
@@ -86,7 +87,7 @@ export const CLIENT_FALLBACK_PLANS: PublicPlan[] = [
   {
     code: 'pro',
     slug: 'pro',
-    nameFa: 'کلود (Cloud)',
+    nameFa: 'کلود',
     nameEn: 'Cloud',
     includedSeats: 10,
     maxSeats: 500,
@@ -111,7 +112,7 @@ export const CLIENT_FALLBACK_PLANS: PublicPlan[] = [
   {
     code: 'enterprise',
     slug: 'enterprise',
-    nameFa: 'استقرار اختصاصی (Self-Hosted)',
+    nameFa: 'استقرار اختصاصی',
     nameEn: 'Self-Hosted & Enterprise',
     includedSeats: 10,
     maxSeats: 500,
@@ -188,7 +189,8 @@ export function formatReleaseDate(isoDate: string, lang: Lang): string {
         day: 'numeric',
       }).format(parsed);
     }
-    return new Intl.DateTimeFormat('en-US', {
+    const intlLocale = LOCALE_REGISTRY[lang]?.htmlLang ?? 'en-US';
+    return new Intl.DateTimeFormat(intlLocale, {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
@@ -199,8 +201,8 @@ export function formatReleaseDate(isoDate: string, lang: Lang): string {
 }
 
 export function formatLocalizedNumber(value: number, lang: Lang): string {
-  const locale = lang === 'fa' ? 'fa-IR' : 'en-US';
-  return new Intl.NumberFormat(locale).format(value);
+  const intlLocale = LOCALE_REGISTRY[lang]?.htmlLang ?? 'en-US';
+  return new Intl.NumberFormat(intlLocale).format(value);
 }
 
 export function calculatePlanPrice(
@@ -276,21 +278,25 @@ export function calculatePlanPrice(
 
 export function formatMoney(amount: number, currency: CurrencyCode, lang: Lang): string {
   if (amount === 0) {
-    return lang === 'fa' ? 'رایگان' : 'Free';
+    if (lang === 'fa') return 'رایگان';
+    if (lang === 'de') return 'Kostenlos';
+    if (lang === 'it' || lang === 'es') return 'Gratis';
+    return 'Free';
   }
+  const intlLocale = LOCALE_REGISTRY[lang]?.htmlLang ?? 'en-US';
   if (currency === 'IRT') {
-    const num = new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en-US', {
+    const num = new Intl.NumberFormat(intlLocale, {
       maximumFractionDigits: 0,
     }).format(amount);
     return lang === 'fa' ? `${num} تومان` : `${num} IRT`;
   }
   const hasFraction = Math.abs(amount % 1) > 0.001;
-  const formatted = new Intl.NumberFormat('en-US', {
+  const formatted = new Intl.NumberFormat(intlLocale, {
     minimumFractionDigits: hasFraction ? 2 : 0,
     maximumFractionDigits: hasFraction ? 2 : 0,
   }).format(amount);
   if (currency === 'USD') return `$${formatted}`;
-  if (currency === 'EUR') return `€${formatted}`;
+  if (currency === 'EUR') return lang === 'de' || lang === 'es' || lang === 'it' ? `${formatted} €` : `€${formatted}`;
   if (currency === 'GBP') return `£${formatted}`;
   return `${formatted} AED`;
 }

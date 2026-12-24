@@ -2,7 +2,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import { AlertCircle, Check } from 'lucide-react';
 import { AppLink } from '../components/AppLink';
 import { CLOUD_APP_URL } from '../data/content';
-import type { RouteId, SupportedLocale } from '../i18n/config';
+import { pickLocale, type LocalizedRecord, type RouteId, type SupportedLocale } from '../i18n/config';
 
 interface DemoViewProps {
   locale: SupportedLocale;
@@ -19,8 +19,41 @@ interface FormState {
   notes: string;
 }
 
+const DEMO_BULLETS_BY_LOCALE: Record<SupportedLocale, string[]> = {
+  fa: [
+    'فروش هم‌زمان کالا و خدمات با کسر خودکار انبار و ثبت سند حسابداری دوبل',
+    'نمایش محدوده مشاهده داده ۳ سطحی (فرد، دپارتمان، کل سازمان)، کارتابل وظایف و محاسبه خودکار پورسانت پلکانی',
+    'راهنمای انتقال اطلاعات و جابه‌جایی دوطرفه بین نسخه آفلاین و ابری',
+    'تنظیم مالیات ارزش‌افزوده، سامانه مؤدیان، چک صیادی، تقویم شمسی و درگاه زیبال',
+  ],
+  en: [
+    'Hybrid order cascade into Inventory, Projects & Double-Entry Ledger',
+    'Live demonstration of 3-level Row-Level Data Scope (own, department, or all) & Central Tasks Calendar',
+    'Guidance on data migration and bidirectional Cloud ↔ Offline transfer',
+    'Multi-currency FX, EU VAT, UAE TRN, KSA ZATCA & Stripe/PayPal setup',
+  ],
+  de: [
+    'Durchgängiger Ablauf vom Auftrag in Lager, Projekte und doppelte Buchführung',
+    'Live-Demo des 3-Stufen-Datenschutzes (Eigene, Abteilung, Gesamt) & Aufgaben-Kalender',
+    'Begleitung bei Datenübernahme und beidseitigem Cloud-↔-Desktop-Transfer',
+    'Einrichtung von Mehrwährungen, EU-USt, PEPPOL-E-Rechnung und Stripe/PayPal',
+  ],
+  it: [
+    'Flusso ordini integrato verso Magazzino, Progetti e Contabilità in partita doppia',
+    'Demo live della visibilità dati a 3 livelli (Propri, Reparto, Azienda) e Calendario Attività',
+    'Supporto per migrazione dati e trasferimento bidirezionale Cloud ↔ Desktop',
+    'Configurazione multivaluta, IVA UE, PEPPOL e pagamenti Stripe/PayPal',
+  ],
+  es: [
+    'Flujo de pedidos conectado a Inventario, Proyectos y Contabilidad de partida doble',
+    'Demostración en vivo de privacidad en 3 niveles (Propios, Departamento, Empresa) y Calendario de Tareas',
+    'Guía de migración de datos y transferencia bidireccional Cloud ↔ Desktop',
+    'Configuración de multidivisa, IVA UE, PEPPOL y pasarelas Stripe/PayPal',
+  ],
+};
+
 export function DemoView({ locale, onNavigate }: DemoViewProps) {
-  const isFa = locale === 'fa';
+  const t = (rec: LocalizedRecord<string>) => pickLocale(rec, locale);
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
 
@@ -58,9 +91,13 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
     if (trimmedName.length < 2) {
       setInvalidField('name');
       setError(
-        isFa
-          ? 'نام و نام خانوادگی خود را (حداقل ۲ حرف) وارد کنید تا بتوانیم زمان جلسه را هماهنگ کنیم.'
-          : 'Enter your full name (at least 2 characters) so we can address your walkthrough invite.',
+        t({
+          fa: 'نام و نام خانوادگی خود را (حداقل ۲ حرف) وارد کنید تا بتوانیم زمان جلسه را هماهنگ کنیم.',
+          en: 'Enter your full name (at least 2 characters) so we can address your walkthrough invite.',
+          de: 'Bitte geben Sie Ihren vollständigen Namen ein (mindestens 2 Zeichen), damit wir Ihren Termin zuordnen können.',
+          it: 'Inserisci il tuo nome completo (almeno 2 caratteri) per poter preparare l’invito alla demo.',
+          es: 'Introduce tu nombre completo (al menos 2 caracteres) para coordinar tu demostración.',
+        }),
       );
       nameRef.current?.focus();
       return;
@@ -69,9 +106,13 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
       setInvalidField('email');
       setError(
-        isFa
-          ? 'نشانی ایمیل معتبر نیست. یک ایمیل کاری مانند name@company.com وارد کنید.'
-          : 'Enter a valid work email address such as name@company.com so we can send your invite.',
+        t({
+          fa: 'نشانی ایمیل معتبر نیست. یک ایمیل کاری مانند name@company.com وارد کنید.',
+          en: 'Enter a valid work email address such as name@company.com so we can send your invite.',
+          de: 'Bitte geben Sie eine gültige geschäftliche E-Mail-Adresse ein (z. B. name@firma.de).',
+          it: 'Inserisci un indirizzo email aziendale valido, ad esempio nome@azienda.it.',
+          es: 'Introduce un correo corporativo válido, como nombre@empresa.es.',
+        }),
       );
       emailRef.current?.focus();
       return;
@@ -84,7 +125,11 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
           ? 'Desktop Offline / Office LAN'
           : 'Enterprise (Self-Hosted / Custom)';
 
-    const composedNotes = [`Deployment preference: ${deploymentLabel}`, form.notes.trim()]
+    const composedNotes = [
+      `Locale: ${locale.toUpperCase()}`,
+      `Deployment preference: ${deploymentLabel}`,
+      form.notes.trim(),
+    ]
       .filter(Boolean)
       .join('\n');
 
@@ -105,9 +150,13 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
 
       if (!res.ok) {
         setError(
-          isFa
-            ? 'ثبت درخواست انجام نشد. اطلاعات واردشده را بررسی کنید و دوباره دکمه ارسال را بزنید.'
-            : 'Your request could not be saved. Review your email and try submitting again.',
+          t({
+            fa: 'ثبت درخواست انجام نشد. اطلاعات واردشده را بررسی کنید و دوباره دکمه ارسال را بزنید.',
+            en: 'Your request could not be saved. Review your email and try submitting again.',
+            de: 'Ihre Anfrage konnte nicht gespeichert werden. Bitte prüfen Sie Ihre Angaben und versuchen Sie es erneut.',
+            it: 'Impossibile salvare la richiesta. Controlla l’email e riprova.',
+            es: 'No se pudo guardar tu solicitud. Revisa el correo e inténtalo de nuevo.',
+          }),
         );
         return;
       }
@@ -115,9 +164,13 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
       setSubmitted(true);
     } catch {
       setError(
-        isFa
-          ? 'اتصال به سرور برقرار نشد. اتصال اینترنت خود را بررسی کرده و دوباره تلاش کنید.'
-          : 'Could not reach the server. Check your internet connection and try submitting again.',
+        t({
+          fa: 'اتصال به سرور برقرار نشد. اتصال اینترنت خود را بررسی کرده و دوباره تلاش کنید.',
+          en: 'Could not reach the server. Check your internet connection and try submitting again.',
+          de: 'Server nicht erreichbar. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.',
+          it: 'Impossibile contattare il server. Controlla la connessione internet e riprova.',
+          es: 'No se pudo conectar con el servidor. Comprueba tu conexión a internet e inténtalo de nuevo.',
+        }),
       );
     } finally {
       setSubmitting(false);
@@ -134,34 +187,35 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
           {/* Left Context Column */}
           <div className="lg:col-span-5">
             <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
-              {isFa ? 'جلسه معرفی زنده و مشاوره راه‌اندازی' : 'Live Demo & Enterprise Consultation'}
+              {t({
+                fa: 'جلسه معرفی زنده و مشاوره راه‌اندازی',
+                en: 'Live Demo & Enterprise Consultation',
+                de: 'Live-Demo & Enterprise-Beratung',
+                it: 'Demo dal vivo e consulenza Enterprise',
+                es: 'Demo en vivo y consultoría Enterprise',
+              })}
             </p>
             <h1 className="mt-3 text-[34px] font-semibold leading-[1.12] tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[44px]">
-              {isFa
-                ? 'برندیار را دقیقاً مطابق روند کاری تیم خودتان ببینید.'
-                : 'See Brandyar mapped directly to your workflow.'}
+              {t({
+                fa: 'برندیار را دقیقاً مطابق روند کاری تیم خودتان ببینید.',
+                en: 'See Brandyar mapped directly to your workflow.',
+                de: 'Erleben Sie Brandyar direkt anhand Ihrer eigenen Abläufe.',
+                it: 'Scopri Brandyar configurato sui flussi reali del tuo team.',
+                es: 'Ve Brandyar adaptado directamente al flujo de trabajo de tu equipo.',
+              })}
             </h1>
             <p className="mt-4 text-[16px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
-              {isFa
-                ? 'چه قصد شروع با نسخه ابری را داشته باشید، چه کار آفلاین روی شبکه داخلی دفتر یا نصب اختصاصی روی سرور شرکت، جلسه معرفی دقیقاً بر اساس نیاز تیم شما برگزار می‌شود.'
-                : 'Whether launching Pro Cloud, setting up Office LAN, or planning a custom Enterprise deployment, we tailor the walkthrough to your team.'}
+              {t({
+                fa: 'چه قصد شروع با نسخه ابری را داشته باشید، چه کار آفلاین روی شبکه داخلی دفتر یا نصب اختصاصی روی سرور شرکت، جلسه معرفی دقیقاً بر اساس نیاز تیم شما برگزار می‌شود.',
+                en: 'Whether launching Pro Cloud, setting up Office LAN, or planning a custom Enterprise deployment, we tailor the walkthrough to your team.',
+                de: 'Ob Pro Cloud, Büronetzwerk (LAN) oder individueller Self-Hosted-Betrieb: wir richten die Live-Demo genau nach den Anforderungen Ihres Teams aus.',
+                it: 'Che tu voglia avviare Pro Cloud, la Rete d’ufficio (LAN) o una soluzione Enterprise Self-Hosted, personalizziamo la demo sulle esigenze del tuo team.',
+                es: 'Tanto si buscas Pro Cloud, Red de oficina (LAN) o un despliegue Self-Hosted a medida, adaptamos la demostración a tu equipo.',
+              })}
             </p>
 
             <ul className="mt-8 space-y-3 border-t border-black/[0.08] pt-7 text-[14.5px] leading-relaxed text-[#1d1d1f] dark:border-white/[0.08] dark:text-[#e4e4e7]">
-              {(isFa
-                ? [
-                    'فروش هم‌زمان کالا و خدمات با کسر خودکار انبار و ثبت سند حسابداری دوبل',
-                    'نمایش محدوده مشاهده داده ۳ سطحی (فرد، دپارتمان، کل سازمان)، کارتابل وظایف و محاسبه خودکار پورسانت پلکانی',
-                    'راهنمای انتقال اطلاعات و جابه‌جایی دوطرفه بین نسخه آفلاین و ابری',
-                    'تنظیم مالیات ارزش‌افزوده، سامانه مؤدیان، چک صیادی، تقویم شمسی و درگاه زیبال',
-                  ]
-                : [
-                    'Hybrid order cascade into Inventory, Projects & Double-Entry Ledger',
-                    'Live demonstration of 3-level Row-Level Data Scope (own, department, or all) & Central Tasks Calendar',
-                    'Guidance on data migration and bidirectional Cloud ↔ Offline transfer',
-                    'Multi-currency FX, EU VAT, UAE TRN, KSA ZATCA & Stripe/PayPal setup',
-                  ]
-              ).map((item) => (
+              {DEMO_BULLETS_BY_LOCALE[locale].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <Check className="mt-1 h-4 w-4 shrink-0 text-[#0071e3] dark:text-[#2997ff]" aria-hidden="true" />
                   <span>{item}</span>
@@ -176,7 +230,13 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                 onNavigate={onNavigate}
                 className="font-medium text-[#0066cc] hover:underline dark:text-[#4aa8ff]"
               >
-                {isFa ? 'دانلود دسکتاپ رایگان' : 'Download Free Desktop'}
+                {t({
+                  fa: 'دانلود دسکتاپ رایگان',
+                  en: 'Download Free Desktop',
+                  de: 'Desktop kostenlos laden',
+                  it: 'Scarica Desktop gratis',
+                  es: 'Descargar Desktop gratis',
+                })}
               </AppLink>
               <a
                 href={CLOUD_APP_URL}
@@ -184,7 +244,13 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                 rel="noopener noreferrer"
                 className="font-medium text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#b4b4bd] dark:hover:text-[#fafafa]"
               >
-                {isFa ? 'ورود به نسخه ابری' : 'Open Pro Cloud'}
+                {t({
+                  fa: 'ورود به نسخه ابری',
+                  en: 'Open Pro Cloud',
+                  de: 'Pro Cloud öffnen',
+                  it: 'Apri Pro Cloud',
+                  es: 'Abrir Pro Cloud',
+                })}
               </a>
             </div>
           </div>
@@ -198,12 +264,22 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                     <Check className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <h2 className="mt-5 text-[26px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                    {isFa ? 'درخواست شما ثبت شد' : 'Your request is confirmed'}
+                    {t({
+                      fa: 'درخواست شما ثبت شد',
+                      en: 'Your request is confirmed',
+                      de: 'Ihre Anfrage ist eingegangen',
+                      it: 'Richiesta confermata',
+                      es: 'Solicitud confirmada',
+                    })}
                   </h2>
                   <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-[#6e6e73] dark:text-[#b4b4bd]">
-                    {isFa
-                      ? 'تیم برندیار جزئیات درخواست شما را بررسی می‌کند و برای هماهنگی زمان جلسه با شما تماس می‌گیرد.'
-                      : 'The Brandyar team will review your requirements and reach out to schedule your live walkthrough.'}
+                    {t({
+                      fa: 'تیم برندیار جزئیات درخواست شما را بررسی می‌کند و برای هماهنگی زمان جلسه با شما تماس می‌گیرد.',
+                      en: 'The Brandyar team will review your requirements and reach out to schedule your live walkthrough.',
+                      de: 'Unser Team prüft Ihre Angaben und meldet sich zeitnah zur Terminabstimmung bei Ihnen.',
+                      it: 'Il team Brandyar esaminerà le tue esigenze e ti contatterà per fissare la demo dal vivo.',
+                      es: 'El equipo de Brandyar revisará tus requisitos y se pondrá en contacto contigo para agendar la demostración.',
+                    })}
                   </p>
                   <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                     <AppLink
@@ -212,7 +288,13 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                       onNavigate={onNavigate}
                       className="rounded-full bg-[#0071e3] px-6 py-2.5 text-[14px] font-medium text-white hover:bg-[#0077ed] dark:bg-white dark:text-[#09090b] dark:hover:bg-[#e4e4e7]"
                     >
-                      {isFa ? 'بازگشت به خانه' : 'Back to Home'}
+                      {t({
+                        fa: 'بازگشت به خانه',
+                        en: 'Back to Home',
+                        de: 'Zur Startseite',
+                        it: 'Torna alla home',
+                        es: 'Volver al inicio',
+                      })}
                     </AppLink>
                   </div>
                 </div>
@@ -220,23 +302,68 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div>
                     <h2 className="text-[22px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                      {isFa ? 'ثبت درخواست دمو' : 'Schedule a Walkthrough'}
+                      {t({
+                        fa: 'ثبت درخواست دمو',
+                        en: 'Schedule a Walkthrough',
+                        de: 'Live-Demo vereinbaren',
+                        it: 'Prenota una demo guidata',
+                        es: 'Agendar una demostración',
+                      })}
                     </h2>
                     <p className="mt-1 text-[13.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                      {isFa ? 'فیلدهای ستاره‌دار الزامی هستند.' : 'Fields marked with * are required.'}
+                      {t({
+                        fa: 'فیلدهای ستاره‌دار الزامی هستند.',
+                        en: 'Fields marked with * are required.',
+                        de: 'Felder mit * sind Pflichtfelder.',
+                        it: 'I campi contrassegnati con * sono obbligatori.',
+                        es: 'Los campos marcados con * son obligatorios.',
+                      })}
                     </p>
                   </div>
 
                   <div>
                     <span className="block text-[13px] font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">
-                      {isFa ? 'روش استفاده مورد نظر' : 'Preferred Deployment'}
+                      {t({
+                        fa: 'روش استفاده مورد نظر',
+                        en: 'Preferred Deployment',
+                        de: 'Gewünschtes Betriebsmodell',
+                        it: 'Modalità preferita',
+                        es: 'Modalidad preferida',
+                      })}
                     </span>
                     <div className="mt-2 inline-flex w-full rounded-[10px] bg-[#e8e8ed]/85 p-1 dark:bg-white/[0.06] dark:ring-1 dark:ring-white/[0.08]">
                       {(
                         [
-                          { id: 'cloud', label: isFa ? 'نسخه ابری' : 'Pro Cloud' },
-                          { id: 'desktop-lan', label: isFa ? 'دسکتاپ / شبکه دفتر' : 'Desktop / LAN' },
-                          { id: 'self-hosted', label: isFa ? 'سرور اختصاصی' : 'Self-Hosted' },
+                          {
+                            id: 'cloud',
+                            label: t({
+                              fa: 'نسخه ابری',
+                              en: 'Pro Cloud',
+                              de: 'Pro Cloud',
+                              it: 'Pro Cloud',
+                              es: 'Pro Cloud',
+                            }),
+                          },
+                          {
+                            id: 'desktop-lan',
+                            label: t({
+                              fa: 'دسکتاپ / شبکه دفتر',
+                              en: 'Desktop / LAN',
+                              de: 'Desktop / LAN',
+                              it: 'Desktop / LAN',
+                              es: 'Desktop / LAN',
+                            }),
+                          },
+                          {
+                            id: 'self-hosted',
+                            label: t({
+                              fa: 'سرور اختصاصی',
+                              en: 'Self-Hosted',
+                              de: 'Self-Hosted',
+                              it: 'Self-Hosted',
+                              es: 'Self-Hosted',
+                            }),
+                          },
                         ] as const
                       ).map((opt) => (
                         <button
@@ -258,7 +385,13 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label htmlFor="demo-name" className="block text-[13px] font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">
-                        {isFa ? 'نام و نام خانوادگی *' : 'Full Name *'}
+                        {t({
+                          fa: 'نام و نام خانوادگی *',
+                          en: 'Full Name *',
+                          de: 'Vollständiger Name *',
+                          it: 'Nome e cognome *',
+                          es: 'Nombre completo *',
+                        })}
                       </label>
                       <input
                         ref={nameRef}
@@ -273,14 +406,26 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                           setForm((prev) => ({ ...prev, name: e.target.value }));
                           if (invalidField === 'name') setInvalidField(null);
                         }}
-                        placeholder={isFa ? 'مثال: سارا رضایی…' : 'Alex Morgan…'}
+                        placeholder={t({
+                          fa: 'مثال: سارا رضایی…',
+                          en: 'Alex Morgan…',
+                          de: 'Anna Weber…',
+                          it: 'Marco Bianchi…',
+                          es: 'Lucía Fernández…',
+                        })}
                         className={`${inputBase} ${invalidField === 'name' ? 'border-red-500 dark:border-red-400' : ''}`}
                       />
                     </div>
 
                     <div>
                       <label htmlFor="demo-company" className="block text-[13px] font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">
-                        {isFa ? 'نام شرکت' : 'Company'}
+                        {t({
+                          fa: 'نام شرکت',
+                          en: 'Company',
+                          de: 'Unternehmen',
+                          it: 'Azienda',
+                          es: 'Empresa',
+                        })}
                       </label>
                       <input
                         id="demo-company"
@@ -289,7 +434,13 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                         autoComplete="organization"
                         value={form.company}
                         onChange={(e) => setForm((prev) => ({ ...prev, company: e.target.value }))}
-                        placeholder={isFa ? 'مثال: سپهر نوین…' : 'Nordic House Studio…'}
+                        placeholder={t({
+                          fa: 'مثال: سپهر نوین…',
+                          en: 'Nordic House Studio…',
+                          de: 'Alpenwerk GmbH…',
+                          it: 'Studio Milano S.r.l.…',
+                          es: 'Estudio Norte S.L.…',
+                        })}
                         className={inputBase}
                       />
                     </div>
@@ -298,7 +449,13 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label htmlFor="demo-email" className="block text-[13px] font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">
-                        {isFa ? 'ایمیل کاری *' : 'Work Email *'}
+                        {t({
+                          fa: 'ایمیل کاری *',
+                          en: 'Work Email *',
+                          de: 'Geschäftliche E-Mail *',
+                          it: 'Email aziendale *',
+                          es: 'Correo corporativo *',
+                        })}
                       </label>
                       <input
                         ref={emailRef}
@@ -315,14 +472,26 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                           setForm((prev) => ({ ...prev, email: e.target.value }));
                           if (invalidField === 'email') setInvalidField(null);
                         }}
-                        placeholder="name@company.com…"
+                        placeholder={t({
+                          fa: 'name@company.com…',
+                          en: 'name@company.com…',
+                          de: 'name@firma.de…',
+                          it: 'nome@azienda.it…',
+                          es: 'nombre@empresa.es…',
+                        })}
                         className={`${inputBase} ${invalidField === 'email' ? 'border-red-500 dark:border-red-400' : ''}`}
                       />
                     </div>
 
                     <div>
                       <label htmlFor="demo-phone" className="block text-[13px] font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">
-                        {isFa ? 'شماره تماس' : 'Phone'}
+                        {t({
+                          fa: 'شماره تماس',
+                          en: 'Phone',
+                          de: 'Telefon',
+                          it: 'Telefono',
+                          es: 'Teléfono',
+                        })}
                       </label>
                       <input
                         id="demo-phone"
@@ -333,7 +502,13 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                         dir="ltr"
                         value={form.phone}
                         onChange={(e) => setForm((prev) => ({ ...prev, phone: e.target.value }))}
-                        placeholder={isFa ? '0912…' : '+1 / +44 / +971…'}
+                        placeholder={t({
+                          fa: '0912…',
+                          en: '+1 / +44 / +971…',
+                          de: '+49 / +43 / +41…',
+                          it: '+39…',
+                          es: '+34 / +52…',
+                        })}
                         className={inputBase}
                       />
                     </div>
@@ -341,7 +516,13 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
 
                   <div>
                     <label htmlFor="demo-city" className="block text-[13px] font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">
-                      {isFa ? 'شهر' : 'City / Country'}
+                      {t({
+                        fa: 'شهر',
+                        en: 'City / Country',
+                        de: 'Stadt / Land',
+                        it: 'Città / Paese',
+                        es: 'Ciudad / País',
+                      })}
                     </label>
                     <input
                       id="demo-city"
@@ -350,14 +531,26 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                       autoComplete="address-level2"
                       value={form.city}
                       onChange={(e) => setForm((prev) => ({ ...prev, city: e.target.value }))}
-                      placeholder={isFa ? 'تهران، اصفهان، مشهد…' : 'London, Berlin, Dubai…'}
+                      placeholder={t({
+                        fa: 'تهران، اصفهان، مشهد…',
+                        en: 'London, Berlin, Dubai…',
+                        de: 'München, Berlin, Zürich…',
+                        it: 'Milano, Roma, Torino…',
+                        es: 'Madrid, Barcelona, Valencia…',
+                      })}
                       className={inputBase}
                     />
                   </div>
 
                   <div>
                     <label htmlFor="demo-notes" className="block text-[13px] font-medium text-[#1d1d1f] dark:text-[#e4e4e7]">
-                      {isFa ? 'توضیحات یا تعداد کاربران' : 'Team size & notes'}
+                      {t({
+                        fa: 'توضیحات یا تعداد کاربران',
+                        en: 'Team size & notes',
+                        de: 'Teamgröße & Hinweise',
+                        it: 'Dimensione team e note',
+                        es: 'Tamaño del equipo y notas',
+                      })}
                     </label>
                     <textarea
                       id="demo-notes"
@@ -386,12 +579,20 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                     className="emil-press flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#0071e3] px-6 text-[15px] font-medium text-white hover:bg-[#0077ed] disabled:opacity-60 dark:bg-white dark:text-[#09090b] dark:hover:bg-[#e4e4e7]"
                   >
                     {submitting
-                      ? isFa
-                        ? 'در حال ثبت…'
-                        : 'Submitting…'
-                      : isFa
-                        ? 'ارسال درخواست دمو'
-                        : 'Submit Request'}
+                      ? t({
+                          fa: 'در حال ثبت…',
+                          en: 'Submitting…',
+                          de: 'Wird gesendet…',
+                          it: 'Invio in corso…',
+                          es: 'Enviando…',
+                        })
+                      : t({
+                          fa: 'ارسال درخواست دمو',
+                          en: 'Submit Request',
+                          de: 'Demo anfragen',
+                          it: 'Invia richiesta',
+                          es: 'Enviar solicitud',
+                        })}
                   </button>
                 </form>
               )}
