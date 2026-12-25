@@ -44,12 +44,12 @@ export interface RouteSeoEntry {
 export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   home: {
     title: {
-      en: 'Brandyar | Business OS: Start with CRM, Stock or Accounting (Offline, LAN & Cloud)',
-      fa: 'برندیار | نرم‌افزار یکپارچه کسب‌وکار: با فروش، انبار یا حسابداری شروع کنید (آفلاین، LAN و ابری)',
+      en: 'Brandyar | Business OS for CRM, Inventory & Accounting',
+      fa: 'برندیار | نرم‌افزار یکپارچه CRM، فروش، انبار و حسابداری',
     },
     description: {
-      en: 'Start with the one bottleneck hurting today (CRM, Inventory, or Double-Entry Accounting) and turn on the rest anytime. Confirm one order for 5 automatic updates. Start free forever (1 seat), Pro (LAN, 10–25 seats), or 30-day Cloud trial.',
-      fa: 'با همان بخشی شروع کنید که امروز بیشترین درد را دارد (فروش و CRM، انبارداری یا حسابداری دوبل) و هر زمان آماده بودید بقیه بخش‌ها را بدون اکسل و دوباره‌کاری روشن کنید. یک ثبت = پنج خروجی خودکار. شروع رایگان (۱ کاربر آفلاین)، پرو (LAN) یا تست کلود.',
+      en: 'Manage CRM, sales, inventory, and double-entry accounting in one unified system. Start free offline and scale to Office LAN or Cloud whenever ready.',
+      fa: 'مدیریت مشتریان، فروش، انبارداری و حسابداری دوبل در یک سیستم یکپارچه. رایگان و آفلاین شروع کنید و هر زمان آماده بودید به شبکه داخلی یا کلود گسترش دهید.',
     },
     keywords: {
       en: 'Brandyar, Local-First Offline Desktop ERP, Office LAN Business Software, Hybrid Goods and Services ERP, Double-Entry Accounting Software, Multi-Warehouse Inventory, Sales Commission Payroll, PEPPOL ZATCA E-Invoicing, Free Desktop CRM',
@@ -68,12 +68,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'product-overview': {
     title: {
-      en: 'Brandyar Product Overview | Connected Features & 5-Stage Business Flow',
-      fa: 'معرفی برندیار | امکانات یکپارچه و چرخه کامل از سرنخ تا سند حسابداری و پورسانت',
+      en: 'Product Overview | 14 Connected Modules | Brandyar',
+      fa: 'معرفی برندیار | ۱۴ ماژول یکپارچه کسب‌وکار',
     },
     description: {
-      en: 'See how Brandyar unites 14 toggleable feature areas, 5 starter templates, combined product + service orders, instant inventory-to-accounting updates, and automated sales commission payroll.',
-      fa: 'آشنایی با ساختار یکپارچه برندیار: ۱۴ بخش امکانات قابل انتخاب، ۵ قالب آماده شروع کار، فروش هم‌زمان کالا و خدمات، به‌روزرسانی خودکار انبار و حسابداری دوبل و محاسبه پورسانت تیم فروش.',
+      en: 'See how Brandyar connects 14 toggleable modules from lead capture to order confirmation, stock updates, double-entry accounting, and payroll.',
+      fa: 'آشنایی با ۱۴ ماژول قابل انتخاب برندیار و چرخه خودکار از ثبت سرنخ و سفارش فروش تا کسر انبار، صدور فاکتور، سند حسابداری دوبل و محاسبه پورسانت.',
     },
     keywords: {
       en: 'Unified Business Software Overview, Order to Cash Automation, Product and Service Sales Software, Unified Business Workspace, Ready-to-Use Business Templates',
@@ -92,12 +92,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'product-modules': {
     title: {
-      en: 'All Brandyar Features | CRM, 12-Part Finance, Inventory, HR & Storefront',
-      fa: 'امکانات کامل برندیار | CRM، ۱۲ بخش مالی دوبل، انبار، حقوق و پورسانت و فروشگاه‌ساز',
+      en: 'All Features | CRM, Accounting, Inventory & Storefront',
+      fa: 'امکانات برندیار | CRM، حسابداری، انبار و فروشگاه',
     },
     description: {
-      en: 'Explore all 14 toggleable Brandyar feature areas: Executive Overview, Customer 360° CRM, Product & Service Sales, 12 Double-Entry Finance tools, Multi-Warehouse Inventory, Projects, Contracts, Commission HR, 5-Theme Storefront, AI & MCP.',
-      fa: 'بررسی کامل تمام امکانات برندیار شامل داشبورد مدیریت، پرونده کامل مشتری در CRM، فروش کالا و خدمات، ۱۲ بخش حسابداری دوبل و چک صیادی، انبار چندانباره، پروژه، قرارداد، حقوق پورسانتی، فروشگاه ۵ قالبه و هوش مصنوعی.',
+      en: 'Explore all 14 Brandyar modules: CRM 360°, product and service sales, 12-part double-entry finance, multi-warehouse inventory, HR, and online store.',
+      fa: 'بررسی تمام امکانات برندیار: مدیریت مشتریان، فروش کالا و خدمات، حسابداری دوبل، چک صیادی، انبارداری چندانباره، پروژه، قرارداد، حقوق و فروشگاه‌ساز.',
     },
     keywords: {
       en: 'Brandyar Features, Customer 360 CRM, 12-Part Double-Entry Accounting, Multi-Warehouse Stock Kardex, Milestone Contract Billing, Tiered Sales Commission Payroll, 5-Theme Online Storefront Builder',
@@ -117,12 +117,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'product-automation': {
     title: {
-      en: 'Brandyar Workflow Automation | 5 Event Triggers, Webhooks & Run History',
-      fa: 'اتوماسیون کاری برندیار | ۵ رویداد عملیاتی، اتصال به n8n و تاریخچه کامل اجرا',
+      en: 'Workflow Automation & Webhooks for Teams | Brandyar',
+      fa: 'اتوماسیون و وب‌هوک برندیار | خودکارسازی کارها',
     },
     description: {
-      en: 'Automate follow-ups with 5 real workspace triggers (order.confirmed, deal.won, invoice.paid, stock.low, lead.captured), 3 actions, outbound n8n/Zapier webhooks, and 1-click Test Run.',
-      fa: 'خودکارسازی کارهای تکراری با ۵ رویداد واقعی (تأیید سفارش، برنده شدن فرصت فروش، پرداخت فاکتور، کمبود موجودی، ثبت سرنخ جدید)، ۳ اقدام خودکار، وب‌هوک به n8n و تست یک‌کلیک.',
+      en: 'Automate follow-ups with 5 real workspace triggers, notifications, auto-tasks, and webhooks to n8n or Zapier with 1-click test runs.',
+      fa: 'کارهای تکراری فروش، انبار و مالی را با ۵ رویداد عملیاتی، اعلان‌های خودکار و اتصال وب‌هوک به n8n و ابزارهای بیرونی بدون کدنویسی خودکار کنید.',
     },
     keywords: {
       en: 'Business Workflow Automation, order.confirmed Webhook, stock.low Alert Automation, n8n Business Integration, Zapier ERP Webhooks, Event-Driven Rules, Automation Run History',
@@ -142,12 +142,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'product-ai': {
     title: {
-      en: 'Brandyar AI Copilot (18 Permission-Aware Tools) & Native MCP Server (6 Tools)',
-      fa: 'دستیار هوشمند برندیار (۱۸ ابزار با رعایت دسترسی‌ها) و سرور بومی MCP (۶ ابزار)',
+      en: 'AI Copilot & Native MCP Server | Brandyar',
+      fa: 'دستیار هوشمند و سرور MCP برندیار با رعایت دسترسی',
     },
     description: {
-      en: 'Explore Brandyar’s 18 audited AI Copilot tools (10 read + 8 action) strictly respecting user roles and sales rep privacy, plus the 6-tool JSON-RPC MCP Server for Claude Desktop and Cursor.',
-      fa: 'آشنایی با ۱۸ ابزار عملیاتی دستیار هوشمند برندیار (۱۰ ابزار گزارش‌گیری + ۸ ابزار ثبت و اقدام با رعایت کامل سطح دسترسی هر کاربر) و سرور بومی MCP با ۶ ابزار برای اتصال به Claude و Cursor.',
+      en: 'Query live reports and create quotes or tasks with 18 AI Copilot tools and 6 MCP tools that strictly enforce user roles and data privacy.',
+      fa: 'گزارش‌گیری فوری از فروش و مالی و ثبت پیش‌فاکتور یا وظیفه با ۱۸ ابزار دستیار هوشمند و ۶ ابزار MCP، با رعایت دقیق سطح دسترسی هر کاربر.',
     },
     keywords: {
       en: 'Permission-Aware AI Copilot, 18 AI Business Tools, JSON-RPC MCP Server, Claude Desktop Business Integration, Cursor MCP Tools, Audited AI Sales and Finance Assistant',
@@ -167,12 +167,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'product-integrations': {
     title: {
-      en: 'Brandyar Integrations | Stripe, PayPal, PEPPOL UBL, ZATCA QR & Webhooks',
-      fa: 'یکپارچه‌سازی‌های برندیار | درگاه زیبال، سامانه مؤدیان، چک صیادی و وب‌هوک',
+      en: 'Integrations | Stripe, PayPal, PEPPOL & API | Brandyar',
+      fa: 'یکپارچه‌سازی برندیار | درگاه زیبال، مؤدیان و API',
     },
     description: {
-      en: 'Native Stripe & PayPal payment links, multi-currency FX gain/loss, PEPPOL BIS 3.0 UBL 2.1 XML, KSA ZATCA TLV QR, EU Reverse Charge, n8n/Zapier webhooks, Scoped API Keys & custom Enterprise integrations.',
-      fa: 'اتصال مستقیم به درگاه زیبال (شبکه شتاب)، تولید شناسه ۲۲ کاراکتری سامانه مؤدیان، مدیریت ۶ مرحله‌ای چک صیادی، تقویم شمسی، وب‌هوک n8n، کلیدهای API محدودشده و یکپارچه‌سازی اختصاصی سازمانی.',
+      en: 'Built-in Stripe and PayPal payment links, PEPPOL UBL XML, ZATCA QR, multi-currency FX, webhooks, and scoped API keys with zero plugins.',
+      fa: 'اتصال مستقیم به درگاه پرداخت زیبال، سامانه مؤدیان، مدیریت چک صیادی، وب‌هوک‌های n8n و کلیدهای API محدود برای ارتباط امن با سایر ابزارها.',
     },
     keywords: {
       en: 'Stripe Invoice Payment Link, PayPal Settlement, PEPPOL BIS 3.0 UBL 2.1 XML, KSA ZATCA TLV Base64 QR, EU VAT Reverse Charge Software, Multi-Currency FX Gain Loss, Scoped API Keys',
@@ -192,12 +192,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'solutions-business-type': {
     title: {
-      en: 'Brandyar Solutions by Business Type | Sales Teams, Commerce, Agencies & Global',
-      fa: 'راهکارهای برندیار بر اساس نوع کسب‌وکار | تیم فروش، بازرگانی، آژانس و چندشعبه',
+      en: 'Solutions by Business Type | Sales, Trade & Agencies',
+      fa: 'راهکارهای برندیار برای اصناف و تیم‌های مختلف',
     },
     description: {
-      en: 'Industry playbooks and 5 starter templates for multi-rep sales teams with commission payroll, multi-warehouse retail/B2B commerce, service agencies, and global multi-currency firms.',
-      fa: 'راهکارهای آماده برای تیم‌های فروش چندنفره با پورسانت پلکانی، شرکت‌های پخش و فروشگاهی چندانباره، آژانس‌ها و شرکت‌های خدماتی و مجموعه‌های چندشعبه.',
+      en: 'Tailored setups for multi-rep sales teams, wholesale distributors, service agencies, retail stores, and multi-currency international businesses.',
+      fa: 'قالب‌های آماده برای تیم‌های فروش، شرکت‌های پخش و بازرگانی، آژانس‌های خدماتی و فروشگاه‌های آنلاین و حضوری؛ بدون پیچیدگی اضافی شروع کنید.',
     },
     keywords: {
       en: 'CRM for Multi-Rep Sales Teams, Software for Retail and Wholesale Commerce, B2B Supply Catalog Storefront, ERP for Agencies and Contractors, Multi-Currency Cross-Border Business Software',
@@ -216,12 +216,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'solutions-business-need': {
     title: {
-      en: 'Brandyar Solutions by Need | Sales Privacy, Offline LAN, Double-Entry & Storefront',
-      fa: 'راهکارهای برندیار بر اساس نیاز | تفکیک فروشندگان، کار آفلاین و LAN، حسابداری دوبل و فروشگاه',
+      en: 'Solutions by Need | Privacy, LAN, Finance & Store',
+      fa: 'راهکارهای برندیار بر اساس نیاز روزمره کسب‌وکار',
     },
     description: {
-      en: 'Solve real operational bottlenecks: zero-leakage sales rep privacy, 100% offline Desktop & Office LAN, 12-part double-entry accounting, combined product + service sales, and 5-theme storefronts.',
-      fa: 'راه‌حل چالش‌های روزمره کسب‌وکار: تفکیک کامل مشتریان هر کارشناس فروش، کار صددرصد آفلاین و تحت شبکه داخلی دفتر، ۱۲ بخش حسابداری دوبل و چک صیادی، فروش هم‌زمان کالا و خدمات و فروشگاه‌ساز ۵قالبه.',
+      en: 'Solve key bottlenecks: sales rep data privacy, offline and Office LAN operation, double-entry accounting, hybrid sales, and live storefronts.',
+      fa: 'راه‌حل دقیق برای تفکیک مشتریان فروشندگان، کار آفلاین و شبکه داخلی دفتر، حسابداری دوبل، فروش هم‌زمان کالا و خدمات و راه‌اندازی فروشگاه آنلاین.',
     },
     keywords: {
       en: '3-Level Row-Level Data Scope CRM, Own Department All Permissions, Offline Desktop Business Software, Real-Time Office LAN ERP, True Double-Entry Accounting, Synced Online Storefront',
@@ -240,12 +240,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'docs-api': {
     title: {
-      en: 'Brandyar API, Webhooks & MCP Reference | Endpoints, Seat Formula & 6 MCP Tools',
-      fa: 'مرجع API، وب‌هوک و MCP برندیار | نقاط پایانی، فرمول کاربران و ۶ ابزار MCP',
+      en: 'API, Webhooks & MCP Documentation | Brandyar',
+      fa: 'مستندات API، وب‌هوک و سرور MCP برندیار',
     },
     description: {
-      en: 'Developer reference for Brandyar desktop release feeds, public billing plans API, deterministic seat formula, CRM lead forms API, 5 outbound webhook events, Scoped API Keys, and 6 MCP tools.',
-      fa: 'مرجع فنی توسعه‌دهندگان برندیار شامل آدرس دریافت آخرین نسخه دسکتاپ، API پلن‌های قیمت‌گذاری، ثبت سرنخ CRM، ۵ رویداد وب‌هوک، کلیدهای API محدودشده و ۶ ابزار سرور MCP.',
+      en: 'Developer reference covering Brandyar public endpoints, lead capture, 5 outbound webhook events, scoped API keys, and 6 MCP server tools.',
+      fa: 'مرجع فنی توسعه‌دهندگان برندیار شامل نقاط پایانی API، ثبت سرنخ از سایت، ۵ رویداد وب‌هوک، کلیدهای دسترسی محدود و ۶ ابزار سرور MCP.',
     },
     keywords: {
       en: 'Brandyar API Documentation, JSON-RPC MCP Server Tools, Scoped API Keys, Public CRM Lead Form API, Desktop Release JSON Feed, Webhook Event Payloads',
@@ -265,12 +265,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'docs-documentation': {
     title: {
-      en: 'Brandyar Guides | Offline Desktop, Office LAN, Cloud Migration & Self-Hosting',
-      fa: 'راهنمای راه‌اندازی برندیار | دسکتاپ آفلاین، شبکه داخلی دفتر، انتقال ابری و نصب اختصاصی',
+      en: 'Setup Guides | Desktop, LAN & Cloud | Brandyar',
+      fa: 'راهنمای نصب و راه‌اندازی برندیار | آفلاین و ابری',
     },
     description: {
-      en: 'Step-by-step setup guides for zero-config Offline Desktop, Office LAN Host/Client networking (192.168.x.x:3000), two-way Cloud ↔ Offline migration, sales rep permissions, and Enterprise deployment.',
-      fa: 'راهنمای گام‌به‌گام نصب دسکتاپ آفلاین بدون نیاز به تنظیمات، راه‌اندازی شبکه داخلی دفتر (LAN)، انتقال دوطرفه اطلاعات بین ابر و آفلاین، تنظیم دسترسی کارشناسان فروش و استقرار سازمانی.',
+      en: 'Step-by-step guides for offline desktop setup, Office LAN sharing, two-way cloud migration, sales privacy roles, and self-hosted deployment.',
+      fa: 'راهنمای گام‌به‌گام نصب دسکتاپ آفلاین، راه‌اندازی شبکه داخلی دفتر، انتقال دوطرفه بین نسخه دسکتاپ و کلود و تنظیم سطح دسترسی تیم فروش.',
     },
     keywords: {
       en: 'Brandyar Setup Guides, Offline Desktop Install, Office LAN Host Client Setup, Cloud to Offline Migration, Sales Rep Access Control, Enterprise Self-Hosted ERP',
@@ -289,12 +289,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'docs-ecosystem': {
     title: {
-      en: 'Brandyar Ecosystem | Native Desktop, 5 Storefront Themes, File Vault & Studio',
-      fa: 'اکوسیستم برندیار | اپ دسکتاپ، فروشگاه ۵قالبه، مخزن فایل و استودیو ترجمه',
+      en: 'Brandyar Ecosystem | Desktop, Storefront & Portal',
+      fa: 'اکوسیستم برندیار | دسکتاپ، فروشگاه و پورتال مشتری',
     },
     description: {
-      en: 'Explore every surface of the Brandyar ecosystem: native Desktop App, Managed Cloud, 5 built-in Storefront themes, Customer Portal, Local/S3 File Vault, and Live Translation Studio.',
-      fa: 'آشنایی با اجزای اکوسیستم برندیار: اپلیکیشن دسکتاپ آفلاین و LAN، نسخه ابری آماده، ۵ قالب فروشگاه آنلاین، پورتال مشتریان، مخزن فایل محلی و S3 و استودیو ترجمه زنده.',
+      en: 'Explore the Brandyar ecosystem: native offline and LAN desktop app, managed cloud, 5 storefront themes, customer portal, and file vault.',
+      fa: 'آشنایی با اجزای اکوسیستم برندیار: اپلیکیشن دسکتاپ، نسخه ابری، ۵ قالب فروشگاه آنلاین، پورتال اختصاصی مشتریان و مخزن فایل یکپارچه.',
     },
     keywords: {
       en: 'Brandyar Desktop App, 5 Built-In Storefront Themes, B2B Supply Catalog Theme, Customer Self-Service Portal, S3 File Vault, Live Translation Studio',
@@ -314,12 +314,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   pricing: {
     title: {
-      en: 'Brandyar Pricing | Start, Pro (LAN), Cloud & Enterprise Seat Calculator',
-      fa: 'تعرفه و قیمت برندیار | رایگان، پرو (LAN)، کلود و محاسبه‌گر سازمانی',
+      en: 'Pricing | Free Start, Pro LAN & Cloud | Brandyar',
+      fa: 'تعرفه و قیمت برندیار | شروع رایگان، پرو و کلود',
     },
     description: {
-      en: 'Transparent pricing: Start (1 local seat forever), Pro (LAN, 10–25 seats LAN, $29/mo or $290/yr), Cloud (10–500 seats, $49/mo or $490/yr, 30-day free trial), plus custom Self-Hosted Enterprise deployments.',
-      fa: 'تعرفه شفاف: رایگان (۱ کاربر آفلاین)، پرو (LAN) (پایه ۱۰ تا ۲۵ کاربر شبکه دفتر، ماهانه یا سالانه)، کلود (پایه ۱۰ تا ۵۰۰ کاربر با ۳۰ روز تست رایگان) و استقرار اختصاصی (توافقی).',
+      en: 'Transparent pricing: Start free forever (1 local seat), Pro for Office LAN (10–25 seats), Cloud (10–500 seats, 30-day trial), and Self-Hosted.',
+      fa: 'تعرفه شفاف برندیار: نسخه شروع رایگان همیشگی برای ۱ کاربر، نسخه پرو برای شبکه داخلی دفتر، کلود با ۳۰ روز تست رایگان و استقرار اختصاصی.',
     },
     keywords: {
       en: 'Brandyar Pricing, Free Offline Business Software, Pro (LAN) LAN License, Cloud ERP Pricing, 30-Day Free Cloud Trial, Per-Seat Pricing Calculator, Custom Self-Hosted Enterprise',
@@ -338,12 +338,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   about: {
     title: {
-      en: 'About Brandyar | Unified Operations, Data Ownership & Honest Engineering',
-      fa: 'درباره برندیار | یکپارچگی واقعی، مالکیت اطلاعات و شفافیت کامل',
+      en: 'About Brandyar | Unified Software & Ownership',
+      fa: 'درباره برندیار | چرا این سیستم یکپارچه را ساختیم',
     },
     description: {
-      en: 'Why Brandyar was built: 14 toggleable features in one workspace, zero cloud lock-in, strict Debit === Credit accounting, server-enforced privacy, and complete honesty about what ships today.',
-      fa: 'چرا برندیار را ساختیم: ۱۴ بخش امکانات قابل انتخاب در یک نرم‌افزار، مالکیت کامل اطلاعات بدون وابستگی اجباری به ابر، حسابداری دوبل دقیق و شفافیت صادقانه در قابلیت‌ها.',
+      en: 'Why we built Brandyar: 14 toggleable modules in one workspace, real data ownership offline or in cloud, and honest, transparent engineering.',
+      fa: 'با فلسفه ساخت برندیار آشنا شوید: ۱۴ ماژول هماهنگ، مالکیت واقعی داده‌ها بدون وابستگی اجباری به ابر، حسابداری دوبل دقیق و شفافیت کامل.',
     },
     keywords: {
       en: 'About Brandyar, Data Ownership Software, Zero Cloud Lock-In Business Platform, Double-Entry Accounting Philosophy, Honest Software Capabilities',
@@ -362,12 +362,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   download: {
     title: {
-      en: 'Download Brandyar Desktop | Free Offline & LAN App for Windows, macOS & Linux',
-      fa: 'دانلود دسکتاپ برندیار | نسخه آفلاین و شبکه دفتر رایگان برای ویندوز، مک و لینوکس',
+      en: 'Download Brandyar Desktop | Windows, macOS & Linux',
+      fa: 'دانلود برندیار دسکتاپ | ویندوز، مک و لینوکس',
     },
     description: {
-      en: 'Download the latest signed Brandyar Desktop installer for Windows, macOS (Apple Silicon & Intel), and Linux. Start (1 local seat forever) or activate a signed monthly/annual Pro (LAN) license for 10–25 seats.',
-      fa: 'دانلود آخرین نصاب رسمی و امضاشده برندیار برای ویندوز، مک (Apple Silicon و Intel) و لینوکس. استفاده رایگان همیشگی (۱ کاربر آفلاین) یا فعال‌سازی لایسنس ماهانه/سالانه پرو (LAN) برای ۱۰ تا ۲۵ کاربر.',
+      en: 'Download the latest signed Brandyar Desktop installer for Windows, macOS, and Linux. Free forever for 1 local user or upgrade to Office LAN.',
+      fa: 'دانلود آخرین نسخه رسمی برندیار برای ویندوز، مک و لینوکس. رایگان و آفلاین برای ۱ کاربر شروع کنید یا نسخه پرو را روی شبکه دفتر فعال نمایید.',
     },
     keywords: {
       en: 'Download Brandyar Desktop, Free Offline Business App Windows, macOS Apple Silicon Accounting App, Linux AppImage ERP, Office LAN Business Software Download',
@@ -386,12 +386,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   demo: {
     title: {
-      en: 'Request a Brandyar Demo & Self-Hosted Enterprise Consultation',
-      fa: 'درخواست دموی زنده و مشاوره استقرار سازمانی برندیار',
+      en: 'Request a Live Demo & Consultation | Brandyar',
+      fa: 'درخواست دموی زنده و مشاوره استقرار | برندیار',
     },
     description: {
-      en: 'Book a tailored walkthrough of Brandyar’s 14 features, sales commission payroll, double-entry finance, or discuss a custom Enterprise deployment tailored to your organization.',
-      fa: 'جلسه دموی زنده برندیار را متناسب با فرآیندهای فروش، انبار، حسابداری دوبل و پورسانت تیم خود رزرو کنید یا برای استقرار سازمانی متناسب با نیاز شرکتتان مشاوره بگیرید.',
+      en: 'Book a tailored walkthrough of Brandyar for your sales, inventory, and accounting workflows, or plan a custom self-hosted deployment.',
+      fa: 'جلسه دموی زنده برندیار را متناسب با نیاز فروش، انبار و حسابداری تیم خود رزرو کنید یا برای استقرار اختصاصی و سازمانی مشاوره بگیرید.',
     },
     keywords: {
       en: 'Book Brandyar Demo, Enterprise Deployment Consultation, Custom Business Platform Walkthrough',
@@ -410,12 +410,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   sitemap: {
     title: {
-      en: 'Brandyar Sitemap | Complete Directory of Product, Free & Core Feature Pages',
-      fa: 'نقشه سایت برندیار | فهرست کامل صفحات محصول، نسخه رایگان و امکانات اصلی',
+      en: 'Sitemap | All Product & Feature Pages | Brandyar',
+      fa: 'نقشه سایت برندیار | فهرست کامل صفحات',
     },
     description: {
-      en: 'Browse every page on Brandyar: Free Offline CRM, Accounting & Inventory, dedicated Core Feature pages, Solutions, API Docs, Pricing, Desktop Downloads, and XML Sitemap.',
-      fa: 'دسترسی سریع به تمام صفحات وب‌سایت رسمی برندیار شامل صفحات نسخه رایگان، امکانات تخصصی CRM و حسابداری و انبارداری، راهکارها، تعرفه‌ها، دانلود دسکتاپ و نقشه XML.',
+      en: 'Browse every Brandyar page: free desktop editions, core CRM, accounting, and inventory modules, industry solutions, tools, and guides.',
+      fa: 'دسترسی سریع به تمام صفحات برندیار شامل نسخه رایگان، امکانات CRM، حسابداری، انبارداری، راهکارهای اصناف، ابزارهای آنلاین و راهنماها.',
     },
     keywords: {
       en: 'Brandyar Sitemap, Brandyar Site Directory, Brandyar Pages, Brandyar XML Sitemap',
@@ -438,12 +438,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   // =========================================================================
   free: {
     title: {
-      en: 'Free Offline CRM, Accounting & Inventory Software (Desktop) | Brandyar',
-      fa: 'نرم‌افزار رایگان CRM، حسابداری و انبارداری (تک‌کاربره آفلاین) | برندیار',
+      en: 'Brandyar Start | Free Offline CRM, Stock & Accounting',
+      fa: 'نسخه شروع رایگان برندیار | CRM، انبار و حسابداری',
     },
     description: {
-      en: 'Download genuinely free CRM, double-entry accounting, and multi-warehouse inventory software for Windows, macOS & Linux. Forever free for 1 offline user, or scale to Pro (LAN, 10–25 seats) and Cloud (10–500 seats).',
-      fa: 'دانلود نرم‌افزار رایگان مدیریت کسب‌وکار، CRM فارسی، حسابداری دوبل و انبارداری چندانباره. رایگان همیشگی برای ۱ کاربر آفلاین با امکان ارتقا به پرو (LAN) (۱۰ تا ۲۵ کاربر) یا کلود (۳۰ روز تست رایگان).',
+      en: 'Free forever for 1 offline desktop user with unlimited customers, invoices, warehouses, and double-entry accounting. Upgrade anytime.',
+      fa: 'نرم‌افزار رایگان و همیشگی مدیریت کسب‌وکار برای ۱ کاربر آفلاین؛ شامل CRM، انبارداری چندانباره و حسابداری دوبل بدون محدودیت تعداد فاکتور.',
     },
     keywords: {
       en: 'Free Business Software, Free Offline ERP, Free CRM and Accounting Software, Forever Free Desktop Business App, Unlimited Free Invoices',
@@ -462,12 +462,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'free-crm': {
     title: {
-      en: 'Free Offline CRM Software (Unlimited Leads & Quotes) | Brandyar',
-      fa: 'نرم‌افزار CRM رایگان فارسی (تک‌کاربره آفلاین و نامحدود) | برندیار',
+      en: 'Free Offline Desktop CRM Software | Brandyar',
+      fa: 'نرم‌افزار CRM رایگان فارسی و آفلاین | برندیار',
     },
     description: {
-      en: 'Get genuinely free CRM software with visual Kanban pipeline, Customer 360° profiles, follow-ups, and PDF quotes. Start free forever for 1 local user with no contact caps; scale to Pro (LAN) or Cloud for teams.',
-      fa: 'دانلود نرم‌افزار CRM رایگان فارسی با برد کانبان فروش، پرونده مشتری، تقویم پیگیری و صدور پیش‌فاکتور. رایگان همیشگی تک‌کاربره آفلاین بدون سقف مشتری، با امکان ارتقا به شبکه دفتر و کلود برای تیم‌ها.',
+      en: 'Free forever solo desktop CRM with unlimited contacts, visual deal pipeline, follow-up tasks, and 1-click quotes and invoicing.',
+      fa: 'دانلود رایگان نرم‌افزار CRM فارسی روی دسکتاپ با قیف فروش کانبان، پرونده کامل مشتری، پیگیری‌ها و پیش‌فاکتور بدون سقف تعداد مشتری.',
     },
     keywords: {
       en: 'Free CRM Software, Free Offline CRM, Free Small Business CRM, Free Sales Pipeline Software, Unlimited Contacts Free CRM',
@@ -487,12 +487,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'free-accounting': {
     title: {
-      en: 'Free Double-Entry Accounting Software (Offline, Unlimited Invoices) | Brandyar',
-      fa: 'نرم‌افزار حسابداری رایگان آفلاین (دوبل، چک صیادی و فاکتور نامحدود) | برندیار',
+      en: 'Free Double-Entry Accounting Software | Brandyar',
+      fa: 'نرم‌افزار حسابداری رایگان آفلاین و دوبل | برندیار',
     },
     description: {
-      en: 'Run true double-entry accounting free forever for 1 offline user on Desktop. Includes unlimited invoices, General Ledger, Bank/Cash Treasury, Checks, P&L, and Balance Sheet. Scale to Pro (LAN) or Cloud for teams.',
-      fa: 'دانلود نرم‌افزار حسابداری رایگان آفلاین تک‌کاربره با حسابداری دوبل واقعی، فاکتور نامحدود، خزانه‌داری، دفتر چک صیادی و تقویم شمسی. برای تیم‌ها، پرو (LAN) و کلود در دسترس است.',
+      en: 'Free offline desktop accounting with real double-entry ledgers, unlimited invoices, P&L and balance sheet reports, and zero monthly caps.',
+      fa: 'دانلود نرم‌افزار حسابداری رایگان آفلاین با سند دوبل واقعی، فاکتور نامحدود، خزانه‌داری، دفتر چک صیادی و گزارش سود و زیان لحظه‌ای.',
     },
     keywords: {
       en: 'Free Accounting Software, Free Double-Entry Accounting, Free Offline Accounting Software, Free Invoicing and Bookkeeping App, Free Balance Sheet Software',
@@ -512,12 +512,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'free-inventory': {
     title: {
-      en: 'Free Multi-Warehouse Inventory & Stock Kardex Software (Offline) | Brandyar',
-      fa: 'نرم‌افزار انبارداری رایگان (چندانباره، کاردکس کالا و تک‌کاربره آفلاین) | برندیار',
+      en: 'Free Multi-Warehouse Inventory Software | Brandyar',
+      fa: 'نرم‌افزار انبارداری رایگان و چندانباره | برندیار',
     },
     description: {
-      en: 'Track unlimited SKUs across multiple warehouses free forever for 1 offline user on Desktop. Includes Stock Kardex, transfers, Purchase Orders, and automatic sales stock deduction. Upgrade to Pro (LAN) for 10–25 seats.',
-      fa: 'دانلود نرم‌افزار انبارداری رایگان تک‌کاربره آفلاین با ثبت نامحدود کالا و انبار، کاردکس گردش کالا، حواله بین انبارها و کسر خودکار موجودی با فاکتور فروش. برای تیم‌ها، پرو (LAN) و کلود آماده است.',
+      en: 'Free offline inventory management with unlimited SKUs and warehouses, stock reservations, low-stock alerts, and automatic sales sync.',
+      fa: 'دانلود نرم‌افزار انبارداری رایگان آفلاین با ثبت نامحدود کالا و انبار، کاردکس گردش کالا، حواله انتقال و کسر خودکار موجودی با فروش.',
     },
     keywords: {
       en: 'Free Inventory Software, Free Warehouse Management Software, Free Stock Kardex App, Free Multi-Warehouse Stock Control, Offline Inventory App Free',
@@ -541,12 +541,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   // =========================================================================
   'module-crm': {
     title: {
-      en: 'CRM Software with Sales Pipeline, Rep Privacy & Invoicing | Brandyar',
-      fa: 'نرم‌افزار CRM فارسی: مدیریت مشتریان، قیف فروش و تفکیک فروشندگان | برندیار',
+      en: 'CRM Software with Pipeline & Rep Privacy | Brandyar',
+      fa: 'نرم‌افزار CRM فارسی و مدیریت فروش | برندیار',
     },
     description: {
-      en: 'Close more deals with Brandyar CRM: visual Kanban pipeline, Customer 360° timelines, server-enforced sales rep privacy, website lead forms, and 1-click conversion to orders, stock, and invoices.',
-      fa: 'نرم‌افزار CRM فارسی برندیار با برد کانبان فروش، پرونده ۳۶۰ درجه مشتری، تفکیک قطعی کارشناسان فروش، فرم جذب سرنخ وب‌سایت و تبدیل یک‌کلیک به پیش‌فاکتور، انبار و حسابداری.',
+      en: 'Manage leads and customers in a 360° profile with visual pipelines, 3-tier sales rep privacy, and 1-click quotes, orders, and invoices.',
+      fa: 'مدیریت مشتریان با پرونده ۳۶۰ درجه، برد کانبان فروش، تفکیک قطعی مشتریان هر کارشناس و تبدیل مستقیم سرنخ به پیش‌فاکتور، انبار و حسابداری.',
     },
     keywords: {
       en: 'CRM Software, Customer 360 CRM, Sales Pipeline Management, Sales Rep Privacy CRM, Website Lead Capture CRM, CRM Connected to Accounting and Inventory',
@@ -566,12 +566,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'module-accounting': {
     title: {
-      en: 'Double-Entry Accounting Software: 12 Finance Tools & Multi-Currency | Brandyar',
-      fa: 'نرم‌افزار حسابداری دوبل: ۱۲ بخش مالی، خزانه‌داری و درگاه زیبال | برندیار',
+      en: 'Double-Entry Accounting & Finance Suite | Brandyar',
+      fa: 'نرم‌افزار حسابداری دوبل و خزانه‌داری | برندیار',
     },
     description: {
-      en: 'Complete 12-part double-entry accounting connected directly to CRM and Inventory: automated Debit === Credit journals, Bank/Cash Treasury, Checks, Stripe & PayPal links, and multi-currency FX.',
-      fa: 'نرم‌افزار حسابداری دوبل برندیار با ۱۲ بخش کامل مالی: سند دوبل خودکار، خزانه‌داری بانک و کارتخوان، دفتر چک صیادی، لینک پرداخت آنلاین زیبال، سامانه مؤدیان و گزارش لحظه‌ای سود و زیان.',
+      en: '12 integrated finance tools: automated double-entry journals, AR/AP, multi-currency FX, bank accounts, and live P&L and balance sheets.',
+      fa: '۱۲ بخش کامل مالی شامل سند دوبل خودکار، خزانه‌داری بانک و صندوق، چک صیادی، لینک پرداخت زیبال، سامانه مؤدیان و گزارش‌های مالی لحظه‌ای.',
     },
     keywords: {
       en: 'Double-Entry Accounting Software, Multi-Currency Accounting ERP, General Ledger Software, Bank and Check Treasury Software, Stripe PayPal Invoice Links, Automated Bookkeeping',
@@ -591,12 +591,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'module-inventory': {
     title: {
-      en: 'Multi-Warehouse Inventory & Stock Kardex Software | Brandyar',
-      fa: 'نرم‌افزار انبارداری چندانباره: کاردکس کالا، حواله و اتصال به فروشگاه | برندیار',
+      en: 'Multi-Warehouse Inventory & Stock Kardex | Brandyar',
+      fa: 'نرم‌افزار انبارداری چندانباره و کاردکس | برندیار',
     },
     description: {
-      en: 'Manage multiple warehouses, live Stock Kardex, inter-warehouse transfers, Purchase Orders, and low-stock alerts, synced natively with sales orders, accounting, and your online storefront.',
-      fa: 'نرم‌افزار انبارداری چندانباره برندیار با کاردکس لحظه‌ای گردش کالا، حواله بین انبارها، سفارش خرید و هشدار کمبود موجودی، متصل مستقیم به فروش، حسابداری و فروشگاه آنلاین.',
+      en: 'Track SKUs, variants, transfers, purchase orders, and live stock reservations across multiple warehouses synced to sales and accounting.',
+      fa: 'مدیریت چند انبار با کاردکس لحظه‌ای کالا، حواله بین انبارها، سفارش خرید و هشدار کمبود موجودی، متصل مستقیم به فروش، حسابداری و فروشگاه.',
     },
     keywords: {
       en: 'Multi-Warehouse Inventory Software, Stock Kardex Management, Inter-Warehouse Transfer Software, Purchase Order Inventory System, Inventory Synced with Storefront',
@@ -616,12 +616,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'module-hr-payroll': {
     title: {
-      en: 'Sales Commission & HR Payroll Software (Tiered Brackets) | Brandyar',
-      fa: 'نرم‌افزار محاسبه پورسانت پلکانی فروش و حقوق و دستمزد | برندیار',
+      en: 'Sales Commissions & HR Payroll Software | Brandyar',
+      fa: 'نرم‌افزار پورسانت پلکانی و حقوق و دستمزد | برندیار',
     },
     description: {
-      en: 'Automate Fixed Salary, Pure Commission, or Base + Tiered Sales Commission (Flat, Marginal & Non-Marginal) directly from CRM orders, with print-ready payslips synced to accounting.',
-      fa: 'نرم‌افزار منابع انسانی و محاسبه پورسانت فروش برندیار با ۳ مدل حقوقی و محاسبه دقیق پورسانت ساده، پلکانی تصاعدی و کل فروش متصل به CRM به همراه فیش حقوقی قابل چاپ.',
+      en: 'Automate flat or tiered sales commissions directly from real invoices and payments, unified with employee records, leave, and payslips.',
+      fa: 'محاسبه خودکار پورسانت فروش ساده، پلکانی تصاعدی و کل فروش متصل به CRM، همراه با مدیریت پرونده پرسنل، مرخصی و فیش حقوقی قابل چاپ.',
     },
     keywords: {
       en: 'Sales Commission Software, Tiered Commission Payroll, Marginal Commission Calculator Software, HR Payroll Connected to CRM, Sales Rep Commission Tracking',
@@ -641,12 +641,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'module-storefront': {
     title: {
-      en: 'Inventory-Synced Online Storefront Builder (5 Themes, Zero Plugins) | Brandyar',
-      fa: 'فروشگاه‌ساز متصل به انبار و حسابداری (۵ قالب، درگاه زیبال) | برندیار',
+      en: 'Inventory-Synced Online Storefront Builder | Brandyar',
+      fa: 'فروشگاه‌ساز متصل به انبار و حسابداری | برندیار',
     },
     description: {
-      en: 'Launch a retail or B2B wholesale online store synced natively to your Brandyar warehouse inventory and accounting. Includes 5 built-in themes, custom domain, Stripe/PayPal, and Customer Portal.',
-      fa: 'راه‌اندازی فروشگاه اینترنتی متصل به انبار و حسابداری بدون نیاز به وردپرس و افزونه. ۵ قالب آماده فروشگاهی و B2B، اتصال دامنه اختصاصی، درگاه پرداخت زیبال و پنل مشتریان.',
+      en: 'Launch an online store directly from your product catalog with 5 responsive themes, custom domains, and real-time stock and accounting sync.',
+      fa: 'فروشگاه اینترنتی خود را با ۵ قالب آماده، دامنه اختصاصی، درگاه زیبال و موجودی زنده انبار بدون نیاز به وردپرس و افزونه راه‌اندازی کنید.',
     },
     keywords: {
       en: 'Inventory-Synced Storefront Builder, Zero-Plugin Online Store, B2B Wholesale Catalog Storefront, ERP with Built-in E-Commerce, Customer Self-Service Portal',
@@ -666,12 +666,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'module-offline-lan': {
     title: {
-      en: 'Offline Desktop & Office LAN Business Software (Zero Cloud Lock-In) | Brandyar',
-      fa: 'نرم‌افزار فروش، CRM و حسابداری آفلاین و تحت شبکه داخلی دفتر (LAN) | برندیار',
+      en: 'Offline Desktop & Office LAN Software | Brandyar',
+      fa: 'نرم‌افزار آفلاین و شبکه داخلی دفتر | برندیار',
     },
     description: {
-      en: 'Run CRM, Inventory, and Double-Entry Accounting 100% offline free on Windows, macOS, or Linux, or connect 10–25 office computers over local LAN with Pro (LAN) monthly or annual Ed25519 licensing.',
-      fa: 'نرم‌افزار یکپارچه CRM، انبار و حسابداری صددرصد آفلاین روی ویندوز، مک و لینوکس (رایگان ۱ کاربر)، یا اتصال ۱۰ تا ۲۵ سیستم روی شبکه داخلی دفتر با لایسنس ماهانه یا سالانه پرو (LAN).',
+      en: 'Run Brandyar 100% offline solo for free or connect 10–25 team seats on your local Office LAN with zero cloud lock-in and full data control.',
+      fa: 'اجرای کامل CRM، انبار و حسابداری به صورت آفلاین برای ۱ کاربر رایگان یا روی شبکه داخلی دفتر برای ۱۰ تا ۲۵ کاربر بدون وابستگی به اینترنت.',
     },
     keywords: {
       en: 'Offline Desktop ERP, Office LAN Business Software, Pro (LAN) Ed25519 License, Local Network Accounting and CRM, No-Internet Business Software, Zero Cloud Lock-In ERP',
@@ -695,12 +695,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   // =========================================================================
   'module-checks-moadian': {
     title: {
-      en: 'Brandyar Finance | Double-Entry Accounting',
-      fa: 'نرم‌افزار مدیریت چک صیادی و سامانه مؤدیان (متصل به حسابداری دوبل) | برندیار',
+      en: 'Finance & Double-Entry Accounting | Brandyar',
+      fa: 'مدیریت چک صیادی و سامانه مؤدیان | برندیار',
     },
     description: {
-      en: 'Double-entry accounting and check management inside Brandyar.',
-      fa: 'مدیریت ۶ مرحله‌ای چک‌های صیادی، تولید شناسه ۲۲ کاراکتری استاندارد سامانه مؤدیان، کد اقتصادی، تقویم شمسی و چاپ فاکتور رسمی متصل به حسابداری دوبل برندیار.',
+      en: 'Integrated double-entry accounting, treasury, payment tracking, and tax-ready invoicing built directly into your Brandyar workspace.',
+      fa: 'مدیریت ۶ مرحله‌ای چک‌های صیادی، تولید شناسه ۲۲ کاراکتری سامانه مؤدیان، تقویم شمسی و چاپ فاکتور رسمی متصل به حسابداری دوبل برندیار.',
     },
     keywords: {
       en: 'Brandyar Finance, Double-Entry Accounting',
@@ -720,12 +720,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'module-global-invoicing': {
     title: {
-      en: 'PEPPOL BIS 3.0 UBL XML, ZATCA QR & Multi-Currency Invoicing | Brandyar',
-      fa: 'حسابداری و فاکتور رسمی برندیار',
+      en: 'PEPPOL XML, ZATCA QR & Global Invoicing | Brandyar',
+      fa: 'حسابداری چندارزی و فاکتور بین‌المللی | برندیار',
     },
     description: {
-      en: 'Generate PEPPOL BIS 3.0 (UBL 2.1 XML), EU VAT Reverse Charge, Saudi ZATCA TLV Base64 QR codes, and multi-currency invoices with automatic FX gain/loss and Stripe/PayPal payment links.',
-      fa: 'صدور فاکتور رسمی و حسابداری یکپارچه در برندیار.',
+      en: 'Issue PEPPOL BIS 3.0 UBL XML, EU Reverse Charge, and ZATCA Phase-1 QR invoices with multi-currency FX accounting and Stripe/PayPal links.',
+      fa: 'صدور فاکتور چندارزی، پشتیبانی از استانداردهای بین‌المللی و ثبت خودکار تسعیر ارز متصل به حسابداری دوبل یکپارچه در برندیار.',
     },
     keywords: {
       en: 'PEPPOL BIS 3.0 UBL 2.1 XML Software, Saudi ZATCA TLV QR Invoicing, EU VAT Reverse Charge Billing, UAE TRN Invoicing Software, Multi-Currency FX Gain Loss Accounting',
@@ -749,12 +749,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   // =========================================================================
   'solution-sales-teams': {
     title: {
-      en: 'CRM & Commission Software for Multi-Rep Sales Teams | Brandyar',
-      fa: 'نرم‌افزار CRM، مدیریت تیم فروش و پورسانت پلکانی | برندیار',
+      en: 'CRM & Commissions for Sales Teams | Brandyar',
+      fa: 'نرم‌افزار مدیریت تیم فروش و پورسانت | برندیار',
     },
     description: {
-      en: 'Give every sales rep a clean Kanban pipeline and server-enforced client privacy while automating flat, marginal, and non-marginal sales commission payroll.',
-      fa: 'مدیریت حرفه‌ای تیم فروش با تفکیک قطعی مشتریان هر کارشناس فروش در سطح سرور، برد کانبان فروش و محاسبه خودکار پورسانت پلکانی در فیش حقوقی.',
+      en: 'Give multi-rep sales teams 3-tier lead privacy, visual pipelines, 1-click quotes, and automatic tiered commission calculations.',
+      fa: 'مدیریت تیم فروش با تفکیک قطعی مشتریان هر کارشناس، قیف فروش کانبان، پیش‌فاکتور سریع و محاسبه خودکار پورسانت پلکانی در فیش حقوقی.',
     },
     keywords: {
       en: 'CRM for Sales Teams, Sales Rep Privacy CRM, Tiered Sales Commission Software, Multi-Rep Pipeline CRM, Sales Payroll Software',
@@ -774,12 +774,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'solution-wholesale': {
     title: {
-      en: 'Wholesale & Distribution ERP: Multi-Warehouse, POs & B2B Store | Brandyar',
-      fa: 'نرم‌افزار پخش و بازرگانی: انبار چندانباره، چک صیادی و فروش B2B | برندیار',
+      en: 'Wholesale & B2B Distribution ERP | Brandyar',
+      fa: 'نرم‌افزار شرکت پخش و عمده‌فروشی | برندیار',
     },
     description: {
-      en: 'Manage wholesale orders, multi-warehouse Stock Kardex, inter-warehouse transfers, supplier POs, double-entry accounting, and a B2B catalog storefront in one system.',
-      fa: 'مدیریت کامل شرکت‌های پخش و بازرگانی: انبارداری چندانباره، کاردکس کالا، حواله انتقال، دفتر چک صیادی، حسابداری دوبل و کاتالوگ سفارش‌گیری B2B.',
+      en: 'Unite multi-warehouse stock, B2B orders, partial deliveries, supplier purchasing, and double-entry accounting on Office LAN or Cloud.',
+      fa: 'مدیریت کامل پخش و بازرگانی: انبارداری چندانباره، کاردکس کالا، دفتر چک صیادی، حسابداری دوبل و ثبت سفارش عمده در یک سیستم یکپارچه.',
     },
     keywords: {
       en: 'Wholesale ERP Software, Distribution Inventory Management, B2B Wholesale Catalog Storefront, Multi-Warehouse Kardex Software, Supplier Purchase Order ERP',
@@ -799,12 +799,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'solution-agencies': {
     title: {
-      en: 'Agency & Service Firm Software: Projects, Contracts & Billing | Brandyar',
-      fa: 'نرم‌افزار مدیریت آژانس و شرکت خدماتی: پروژه، قرارداد و صورتحساب | برندیار',
+      en: 'Agency & Service Firm Management | Brandyar',
+      fa: 'نرم‌افزار مدیریت آژانس و شرکت خدماتی | برندیار',
     },
     description: {
-      en: 'Unite CRM proposals, Kanban/Timeline delivery projects, live billable timers, milestone contracts, double-entry accounting, and a self-service Client Portal.',
-      fa: 'اتصال کامل CRM، مدیریت پروژه، ثبت زمان کارکرد تیم، قراردادهای مرحله‌ای، فاکتور دوره‌ای، حسابداری دوبل و پورتال اختصاصی مشتریان در یک سیستم.',
+      en: 'Connect CRM, projects, retainer contracts, milestone billing, and double-entry accounting in one calm workspace with no unused clutter.',
+      fa: 'اتصال کامل CRM، مدیریت پروژه، زمان‌سنجی، قراردادهای مرحله‌ای، فاکتور دوره‌ای، حسابداری دوبل و پورتال مشتریان در یک فضای کاری ساده.',
     },
     keywords: {
       en: 'Agency Management Software, Milestone Contract Billing, Service Firm ERP, Client Portal Invoicing Software, Project Time Tracking and Accounting',
@@ -824,12 +824,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'solution-retail': {
     title: {
-      en: 'Retail & Online Store Software: 5-Theme Storefront & Live Stock | Brandyar',
-      fa: 'نرم‌افزار فروشگاه و خرده‌فروشی: فروشگاه آنلاین متصل به انبار و حسابداری | برندیار',
+      en: 'Retail & Online Store Operations | Brandyar',
+      fa: 'نرم‌افزار فروشگاه حضوری و آنلاین‌شاپ | برندیار',
     },
     description: {
-      en: 'Sell in-store and online from one shared inventory. Includes 5 built-in storefront themes, variant SKUs, Stripe & PayPal checkout, and automated double-entry accounting.',
-      fa: 'فروش حضوری و آنلاین روی یک موجودی مشترک. شامل فروشگاه‌ساز ۵ قالبه متصل به انبار، مدیریت تنوع رنگ و سایز، درگاه پرداخت زیبال و حسابداری دوبل خودکار.',
+      en: 'Sync in-store sales, multi-branch stock, a 5-theme online storefront, and double-entry accounting on one live inventory ledger.',
+      fa: 'فروش حضوری و آنلاین روی یک موجودی مشترک؛ شامل فروشگاه‌ساز ۵ قالبه، مدیریت تنوع رنگ و سایز، درگاه پرداخت زیبال و حسابداری دوبل خودکار.',
     },
     keywords: {
       en: 'Retail Management Software, Inventory-Synced Online Store, Multi-Variant SKU Inventory, Storefront and Accounting Software, Omnichannel Retail ERP',
@@ -853,12 +853,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   // =========================================================================
   'compare-spreadsheets': {
     title: {
-      en: 'Replace Excel & Spreadsheets with Unified CRM, Stock & Finance | Brandyar',
-      fa: 'جایگزین اکسل برای مدیریت فروش، انبارداری و حسابداری دوبل | برندیار',
+      en: 'Brandyar vs Excel & Spreadsheets | Business OS',
+      fa: 'جایگزین اکسل برای فروش، انبار و حسابداری | برندیار',
     },
     description: {
-      en: 'Outgrow fragile Excel sheets and Google Sheets. Move to Brandyar for live Stock Kardex, 3-level data scope privacy, and automatic double-entry accounting—starting free offline solo.',
-      fa: 'جایگزین حرفه‌ای اکسل برای مدیریت مشتریان، موجودی انبار، چک صیادی و حسابداری دوبل. شروع رایگان تک‌کاربره آفلاین روی دسکتاپ با امکان ارتقا به شبکه دفتر و ابری.',
+      en: 'Replace fragile spreadsheets with connected CRM, live inventory, and double-entry accounting. Start free offline with zero formula errors.',
+      fa: 'جایگزین دقیق اکسل برای مدیریت مشتریان، موجودی انبار، چک صیادی و حسابداری دوبل. رایگان روی دسکتاپ شروع کنید و خطاهای دستی را حذف کنید.',
     },
     keywords: {
       en: 'Excel Alternative for Small Business, Replace Spreadsheets for Inventory and Accounting, Move Off Excel CRM, Free Desktop Alternative to Excel ERP',
@@ -878,12 +878,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'compare-offline-vs-cloud': {
     title: {
-      en: 'Offline Desktop vs Cloud Business Software: Compare Editions | Brandyar',
-      fa: 'مقایسه نرم‌افزار آفلاین در برابر نرم‌افزار ابری (و انتقال دوطرفه) | برندیار',
+      en: 'Offline Desktop vs Cloud Software | Brandyar',
+      fa: 'مقایسه نرم‌افزار آفلاین، شبکه داخلی و ابری | برندیار',
     },
     description: {
-      en: 'Compare Offline Desktop & Office LAN vs Pro Cloud vs custom Enterprise. Brandyar gives you the same 14 modules across every deployment mode with two-way data transfer.',
-      fa: 'مقایسه کامل نسخه دسکتاپ آفلاین و شبکه داخلی دفتر با نسخه ابری و نصب اختصاصی. با قابلیت انتقال کامل و دوطرفه اطلاعات هر زمان که بخواهید.',
+      en: 'Compare Brandyar Start offline, Pro on Office LAN, and Cloud editions—identical interface with seamless migration as your team grows.',
+      fa: 'مقایسه شفاف نسخه دسکتاپ آفلاین، شبکه داخلی دفتر و نسخه ابری برندیار با امکان انتقال کامل و دوطرفه داده‌ها هر زمان که نیاز داشتید.',
     },
     keywords: {
       en: 'Offline vs Cloud ERP, Offline Desktop vs SaaS Accounting, Hybrid Offline and Cloud CRM, Office LAN Business Software Comparison',
@@ -903,12 +903,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'compare-wordpress-store': {
     title: {
-      en: 'Brandyar Storefront Comparison | Brandyar',
-      fa: 'مقایسه فروشگاه‌ساز برندیار با وردپرس و ووکامرس (متصل به انبار و حسابداری) | برندیار',
+      en: 'Brandyar Storefront vs Plugins | Brandyar',
+      fa: 'مقایسه فروشگاه‌ساز برندیار با وردپرس و ووکامرس',
     },
     description: {
-      en: 'Compare Brandyar native inventory-synced storefront.',
-      fa: 'چرا فروشگاه‌ساز بومی برندیار جایگزین بهتری از وردپرس و ووکامرس برای کسب‌وکارهای کالا محور است: اتصال مستقیم به انبار، حسابداری دوبل، درگاه زیبال و بدون دردسر افزونه.',
+      en: 'Compare Brandyar’s native inventory-synced storefront against plugin-heavy e-commerce setups that break stock and accounting sync.',
+      fa: 'چرا فروشگاه‌ساز بومی برندیار جایگزین بهتری از ووکامرس است: اتصال مستقیم به انبار، سند حسابداری دوبل، درگاه زیبال و بدون دردسر افزونه‌ها.',
     },
     keywords: {
       en: 'Brandyar Storefront',
@@ -928,12 +928,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'compare-all-in-one': {
     title: {
-      en: 'Unified Business Software vs Disconnected Apps | Brandyar',
-      fa: 'نرم‌افزار یکپارچه در برابر نرم‌افزارهای جداگانه CRM، انبار و حسابداری | برندیار',
+      en: 'All-in-One Platform vs Separate Apps | Brandyar',
+      fa: 'نرم‌افزار یکپارچه در برابر ابزارهای جدا | برندیار',
     },
     description: {
-      en: 'Compare unified operations against disconnected business apps.',
-      fa: 'مقایسه هزینه، سرعت و دقت یک پلتفرم یکپارچه مانند برندیار با استفاده از ۵ نرم‌افزار جداگانه برای CRM، انبارداری، حسابداری، پورسانت و فروشگاه اینترنتی.',
+      en: 'Compare the cost, speed, and accuracy of running one unified workspace versus stitching together separate CRM, inventory, and finance apps.',
+      fa: 'مقایسه هزینه، سرعت و دقت یک سیستم یکپارچه مانند برندیار با استفاده از چند نرم‌افزار جداگانه برای CRM، انبارداری، حسابداری و فروشگاه.',
     },
     keywords: {
       en: 'All-in-One Business Software',
@@ -953,12 +953,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'compare-odoo': {
     title: {
-      en: 'Brandyar vs Odoo: Offline Desktop, Simple Pricing & Fast Setup | Brandyar',
-      fa: 'مقایسه پلتفرم یکپارچه برندیار',
+      en: 'Brandyar vs Odoo | Faster Setup & Offline LAN',
+      fa: 'مقایسه برندیار با اودو | ساده‌تر و سریع‌تر',
     },
     description: {
-      en: 'Compare Brandyar vs Odoo across offline desktop & LAN freedom, predictable per-seat pricing, zero consultant overhead, built-in sales rep privacy, and commission payroll.',
-      fa: 'مقایسه قابلیت‌های یکپارچه پلتفرم برندیار.',
+      en: 'Compare Brandyar and Odoo on setup speed, native offline and Office LAN apps, transparent pricing, and 14 ready-to-use business modules.',
+      fa: 'مقایسه برندیار و اودو در سرعت راه‌اندازی، سادگی کاربری، پشتیبانی بومی از اجرای آفلاین و شبکه داخلی و تعرفه شفاف بدون هزینه پیاده‌سازی.',
     },
     keywords: {
       en: 'Brandyar vs Odoo, Odoo Alternative for Small Business, Offline ERP Alternative to Odoo, Simpler Odoo Alternative with Accounting and CRM',
@@ -978,12 +978,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'compare-zoho': {
     title: {
-      en: 'Brandyar vs Zoho One: One Workspace, Offline LAN & Double-Entry | Brandyar',
-      fa: 'مقایسه پلتفرم یکپارچه برندیار',
+      en: 'Brandyar vs Zoho One | One App, Offline & Cloud',
+      fa: 'مقایسه برندیار با زوهو | یکپارچه و آفلاین',
     },
     description: {
-      en: 'Compare Brandyar vs Zoho One. Get one unified workspace instead of 40 separate apps, native Offline Desktop & Office LAN mode, and real-time inventory-to-ledger sync.',
-      fa: 'مقایسه قابلیت‌های یکپارچه پلتفرم برندیار.',
+      en: 'Compare Brandyar’s single unified database and offline/LAN desktop editions against Zoho’s cloud-only bundle of separate applications.',
+      fa: 'مقایسه برندیار با مجموعه ابزارهای زوهو: یک پایگاه داده واحد به جای چند اپ جداگانه و امکان کار آفلاین و شبکه داخلی بدون اجبار ابری.',
     },
     keywords: {
       en: 'Brandyar vs Zoho, Zoho One Alternative, Offline Alternative to Zoho CRM and Books, Unified CRM and Accounting Software',
@@ -1007,12 +1007,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   // =========================================================================
   changelog: {
     title: {
-      en: 'Brandyar Changelog & Desktop Release Notes (Live Feed) | Brandyar',
-      fa: 'تاریخچه نسخه‌ها و تغییرات جدید برندیار (به‌روزرسانی زنده) | برندیار',
+      en: 'Changelog & Desktop Release Notes | Brandyar',
+      fa: 'تاریخچه نسخه‌ها و به‌روزرسانی‌ها | برندیار',
     },
     description: {
-      en: 'Follow live Brandyar Desktop releases from dl.brandyar.com alongside major platform updates across CRM, 12-part Double-Entry Accounting, Inventory, Storefront, and AI Copilot.',
-      fa: 'مشاهده آخرین نسخه زنده اپلیکیشن دسکتاپ برندیار و گزارش تغییرات و امکانات جدید در CRM، حسابداری دوبل، انبارداری، فروشگاه‌ساز و دستیار هوشمند.',
+      en: 'Track the latest Brandyar desktop release and product updates across CRM, accounting, inventory, storefront, automation, and AI tools.',
+      fa: 'مشاهده آخرین نسخه اپلیکیشن دسکتاپ برندیار و فهرست امکانات جدید در CRM، حسابداری دوبل، انبارداری، فروشگاه‌ساز و دستیار هوشمند.',
     },
     keywords: {
       en: 'Brandyar Changelog, Brandyar Release Notes, Brandyar Desktop Latest Version, Brandyar Product Updates',
@@ -1036,12 +1036,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   // =========================================================================
   security: {
     title: {
-      en: 'Security, Role Privacy & Offline Data Sovereignty | Brandyar',
-      fa: 'امنیت، تفکیک داده کارشناسان و مالکیت اطلاعات | برندیار',
+      en: 'Security, Role Privacy & Data Ownership | Brandyar',
+      fa: 'امنیت، سطح دسترسی و مالکیت داده‌ها | برندیار',
     },
     description: {
-      en: 'Server-enforced 3-level Row-Level Data Scope (own, department, or all), full audit trail, scoped API keys, and 100% offline desktop or self-hosted data sovereignty with zero cloud lock-in.',
-      fa: 'محدوده مشاهده داده ۳ سطحی (فقط خودش، دپارتمان خودش، کل سازمان) در سطح سرور، گزارش کامل تاریخچه تغییرات، کلیدهای API محدود و مالکیت ۱۰۰ درصدی داده با اجرای آفلاین، شبکه داخلی یا سرور اختصاصی.',
+      en: 'Protect customer and financial data with 3-tier sales privacy, role permissions, audit logs, and offline, LAN, or self-hosted ownership.',
+      fa: 'تفکیک ۳ سطحی داده کارشناسان فروش، تاریخچه کامل تغییرات، کلیدهای API محدود و مالکیت کامل اطلاعات در اجرای آفلاین، شبکه داخلی یا اختصاصی.',
     },
     keywords: {
       en: 'Business Software Security, 3-Level Row Level Data Scope, Department Scoped CRM, Offline Data Sovereignty, ERP Audit Trail, Scoped API Keys, Zero Cloud Lock-in',
@@ -1061,12 +1061,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'deploy-self-hosted': {
     title: {
-      en: 'Self-Hosted & Custom Enterprise ERP & CRM | Brandyar',
-      fa: 'استقرار سازمانی و اختصاصی (Self-Hosted) برندیار',
+      en: 'Self-Hosted & Enterprise Deployment | Brandyar',
+      fa: 'استقرار اختصاصی و سازمانی | برندیار',
     },
     description: {
-      en: 'Deploy Brandyar self-hosted on your own infrastructure or in any setup tailored to your organization. Full data ownership and flexible capacity for growing enterprises.',
-      fa: 'استقرار اختصاصی برندیار (Self-Hosted) روی زیرساخت شرکت یا هر مدل متناسب با نیاز سازمان شما، با مالکیت کامل داده و ظرفیت منعطف برای تیم‌های بزرگ.',
+      en: 'Deploy Brandyar on your own company servers with complete data sovereignty, custom security policies, guided onboarding, and flexible scale.',
+      fa: 'استقرار اختصاصی برندیار روی زیرساخت شرکت شما با مالکیت کامل داده‌ها، دسترسی سفارشی و ظرفیت منعطف برای تیم‌ها و سازمان‌های بزرگ.',
     },
     keywords: {
       en: 'Self-Hosted ERP, Self-Hosted CRM and Accounting, On-Premise Business Software, Custom Enterprise Deployment, Private Cloud CRM, Data Residency ERP',
@@ -1086,12 +1086,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'module-projects-contracts': {
     title: {
-      en: 'Project Management, 6-State Contracts & Milestone Billing | Brandyar',
-      fa: 'نرم‌افزار مدیریت پروژه، قرارداد ۶ مرحله‌ای و زمان‌سنجی | برندیار',
+      en: 'Projects, Contracts & Milestone Billing | Brandyar',
+      fa: 'نرم‌افزار مدیریت پروژه، قرارداد و زمان‌سنجی',
     },
     description: {
-      en: 'Connect CRM deals straight to Kanban, List, and Timeline projects, live billable timers, 6-state contracts, recurring retainers, and one-click milestone invoicing.',
-      fa: 'اتصال مستقیم فروش به مدیریت پروژه در نمای کانبان، فهرست و خط زمانی، زمان‌سنج زنده تسک‌ها، قرارداد ۶ وضعیتی، فاکتور دوره‌ای و صدور فاکتور مرحله‌ای با یک کلیک.',
+      en: 'Connect orders to delivery projects, tasks, recurring contracts, and milestone invoices with live project profitability in Brandyar.',
+      fa: 'اتصال فروش به مدیریت پروژه، زمان‌سنجی وظایف، قراردادهای ۶ مرحله‌ای و صدور فاکتور دوره‌ای یا مرحله‌ای مستقیم در یک محیط یکپارچه برندیار.',
     },
     keywords: {
       en: 'Project Management and Invoicing Software, Contract Milestone Billing, Agency Time Tracking and Accounting, Kanban Timeline ERP, Recurring Retainer Invoicing',
@@ -1111,12 +1111,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'module-sales-invoicing': {
     title: {
-      en: 'Hybrid Sales Orders, Quotes & Automatic Invoicing | Brandyar',
-      fa: 'نرم‌افزار سفارش فروش، پیش‌فاکتور و صدور فاکتور خودکار | برندیار',
+      en: 'Sales Orders, Quotes & Direct Invoicing | Brandyar',
+      fa: 'نرم‌افزار سفارش فروش، پیش‌فاکتور و فاکتور | برندیار',
     },
     description: {
-      en: 'Confirm one product and service order to automatically deduct inventory, open projects, issue invoices, record balanced double-entry journals, and compute sales commissions.',
-      fa: 'یک ثبت سفارش = پنج خروجی خودکار: کسر موجودی انبار، ساخت پروژه، صدور فاکتور رسمی، ثبت سند حسابداری دوبل تراز و محاسبه پورسانت فروشنده در یک کلیک.',
+      en: 'Create quotes, orders, and direct invoices with automatic stock reservations, double-entry postings, and Stripe or PayPal payment links.',
+      fa: 'صدور سریع پیش‌فاکتور، سفارش فروش و فاکتور مستقیم با کسر خودکار انبار، ساخت پروژه، ثبت سند حسابداری دوبل و محاسبه پورسانت در یک مرحله.',
     },
     keywords: {
       en: 'Sales Order and Invoicing Software, Hybrid Product and Service Invoicing, Quote to Cash Automation, Inventory Synced Invoicing, Credit Notes and Returns ERP',
@@ -1136,12 +1136,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'solution-international': {
     title: {
-      en: 'Multi-Currency ERP for International & Export Businesses (FX, PEPPOL, ZATCA) | Brandyar',
-      fa: 'راهکار جامع مدیریت کسب‌وکار برندیار',
+      en: 'International & Export ERP | FX & PEPPOL | Brandyar',
+      fa: 'راهکار کسب‌وکارهای بین‌المللی و صادرات | برندیار',
     },
     description: {
-      en: 'Built for cross-border agencies, exporters, and multi-region trading teams. Native multi-currency FX gain/loss accounting, EU PEPPOL BIS 3.0 XML, UAE TRN, Saudi ZATCA QR, Stripe & PayPal.',
-      fa: 'راهکار یکپارچه مدیریت فروش، انبار و حسابداری برندیار.',
+      en: 'Run cross-border sales with multi-currency accounting, PEPPOL BIS 3.0 XML, EU Reverse Charge, ZATCA QR, and global online payment links.',
+      fa: 'مدیریت فروش چندارزی، فاکتور بین‌المللی، تسعیر ارز و حسابداری یکپارچه برای شرکت‌های صادراتی و تیم‌های فعال در بازارهای جهانی.',
     },
     keywords: {
       en: 'Multi-Currency ERP for Small Business, Export Business Accounting Software, FX Gain Loss Double Entry, EU PEPPOL BIS 3.0 Software, Saudi ZATCA QR Invoicing, UAE TRN VAT ERP',
@@ -1165,12 +1165,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   // =========================================================================
   tools: {
     title: {
-      en: 'Free Online Business Calculators (Commission, VAT Invoice & SaaS Savings) | Brandyar',
-      fa: 'ابزارهای آنلاین رایگان کسب‌وکار (پورسانت، ارزش‌افزوده و صرفه‌جویی) | برندیار',
+      en: 'Free Online Business Calculators | Brandyar',
+      fa: 'ابزارهای آنلاین رایگان کسب‌وکار | برندیار',
     },
     description: {
-      en: 'Free browser-based business calculators with zero signup: model tiered sales commissions, compute multi-currency VAT and profit margin, and calculate SaaS stack consolidation savings.',
-      fa: 'محاسبه‌گرهای آنلاین و رایگان بدون نیاز به ثبت‌نام: محاسبه پورسانت پلکانی تیم فروش، مالیات ارزش‌افزوده و حاشیه سود فاکتور و برآورد صرفه‌جویی جایگزینی نرم‌افزارهای پراکنده.',
+      en: 'Free browser calculators with no sign-up: tiered sales commission, VAT and profit margin invoice calculator, and SaaS stack savings.',
+      fa: 'محاسبه‌گرهای آنلاین و رایگان بدون ثبت‌نام: محاسبه پورسانت پلکانی فروش، مالیات ارزش‌افزوده و حاشیه سود فاکتور و برآورد صرفه‌جویی هزینه.',
     },
     keywords: {
       en: 'Free Business Calculators, Tiered Sales Commission Calculator, VAT and Profit Margin Calculator, SaaS Savings Calculator, Free Accounting Utilities',
@@ -1189,12 +1189,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'tool-commission': {
     title: {
-      en: 'Free Tiered Sales Commission Calculator (Flat, Marginal & Non-Marginal) | Brandyar',
-      fa: 'محاسبه‌گر آنلاین پورسانت پلکانی فروش و حقوق کارشناسان | برندیار',
+      en: 'Free Tiered Sales Commission Calculator | Brandyar',
+      fa: 'محاسبه‌گر آنلاین پورسانت پلکانی فروش | برندیار',
     },
     description: {
-      en: 'Calculate sales rep payouts across Flat, Marginal (progressive), and Non-Marginal (cliff) commission tiers with base salary, advances, and an itemized payslip preview.',
-      fa: 'محاسبه دقیق پورسانت کارشناسان فروش با سه روش نرخ ثابت، پلکانی تصاعدی و کل فروش همراه با حقوق پایه، کسر مساعده و پیش‌نمایش فیش حقوقی.',
+      en: 'Calculate flat, marginal tiered, and retro-tiered sales rep commissions with base salary, draws, and instant pay breakdown online.',
+      fa: 'محاسبه دقیق پورسانت کارشناسان فروش به روش ثابت، پلکانی تصاعدی و کل فروش همراه با حقوق پایه، کسر مساعده و پیش‌نمایش فیش حقوقی.',
     },
     keywords: {
       en: 'Tiered Sales Commission Calculator, Marginal vs Non-Marginal Commission, Sales Rep Payout Calculator, Commission Payroll Tool',
@@ -1214,12 +1214,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'tool-invoice-vat': {
     title: {
-      en: 'Free VAT, Profit Margin & Multi-Currency Invoice Calculator | Brandyar',
-      fa: 'محاسبه‌گر آنلاین مالیات ارزش‌افزوده، فاکتور رسمی و حاشیه سود | برندیار',
+      en: 'Free Invoice VAT & Profit Margin Calculator | Brandyar',
+      fa: 'محاسبه‌گر مالیات ارزش‌افزوده و سود فاکتور | برندیار',
     },
     description: {
-      en: 'Calculate forward or reverse VAT (EU, UK, KSA 15%, UAE 5%), line-item discounts, markup, and gross profit margin across USD, EUR, GBP, AED, and SAR.',
-      fa: 'محاسبه مستقیم و معکوس مالیات بر ارزش‌افزوده ۱۰ درصد، تخفیف ردیفی، بهای تمام‌شده و حاشیه سود واقعی فاکتورهای چندقلمی.',
+      en: 'Calculate net, gross, VAT, line discounts, markup, and real profit margin on multi-item invoices with regional European and global rates.',
+      fa: 'محاسبه مستقیم و معکوس مالیات ارزش‌افزوده، تخفیف ردیفی، بهای تمام‌شده و حاشیه سود واقعی فاکتورهای چندقلمی به‌صورت رایگان و آنلاین.',
     },
     keywords: {
       en: 'Free VAT Calculator, Reverse VAT Calculator, Profit Margin and Markup Calculator, Multi-Currency Invoice Calculator',
@@ -1239,12 +1239,12 @@ export const ROUTE_SEO: Record<RouteId, RouteSeoEntry> = {
   },
   'tool-stack-savings': {
     title: {
-      en: 'SaaS Stack Consolidation & Annual Savings Calculator | Brandyar',
-      fa: 'محاسبه‌گر صرفه‌جویی جایگزینی نرم‌افزارهای پراکنده با برندیار | برندیار',
+      en: 'Free SaaS Stack Savings Calculator | Brandyar',
+      fa: 'محاسبه‌گر صرفه‌جویی جایگزینی نرم‌افزارها | برندیار',
     },
     description: {
-      en: 'Compare your annual spend across separate CRM, accounting, inventory, storefront, and project subscriptions against Brandyar Start Desktop and Pro Cloud.',
-      fa: 'برآورد هزینه سالانه اشتراک‌های جداگانه CRM، حسابداری، انبارداری و فروشگاه‌ساز در برابر یکپارچه‌سازی در برندیار و صرفه‌جویی زمان تیم.',
+      en: 'Estimate how much your team saves per year in subscription fees and manual reconciliation hours by consolidating separate tools into Brandyar.',
+      fa: 'برآورد هزینه سالانه اشتراک‌های جداگانه CRM، حسابداری، انبارداری و فروشگاه‌ساز و مقایسه آن با یکپارچه‌سازی در برندیار به‌صورت آنلاین.',
     },
     keywords: {
       en: 'SaaS Savings Calculator, Software Consolidation ROI Calculator, CRM and Accounting Cost Comparison',

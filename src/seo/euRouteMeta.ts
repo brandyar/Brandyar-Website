@@ -132,7 +132,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Automatisierung',
     },
     it: {
-      title: 'Automazione Brandyar – 5 trigger, webhook e registro esecuzioni',
+      title: 'Automazione Brandyar – 5 trigger, webhook e cronologia',
       description:
         'Automatizza i passaggi ripetitivi con 5 eventi operativi, 3 azioni, webhook verso n8n e Zapier, test in 1 clic e cronologia completa.',
       keywords:
@@ -283,7 +283,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Per esigenza',
     },
     es: {
-      title: 'Soluciones Brandyar por necesidad – Privacidad, LAN y Finanzas',
+      title: 'Soluciones por necesidad – Privacidad, LAN y Finanzas',
       description:
         'Resuelve cuellos de botella reales: privacidad en 3 niveles, trabajo offline y LAN, partida doble en 12 herramientas, factura directa y tienda online.',
       keywords:
@@ -331,7 +331,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   'docs-documentation': {
     de: {
-      title: 'Brandyar Einrichtung & Handbuch – Desktop, LAN, Cloud & Rollen',
+      title: 'Brandyar Handbuch – Desktop, LAN, Cloud & Rollen',
       description:
         'Schritt-für-Schritt-Anleitungen für Desktop-Start, Büronetzwerk (Pro LAN), Datenübertragung zwischen Desktop und Cloud sowie 3-stufige Rollenrechte.',
       keywords:
@@ -403,7 +403,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
     de: {
       title: 'Brandyar Preise – Start kostenlos, Pro (LAN) & Cloud ab 27 €',
       description:
-        'Klare Preise in Euro: Start dauerhaft kostenlos (1 Nutzer), Pro (LAN) für 10–25 Nutzer ab 27 €/Monat, Cloud bis 500 Nutzer ab 45 €/Monat. 2 Monate gratis jährlich.',
+        'Klare Euro-Preise: Start gratis (1 Nutzer), Pro (LAN, 10–25) ab 27 €/Monat, Cloud (bis 500) ab 45 €/Monat. 2 Monate gratis jährlich.',
       keywords:
         'Brandyar Preise, kostenlose ERP Software, Pro LAN Lizenz, Cloud ERP Preise Euro, Self-Hosted Enterprise, Teamrechner',
       h1: 'Kostenlos lokal starten. Flexibel mit Ihrem Team wachsen.',
@@ -414,7 +414,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
     it: {
       title: 'Prezzi Brandyar – Start gratis, Pro (LAN) e Cloud da 27 €',
       description:
-        'Prezzi chiari in euro: Start gratis per sempre (1 utente), Pro (LAN) 10–25 utenti da 27 €/mese, Cloud fino a 500 utenti da 45 €/mese. 2 mesi gratis con piano annuale.',
+        'Prezzi chiari in euro: Start gratis (1 utente), Pro (LAN, 10–25) da 27 €/mese, Cloud (fino a 500) da 45 €/mese. 2 mesi gratis annuale.',
       keywords:
         'prezzi Brandyar, gestionale gratis, licenza Pro LAN, prezzi Cloud ERP euro, Self-Hosted Enterprise, calcolatore utenti',
       h1: 'Inizia gratis sul tuo computer. Passa a LAN o Cloud quando cresci.',
@@ -423,9 +423,9 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Prezzi',
     },
     es: {
-      title: 'Precios Brandyar – Start gratis, Pro (LAN) y Cloud desde 27 €',
+      title: 'Precios Brandyar – Start gratis, Pro LAN y Cloud',
       description:
-        'Precios claros en euros: Start gratis para siempre (1 usuario), Pro (LAN) 10–25 usuarios desde 27 €/mes, Cloud hasta 500 usuarios desde 45 €/mes. 2 meses gratis anual.',
+        'Precios en euros: Start gratis (1 usuario), Pro (LAN, 10–25) desde 27 €/mes, Cloud (hasta 500) desde 45 €/mes. 2 meses gratis anual.',
       keywords:
         'precios Brandyar, ERP gratis escritorio, licencia Pro LAN, precios Cloud ERP euros, Self-Hosted Enterprise, calculadora usuarios',
       h1: 'Empieza gratis en tu equipo. Crece a LAN o Cloud a tu ritmo.',
@@ -447,7 +447,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Über uns',
     },
     it: {
-      title: 'Chi siamo – Brandyar, software aziendale con controllo dei dati',
+      title: 'Chi siamo – Brandyar, gestionale e controllo dei dati',
       description:
         'Scopri perché abbiamo creato Brandyar: un’interfaccia pulita unita a vera contabilità in partita doppia, lavoro offline e piena proprietà dei dati.',
       keywords:
@@ -458,7 +458,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Chi siamo',
     },
     es: {
-      title: 'Sobre Brandyar – Software empresarial claro y soberanía de datos',
+      title: 'Sobre Brandyar – Software empresarial y soberanía',
       description:
         'Conoce por qué creamos Brandyar: una interfaz clara respaldada por contabilidad real de partida doble, uso sin conexión y control total de tus datos.',
       keywords:
@@ -608,7 +608,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   tools: {
     de: {
-      title: 'Kostenlose Business-Rechner – Provision, MwSt. & SaaS-Ersparnis',
+      title: 'Kostenlose Business-Rechner – Provision & MwSt. | Brandyar',
       description:
         'Drei kostenlose Online-Rechner ohne Anmeldung: Vertriebsprovisionen (gestaffelt), Rechnungs- & MwSt.-Rechner sowie Software-Kostenrechner.',
       keywords:
@@ -678,7 +678,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   'tool-invoice-vat': {
     de: {
-      title: 'Rechnungs-, MwSt.- & Margenrechner – Netto, Brutto & Aufschlag',
+      title: 'Rechnungs-, MwSt.- & Margenrechner | Brandyar',
       description:
         'Berechnen Sie Rechnungspositionen, Mehrwertsteuer (inklusive oder exklusive), Rabatte, Bruttomarge und Aufschlag direkt im Browser.',
       keywords:
@@ -713,7 +713,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   'tool-stack-savings': {
     de: {
-      title: 'SaaS-Kostenrechner – Was sparen Sie durch ein Komplettsystem?',
+      title: 'SaaS-Kostenrechner – Ersparnis im Komplettsystem',
       description:
         'Vergleichen Sie Ihre laufenden Ausgaben für getrennte CRM-, Buchhaltungs-, Lager- und Shop-Tools mit einem einheitlichen Brandyar-Tarif.',
       keywords:
@@ -724,7 +724,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'SaaS-Sparrechner',
     },
     it: {
-      title: 'Calcolatore Risparmio SaaS – Unifica gli abbonamenti aziendali',
+      title: 'Calcolatore Risparmio SaaS – Unifica gli abbonamenti',
       description:
         'Confronta il costo annuo di CRM, contabilità, magazzino, progetti ed e-commerce separati rispetto a un unico piano Brandyar.',
       keywords:
@@ -783,7 +783,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   'free-crm': {
     de: {
-      title: 'Kostenloses Offline-CRM – Kundenakte, Pipeline & Wiedervorlagen',
+      title: 'Kostenloses Offline-CRM – Kundenakte & Pipeline | Brandyar',
       description:
         'Verwalten Sie Kontakte, Verkaufschancen, Kanban-Pipeline und Erinnerungen dauerhaft kostenlos lokal auf Ihrem PC – ohne Kontaktlimit.',
       keywords:
@@ -864,7 +864,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Kostenlose Lagerverwaltung',
     },
     it: {
-      title: 'Gestionale Magazzino Gratis – Articoli, Varianti e Multi-Sede',
+      title: 'Gestionale Magazzino Gratis Multi-Sede | Brandyar',
       description:
         'Gestisci articoli illimitati, varianti, più magazzini, movimenti di carico/scarico e ordini fornitori gratis offline sul tuo computer.',
       keywords:
@@ -888,7 +888,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   'module-crm': {
     de: {
-      title: 'CRM & Vertriebspipeline – Kundenakte 360° & 3-Stufen-Datenschutz',
+      title: 'CRM & Vertriebspipeline mit Datenschutz | Brandyar',
       description:
         'Kundenakte 360°, editierbarer Kundenwert (LTV), Kanban-Pipeline, Aufgaben & Kalender sowie serverseitiger 3-Stufen-Datenschutz (eigen, Abteilung, alle).',
       keywords:
@@ -899,7 +899,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'CRM & Vertrieb',
     },
     it: {
-      title: 'CRM e Pipeline Vendite – Anagrafica 360° e Privacy a 3 Livelli',
+      title: 'CRM e Pipeline Vendite con Privacy 3 Livelli | Brandyar',
       description:
         'Scheda cliente 360°, valore cliente (LTV) modificabile, pipeline Kanban, attività e visibilità dati su 3 livelli (personale, reparto, azienda).',
       keywords:
@@ -910,7 +910,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'CRM e Vendite',
     },
     es: {
-      title: 'CRM y Embudo de Ventas – Ficha 360° y Privacidad en 3 Niveles',
+      title: 'CRM y Embudo con Privacidad en 3 Niveles | Brandyar',
       description:
         'Ficha de cliente 360°, valor del cliente (LTV) editable, embudo Kanban, tareas y permisos en 3 niveles (propios, departamento o toda la empresa).',
       keywords:
@@ -969,7 +969,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Buchhaltung & Finanzen',
     },
     it: {
-      title: 'Contabilità in Partita Doppia – 12 Strumenti, Bilancio e Cassa',
+      title: 'Contabilità in Partita Doppia e Bilancio | Brandyar',
       description:
         'Vera contabilità in partita doppia: fatture, tesoreria banca/cassa/POS, scadenziario, piano dei conti, libro mastro, conto economico e stato patrimoniale.',
       keywords:
@@ -1004,7 +1004,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Lager & Einkauf',
     },
     it: {
-      title: 'Gestione Magazzino Multi-Sede, Varianti e Acquisti – Brandyar',
+      title: 'Gestione Magazzino Multi-Sede e Varianti | Brandyar',
       description:
         'Gestisci catalogo, varianti, più magazzini, trasferimenti interni, avvisi scorte basse, movimenti di magazzino e ordini fornitori.',
       keywords:
@@ -1098,7 +1098,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   'module-storefront': {
     de: {
-      title: 'Online-Shop (5 Themes) & Kundenportal ohne Plugins – Brandyar',
+      title: 'Online-Shop (5 Themes) & Kundenportal | Brandyar',
       description:
         'Starten Sie Ihren Online-Shop mit 5 fertigen Themes auf eigener Domain – direkt mit Ihrem Lager und der Buchhaltung synchronisiert, inklusive Kundenportal.',
       keywords:
@@ -1109,7 +1109,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Online-Shop',
     },
     it: {
-      title: 'Negozio Online (5 Temi) e Portale Clienti Integrato – Brandyar',
+      title: 'Negozio Online (5 Temi) e Portale Clienti | Brandyar',
       description:
         'Apri il tuo e-commerce sul tuo dominio con 5 temi pronti, senza plugin: giacenze sincronizzate al magazzino, contabilità automatica e Portale Clienti.',
       keywords:
@@ -1133,7 +1133,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   'module-offline-lan': {
     de: {
-      title: 'Offline Desktop-ERP & Büronetzwerk (LAN) ohne Internet – Brandyar',
+      title: 'Offline Desktop & Büronetzwerk (LAN) ERP | Brandyar',
       description:
         'Arbeiten Sie 100 % offline mit Start (1 Nutzer kostenlos) oder im Team über Ihr Büronetzwerk mit Pro (LAN) für 10–25 Nutzer und Live-Synchronisation.',
       keywords:
@@ -1155,7 +1155,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Desktop e LAN',
     },
     es: {
-      title: 'ERP Offline de Escritorio y Red Local de Oficina (LAN) – Brandyar',
+      title: 'ERP Offline de Escritorio y Red Local (LAN) | Brandyar',
       description:
         'Trabaja 100 % sin conexión con Start (1 usuario gratis) o en equipo sobre la red local con Pro (LAN) de 10 a 25 usuarios con sincronización en vivo.',
       keywords:
@@ -1203,7 +1203,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   security: {
     de: {
-      title: 'Sicherheit, 3-Stufen-Datenschutz & volle Datenhoheit – Brandyar',
+      title: 'Sicherheit, Datenschutz & Datenhoheit | Brandyar',
       description:
         'Serverseitige 3-Stufen-Zugriffsrechte (eigen, Abteilung, Unternehmen), lückenloses Audit-Log, lokale Backups und freier Datenexport jederzeit.',
       keywords:
@@ -1214,7 +1214,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Sicherheit & Datenschutz',
     },
     it: {
-      title: 'Sicurezza, Privacy a 3 Livelli e Proprietà dei Dati – Brandyar',
+      title: 'Sicurezza, Privacy e Sovranità dei Dati | Brandyar',
       description:
         'Permessi lato server su 3 livelli (personale, reparto, azienda), registro di audit completo, backup locali e pieno controllo dei tuoi dati.',
       keywords:
@@ -1225,7 +1225,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Sicurezza e Privacy',
     },
     es: {
-      title: 'Seguridad, Privacidad en 3 Niveles y Soberanía de Datos – Brandyar',
+      title: 'Seguridad, Privacidad y Soberanía de Datos | Brandyar',
       description:
         'Permisos aplicados en servidor en 3 niveles (propios, departamento, empresa), registro de auditoría completo, copias locales y exportación libre.',
       keywords:
@@ -1238,9 +1238,9 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   'deploy-self-hosted': {
     de: {
-      title: 'Self-Hosted & Enterprise – Betrieb auf Ihrer eigenen Infrastruktur',
+      title: 'Self-Hosted & Enterprise auf eigenen Servern | Brandyar',
       description:
-        'Betreiben Sie Brandyar auf Ihren eigenen Servern oder in einer maßgeschneiderten Unternehmensumgebung – mit persönlicher Einführung und individuellen Konditionen.',
+        'Betreiben Sie Brandyar auf Ihren eigenen Servern oder in Ihrer Unternehmensumgebung – mit persönlicher Einführung und individuellen Konditionen.',
       keywords:
         'Self-Hosted ERP, On-Premise Business Software, Enterprise Bereitstellung, eigene Server Infrastruktur',
       h1: 'Self-Hosted auf Ihren Servern oder exakt nach Ihren Anforderungen.',
@@ -1249,7 +1249,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Self-Hosted & Enterprise',
     },
     it: {
-      title: 'Self-Hosted ed Enterprise – Brandyar sui tuoi server dedicati',
+      title: 'Self-Hosted & Enterprise sui tuoi server | Brandyar',
       description:
         'Installa Brandyar sulla tua infrastruttura o in un modello dedicato su misura per la tua organizzazione, con supporto diretto e condizioni personalizzate.',
       keywords:
@@ -1260,7 +1260,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Self-Hosted ed Enterprise',
     },
     es: {
-      title: 'Self-Hosted y Enterprise – Brandyar en tus propios servidores',
+      title: 'Self-Hosted & Enterprise en tus servidores | Brandyar',
       description:
         'Despliega Brandyar en tu propia infraestructura o en el formato que necesite tu organización, con acompañamiento dedicado y condiciones a medida.',
       keywords:
@@ -1273,7 +1273,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   'solution-sales-teams': {
     de: {
-      title: 'Brandyar für Vertriebsteams – Pipeline, Datenschutz & Provisionen',
+      title: 'CRM & Provisionen für Vertriebsteams | Brandyar',
       description:
         'Trennen Sie Kundendaten sauber pro Mitarbeiter oder Abteilung, verfolgen Sie Wiedervorlagen im Kalender und rechnen Sie Provisionen automatisch ab.',
       keywords:
@@ -1284,7 +1284,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Für Vertriebsteams',
     },
     it: {
-      title: 'Brandyar per Team Commerciali – Pipeline, Privacy e Provvigioni',
+      title: 'CRM e Provvigioni per Team Commerciali | Brandyar',
       description:
         'Separa i clienti per venditore o reparto, gestisci i follow-up dal calendario e calcola le provvigioni a scaglioni dagli ordini confermati.',
       keywords:
@@ -1295,7 +1295,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Per team vendita',
     },
     es: {
-      title: 'Brandyar para Equipos de Ventas – Embudo, Privacidad y Comisiones',
+      title: 'CRM y Comisiones para Equipos de Ventas | Brandyar',
       description:
         'Separa carteras por comercial o departamento, organiza seguimientos en el calendario y calcula comisiones escalonadas desde los pedidos.',
       keywords:
@@ -1308,7 +1308,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   'solution-wholesale': {
     de: {
-      title: 'Brandyar für Großhandel & B2B – Mehrlager, Katalog & Buchhaltung',
+      title: 'ERP für Großhandel & B2B – Mehrlager & Fibu | Brandyar',
       description:
         'Steuern Sie mehrere Lager, Lieferantenbestellungen, B2B-Bestellkatalog, Teilzahlungen und doppelte Buchführung in einer schnellen Plattform.',
       keywords:
@@ -1343,7 +1343,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   'solution-agencies': {
     de: {
-      title: 'Brandyar für Agenturen & Dienstleister – Projekte, Zeit & Verträge',
+      title: 'Software für Agenturen – Projekte & Verträge | Brandyar',
       description:
         'Von Anfrage und Angebot über Projektboard, Zeiterfassung und Retainer-Verträge bis zur Direktrechnung – alles für Dienstleistungsteams.',
       keywords:
@@ -1365,7 +1365,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Per agenzie',
     },
     es: {
-      title: 'Brandyar para Agencias y Servicios – Proyectos, Horas y Contratos',
+      title: 'Software para Agencias – Proyectos y Contratos | Brandyar',
       description:
         'Del presupuesto a la entrega: tablero de proyectos, horas facturables, contratos por hitos y facturas directas sin necesidad de catálogo.',
       keywords:
@@ -1378,7 +1378,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   'solution-retail': {
     de: {
-      title: 'Brandyar für Einzelhandel & Shops – Bestand, Kasse & Online-Shop',
+      title: 'ERP für Einzelhandel & Online-Shop | Brandyar',
       description:
         'Halten Sie Ladenbestand und Online-Shop automatisch synchron – inklusive Varianten, Kassenbuch, Retouren und sofortiger Gewinnauswertung.',
       keywords:
@@ -1389,7 +1389,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Für Einzelhandel',
     },
     it: {
-      title: 'Brandyar per Retail e Negozi – Magazzino e Shop Sincronizzati',
+      title: 'Gestionale Negozi e Shop Sincronizzati | Brandyar',
       description:
         'Mantieni allineati punto vendita e negozio online con un unico inventario: varianti, prima nota POS, resi e margini sempre aggiornati.',
       keywords:
@@ -1400,7 +1400,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Per retail e negozi',
     },
     es: {
-      title: 'Brandyar para Retail y Tiendas – Stock y Tienda Online Unidos',
+      title: 'Software para Tiendas y Ecommerce Unidos | Brandyar',
       description:
         'Sincroniza tu tienda física y tu tienda online sobre un mismo stock: variantes, caja/TPV, devoluciones y márgenes al día.',
       keywords:
@@ -1413,7 +1413,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   'solution-international': {
     de: {
-      title: 'Brandyar für Export & internationale Firmen – FX, PEPPOL & USt.',
+      title: 'ERP für Export & internationale Firmen | Brandyar',
       description:
         'Fakturieren Sie grenzüberschreitend in mehreren Währungen mit automatischen Kursdifferenzen, PEPPOL UBL XML, EU Reverse Charge und Stripe/PayPal.',
       keywords:
@@ -1424,7 +1424,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'International & Export',
     },
     it: {
-      title: 'Brandyar per Aziende Internazionali ed Export – Multivaluta e PEPPOL',
+      title: 'ERP per Export e Aziende Internazionali | Brandyar',
       description:
         'Gestisci vendite internazionali in più valute con calcolo cambi automatico, PEPPOL UBL XML, Reverse Charge UE e pagamenti Stripe o PayPal.',
       keywords:
@@ -1470,7 +1470,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Sostituire Excel',
     },
     es: {
-      title: 'Brandyar vs Excel y Hojas de Cálculo – Adiós a datos duplicados',
+      title: 'Brandyar vs Excel y Hojas de Cálculo | Business OS',
       description:
         'Por qué los equipos dejan hojas de cálculo frágiles por Brandyar: un solo registro actualiza inventario, facturas, contabilidad y permisos.',
       keywords:
@@ -1483,7 +1483,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   'compare-offline-vs-cloud': {
     de: {
-      title: 'Offline Desktop vs. Cloud ERP – Warum Brandyar beides vereint',
+      title: 'Offline Desktop vs. Cloud ERP im Vergleich | Brandyar',
       description:
         'Vergleichen Sie Offline-Betrieb, Büronetzwerk (LAN) und Cloud – und erfahren Sie, wie Sie bei Brandyar jederzeit frei zwischen beiden wechseln.',
       keywords:
@@ -1518,7 +1518,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   'compare-odoo': {
     de: {
-      title: 'Brandyar vs. Odoo – Schneller Start, Offline-App & klare Preise',
+      title: 'Brandyar vs. Odoo – Schneller Start & Offline-App',
       description:
         'Ehrlicher Vergleich zwischen Brandyar und Odoo: keine Modul-Aufpreise, echte Offline- & LAN-Desktop-App, schnellere Einrichtung und transparente Preise.',
       keywords:
@@ -1575,7 +1575,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
       breadcrumb: 'Brandyar vs Zoho',
     },
     es: {
-      title: 'Brandyar vs Zoho – Un solo sistema en lugar de apps separadas',
+      title: 'Brandyar vs Zoho – Un sistema en lugar de 40 apps',
       description:
         'Comparativa entre Brandyar y Zoho: un único modelo de datos para CRM, inventario y contabilidad sin integraciones frágiles, más modo offline y LAN.',
       keywords:
