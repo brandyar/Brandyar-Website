@@ -51,11 +51,11 @@ const DL = {
     es: 'App de escritorio rápida y offline para tu ordenador.',
   },
   sub: {
-    fa: 'پلن شروع برای ۱ کاربر روی یک سیستم همیشه رایگان است. وقتی تیم شما به ۱۰ تا ۲۵ نفر رسید، با لایسنس پرو LAN روی شبکه دفتر هم‌زمان کار کنید.',
-    en: 'Start is free forever for 1 user on one computer. When your team needs Office LAN sharing, activate a monthly or annual Pro (LAN) license for 10 to 25 seats.',
-    de: 'Start ist dauerhaft kostenlos für 1 Benutzer auf einem Computer. Für Teams von 10 bis 25 Personen im Büronetzwerk aktivieren Sie einfach eine Pro (LAN)-Lizenz.',
-    it: 'Start è gratis per sempre per 1 utente su un computer. Quando il team cresce fino a 25 persone in ufficio, attiva una licenza Pro (LAN) mensile o annuale.',
-    es: 'Start es gratis para siempre para 1 usuario en un ordenador. Cuando tu equipo crezca de 10 a 25 personas en oficina, activa una licencia Pro (LAN).',
+    fa: 'پلن شروع برای ۱ کاربر روی یک سیستم همیشه رایگان است. وقتی تیم شما به ۱۰ تا ۲۵ نفر رسید، با خرید لایسنس دائمی پرو LAN روی شبکه دفتر هم‌زمان کار کنید.',
+    en: 'Start is free forever for 1 user on one computer. When your team needs Office LAN sharing, buy a one-time perpetual Pro (LAN) license for 10 to 25 seats.',
+    de: 'Start ist dauerhaft kostenlos für 1 Benutzer auf einem Computer. Für Teams von 10 bis 25 Personen im Büronetzwerk gibt es die dauerhafte Pro (LAN)-Lizenz als Einmalzahlung.',
+    it: 'Start è gratis per sempre per 1 utente su un computer. Quando il team cresce fino a 25 persone in ufficio, acquista la licenza perpetua Pro (LAN).',
+    es: 'Start es gratis para siempre para 1 usuario en un ordenador. Cuando tu equipo crezca de 10 a 25 personas en oficina, compra la licencia perpetua Pro (LAN).',
   },
   allFiles: {
     fa: 'آرشیو کامل انتشار',
@@ -116,11 +116,11 @@ const DL = {
     es: 'Guarda los datos en tu ordenador sin necesidad de instalar un servidor aparte.',
   },
   pt2: {
-    fa: 'همکاری هم‌زمان ۱۰ تا ۲۵ نفر روی وای‌فای یا شبکه دفتر با لایسنس ماهانه یا سالانه پرو LAN.',
-    en: 'Collaborate over office Wi-Fi or LAN for 10 to 25 seats with a signed monthly or annual Pro (LAN) license.',
-    de: 'Arbeiten Sie mit 10 bis 25 Kollegen live über Büro-WLAN oder LAN mit einer Pro (LAN)-Lizenz.',
-    it: 'Collabora con 10–25 colleghi su Wi-Fi o rete LAN aziendale con una licenza Pro (LAN).',
-    es: 'Colabora con 10 a 25 compañeros en Wi-Fi o red LAN con una licencia mensual o anual Pro (LAN).',
+    fa: 'همکاری هم‌زمان ۱۰ تا ۲۵ نفر روی شبکه دفتر با لایسنس دائمی یک‌بار پرداخت پرو LAN (۱ سال آپدیت رایگان، تمدید اختیاری ۲۵٪).',
+    en: 'Collaborate over office Wi-Fi or LAN for 10 to 25 seats with a perpetual one-time Pro (LAN) license (1 yr free updates, optional 25% renewal).',
+    de: 'Arbeiten Sie mit 10 bis 25 Kollegen live über Büro-WLAN oder LAN mit einer dauerhaften Pro (LAN)-Lizenz (1 Jahr Updates inkl., optional 25 %).',
+    it: 'Collabora con 10–25 colleghi su Wi-Fi o rete LAN con una licenza perpetua Pro (LAN) (1 anno di aggiornamenti incl., rinnovo opzionale 25%).',
+    es: 'Colabora con 10 a 25 compañeros en red LAN con una licencia perpetua Pro (LAN) (1 año de actualizaciones incl., opcional 25 %).',
   },
   pt3: {
     fa: 'پشتیبان‌گیری در هر زمان و انتقال کامل اطلاعات بین دسکتاپ و کلود.',

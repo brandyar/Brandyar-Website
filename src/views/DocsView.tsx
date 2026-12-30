@@ -56,10 +56,10 @@ const GUIDES_BY_LOCALE: Record<SupportedLocale, GuideEntry[]> = {
     {
       num: '۰۲.',
       title: 'اشتراک‌گذاری روی شبکه داخلی دفتر — پرو LAN',
-      body: 'با فعال کردن لایسنس ماهانه یا سالانه پرو LAN و روشن کردن حالت میزبان شبکه روی یکی از کامپیوترهای دفتر، ۱۰ تا ۲۵ همکار روی وای‌فای یا شبکه داخلی دفتر به‌صورت زنده با هم کار می‌کنند.',
+      body: 'با خرید یک‌بار و دائمی لایسنس پرو LAN و روشن کردن حالت میزبان شبکه روی یکی از کامپیوترهای دفتر، ۱۰ تا ۲۵ همکار روی وای‌فای یا شبکه داخلی دفتر به‌صورت زنده با هم کار می‌کنند.',
       points: [
         'هیچ بخشی از اطلاعات مالی و مشتریان از شبکه داخلی دفتر خارج نمی‌شود',
-        '۱۴ روز دوره تنفس پس از سررسید؛ بدون قفل یا حذف شدن دیتا پس از انقضا',
+        'شامل ۱ سال آپدیت و پشتیبانی رایگان · تمدید اختیاری سالانه ۲۵٪؛ بدون قفل‌شدن برنامه حتی در صورت عدم تمدید',
       ],
     },
     {
@@ -104,10 +104,10 @@ const GUIDES_BY_LOCALE: Record<SupportedLocale, GuideEntry[]> = {
     {
       num: '02.',
       title: 'Activate Office LAN — Pro (LAN)',
-      body: 'Activate a signed monthly or annual Ed25519 local license key (BYL1...) and enable Host Mode on one workstation. Between 10 and 25 teammates connect over office Wi-Fi or Ethernet with real-time multi-user sync.',
+      body: 'Activate a one-time perpetual Pro (LAN) license key and enable Host Mode on one workstation. Between 10 and 25 teammates connect over office Wi-Fi or Ethernet with real-time multi-user sync.',
       points: [
         'Zero operational data ever leaves your physical building',
-        '14-day grace period on expiry; data is never locked or deleted',
+        'Includes 1 year free updates & support · optional 25%/yr renewal; never locks if you do not renew',
       ],
     },
     {
@@ -152,10 +152,10 @@ const GUIDES_BY_LOCALE: Record<SupportedLocale, GuideEntry[]> = {
     {
       num: '02.',
       title: 'Büronetzwerk aktivieren — Pro (LAN)',
-      body: 'Aktivieren Sie eine monatliche oder jährliche lokale Lizenz (BYL1…) und schalten Sie auf einem Arbeitsplatz den Host-Modus ein. 10 bis 25 Teammitglieder arbeiten über WLAN oder Ethernet live zusammen.',
+      body: 'Aktivieren Sie eine dauerhafte Pro (LAN)-Lizenz als Einmalzahlung und schalten Sie auf einem Arbeitsplatz den Host-Modus ein. 10 bis 25 Teammitglieder arbeiten über WLAN oder Ethernet live zusammen.',
       points: [
         'Keine Geschäftsdaten verlassen jemals Ihr Firmengebäude',
-        '14 Tage Kulanzzeit bei Ablauf; Ihre Daten werden niemals gesperrt oder gelöscht',
+        '1 Jahr kostenlose Updates & Support · optional 25 %/Jahr; läuft ohne Verlängerung dauerhaft weiter',
       ],
     },
     {
@@ -200,10 +200,10 @@ const GUIDES_BY_LOCALE: Record<SupportedLocale, GuideEntry[]> = {
     {
       num: '02.',
       title: 'Attiva la Rete d’ufficio — Pro (LAN)',
-      body: 'Attiva una licenza locale mensile o annuale (BYL1…) e abilita la modalità Host su una postazione. Da 10 a 25 colleghi lavorano insieme in tempo reale su Wi-Fi o Ethernet aziendale.',
+      body: 'Attiva una licenza perpetua Pro (LAN) una tantum e abilita la modalità Host su una postazione. Da 10 a 25 colleghi lavorano insieme in tempo reale su Wi-Fi o Ethernet aziendale.',
       points: [
         'Nessun dato operativo esce mai dalla sede della tua azienda',
-        '14 giorni di periodo di tolleranza alla scadenza; i dati non vengono mai bloccati o eliminati',
+        '1 anno di aggiornamenti e supporto inclusi · rinnovo opzionale 25%/anno; nessun blocco senza rinnovo',
       ],
     },
     {
@@ -248,10 +248,10 @@ const GUIDES_BY_LOCALE: Record<SupportedLocale, GuideEntry[]> = {
     {
       num: '02.',
       title: 'Activa la Red de oficina — Pro (LAN)',
-      body: 'Activa una licencia local mensual o anual (BYL1…) y habilita el Modo Host en un equipo. Entre 10 y 25 compañeros trabajan en tiempo real a través del Wi-Fi o cable de la oficina.',
+      body: 'Activa una licencia perpetua Pro (LAN) de pago único y habilita el Modo Host en un equipo. Entre 10 y 25 compañeros trabajan en tiempo real a través del Wi-Fi o cable de la oficina.',
       points: [
         'Ningún dato operativo sale nunca de tu oficina',
-        '14 días de cortesía al vencer; tus datos nunca se bloquean ni se borran',
+        '1 año de actualizaciones y soporte gratis · renovación opcional 25 %/año; nunca se bloquea sin renovar',
       ],
     },
     {

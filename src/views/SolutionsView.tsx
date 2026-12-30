@@ -51,7 +51,7 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
         'قطع اینترنت نباید فروش، صدور فاکتور، انبار و حسابداری شرکت را متوقف کند. نسخه دسکتاپ برندیار بدون نیاز به اینترنت و سرور جداگانه کار می‌کند و روی شبکه داخلی دفتر تغییرات همکاران به‌صورت زنده و بدون رفرش نمایش داده می‌شود.',
       points: [
         'همگام‌سازی زنده چندکاربره: تغییرات همکاران روی شبکه دفتر و کلود بدون رفرش صفحه دیده می‌شود',
-        'شروع تک‌کاربره رایگان یا لایسنس پرو LAN (۱۰ تا ۲۵ کاربر، ماهانه یا سالانه با ۱۴ روز دوره تنفس)',
+        'شروع تک‌کاربره رایگان یا لایسنس دائمی پرو LAN (۱۰ تا ۲۵ کاربر، یک‌بار پرداخت، ۱ سال آپدیت رایگان، تمدید اختیاری ۲۵٪)',
         'انتقال کامل و دوطرفه اطلاعات هر زمان قصد مهاجرت به کلود یا برگشت به دسکتاپ را داشتید',
       ],
       ctaRoute: 'download',
@@ -128,7 +128,7 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
         'Internet downtime should never halt invoicing, inventory, or accounting. Brandyar’s Desktop app runs 100% offline with zero manual server setup and activates Host Mode over office Wi-Fi/Ethernet so teammate changes appear live with zero manual page refreshes.',
       points: [
         'Real-Time Multi-User Sync: Changes made by teammates appear live across Office LAN (Pro LAN) and Cloud with zero manual page refreshes',
-        'Forever-free solo desktop (Start) or signed monthly/annual Pro (LAN) license for 10 to 25 office teammates (14-day grace)',
+        'Forever-free solo desktop (Start) or one-time perpetual Pro (LAN) license for 10–25 office seats (1 yr free updates, optional 25% renewal)',
         'Confirmed bidirectional Cloud ↔ Offline transfer whenever your team expands remotely',
       ],
       ctaRoute: 'download',
@@ -205,7 +205,7 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
         'Ein Internetausfall darf Faktura, Lager oder Buchhaltung nicht stoppen. Die Desktop-App läuft ohne eigenen Server komplett lokal und synchronisiert im Büronetzwerk (LAN) alle Änderungen im Team in Echtzeit ohne Neuladen.',
       points: [
         'Echtzeit-Synchronisierung: Änderungen von Kolleginnen und Kollegen erscheinen live im LAN und in der Cloud',
-        'Kostenlos für 1 Nutzer auf dem lokalen PC (Start) oder Pro (LAN) für 10 bis 25 Arbeitsplätze mit 14 Tagen Kulanz',
+        'Kostenlos für 1 Nutzer lokal (Start) oder dauerhafte Pro (LAN)-Lizenz für 10–25 Plätze (1 Jahr Updates inkl., optional 25 %)',
         'Vollständige Übertragung in beide Richtungen zwischen Cloud und Desktop, wann immer Sie wechseln möchten',
       ],
       ctaRoute: 'download',
@@ -282,7 +282,7 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
         'Un guasto alla connessione non deve bloccare vendite, magazzino o contabilità. L’app Desktop funziona offline senza configurare server e in modalità Rete d’ufficio (LAN) sincronizza i colleghi in tempo reale senza ricaricare la pagina.',
       points: [
         'Sincronizzazione multi-utente live: le modifiche del team appaiono subito in LAN e in Cloud',
-        'Start gratuito per 1 utente su PC locale oppure Pro (LAN) per 10–25 colleghi con 14 giorni di tolleranza',
+        'Start gratuito per 1 utente locale oppure licenza perpetua Pro (LAN) per 10–25 colleghi (1 anno aggiornamenti incl., opzionale 25%)',
         'Trasferimento completo e bidirezionale Cloud ↔ Desktop ogni volta che cambia il modo di lavorare',
       ],
       ctaRoute: 'download',
@@ -359,7 +359,7 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
         'Una caída de internet nunca debe frenar tus facturas, inventario o contabilidad. La app de escritorio funciona localmente sin configurar servidores y en Red de oficina (LAN) sincroniza al equipo en tiempo real sin recargar.',
       points: [
         'Sincronización multiusuario en vivo: los cambios de tus compañeros aparecen al instante en LAN y Cloud',
-        'Start gratis para 1 usuario en equipo local o Pro (LAN) para 10 a 25 usuarios con 14 días de cortesía',
+        'Start gratis para 1 usuario local o licencia perpetua Pro (LAN) para 10–25 usuarios (1 año actualizaciones incl., opcional 25 %)',
         'Transferencia completa bidireccional Cloud ↔ Desktop cuando decidas cambiar de modalidad',
       ],
       ctaRoute: 'download',

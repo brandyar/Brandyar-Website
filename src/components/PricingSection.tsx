@@ -49,11 +49,11 @@ const P = {
     es: 'Gratis para siempre · 1 usuario local',
   },
   proLanEyebrow: {
-    fa: 'شبکه داخلی دفتر · ۱۰ تا ۲۵ کاربر',
-    en: 'Office LAN · 10 to 25 Seats',
-    de: 'Büronetzwerk (LAN) · 10 bis 25 Plätze',
-    it: 'Rete d’ufficio (LAN) · 10–25 utenti',
-    es: 'Red de oficina (LAN) · 10 a 25 usuarios',
+    fa: 'شبکه داخلی دفتر · ۱۰ تا ۲۵ کاربر · دائمی',
+    en: 'Office LAN · 10 to 25 Seats · Perpetual',
+    de: 'Büronetz (LAN) · 10–25 Plätze · Dauerhaft',
+    it: 'Rete d’ufficio (LAN) · 10–25 utenti · Perpetua',
+    es: 'Red de oficina (LAN) · 10–25 usuarios · Perpetua',
   },
   cloudEyebrow: {
     fa: 'محبوب‌ترین · ۱۰ تا ۵۰۰ کاربر',
@@ -61,6 +61,13 @@ const P = {
     de: 'Am beliebtesten · 10 bis 500 Plätze',
     it: 'Più scelto · 10–500 utenti',
     es: 'Más popular · 10 a 500 usuarios',
+  },
+  oneTimeLabel: {
+    fa: 'یک‌بار پرداخت · دائمی',
+    en: 'One-Time · Perpetual',
+    de: 'Einmalzahlung · Dauerhaft',
+    it: 'Pagamento unico · Perpetua',
+    es: 'Pago único · Perpetua',
   },
   mo: { fa: 'ماه', en: 'mo', de: 'Monat', it: 'mese', es: 'mes' },
   yr: { fa: 'سال', en: 'yr', de: 'Jahr', it: 'anno', es: 'año' },
@@ -93,11 +100,11 @@ const P = {
     es: 'Empezar gratis en Escritorio',
   },
   ctaLan: {
-    fa: 'تهیه لایسنس پرو LAN',
-    en: 'Get Pro (LAN) License',
-    de: 'Pro (LAN)-Lizenz anfragen',
-    it: 'Richiedi licenza Pro (LAN)',
-    es: 'Obtener licencia Pro (LAN)',
+    fa: 'خرید لایسنس دائمی',
+    en: 'Buy Perpetual License',
+    de: 'Dauerlizenz kaufen',
+    it: 'Acquista licenza perpetua',
+    es: 'Comprar licencia perpetua',
   },
   ctaCloud: {
     fa: 'شروع با نسخه کلود',
@@ -161,11 +168,11 @@ const P = {
     es: 'Iniciar espacio en Cloud',
   },
   ctaReqLan: {
-    fa: 'درخواست لایسنس پرو LAN',
-    en: 'Request Pro (LAN) License',
-    de: 'Pro (LAN)-Lizenz anfragen',
-    it: 'Richiedi licenza Pro (LAN)',
-    es: 'Solicitar licencia Pro (LAN)',
+    fa: 'خرید لایسنس دائمی',
+    en: 'Buy Perpetual License',
+    de: 'Dauerlizenz kaufen',
+    it: 'Acquista licenza perpetua',
+    es: 'Comprar licencia perpetua',
   },
   selfHostedTitle: {
     fa: 'استقرار اختصاصی',
@@ -299,6 +306,39 @@ export function PricingSection({
     return `Includes ${included} base seats · Extra ${extraStr}`;
   };
 
+  const formatPerpetualRenewal = (annualRenewal: number) => {
+    const r = formatMoney(annualRenewal, activeCurrency, locale);
+    if (locale === 'fa') {
+      return `۱ سال آپدیت رایگان · تمدید اختیاری (۲۵٪): ${r}/سال`;
+    }
+    if (locale === 'de') {
+      return `1 Jahr Updates inkl. · Optional (25 %): ${r}/Jahr`;
+    }
+    if (locale === 'it') {
+      return `1 anno di aggiornamenti incl. · Opzionale (25%): ${r}/anno`;
+    }
+    if (locale === 'es') {
+      return `1 año de actualizaciones incl. · Opcional (25 %): ${r}/año`;
+    }
+    return `1 yr free updates · Optional renewal (25%): ${r}/yr`;
+  };
+
+  const formatPerpetualNote = () => {
+    if (locale === 'fa') {
+      return 'پس از سال اول هرگز قفل نمی‌شود · سرویس‌های ابری، AI و فروشگاه جداگانه‌اند';
+    }
+    if (locale === 'de') {
+      return 'Läuft dauerhaft ohne Sperre · Cloud, KI & Shop sind separat';
+    }
+    if (locale === 'it') {
+      return 'Non si blocca mai · Cloud, AI e store online sono separati';
+    }
+    if (locale === 'es') {
+      return 'Nunca se bloquea · Cloud, IA y tienda son independientes';
+    }
+    return 'Never locks after year 1 · Cloud, AI & Store are separate';
+  };
+
   return (
     <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
       {/* Large Centered Billing Cycle Toggle + Currency Dropdown */}
@@ -371,8 +411,9 @@ export function PricingSection({
           const isCloud = code === 'pro';
 
           const baseCalc = calculatePlanPrice(plan, plan.includedSeats, activeCurrency, cycle);
+          const isPerpetualCard = isProLan || baseCalc.isPerpetual;
           const monthlyEquivalent =
-            cycle === 'annual' && !isFree
+            cycle === 'annual' && !isFree && !isPerpetualCard
               ? Math.round((baseCalc.total / 12) * 100) / 100
               : baseCalc.total;
           const highlights = pickLocale(PLAN_HIGHLIGHTS[code] ?? PLAN_HIGHLIGHTS.pro, locale);
@@ -435,7 +476,11 @@ export function PricingSection({
                         >
                           {formatMoney(baseCalc.total, activeCurrency, locale)}
                         </span>
-                        {!isFree && (
+                        {isPerpetualCard ? (
+                          <span className="text-[12.5px] font-medium text-[#0071e3] dark:text-[#4aa8ff]">
+                            {t(P.oneTimeLabel)}
+                          </span>
+                        ) : !isFree ? (
                           <span
                             className={`text-[13.5px] ${
                               isCloud ? 'text-[#a1a1a6]' : 'text-[#6e6e73] dark:text-[#b4b4bd]'
@@ -443,7 +488,7 @@ export function PricingSection({
                           >
                             / {cycle === 'monthly' ? t(P.mo) : t(P.yr)}
                           </span>
-                        )}
+                        ) : null}
                       </div>
 
                       <p
@@ -453,9 +498,11 @@ export function PricingSection({
                       >
                         {isFree
                           ? t(P.freeSub1)
-                          : cycle === 'annual'
-                            ? formatAnnualEquals(monthlyEquivalent)
-                            : t(P.saveAnnual)}
+                          : isPerpetualCard
+                            ? formatPerpetualRenewal(baseCalc.annualRenewalTotal)
+                            : cycle === 'annual'
+                              ? formatAnnualEquals(monthlyEquivalent)
+                              : t(P.saveAnnual)}
                       </p>
 
                       <p
@@ -467,6 +514,11 @@ export function PricingSection({
                           ? t(P.freeSub2)
                           : formatSeatsMeta(plan.includedSeats, baseCalc.extraSeatUnitPrice, maxDevices)}
                       </p>
+                      {isPerpetualCard && (
+                        <p className="mt-1.5 text-[11.5px] text-[#86868b] dark:text-[#8e8e98]">
+                          {formatPerpetualNote()}
+                        </p>
+                      )}
                     </>
                   )}
                 </div>
@@ -661,9 +713,15 @@ export function PricingSection({
                   <span className="text-[30px] font-semibold tracking-tight text-[#1d1d1f] tabular-nums dark:text-[#fafafa]">
                     {calcPrice ? formatMoney(calcPrice.total, activeCurrency, locale) : '—'}
                   </span>
-                  <span className="text-[13.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
-                    / {cycle === 'monthly' ? t(P.mo) : t(P.yr)}
-                  </span>
+                  {calcMode === 'pro_lan' ? (
+                    <span className="text-[12.5px] font-medium text-[#0071e3] dark:text-[#4aa8ff]">
+                      {t(P.oneTimeLabel)}
+                    </span>
+                  ) : (
+                    <span className="text-[13.5px] text-[#6e6e73] dark:text-[#b4b4bd]">
+                      / {cycle === 'monthly' ? t(P.mo) : t(P.yr)}
+                    </span>
+                  )}
                 </div>
 
                 {calcPrice && calcPlan && (
@@ -676,11 +734,20 @@ export function PricingSection({
                   </p>
                 )}
 
-                {cycle === 'annual' && (
+                {calcMode === 'pro_lan' && calcPrice ? (
+                  <div className="mt-2 space-y-1">
+                    <p className="text-[12.5px] font-medium text-[#0071e3] tabular-nums dark:text-[#4aa8ff]">
+                      {formatPerpetualRenewal(calcPrice.annualRenewalTotal)}
+                    </p>
+                    <p className="text-[11.5px] text-[#86868b] dark:text-[#8e8e98]">
+                      {formatPerpetualNote()}
+                    </p>
+                  </div>
+                ) : cycle === 'annual' ? (
                   <p className="mt-1 text-[12px] font-medium text-[#0071e3] dark:text-[#4aa8ff]">
                     {t(P.annualBonus)}
                   </p>
-                )}
+                ) : null}
               </div>
 
               <div className="mt-5">

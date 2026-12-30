@@ -19,11 +19,11 @@ interface PricingViewProps {
 
 const PV = {
   eyebrow: {
-    fa: 'تعرفه شفاف · ۱۰ کاربر پایه · ۲ ماه رایگان در پرداخت سالانه',
-    en: 'Simple Pricing · 10 Base Seats · 2 Months Free Annually',
-    de: 'Klare Preise · 10 Basisplätze · 2 Monate gratis jährlich',
-    it: 'Prezzi chiari · 10 utenti base · 2 mesi gratis sull’annuale',
-    es: 'Precios claros · 10 usuarios base · 2 meses gratis al año',
+    fa: 'تعرفه شفاف · پرو LAN دائمی · کلود با ۲ ماه رایگان سالانه',
+    en: 'Simple Pricing · Perpetual Pro (LAN) · Cloud with 2 Months Free Annually',
+    de: 'Klare Preise · Dauerhafte Pro (LAN)-Lizenz · Cloud 2 Monate gratis jährlich',
+    it: 'Prezzi chiari · Licenza perpetua Pro (LAN) · Cloud con 2 mesi gratis',
+    es: 'Precios claros · Licencia perpetua Pro (LAN) · Cloud con 2 meses gratis',
   },
   h1: {
     fa: 'با پلن شروع رایگان آغاز کنید؛ با رشد تیم ارتقا دهید.',
@@ -33,11 +33,11 @@ const PV = {
     es: 'Empieza gratis en tu ordenador. Escala cuando crezca tu equipo.',
   },
   sub: {
-    fa: 'سه پلن روشن: شروع رایگان، پرو LAN تا ۲۵ کاربر، و کلود تا ۵۰۰ کاربر؛ به‌همراه ماشین‌حساب تیمی و استقرار اختصاصی.',
-    en: 'Three clear plans—Start (free for 1), Pro (LAN, 10–25 seats), and Cloud (10–500 seats)—plus an Enterprise seat calculator and Self-Hosted option.',
-    de: 'Drei klare Tarife – Start (kostenlos für 1 Platz), Pro (LAN, 10–25 Plätze) und Cloud (10–500 Plätze) – plus Team-Rechner und Self-Hosted.',
-    it: 'Tre piani chiari: Start (gratis per 1), Pro (LAN, 10–25 utenti) e Cloud (10–500 utenti), più calcolatore team ed edizione Self-Hosted.',
-    es: 'Tres planes claros: Start (gratis para 1), Pro (LAN, 10–25 usuarios) y Cloud (10–500 usuarios), más calculadora de equipo y opción Self-Hosted.',
+    fa: 'شروع رایگان (۱ کاربر)، پرو LAN دائمی و یک‌بار پرداخت (۱۰ تا ۲۵ کاربر)، کلود اشتراکی (۱۰ تا ۵۰۰ کاربر) و استقرار اختصاصی.',
+    en: 'Start (free solo), Pro (LAN) one-time perpetual license (10–25 seats), Cloud subscription (10–500 seats), plus Self-Hosted Enterprise.',
+    de: 'Start (kostenlos für 1 Platz), Pro (LAN) als Einmalzahlung (10–25 Plätze), Cloud-Abo (10–500 Plätze) sowie Self-Hosted Enterprise.',
+    it: 'Start (gratis per 1), Pro (LAN) con licenza perpetua una tantum (10–25 utenti), Cloud in abbonamento (10–500) e Self-Hosted.',
+    es: 'Start (gratis para 1), Pro (LAN) con licencia perpetua de pago único (10–25 usuarios), Cloud por suscripción (10–500) y Self-Hosted.',
   },
   upEyebrow: {
     fa: 'ارتقا فقط وقتی لازم شد',
@@ -54,11 +54,11 @@ const PV = {
     es: 'Cuándo los equipos pasan de Start a planes superiores.',
   },
   upSub: {
-    fa: 'پلن شروع برای استفاده تک‌کاربره هیچ تاریخ انقضایی ندارد. هر زمان تیم شما بزرگ‌تر شد، لایسنس پرو LAN بگیرید یا فضای کاری خود را به کلود منتقل کنید.',
-    en: 'Start never expires for solo use. When your team grows, activate Pro (LAN) on your office network or move your workspace to Cloud.',
-    de: 'Start läuft für Einzelnutzer unbegrenzt. Wenn Ihr Team wächst, aktivieren Sie Pro (LAN) im Büronetzwerk oder wechseln Sie in die Cloud.',
-    it: 'Start non scade mai per uso singolo. Quando il team cresce, attiva Pro (LAN) sulla rete d’ufficio o trasferisci lo spazio su Cloud.',
-    es: 'Start nunca caduca para uso individual. Cuando crezca tu equipo, activa Pro (LAN) en la red de oficina o traslada tu espacio a Cloud.',
+    fa: 'پلن شروع برای استفاده تک‌کاربره هیچ تاریخ انقضایی ندارد. هر زمان تیم شما بزرگ‌تر شد، لایسنس دائمی پرو LAN بخرید یا فضای کاری خود را به کلود منتقل کنید.',
+    en: 'Start never expires for solo use. When your team grows, buy a perpetual Pro (LAN) license for your office or move your workspace to Cloud.',
+    de: 'Start läuft für Einzelnutzer unbegrenzt. Wenn Ihr Team wächst, kaufen Sie eine dauerhafte Pro (LAN)-Lizenz oder wechseln Sie in die Cloud.',
+    it: 'Start non scade mai per uso singolo. Quando il team cresce, acquista la licenza perpetua Pro (LAN) o trasferisci lo spazio su Cloud.',
+    es: 'Start nunca caduca para uso individual. Cuando crezca tu equipo, compra la licencia perpetua Pro (LAN) o traslada tu espacio a Cloud.',
   },
   matrixH2: {
     fa: 'مقایسه کامل پلن‌ها و روش‌های استقرار',
@@ -94,7 +94,7 @@ const UPGRADE_TRIGGERS: Record<SupportedLocale, { step: string; title: string; b
     {
       step: '۰۱',
       title: 'اضافه کردن همکاران در دفتر',
-      body: 'وقتی ۱۰ تا ۲۵ همکار می‌خواهند بدون نیاز به اینترنت روی شبکه داخلی دفتر هم‌زمان کار کنند.',
+      body: 'با خرید یک‌بار و دائمی لایسنس پرو LAN، ۱۰ تا ۲۵ همکار بدون اینترنت روی شبکه دفتر کار می‌کنند و برنامه هرگز قفل نمی‌شود.',
     },
     {
       step: '۰۲',
@@ -116,7 +116,7 @@ const UPGRADE_TRIGGERS: Record<SupportedLocale, { step: string; title: string; b
     {
       step: '01',
       title: 'Adding teammates in the office',
-      body: 'Activate a monthly or annual Pro (LAN) license so 10 to 25 people can work together over office Wi-Fi.',
+      body: 'Buy a one-time perpetual Pro (LAN) license so 10 to 25 people work over office Wi-Fi forever with zero lock-out.',
     },
     {
       step: '02',
@@ -138,7 +138,7 @@ const UPGRADE_TRIGGERS: Record<SupportedLocale, { step: string; title: string; b
     {
       step: '01',
       title: 'Kollegen im Büro verbinden',
-      body: 'Aktivieren Sie eine Pro (LAN)-Lizenz, damit 10 bis 25 Personen im lokalen WLAN live zusammenarbeiten.',
+      body: 'Kaufen Sie einmalig die dauerhafte Pro (LAN)-Lizenz für 10 bis 25 Personen im lokalen WLAN – ohne Sperrung nach Jahr 1.',
     },
     {
       step: '02',
@@ -160,7 +160,7 @@ const UPGRADE_TRIGGERS: Record<SupportedLocale, { step: string; title: string; b
     {
       step: '01',
       title: 'Aggiungere colleghi in ufficio',
-      body: 'Attiva una licenza Pro (LAN) mensile o annuale per lavorare in 10–25 persone sulla rete Wi-Fi locale.',
+      body: 'Acquista una licenza perpetua Pro (LAN) una tantum per 10–25 persone sulla rete Wi-Fi locale, senza alcun blocco futuro.',
     },
     {
       step: '02',
@@ -182,7 +182,7 @@ const UPGRADE_TRIGGERS: Record<SupportedLocale, { step: string; title: string; b
     {
       step: '01',
       title: 'Sumar compañeros en la oficina',
-      body: 'Activa una licencia Pro (LAN) mensual o anual para que de 10 a 25 personas trabajen juntas en la red local.',
+      body: 'Compra una licencia perpetua Pro (LAN) de pago único para 10 a 25 personas en red local, sin bloqueos tras el primer año.',
     },
     {
       step: '02',

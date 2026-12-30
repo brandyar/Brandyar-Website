@@ -92,6 +92,9 @@ interface PublicPlan {
   trialDays?: number;
   isPopular?: boolean;
   annualOnly?: boolean;
+  billingModel?: 'subscription' | 'perpetual' | 'free' | 'custom';
+  includedSupportYears?: number;
+  maintenanceRenewalPercent?: number;
   maxDevicesPerUser?: number;
   graceDays?: number;
   customPricing?: boolean;
@@ -148,6 +151,7 @@ const FALLBACK_PLANS: PublicPlan[] = [
     extraSeatAnnualEurCents: 0,
     trialDays: 0,
     annualOnly: false,
+    billingModel: 'free',
     maxDevicesPerUser: 1,
     graceDays: 0,
     isPopular: false,
@@ -160,22 +164,25 @@ const FALLBACK_PLANS: PublicPlan[] = [
     nameEn: 'Pro (LAN)',
     includedSeats: 10,
     maxSeats: 25,
-    priceMonthlyIrt: 1490000,
+    priceMonthlyIrt: 14900000,
     priceAnnualIrt: 14900000,
-    extraSeatMonthlyIrt: 150000,
+    extraSeatMonthlyIrt: 1500000,
     extraSeatAnnualIrt: 1500000,
-    priceMonthlyUsdCents: 2900,
+    priceMonthlyUsdCents: 29000,
     priceAnnualUsdCents: 29000,
-    extraSeatMonthlyUsdCents: 300,
+    extraSeatMonthlyUsdCents: 3000,
     extraSeatAnnualUsdCents: 3000,
-    priceMonthlyEurCents: 2700,
+    priceMonthlyEurCents: 27000,
     priceAnnualEurCents: 27000,
-    extraSeatMonthlyEurCents: 280,
+    extraSeatMonthlyEurCents: 2800,
     extraSeatAnnualEurCents: 2800,
     trialDays: 0,
-    annualOnly: false,
+    annualOnly: true,
+    billingModel: 'perpetual',
+    includedSupportYears: 1,
+    maintenanceRenewalPercent: 25,
     maxDevicesPerUser: 1,
-    graceDays: 14,
+    graceDays: 0,
     isPopular: false,
   },
   {
@@ -200,6 +207,7 @@ const FALLBACK_PLANS: PublicPlan[] = [
     extraSeatAnnualEurCents: 4500,
     trialDays: 30,
     annualOnly: false,
+    billingModel: 'subscription',
     maxDevicesPerUser: 2,
     graceDays: 0,
     isPopular: true,
@@ -226,6 +234,7 @@ const FALLBACK_PLANS: PublicPlan[] = [
     extraSeatAnnualEurCents: 0,
     trialDays: 0,
     annualOnly: false,
+    billingModel: 'custom',
     maxDevicesPerUser: 2,
     graceDays: 0,
     customPricing: true,
@@ -253,11 +262,43 @@ function normalizePlan(raw: Record<string, unknown>, fallback: PublicPlan): Publ
   const localizedName =
     raw.name && typeof raw.name === 'object' ? (raw.name as Record<string, unknown>) : null;
 
+  const isProLan = fallback.code === 'pro_lan';
+  const proLanIrt = num(
+    raw.oneTimePriceIrt ?? raw.annualPriceIrt ?? raw.priceAnnualIrt ?? raw.price_annual_irt,
+    fallback.priceAnnualIrt,
+  );
+  const proLanExtraIrt = num(
+    raw.extraSeatOneTimeIrt ?? raw.extraSeatAnnualIrt ?? raw.extra_seat_annual_irt,
+    fallback.extraSeatAnnualIrt,
+  );
+  const proLanUsdCents = num(
+    raw.oneTimePriceUsdCents ??
+      raw.annualPriceUsdCents ??
+      raw.priceAnnualUsdCents ??
+      raw.price_annual_usd_cents,
+    fallback.priceAnnualUsdCents,
+  );
+  const proLanExtraUsdCents = num(
+    raw.extraSeatOneTimeUsdCents ?? raw.extraSeatAnnualUsdCents ?? raw.extra_seat_annual_usd_cents,
+    fallback.extraSeatAnnualUsdCents,
+  );
+  const proLanEurCents = num(
+    raw.oneTimePriceEurCents ??
+      raw.annualPriceEurCents ??
+      raw.priceAnnualEurCents ??
+      raw.price_annual_eur_cents,
+    fallback.priceAnnualEurCents,
+  );
+  const proLanExtraEurCents = num(
+    raw.extraSeatOneTimeEurCents ?? raw.extraSeatAnnualEurCents ?? raw.extra_seat_annual_eur_cents,
+    fallback.extraSeatAnnualEurCents,
+  );
+
   return {
     code: String(raw.code || raw.slug || fallback.code).toLowerCase(),
     slug: String(raw.slug || raw.code || fallback.slug || fallback.code).toLowerCase(),
     name:
-      fallback.code === 'free' || fallback.code === 'pro_lan'
+      fallback.code === 'free' || isProLan
         ? fallback.name
         : typeof raw.name === 'string'
           ? raw.name
@@ -265,7 +306,7 @@ function normalizePlan(raw: Record<string, unknown>, fallback: PublicPlan): Publ
             ? localizedName.en
             : fallback.name,
     nameFa:
-      fallback.code === 'free' || fallback.code === 'pro_lan'
+      fallback.code === 'free' || isProLan
         ? fallback.nameFa
         : typeof raw.nameFa === 'string'
           ? raw.nameFa
@@ -273,7 +314,7 @@ function normalizePlan(raw: Record<string, unknown>, fallback: PublicPlan): Publ
             ? localizedName.fa
             : fallback.nameFa,
     nameEn:
-      fallback.code === 'free' || fallback.code === 'pro_lan'
+      fallback.code === 'free' || isProLan
         ? fallback.nameEn
         : typeof raw.nameEn === 'string'
           ? raw.nameEn
@@ -282,68 +323,84 @@ function normalizePlan(raw: Record<string, unknown>, fallback: PublicPlan): Publ
             : fallback.nameEn,
     includedSeats: num(raw.includedSeats ?? raw.included_seats, fallback.includedSeats),
     maxSeats: num(raw.maxSeats ?? raw.max_seats, fallback.maxSeats),
-    priceMonthlyIrt: num(
-      raw.monthlyPriceIrt ?? raw.priceMonthlyIrt ?? raw.price_monthly_irt,
-      fallback.priceMonthlyIrt,
-    ),
-    priceAnnualIrt: num(
-      raw.annualPriceIrt ?? raw.priceAnnualIrt ?? raw.price_annual_irt,
-      fallback.priceAnnualIrt,
-    ),
-    extraSeatMonthlyIrt: num(
-      raw.extraSeatMonthlyIrt ?? raw.extra_seat_monthly_irt,
-      fallback.extraSeatMonthlyIrt,
-    ),
-    extraSeatAnnualIrt: num(
-      raw.extraSeatAnnualIrt ?? raw.extra_seat_annual_irt,
-      fallback.extraSeatAnnualIrt,
-    ),
-    priceMonthlyUsdCents: num(
-      raw.monthlyPriceUsdCents ?? raw.priceMonthlyUsdCents ?? raw.price_monthly_usd_cents,
-      fallback.priceMonthlyUsdCents,
-    ),
-    priceAnnualUsdCents: num(
-      raw.annualPriceUsdCents ?? raw.priceAnnualUsdCents ?? raw.price_annual_usd_cents,
-      fallback.priceAnnualUsdCents,
-    ),
-    extraSeatMonthlyUsdCents: num(
-      raw.extraSeatMonthlyUsdCents ?? raw.extra_seat_monthly_usd_cents,
-      fallback.extraSeatMonthlyUsdCents,
-    ),
-    extraSeatAnnualUsdCents: num(
-      raw.extraSeatAnnualUsdCents ?? raw.extra_seat_annual_usd_cents,
-      fallback.extraSeatAnnualUsdCents,
-    ),
-    priceMonthlyEurCents: num(
-      raw.monthlyPriceEurCents ?? raw.priceMonthlyEurCents ?? raw.price_monthly_eur_cents,
-      fallback.priceMonthlyEurCents,
-    ),
-    priceAnnualEurCents: num(
-      raw.annualPriceEurCents ?? raw.priceAnnualEurCents ?? raw.price_annual_eur_cents,
-      fallback.priceAnnualEurCents,
-    ),
-    extraSeatMonthlyEurCents: num(
-      raw.extraSeatMonthlyEurCents ?? raw.extra_seat_monthly_eur_cents,
-      fallback.extraSeatMonthlyEurCents,
-    ),
-    extraSeatAnnualEurCents: num(
-      raw.extraSeatAnnualEurCents ?? raw.extra_seat_annual_eur_cents,
-      fallback.extraSeatAnnualEurCents,
-    ),
+    priceMonthlyIrt: isProLan
+      ? proLanIrt
+      : num(raw.monthlyPriceIrt ?? raw.priceMonthlyIrt ?? raw.price_monthly_irt, fallback.priceMonthlyIrt),
+    priceAnnualIrt: isProLan
+      ? proLanIrt
+      : num(raw.annualPriceIrt ?? raw.priceAnnualIrt ?? raw.price_annual_irt, fallback.priceAnnualIrt),
+    extraSeatMonthlyIrt: isProLan
+      ? proLanExtraIrt
+      : num(raw.extraSeatMonthlyIrt ?? raw.extra_seat_monthly_irt, fallback.extraSeatMonthlyIrt),
+    extraSeatAnnualIrt: isProLan
+      ? proLanExtraIrt
+      : num(raw.extraSeatAnnualIrt ?? raw.extra_seat_annual_irt, fallback.extraSeatAnnualIrt),
+    priceMonthlyUsdCents: isProLan
+      ? proLanUsdCents
+      : num(
+          raw.monthlyPriceUsdCents ?? raw.priceMonthlyUsdCents ?? raw.price_monthly_usd_cents,
+          fallback.priceMonthlyUsdCents,
+        ),
+    priceAnnualUsdCents: isProLan
+      ? proLanUsdCents
+      : num(
+          raw.annualPriceUsdCents ?? raw.priceAnnualUsdCents ?? raw.price_annual_usd_cents,
+          fallback.priceAnnualUsdCents,
+        ),
+    extraSeatMonthlyUsdCents: isProLan
+      ? proLanExtraUsdCents
+      : num(
+          raw.extraSeatMonthlyUsdCents ?? raw.extra_seat_monthly_usd_cents,
+          fallback.extraSeatMonthlyUsdCents,
+        ),
+    extraSeatAnnualUsdCents: isProLan
+      ? proLanExtraUsdCents
+      : num(
+          raw.extraSeatAnnualUsdCents ?? raw.extra_seat_annual_usd_cents,
+          fallback.extraSeatAnnualUsdCents,
+        ),
+    priceMonthlyEurCents: isProLan
+      ? proLanEurCents
+      : num(
+          raw.monthlyPriceEurCents ?? raw.priceMonthlyEurCents ?? raw.price_monthly_eur_cents,
+          fallback.priceMonthlyEurCents,
+        ),
+    priceAnnualEurCents: isProLan
+      ? proLanEurCents
+      : num(
+          raw.annualPriceEurCents ?? raw.priceAnnualEurCents ?? raw.price_annual_eur_cents,
+          fallback.priceAnnualEurCents,
+        ),
+    extraSeatMonthlyEurCents: isProLan
+      ? proLanExtraEurCents
+      : num(
+          raw.extraSeatMonthlyEurCents ?? raw.extra_seat_monthly_eur_cents,
+          fallback.extraSeatMonthlyEurCents,
+        ),
+    extraSeatAnnualEurCents: isProLan
+      ? proLanExtraEurCents
+      : num(
+          raw.extraSeatAnnualEurCents ?? raw.extra_seat_annual_eur_cents,
+          fallback.extraSeatAnnualEurCents,
+        ),
     trialDays: num(raw.trialDays ?? raw.trial_days, fallback.trialDays ?? 0),
-    annualOnly:
-      fallback.code === 'pro_lan'
-        ? false
-        : typeof raw.annualOnly === 'boolean'
-          ? raw.annualOnly
-          : typeof raw.annual_only === 'boolean'
-            ? raw.annual_only
-            : fallback.annualOnly,
+    annualOnly: isProLan
+      ? true
+      : typeof raw.annualOnly === 'boolean'
+        ? raw.annualOnly
+        : typeof raw.annual_only === 'boolean'
+          ? raw.annual_only
+          : fallback.annualOnly,
+    billingModel: isProLan ? 'perpetual' : fallback.billingModel,
+    includedSupportYears: isProLan ? 1 : fallback.includedSupportYears,
+    maintenanceRenewalPercent: isProLan
+      ? num(raw.maintenanceRenewalPercent ?? raw.maintenance_renewal_percent, 25)
+      : fallback.maintenanceRenewalPercent,
     maxDevicesPerUser: num(
       raw.maxDevicesPerUser ?? raw.max_devices_per_user ?? raw.maxConcurrentSessions,
       fallback.maxDevicesPerUser ?? 1,
     ),
-    graceDays: num(raw.graceDays ?? raw.grace_days, fallback.graceDays ?? 0),
+    graceDays: isProLan ? 0 : num(raw.graceDays ?? raw.grace_days, fallback.graceDays ?? 0),
     customPricing: fallback.code === 'enterprise' ? true : fallback.customPricing,
     isPopular:
       typeof raw.isPopular === 'boolean'

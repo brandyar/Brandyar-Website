@@ -98,7 +98,7 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             question: 'Can outside sales reps use Brandyar from their phone or laptop?',
-            answer: 'Yes. Cloud runs cleanly in any desktop or mobile browser with a 30-day free trial, while in-office teams of 10–25 seats can run on Pro (LAN, annual Ed25519 license).',
+            answer: 'Yes. Cloud runs cleanly in any desktop or mobile browser with a 30-day free trial, while in-office teams of 10–25 seats can buy a one-time perpetual Pro (LAN) license.',
           },
           {
             question: 'How fast can we switch from Excel or another CRM?',
@@ -308,7 +308,7 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             question: 'Can our warehouse run offline if internet drops?',
-            answer: 'Yes. Brandyar runs 100% offline solo for free, or across 10–25 seats on Office LAN with Pro (LAN) monthly/annual Ed25519 licensing, with seamless transfer to Cloud or a tailored Enterprise setup.',
+            answer: 'Yes. Brandyar runs 100% offline solo for free, or across 10–25 seats on Office LAN with a one-time perpetual Pro (LAN) license, with seamless transfer to Cloud or a tailored Enterprise setup.',
           },
         ],
         closingHeading: 'Connect every warehouse, distributor, and ledger entry cleanly.',
@@ -407,7 +407,7 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             question: 'اگر اینترنت انبار یا دفتر قطع شود کار متوقف می‌شود؟',
-            answer: 'در نسخه رایگان (تک‌کاربره شروع) و لایسنس پرو (LAN) (ماهانه یا سالانه) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) کل کار بدون نیاز به اینترنت انجام می‌شود و برای شعبه‌های بیشتر نسخه ابری یا نصب اختصاصی سرور در دسترس است.',
+            answer: 'در نسخه رایگان (تک‌کاربره شروع) و لایسنس دائمی پرو (LAN) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) کل کار بدون نیاز به اینترنت انجام می‌شود و برای شعبه‌های بیشتر اشتراک ابری یا نصب اختصاصی سرور در دسترس است.',
           },
         ],
         closingHeading: 'پخش، انبار، چک صیادی و حسابداری را روی یک ریل منظم قرار دهید.',
@@ -613,7 +613,7 @@ export const SEO_SOLUTION_PAGES: Record<
           },
           {
             question: 'آژانس‌های کوچک و فریلنسرها می‌توانند رایگان شروع کنند؟',
-            answer: 'بله؛ نسخه تک‌کاربره شروع برای همیشه رایگان است. برای تیم‌های ۱۰ تا ۲۵ نفره داخل دفتر لایسنس پرو (LAN) (ماهانه یا سالانه) و برای تیم‌های دورکار ۳۰ روز تست رایگان نسخه ابری در دسترس است.',
+            answer: 'بله؛ نسخه تک‌کاربره شروع برای همیشه رایگان است. برای تیم‌های ۱۰ تا ۲۵ نفره داخل دفتر لایسنس دائمی و یک‌بار پرداخت پرو (LAN) و برای تیم‌های دورکار ۳۰ روز تست رایگان نسخه ابری در دسترس است.',
           },
         ],
         closingHeading: 'پروژه‌ها را منظم تحویل دهید و هیچ درآمدی را از قلم نیندازید.',

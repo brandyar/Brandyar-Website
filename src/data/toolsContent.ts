@@ -284,7 +284,7 @@ export function getToolPageCopy(
           {
             question: 'تفاوت این ابزارها با نسخه رایگان دسکتاپ برندیار چیست؟',
             answer:
-              'این ابزارهای تحت وب برای محاسبه سریع و لحظه‌ای هستند. اگر می‌خواهید فاکتورها، مشتریان، انبار و فیش حقوقی تیم را به‌صورت دائمی و آفلاین ثبت و نگهداری کنید، می‌توانید نسخه رایگان (۱ کاربر آفلاین) را دانلود کنید یا برای تیم‌های ۱۰ تا ۲۵ نفره لایسنس پرو (LAN) (ماهانه یا سالانه) بگیرید.',
+              'این ابزارهای تحت وب برای محاسبه سریع و لحظه‌ای هستند. اگر می‌خواهید فاکتورها، مشتریان، انبار و فیش حقوقی تیم را به‌صورت دائمی و آفلاین ثبت و نگهداری کنید، می‌توانید نسخه رایگان (۱ کاربر آفلاین) را دانلود کنید یا برای تیم‌های ۱۰ تا ۲۵ نفره لایسنس دائمی یک‌بار پرداخت پرو (LAN) بخرید.',
           },
         ],
       };
@@ -411,7 +411,7 @@ export function getToolPageCopy(
         {
           question: 'Can I save my invoices and commission runs permanently for free?',
           answer:
-            'Yes. Download Brandyar Start for Windows, macOS, or Linux to store unlimited customers, invoices, inventory movements, and payroll runs 100% offline forever for 1 user. Teams can upgrade to Pro (LAN, 10–25 seats, monthly or annual) or Cloud (10–500 seats).',
+            'Yes. Download Brandyar Start for Windows, macOS, or Linux to store unlimited customers, invoices, inventory movements, and payroll runs 100% offline forever for 1 user. Teams can buy a one-time perpetual Pro (LAN, 10–25 seats) license or subscribe to Cloud (10–500 seats).',
         },
       ],
     };
@@ -619,7 +619,7 @@ export function getToolPageCopy(
           {
             question: 'چطور می‌توانم فاکتورهای رسمی را با تقویم شمسی و نگهداری سوابق صادر کنم؟',
             answer:
-              'نسخه رایگان برندیار برای ۱ کاربر آفلاین برای همیشه رایگان است و صدور نامحدود فاکتور با تقویم شمسی، دفتر چک صیادی و ۱۲ بخش حسابداری دوبل را در اختیار شما می‌گذارد. برای کار تیمی روی شبکه دفتر می‌توانید لایسنس پرو (LAN) (ماهانه یا سالانه) تهیه کنید.',
+              'نسخه رایگان برندیار برای ۱ کاربر آفلاین برای همیشه رایگان است و صدور نامحدود فاکتور با تقویم شمسی، دفتر چک صیادی و ۱۲ بخش حسابداری دوبل را در اختیار شما می‌گذارد. برای کار تیمی روی شبکه دفتر می‌توانید لایسنس دائمی پرو (LAN) تهیه کنید.',
           },
         ],
       };
@@ -774,7 +774,7 @@ export function getToolPageCopy(
         {
           question: 'چطور هزینه برندیار در این محاسبه‌گر به دست می‌آید؟',
           answer:
-            'برای ۱ کاربر آفلاین (رایگان) هزینه دقیقاً صفر تومان است. برای تیم‌های ۱۰ تا ۲۵ نفره روی شبکه داخلی دفتر، تعرفه پرو (LAN) (ماهانه یا سالانه) محاسبه می‌شود و برای کلود (۱۰ تا ۵۰۰ کاربر) تعرفه شفاف «پلن پایه + کاربر اضافه» (همراه با ۲ ماه رایگان در خرید سالانه) نمایش داده می‌شود. برای استقرار اختصاصی (Self-Hosted)، قیمت‌گذاری توافقی است و با تماس با ما پیشنهاد اختصاصی دریافت می‌کنید.',
+            'برای ۱ کاربر آفلاین (رایگان) هزینه دقیقاً صفر تومان است. برای تیم‌های ۱۰ تا ۲۵ نفره روی شبکه داخلی دفتر، لایسنس دائمی و یک‌بار پرداخت پرو (LAN) محاسبه می‌شود (شامل ۱ سال آپدیت رایگان و تمدید اختیاری ۲۵٪ سالانه) و برای کلود (۱۰ تا ۵۰۰ کاربر) اشتراک شفاف «پلن پایه + کاربر اضافه» (همراه با ۲ ماه رایگان در خرید سالانه) نمایش داده می‌شود. برای استقرار اختصاصی (Self-Hosted)، قیمت‌گذاری توافقی است و با تماس با ما پیشنهاد اختصاصی دریافت می‌کنید.',
         },
         {
           question: 'منظور از ساعات دوباره‌کاری صرفه‌جویی‌شده چیست؟',
@@ -896,12 +896,12 @@ export function getToolPageCopy(
     relatedFreeLabel: 'Inspect Brandyar transparent seat pricing',
     ctaHeading: 'Replace five disconnected subscriptions with one calm platform.',
     ctaBody:
-      'Start offline for free today at $0 on Start, scale to Office LAN (Pro (LAN), 10–25 seats monthly or annual) or Cloud (10–500 seats, 30-day free trial) with transparent per-seat billing.',
+      'Start offline for free today at $0 on Start, buy a perpetual Pro (LAN, 10–25 seats) license for your office, or subscribe to Cloud (10–500 seats, 30-day free trial).',
     faqs: [
       {
         question: 'How is Brandyar’s cost calculated in this comparison?',
         answer:
-          'When you work solo offline (1 seat on Start), Brandyar costs $0 forever. For 10–25 seat Office LAN teams, Pro (LAN) monthly or annual pricing is used. For Cloud (10–500 seats), this calculator applies Brandyar’s Base + Extra Seat formula including 2 months free on annual billing. For Self-Hosted Enterprise deployments, pricing is custom—contact us for a tailored proposal.',
+          'When you work solo offline (1 seat on Start), Brandyar costs $0 forever. For 10–25 seat Office LAN teams, one-time perpetual Pro (LAN) pricing is shown (with 1 year free updates and optional 25%/yr renewal). For Cloud (10–500 seats), this calculator applies Brandyar’s Base + Extra Seat formula including 2 months free on annual billing. For Self-Hosted Enterprise deployments, pricing is custom—contact us for a tailored proposal.',
       },
       {
         question: 'Why does the calculator include manual reconciliation hours?',

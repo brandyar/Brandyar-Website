@@ -401,36 +401,36 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   pricing: {
     de: {
-      title: 'Brandyar Preise – Start kostenlos, Pro (LAN) & Cloud ab 27 €',
+      title: 'Brandyar Preise – Start, Pro (LAN) Dauerlizenz & Cloud',
       description:
-        'Klare Euro-Preise: Start gratis (1 Nutzer), Pro (LAN, 10–25) ab 27 €/Monat, Cloud (bis 500) ab 45 €/Monat. 2 Monate gratis jährlich.',
+        'Preise in Euro: Start gratis, Pro (LAN) 270 € einmalig dauerhaft (10–25 Plätze, 1 Jahr Updates), Cloud ab 45 €/Monat.',
       keywords:
-        'Brandyar Preise, kostenlose ERP Software, Pro LAN Lizenz, Cloud ERP Preise Euro, Self-Hosted Enterprise, Teamrechner',
-      h1: 'Kostenlos lokal starten. Flexibel mit Ihrem Team wachsen.',
+        'Brandyar Preise, kostenlose ERP Software, Pro LAN Dauerlizenz, Einmalzahlung ERP, Cloud ERP Preise Euro, Self-Hosted Enterprise',
+      h1: 'Kostenlos lokal starten. Pro (LAN) dauerhaft nutzen oder in die Cloud wachsen.',
       summary:
-        'Drei klare Tarife – Start, Pro (LAN) und Cloud – plus Teamrechner und individuelle Self-Hosted-Bereitstellung.',
+        'Start kostenlos, Pro (LAN) einmalig 270 € dauerhaft (optional 25 %/Jahr Updates), Cloud-Abo ab 45 €/Monat sowie Self-Hosted Enterprise.',
       breadcrumb: 'Preise',
     },
     it: {
-      title: 'Prezzi Brandyar – Start gratis, Pro (LAN) e Cloud da 27 €',
+      title: 'Prezzi Brandyar – Start, Pro (LAN) perpetua e Cloud',
       description:
-        'Prezzi chiari in euro: Start gratis (1 utente), Pro (LAN, 10–25) da 27 €/mese, Cloud (fino a 500) da 45 €/mese. 2 mesi gratis annuale.',
+        'Prezzi in euro: Start gratis, Pro (LAN) 270 € una tantum perpetua (10–25 utenti, 1 anno aggiornamenti), Cloud da 45 €/mese.',
       keywords:
-        'prezzi Brandyar, gestionale gratis, licenza Pro LAN, prezzi Cloud ERP euro, Self-Hosted Enterprise, calcolatore utenti',
-      h1: 'Inizia gratis sul tuo computer. Passa a LAN o Cloud quando cresci.',
+        'prezzi Brandyar, gestionale gratis, licenza perpetua Pro LAN, prezzi Cloud ERP euro, Self-Hosted Enterprise, calcolatore utenti',
+      h1: 'Inizia gratis in locale. Scegli Pro (LAN) perpetua o Cloud.',
       summary:
-        'Tre piani trasparenti – Start, Pro (LAN) e Cloud – più calcolatore per team e installazione Self-Hosted su misura.',
+        'Start gratis, Pro (LAN) 270 € una tantum perpetua (rinnovo opzionale 25%/anno), Cloud da 45 €/mese e Self-Hosted su misura.',
       breadcrumb: 'Prezzi',
     },
     es: {
-      title: 'Precios Brandyar – Start gratis, Pro LAN y Cloud',
+      title: 'Precios Brandyar – Start, Pro LAN perpetua y Cloud',
       description:
-        'Precios en euros: Start gratis (1 usuario), Pro (LAN, 10–25) desde 27 €/mes, Cloud (hasta 500) desde 45 €/mes. 2 meses gratis anual.',
+        'Precios en euros: Start gratis, Pro (LAN) 270 € pago único perpetuo (10–25 usuarios, 1 año actualizaciones), Cloud desde 45 €/mes.',
       keywords:
-        'precios Brandyar, ERP gratis escritorio, licencia Pro LAN, precios Cloud ERP euros, Self-Hosted Enterprise, calculadora usuarios',
-      h1: 'Empieza gratis en tu equipo. Crece a LAN o Cloud a tu ritmo.',
+        'precios Brandyar, ERP gratis escritorio, licencia perpetua Pro LAN, pago único ERP, precios Cloud ERP euros, Self-Hosted Enterprise',
+      h1: 'Empieza gratis en local. Compra Pro (LAN) perpetua o usa Cloud.',
       summary:
-        'Tres planes claros – Start, Pro (LAN) y Cloud – además de calculadora por usuarios e instalación Self-Hosted a medida.',
+        'Start gratis, Pro (LAN) 270 € pago único perpetuo (25 %/año opcional), Cloud desde 45 €/mes y Self-Hosted a medida.',
       breadcrumb: 'Precios',
     },
   },

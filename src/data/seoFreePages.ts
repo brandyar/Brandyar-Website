@@ -97,7 +97,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             criterion: 'Scaling to a Team',
-            brandyarFree: 'Upgrade cleanly to Pro (LAN, 10–25 seats monthly/annual) or Cloud (10–500 seats)',
+            brandyarFree: 'Upgrade cleanly to perpetual Pro (LAN, 10–25 seats) or Cloud (10–500 seats)',
             typicalCompetitor: 'Forced per-app bundles or steep annual jumps with migration lock-in',
           },
           {
@@ -121,7 +121,7 @@ export const SEO_FREE_PAGES: Record<
           {
             title: 'Zero surprise subscription bills',
             before: 'Signing up for a "free" app only to hit a paywall right after importing your catalog.',
-            after: 'Run solo offline on Desktop for $0 indefinitely, and scale to Pro (LAN, 10–25 seats monthly/annual) or Cloud only when your team grows.',
+            after: 'Run solo offline on Desktop for $0 indefinitely, and buy perpetual Pro (LAN, 10–25 seats) or subscribe to Cloud only when your team grows.',
           },
           {
             title: 'Works even when Wi-Fi drops',
@@ -155,7 +155,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             title: 'Ready for Office LAN (Pro LAN)',
-            description: 'When you hire a team, activate a signed Ed25519 Pro (LAN) monthly or annual license for 10–25 seats on your local Wi-Fi—14-day grace period, zero data lockout.',
+            description: 'When you hire a team, buy a one-time perpetual Pro (LAN) license for 10–25 seats on your local Wi-Fi—1 year free updates, never locks.',
           },
         ],
         relatedHeading: 'Explore specialized free editions & full platform.',
@@ -188,7 +188,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             question: 'Why is Free free? How does Brandyar make money?',
-            answer: 'When your team grows, you can stay offline on Office LAN with Pro (LAN, 10–25 seats, monthly or annual Ed25519 license) or move to Cloud (10–500 seats) for remote access, Storefront, Customer Portal, AI Copilot, and API/MCP.',
+            answer: 'When your team grows, stay offline on Office LAN with a one-time perpetual Pro (LAN, 10–25 seats) license or subscribe to Cloud (10–500 seats) for remote access, Storefront, Customer Portal, AI Copilot, and API/MCP.',
           },
           {
             question: 'What if I want to try the Cloud version without installing anything?',
@@ -285,7 +285,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             title: 'آماده ارتقا به شبکه دفتر (پرو LAN)',
-            description: 'با رشد تیم، با لایسنس سالانه آفلاین Ed25519 (۱۰ تا ۲۵ کاربر) و دوره تنفس ۱۴ روزه، بدون قفل شدن دیتا روی شبکه دفتر کار کنید.',
+            description: 'با رشد تیم، با خرید یک‌بار و دائمی لایسنس پرو (LAN) (۱۰ تا ۲۵ کاربر، ۱ سال آپدیت رایگان و تمدید اختیاری ۲۵٪)، بدون قفل‌شدن روی شبکه دفتر کار کنید.',
           },
         ],
         relatedHeading: 'نسخه‌های رایگان تخصصی و مقایسه پلن‌ها',
@@ -318,7 +318,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             question: 'پس مدل درآمدی برندیار چطور است؟',
-            answer: 'با رشد تیم، می‌توانید با لایسنس پرو (LAN) (ماهانه یا سالانه) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) آفلاین بمانید یا برای دسترسی از راه دور، فروشگاه اینترنتی، پورتال مشتری، دستیار هوشمند و API/MCP به کلود یا سازمانی ارتقا دهید.',
+            answer: 'با رشد تیم، می‌توانید با خرید لایسنس دائمی پرو (LAN) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) آفلاین بمانید یا برای دسترسی از راه دور، فروشگاه اینترنتی، پورتال مشتری، دستیار هوشمند و API/MCP اشتراک کلود یا سازمانی تهیه کنید.',
           },
           {
             question: 'اگر بخواهم نسخه ابری را بدون نصب امتحان کنم چطور؟',
@@ -417,7 +417,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             title: 'Scale to Pro (LAN) or 30-Day Cloud Trial',
-            description: 'Stay free solo offline, activate Pro (LAN, 10–25 seats monthly/annual) on Wi-Fi, or test Cloud free for 30 days.',
+            description: 'Stay free solo offline, buy perpetual Pro (LAN, 10–25 seats) on Wi-Fi, or test Cloud free for 30 days.',
           },
         ],
         relatedHeading: 'Need more seats, remote access, or connected finance?',
@@ -450,7 +450,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             question: 'Can multiple salespeople share Brandyar CRM in our office?',
-            answer: 'Yes. Free covers 1 offline user forever. For 10–25 office seats over local Wi-Fi, activate a signed Ed25519 Pro (LAN) monthly or annual license (with 14-day grace period). Existing v1.0.9 and earlier 2–3 seat setups keep their LAN access.',
+            answer: 'Yes. Free covers 1 offline user forever. For 10–25 office seats over local Wi-Fi, buy a one-time perpetual Pro (LAN) license (1 year free updates, optional 25%/yr renewal). Existing v1.0.9 and earlier 2–3 seat setups keep their LAN access.',
           },
           {
             question: 'Does Brandyar CRM include 3-level Row-Level Data Scope?',
@@ -574,7 +574,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             question: 'چند کارشناس فروش می‌توانند هم‌زمان روی یک CRM در دفتر کار کنند؟',
-            answer: 'نسخه رایگان رایگان تک‌کاربره آفلاین است. برای همکاری ۱۰ تا ۲۵ کارشناس روی شبکه داخلی دفتر از لایسنس پرو (LAN) (ماهانه یا سالانه) (Ed25519) استفاده کنید. نصب‌های قبلی نسخه ۱.۰.۹ و قبل‌تر با ۲ یا ۳ کاربر دسترسی خود را حفظ می‌کنند.',
+            answer: 'نسخه شروع تک‌کاربره آفلاین و رایگان است. برای همکاری ۱۰ تا ۲۵ کارشناس روی شبکه داخلی دفتر از لایسنس دائمی و یک‌بار پرداخت پرو (LAN) استفاده کنید. نصب‌های قبلی نسخه ۱.۰.۹ و قبل‌تر با ۲ یا ۳ کاربر دسترسی خود را حفظ می‌کنند.',
           },
           {
             question: 'آیا محدوده مشاهده داده در ۳ سطح در برندیار فعال است؟',
@@ -582,7 +582,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             question: 'چه زمانی بهتر است سراغ پرو (LAN) یا نسخه ابری برویم؟',
-            answer: 'وقتی تیم ۱۰ تا ۲۵ نفره در دفتر دارید پرو (LAN) (ماهانه یا سالانه) و وقتی دسترسی موبایل، فرم جذب سرنخ آنلاین، فروشگاه یا دستیار هوشمند می‌خواهید نسخه ابری (۳۰ روز تست رایگان) بهترین انتخاب است.',
+            answer: 'وقتی تیم ۱۰ تا ۲۵ نفره در دفتر دارید لایسنس دائمی پرو (LAN) و وقتی دسترسی موبایل، فرم جذب سرنخ آنلاین، فروشگاه یا دستیار هوشمند می‌خواهید اشتراک ابری (۳۰ روز تست رایگان) بهترین انتخاب است.',
           },
         ],
         closingHeading: 'از امروز هیچ سرنخ فروشی را از دست ندهید؛ رایگان شروع کنید.',
@@ -672,7 +672,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             title: 'Scale to Team Accounting on LAN or Cloud',
-            description: 'Add your sales desk and accountant on Pro (LAN, 10–25 seats monthly/annual) or Cloud (30-day free trial).',
+            description: 'Add your sales desk and accountant on perpetual Pro (LAN, 10–25 seats) or Cloud (30-day free trial).',
           },
         ],
         relatedHeading: 'Explore full accounting capabilities & free companion tools.',
@@ -709,7 +709,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             question: 'Can my accountant access the books too?',
-            answer: 'Yes. Free covers 1 offline user forever. For 10–25 office users (owner, sales, accountant) use Pro (LAN) monthly or annual licensing, or Cloud (30-day free trial) for remote accountant access.',
+            answer: 'Yes. Free covers 1 offline user forever. For 10–25 office users (owner, sales, accountant) buy perpetual Pro (LAN), or subscribe to Cloud (30-day free trial) for remote accountant access.',
           },
           {
             question: 'Do I need an internet connection to print invoices and view reports?',
@@ -832,7 +832,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             question: 'آیا حسابدار شرکت هم می‌تواند رایگان به سیستم وصل شود؟',
-            answer: 'نسخه رایگان رایگان تک‌کاربره آفلاین است. برای همکاری ۱۰ تا ۲۵ کاربر روی شبکه دفتر از لایسنس پرو (LAN) (ماهانه یا سالانه) و برای دسترسی حسابدار از خارج دفتر از کلود (۳۰ روز تست رایگان) استفاده کنید.',
+            answer: 'نسخه شروع تک‌کاربره آفلاین و رایگان است. برای همکاری ۱۰ تا ۲۵ کاربر روی شبکه دفتر از لایسنس دائمی پرو (LAN) و برای دسترسی حسابدار از خارج دفتر از کلود (۳۰ روز تست رایگان) استفاده کنید.',
           },
           {
             question: 'تاریخ‌ها و مبالغ با تقویم شمسی و تومان کار می‌کنند؟',
@@ -959,7 +959,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             question: 'Can both our sales desk and warehouse keeper use the free app together?',
-            answer: 'Free covers 1 offline user forever. For 10–25 office seats sharing live stock over Wi-Fi, activate a Pro (LAN) monthly or annual license (Ed25519 signed, 14-day grace period), or try Cloud free for 30 days.',
+            answer: 'Free covers 1 offline user forever. For 10–25 office seats sharing live stock over Wi-Fi, buy a one-time perpetual Pro (LAN) license (never locks, 1 yr free updates), or try Cloud free for 30 days.',
           },
           {
             question: 'Does confirming a sales order deduct inventory automatically?',
@@ -1082,7 +1082,7 @@ export const SEO_FREE_PAGES: Record<
           },
           {
             question: 'آیا انباردار و فروشنده می‌توانند هم‌زمان روی یک موجودی کار کنند؟',
-            answer: 'نسخه رایگان رایگان تک‌کاربره آفلاین است. برای کار هم‌زمان ۱۰ تا ۲۵ کاربر (انباردار، فروش و مدیریت) روی شبکه داخلی دفتر از لایسنس پرو (LAN) (ماهانه یا سالانه) و برای چند شعبه از کلود استفاده کنید.',
+            answer: 'نسخه شروع تک‌کاربره آفلاین و رایگان است. برای کار هم‌زمان ۱۰ تا ۲۵ کاربر (انباردار، فروش و مدیریت) روی شبکه داخلی دفتر از لایسنس دائمی پرو (LAN) و برای چند شعبه از اشتراک کلود استفاده کنید.',
           },
           {
             question: 'با ثبت فاکتور فروش، موجودی انبار خودکار کم می‌شود؟',

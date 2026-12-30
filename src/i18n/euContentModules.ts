@@ -704,9 +704,9 @@ export const EU_FAQ_ITEMS: Record<string, { question: EuText; answer: EuText }> 
       es: '¿Cuál es la diferencia entre Start, Pro (LAN) y Cloud?',
     },
     answer: {
-      de: 'Start ist dauerhaft kostenlos für 1 Benutzer auf einem lokalen Computer. Pro (LAN) verbindet 10 bis 25 Personen im lokalen Büronetzwerk (monatlich oder jährlich). Cloud skaliert von 10 bis 500 Plätzen und bietet Zugriff von überall, den 5-Theme-Shop, das Kundenportal, Zahlungslinks und den KI-Copilot.',
-      it: 'Start è gratis per sempre per 1 utente su un singolo computer. Pro (LAN) collega da 10 a 25 persone nella rete locale dell’ufficio (mensile o annuale). Cloud scala da 10 a 500 utenti e aggiunge accesso ovunque, store a 5 temi, Portale Clienti, link di pagamento e AI Copilot.',
-      es: 'Start es gratis para siempre para 1 usuario en un ordenador. Pro (LAN) conecta de 10 a 25 personas en la red local de oficina (mensual o anual). Cloud escala de 10 a 500 usuarios y añade acceso desde cualquier lugar, tienda de 5 temas, Portal de Clientes, enlaces de pago y AI Copilot.',
+      de: 'Start ist dauerhaft kostenlos für 1 lokalen Platz. Pro (LAN) ist eine dauerhafte Einmalzahlung für 10 bis 25 Personen im Büronetzwerk (inkl. 1 Jahr Updates & Support, danach optional 25 %/Jahr) ohne Sperrung. Cloud (10–500 Plätze) ist ein monatliches/jährliches Abo; Cloud-Sync, KI-Copilot und Onlineshop sind separate Add-ons.',
+      it: 'Start è gratis per sempre per 1 utente locale. Pro (LAN) è una licenza perpetua una tantum per 10–25 colleghi in ufficio (1 anno di aggiornamenti incl., poi rinnovo opzionale 25%/anno) che non si blocca mai. Cloud (10–500 utenti) è un abbonamento; sincronizzazione cloud, AI e store online sono servizi separati.',
+      es: 'Start es gratis para siempre para 1 usuario local. Pro (LAN) es una licencia perpetua de pago único para 10–25 puestos en red local (1 año de actualizaciones incl., luego 25 %/año opcional) que nunca se bloquea. Cloud (10–500) es suscripción; sincronización cloud, IA y tienda son independientes.',
     },
   },
   'offline-db': {
@@ -716,21 +716,21 @@ export const EU_FAQ_ITEMS: Record<string, { question: EuText; answer: EuText }> 
       es: '¿La versión de escritorio es realmente gratis y funciona sin internet?',
     },
     answer: {
-      de: 'Ja. Start läuft lokal auf Windows, macOS und Linux ohne Internetverbindung und ohne Zeitlimit für 1 Benutzer. Für Teams im Büro unterstützt Pro (LAN) 10 bis 25 Plätze. Bestehende v1.0.9-Installationen mit 2–3 Benutzern behalten ihren Bestandsschutz.',
-      it: 'Sì. Start funziona in locale su Windows, macOS e Linux senza internet e senza limiti di tempo per 1 utente. Per i team in ufficio Pro (LAN) supporta da 10 a 25 posti. Le installazioni v1.0.9 esistenti con 2–3 utenti mantengono i propri posti acquisiti.',
-      es: 'Sí. Start funciona en local en Windows, macOS y Linux sin conexión a internet ni límite de tiempo para 1 usuario. Para equipos de oficina, Pro (LAN) admite de 10 a 25 usuarios. Las instalaciones existentes de v1.0.9 con 2–3 usuarios mantienen sus plazas.',
+      de: 'Ja. Start läuft lokal auf Windows, macOS und Linux ohne Internetverbindung und ohne Zeitlimit für 1 Benutzer. Für Teams im Büro gibt es die dauerhafte Pro (LAN)-Lizenz für 10 bis 25 Plätze. Bestehende v1.0.9-Installationen mit 2–3 Benutzern behalten ihren Bestandsschutz.',
+      it: 'Sì. Start funziona in locale su Windows, macOS e Linux senza internet e senza limiti di tempo per 1 utente. Per i team in ufficio è disponibile la licenza perpetua Pro (LAN) da 10 a 25 posti. Le installazioni v1.0.9 esistenti con 2–3 utenti mantengono i propri posti acquisiti.',
+      es: 'Sí. Start funciona en local en Windows, macOS y Linux sin conexión a internet ni límite de tiempo para 1 usuario. Para equipos de oficina está la licencia perpetua Pro (LAN) de 10 a 25 usuarios. Las instalaciones existentes de v1.0.9 con 2–3 usuarios mantienen sus plazas.',
     },
   },
   'office-lan': {
     question: {
-      de: 'Wie funktioniert die Zusammenarbeit im Büronetzwerk (LAN)?',
-      it: 'Come funziona la condivisione su rete d’ufficio (LAN)?',
-      es: '¿Cómo funciona el trabajo en equipo en red de oficina (LAN)?',
+      de: 'Wie funktioniert Pro (LAN) – und was passiert ohne Verlängerung?',
+      it: 'Come funziona Pro (LAN) e cosa succede senza rinnovo?',
+      es: '¿Cómo funciona Pro (LAN) y qué ocurre si no renuevo?',
     },
     answer: {
-      de: 'Aktivieren Sie eine Pro (LAN)-Lizenz auf einem Büro-PC und schalten Sie den Host-Modus ein. Bis zu 25 Teammitglieder verbinden sich über lokales WLAN oder Ethernet mit Live-Synchronisierung – ganz ohne Internet. Nach Ablauf erhalten Sie 14 Tage Frist; Ihre Daten werden nie gesperrt oder gelöscht.',
-      it: 'Attiva una licenza Pro (LAN) su un computer dell’ufficio e abilita la modalità Host. Fino a 25 colleghi si collegano via Wi-Fi o cavo locale con sincronizzazione live, senza bisogno di internet. Alla scadenza hai 14 giorni di tolleranza e i tuoi dati non vengono mai bloccati.',
-      es: 'Activa una licencia Pro (LAN) en un ordenador de la oficina y enciende el modo anfitrión. Hasta 25 compañeros se conectan por Wi-Fi o cable local con sincronización en vivo y sin internet. Tras el vencimiento tienes 14 días de margen y tus datos nunca se bloquean ni borran.',
+      de: 'Aktivieren Sie Ihre dauerhafte Pro (LAN)-Lizenz auf einem Büro-PC und schalten Sie den Host-Modus ein. Bis zu 25 Teammitglieder arbeiten über lokales WLAN oder Ethernet ohne Internet zusammen. Nach Jahr 1 ist die Verlängerung für Updates & Support (25 %/Jahr) optional – ohne Verlängerung laufen App und LAN dauerhaft auf dieser Version weiter.',
+      it: 'Attiva la licenza perpetua Pro (LAN) su un PC d’ufficio e abilita la modalità Host. Fino a 25 colleghi lavorano su Wi-Fi o cavo locale senza internet. Dopo il primo anno il rinnovo per aggiornamenti e supporto (25%/anno) è opzionale: senza rinnovo app e rete LAN restano attive per sempre.',
+      es: 'Activa tu licencia perpetua Pro (LAN) en un equipo de oficina y enciende el modo anfitrión. Hasta 25 compañeros trabajan en red local sin internet. Tras el primer año la renovación de actualizaciones y soporte (25 %/año) es opcional: si no renuevas, la app y la red LAN siguen funcionando para siempre.',
     },
   },
   'cloud-offline-migration': {

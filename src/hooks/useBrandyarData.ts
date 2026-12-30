@@ -55,6 +55,7 @@ export const CLIENT_FALLBACK_PLANS: PublicPlan[] = [
     extraSeatAnnualEurCents: 0,
     trialDays: 0,
     annualOnly: false,
+    billingModel: 'free',
     maxDevicesPerUser: 1,
     graceDays: 0,
     isPopular: false,
@@ -66,22 +67,25 @@ export const CLIENT_FALLBACK_PLANS: PublicPlan[] = [
     nameEn: 'Pro (LAN)',
     includedSeats: 10,
     maxSeats: 25,
-    priceMonthlyIrt: 1490000,
+    priceMonthlyIrt: 14900000,
     priceAnnualIrt: 14900000,
-    extraSeatMonthlyIrt: 150000,
+    extraSeatMonthlyIrt: 1500000,
     extraSeatAnnualIrt: 1500000,
-    priceMonthlyUsdCents: 2900,
+    priceMonthlyUsdCents: 29000,
     priceAnnualUsdCents: 29000,
-    extraSeatMonthlyUsdCents: 300,
+    extraSeatMonthlyUsdCents: 3000,
     extraSeatAnnualUsdCents: 3000,
-    priceMonthlyEurCents: 2700,
+    priceMonthlyEurCents: 27000,
     priceAnnualEurCents: 27000,
-    extraSeatMonthlyEurCents: 280,
+    extraSeatMonthlyEurCents: 2800,
     extraSeatAnnualEurCents: 2800,
     trialDays: 0,
-    annualOnly: false,
+    annualOnly: true,
+    billingModel: 'perpetual',
+    includedSupportYears: 1,
+    maintenanceRenewalPercent: 25,
     maxDevicesPerUser: 1,
-    graceDays: 14,
+    graceDays: 0,
     isPopular: false,
   },
   {
@@ -105,6 +109,7 @@ export const CLIENT_FALLBACK_PLANS: PublicPlan[] = [
     extraSeatAnnualEurCents: 4500,
     trialDays: 30,
     annualOnly: false,
+    billingModel: 'subscription',
     maxDevicesPerUser: 2,
     graceDays: 0,
     isPopular: true,
@@ -130,6 +135,7 @@ export const CLIENT_FALLBACK_PLANS: PublicPlan[] = [
     extraSeatAnnualEurCents: 0,
     trialDays: 0,
     annualOnly: false,
+    billingModel: 'custom',
     maxDevicesPerUser: 2,
     graceDays: 0,
     customPricing: true,
@@ -217,8 +223,11 @@ export function calculatePlanPrice(
   extraSeatUnitPrice: number;
   total: number;
   effectiveCycle: BillingCycle;
+  isPerpetual: boolean;
+  annualRenewalTotal: number;
 } {
-  const effectiveCycle: BillingCycle = plan.annualOnly ? 'annual' : cycle;
+  const isPerpetual = plan.code === 'pro_lan' || plan.billingModel === 'perpetual';
+  const effectiveCycle: BillingCycle = isPerpetual || plan.annualOnly ? 'annual' : cycle;
   const effectiveSeats = Math.min(Math.max(requestedSeats, plan.includedSeats), plan.maxSeats);
   const extraSeats = Math.max(0, effectiveSeats - plan.includedSeats);
 
@@ -265,6 +274,10 @@ export function calculatePlanPrice(
   }
 
   const total = Math.round((basePrice + extraSeats * extraSeatUnitPrice) * 100) / 100;
+  const renewalPercent = plan.maintenanceRenewalPercent ?? 25;
+  const annualRenewalTotal = isPerpetual
+    ? Math.round(total * (renewalPercent / 100) * 100) / 100
+    : 0;
 
   return {
     effectiveSeats,
@@ -273,6 +286,8 @@ export function calculatePlanPrice(
     extraSeatUnitPrice,
     total,
     effectiveCycle,
+    isPerpetual,
+    annualRenewalTotal,
   };
 }
 

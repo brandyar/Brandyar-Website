@@ -398,29 +398,29 @@ export const DEPLOYMENT_MODES: DeploymentModeItem[] = [
   },
   {
     id: 'pro-lan',
-    eyebrow: { fa: 'ماهانه یا سالانه · ۱۰ تا ۲۵ کاربر', en: 'Monthly / Annual · 10–25 Seats' },
+    eyebrow: { fa: 'یک‌بار پرداخت · دائمی · ۱۰ تا ۲۵ کاربر', en: 'One-Time · Perpetual · 10–25 Seats' },
     title: { fa: 'پرو LAN', en: 'Pro (LAN)' },
     subtitle: {
-      fa: 'شبکه داخلی دفتر · لایسنس محلی',
-      en: 'Office LAN · Signed Local License',
+      fa: 'مالکیت دائمی محلی · شبکه داخلی دفتر',
+      en: 'Perpetual Local Ownership · Office LAN',
     },
     description: {
-      fa: 'برای دفاتر، پخش‌کنندگان و انبارهایی که می‌خواهند ۱۰ تا ۲۵ همکار روی وای‌فای یا شبکه داخلی دفتر به‌صورت زنده با هم کار کنند.',
-      en: 'For offices and warehouses where 10 to 25 people work together live over local Wi-Fi or Ethernet, with no cloud required.',
+      fa: 'برای دفاتر، پخش‌کنندگان و انبارهایی که می‌خواهند ۱۰ تا ۲۵ همکار روی شبکه داخلی دفتر کار کنند؛ پس از سال اول برنامه هرگز قفل نمی‌شود.',
+      en: 'For offices and warehouses where 10 to 25 people work together over local Wi-Fi or Ethernet. Never locks after year 1.',
     },
     points: {
       fa: [
         '۱۰ کاربر پایه تا ۲۵ کاربر · ۱ دستگاه برای هر کاربر',
-        'لایسنس ماهانه یا سالانه (۲ ماه رایگان در سالانه) + سینک زنده',
-        '۱۴ روز مهلت تمدید؛ دیتای شما هیچ‌وقت قفل یا حذف نمی‌شود',
+        'یک‌بار پرداخت دائمی + ۱ سال آپدیت و پشتیبانی رایگان',
+        'تمدید اختیاری سالانه ۲۵٪ · بدون قفل‌شدن برنامه در صورت عدم تمدید',
       ],
       en: [
         '10 base seats (up to 25) · 1 device per user',
-        'Monthly or annual license (2 months free annually) + live LAN sync',
-        '14-day grace period; your data is never locked or deleted',
+        'One-time perpetual license + 1 year free updates & support',
+        'Optional 25%/yr renewal · app runs forever even without renewing',
       ],
     },
-    ctaLabel: { fa: 'تهیه لایسنس پرو LAN', en: 'Get Pro (LAN) License' },
+    ctaLabel: { fa: 'خرید لایسنس دائمی', en: 'Buy Perpetual License' },
     ctaAction: 'demo',
   },
   {
@@ -520,10 +520,10 @@ export const DEPLOYMENT_MATRIX: DeploymentMatrixRow[] = [
   },
   {
     id: 'billing',
-    attribute: { fa: 'دوره پرداخت', en: 'Billing' },
+    attribute: { fa: 'مدل مالکیت و پرداخت', en: 'Ownership & Billing' },
     free: { fa: 'رایگان همیشگی', en: 'Free Forever' },
-    proLan: { fa: 'ماهانه / سالانه (۱۴ روز مهلت)', en: 'Monthly / Annual (14-day grace)' },
-    cloud: { fa: 'ماهانه / سالانه (۲ ماه رایگان)', en: 'Monthly / Annual (2 mo free)' },
+    proLan: { fa: 'یک‌بار پرداخت · دائمی (تمدید آپدیت ۲۵٪ اختیاری)', en: 'One-Time · Perpetual (optional 25%/yr updates)' },
+    cloud: { fa: 'اشتراک ماهانه / سالانه (۲ ماه رایگان)', en: 'Monthly / Annual sub (2 mo free)' },
     enterprise: { fa: 'توافقی', en: 'Custom' },
   },
   {
@@ -1425,8 +1425,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       en: 'What is the difference between Start, Pro (LAN), and Cloud?',
     },
     answer: {
-      fa: 'پلن شروع برای ۱ کاربر روی یک سیستم همیشه رایگان است. پلن پرو LAN (ماهانه یا سالانه) برای ۱۰ تا ۲۵ نفر روی شبکه داخلی دفتر است. کلود از ۱۰ تا ۵۰۰ کاربر را پوشش می‌دهد و دسترسی آنلاین، فروشگاه ۵ قالبه، پنل مشتری، لینک پرداخت و دستیار هوشمند را هم دارد.',
-      en: 'Start is free forever for 1 user on one computer. Pro (LAN) connects 10 to 25 people over your office network (monthly or annual). Cloud scales from 10 to 500 seats and adds anywhere access, the 5-theme store, Client Portal, pay links, and AI Copilot.',
+      fa: 'پلن شروع برای ۱ کاربر محلی همیشه رایگان است. پلن پرو LAN مالکیت دائمی محلی است (یک‌بار پرداخت، ۱۰ تا ۲۵ کاربر، شامل ۱ سال آپدیت و پشتیبانی رایگان و تمدید اختیاری ۲۵٪ سالانه) و پس از سال اول هرگز قفل نمی‌شود. کلود اشتراکی (ماهانه/سالانه) از ۱۰ تا ۵۰۰ کاربر را پوشش می‌دهد؛ همگام‌سازی ابری، دستیار هوش مصنوعی (AI) و فروشگاه آنلاین اشتراک/افزونه مجزا هستند و در لایسنس دائمی پرو LAN ادغام نشده‌اند.',
+      en: 'Start is free forever for 1 local seat. Pro (LAN) is a one-time perpetual local license (10–25 office seats, 1 year free updates & support, optional 25%/yr renewal) that never locks. Cloud is a monthly/annual subscription (10–500 seats). Cloud sync, AI Copilot, and the online storefront remain separate add-ons/subscriptions and are not bundled into the perpetual Pro (LAN) license.',
     },
   },
   {
@@ -1436,19 +1436,19 @@ export const FAQ_ITEMS: FaqItem[] = [
       en: 'Is Desktop really free and able to run offline?',
     },
     answer: {
-      fa: 'بله. پلن شروع روی ویندوز، مک و لینوکس با دیتابیس داخلی بدون نیاز به اینترنت و بدون محدودیت زمانی برای ۱ کاربر رایگان است. برای کار تیمی روی شبکه دفتر می‌توانید پرو LAN را فعال کنید. نصب‌های قبلی نسخه ۱.۰.۹ با ۲ یا ۳ کاربر، ظرفیت قبلی خود را حفظ می‌کنند.',
-      en: 'Yes. Start runs locally on Windows, macOS, and Linux with no internet and no time limit for 1 user. For office teams, Pro (LAN) supports 10 to 25 seats. Existing v1.0.9 installs with 2–3 users keep their grandfathered seats.',
+      fa: 'بله. پلن شروع روی ویندوز، مک و لینوکس با دیتابیس داخلی بدون نیاز به اینترنت و بدون محدودیت زمانی برای ۱ کاربر رایگان است. برای کار تیمی روی شبکه دفتر می‌توانید لایسنس دائمی پرو LAN (۱۰ تا ۲۵ کاربر) بخرید. نصب‌های قبلی نسخه ۱.۰.۹ با ۲ یا ۳ کاربر، ظرفیت قبلی خود را حفظ می‌کنند.',
+      en: 'Yes. Start runs locally on Windows, macOS, and Linux with no internet and no time limit for 1 user. For office teams, buy a perpetual Pro (LAN) license for 10 to 25 seats. Existing v1.0.9 installs with 2–3 users keep their grandfathered seats.',
     },
   },
   {
     id: 'office-lan',
     question: {
-      fa: 'کار تیمی روی شبکه داخلی دفتر چطور کار می‌کند؟',
-      en: 'How does Office LAN sharing work?',
+      fa: 'کار تیمی روی شبکه داخلی دفتر چطور کار می‌کند و اگر تمدید نکنم چه می‌شود؟',
+      en: 'How does Office LAN sharing work—and what if I do not renew updates?',
     },
     answer: {
-      fa: 'روی یکی از سیستم‌های دفتر، لایسنس پرو LAN را فعال کرده و حالت میزبان را روشن می‌کنید. بقیه همکاران (تا ۲۵ نفر) از طریق آدرس شبکه داخلی دفتر بدون نیاز به اینترنت متصل می‌شوند. بعد از پایان اعتبار ۱۴ روز مهلت تمدید دارید و هیچ دیتایی قفل یا حذف نمی‌شود.',
-      en: 'Activate a Pro (LAN) license on one office computer and turn on Host Mode. Up to 25 teammates connect over local Wi-Fi or Ethernet with live sync and no internet needed. After expiry you get a 14-day grace period, and your data is never locked or deleted.',
+      fa: 'روی یکی از سیستم‌های دفتر، لایسنس دائمی پرو LAN را فعال کرده و حالت میزبان را روشن می‌کنید. تا ۲۵ همکار روی شبکه داخلی دفتر بدون نیاز به اینترنت متصل می‌شوند. سال اول آپدیت و پشتیبانی رایگان است؛ پس از آن تمدید سالانه (۲۵٪ مبلغ لایسنس) کاملاً اختیاری است و اگر تمدید نکنید، برنامه و شبکه داخلی روی همان نسخه برای همیشه فعال می‌مانند.',
+      en: 'Activate a perpetual Pro (LAN) license on one office PC and turn on Host Mode. Up to 25 teammates connect over local Wi-Fi or Ethernet with live sync and no internet needed. Year 1 includes free updates & support. After year 1, renewal (25% of license price) is 100% optional—if you do not renew, the app and office LAN keep running forever on that version with zero lock-out.',
     },
   },
   {
@@ -1581,15 +1581,17 @@ export const PLAN_HIGHLIGHTS: Record<string, LocalizedStringList> = {
   pro_lan: {
     fa: [
       '۱۰ کاربر پایه تا ۲۵ کاربر با سینک زنده روی شبکه دفتر',
-      'پروژه‌ها، منابع انسانی، اتوماسیون و بازاریابی',
-      'لایسنس ماهانه یا سالانه با ۱۴ روز مهلت تمدید',
-      'دسترسی ۳ سطحی فرد، دپارتمان و کل سازمان',
+      'لایسنس دائمی بدون قفل‌شدن پس از سال اول',
+      '۱ سال آپدیت و پشتیبانی رایگان + تمدید اختیاری ۲۵٪',
+      'پروژه‌ها، منابع انسانی، اتوماسیون و دسترسی ۳ سطحی',
+      'سرویس‌های کلود، هوش مصنوعی (AI) و فروشگاه مجزا هستند',
     ],
     en: [
       '10 base seats (up to 25) with live Office LAN sync',
-      'Unlocks Projects, HR, Automation & Marketing',
-      'Monthly or annual license with 14-day grace period',
-      '3-level privacy (own, department, or company-wide)',
+      'Perpetual license—never locks after year 1',
+      '1 year free updates & support + optional 25%/yr renewal',
+      'Projects, HR, Automation & 3-level data privacy',
+      'Cloud sync, AI Copilot & Storefront sold separately',
     ],
   },
   pro: {

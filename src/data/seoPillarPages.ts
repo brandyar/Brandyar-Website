@@ -780,7 +780,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             question: 'Is project and contract tracking included in the Desktop editions?',
             answer:
-              'Yes. Run CRM, Projects, Contracts, Accounting, and Inventory offline solo for free, or across 10–25 office seats on Pro (LAN) monthly or annual licensing.',
+              'Yes. Run CRM, Projects, Contracts, Accounting, and Inventory offline solo for free, or across 10–25 office seats with a one-time perpetual Pro (LAN) license.',
           },
         ],
         closingHeading: 'Deliver on time and bill every milestone automatically',
@@ -910,7 +910,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             question: 'آیا بخش پروژه و قرارداد در نسخه‌های دسکتاپ فعال است؟',
             answer:
-              'بله. در نسخه رایگان (تک‌کاربره شروع) و لایسنس پرو (LAN) (ماهانه یا سالانه) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) تمام امکانات پروژه، قرارداد، CRM، انبار و حسابداری در دسترس شماست.',
+              'بله. در نسخه رایگان (تک‌کاربره شروع) و لایسنس دائمی و یک‌بار پرداخت پرو (LAN) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) تمام امکانات پروژه، قرارداد، CRM، انبار و حسابداری در دسترس شماست.',
           },
         ],
         closingHeading: 'پروژه‌ها را منظم تحویل دهید و هیچ قسطی را جا نیندازید',
@@ -1048,7 +1048,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             question: 'Can we start using Sales & Invoicing free without a cloud subscription?',
             answer:
-              'Yes. The full Quotes, Orders, Invoicing, Inventory, and Accounting workflow is included in Start (1 local seat forever) and Pro (LAN, 10–25 office seats, monthly or annual Ed25519 license).',
+              'Yes. The full Quotes, Orders, Invoicing, Inventory, and Accounting workflow is included in Start (1 local seat forever) and perpetual Pro (LAN, 10–25 office seats, one-time payment).',
           },
         ],
         closingHeading: 'Stop re-typing orders across four different tools',
@@ -1178,7 +1178,7 @@ export const SEO_PILLAR_PAGES: Record<PillarRouteId, SeoLandingPageSpec> = {
           {
             question: 'آیا برای استفاده از بخش سفارش و صدور فاکتور نیاز به اینترنت دائمی هست؟',
             answer:
-              'خیر. با نسخه رایگان (تک‌کاربره شروع) یا لایسنس پرو (LAN) (ماهانه یا سالانه) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) می‌توانید کاملاً آفلاین فاکتور صادر کنید و موجودی انبار و حسابداری را به‌روز نگه دارید.',
+              'خیر. با نسخه رایگان (تک‌کاربره شروع) یا لایسنس دائمی پرو (LAN) (۱۰ تا ۲۵ کاربر روی شبکه دفتر) می‌توانید کاملاً آفلاین فاکتور صادر کنید و موجودی انبار و حسابداری را به‌روز نگه دارید.',
           },
         ],
         closingHeading: 'دوباره‌کاری بین فروش، انبار و حسابداری را همین امروز تمام کنید',

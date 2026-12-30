@@ -391,6 +391,8 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
     let brandyarAnnual = 0;
 
     let isEnterprise = false;
+    let isPerpetualLan = false;
+    let optionalRenewalAnnual = 0;
     if (seats === 1 && preferOffline) {
       recommendedName = t({
         fa: 'شروع · ۱ کاربر محلی رایگان',
@@ -401,40 +403,30 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
       });
       brandyarAnnual = 0;
     } else if (seats <= (proLanPlan?.maxSeats ?? 25) && preferOffline) {
+      isPerpetualLan = true;
       recommendedName = t({
-        fa: 'پرو LAN · ۱۰ تا ۲۵ کاربر',
-        en: 'Brandyar Pro (LAN · 10–25 seats)',
-        de: 'Brandyar Pro (LAN · 10–25 Nutzer)',
-        it: 'Brandyar Pro (LAN · 10–25 utenti)',
-        es: 'Brandyar Pro (LAN · 10–25 usuarios)',
+        fa: 'پرو LAN · دائمی (۱۰ تا ۲۵ کاربر)',
+        en: 'Brandyar Pro (LAN · Perpetual, 10–25 seats)',
+        de: 'Brandyar Pro (LAN · Dauerhaft, 10–25 Nutzer)',
+        it: 'Brandyar Pro (LAN · Perpetua, 10–25 utenti)',
+        es: 'Brandyar Pro (LAN · Perpetua, 10–25 usuarios)',
       });
       const included = proLanPlan?.includedSeats ?? 10;
       const extraSeats = Math.max(0, seats - included);
       if (isFa) {
-        const baseM = proLanPlan?.priceMonthlyIrt ?? 1_490_000;
-        const extraM = proLanPlan?.extraSeatMonthlyIrt ?? 150_000;
-        const baseA = proLanPlan?.priceAnnualIrt ?? 14_900_000;
-        const extraA = proLanPlan?.extraSeatAnnualIrt ?? 1_500_000;
-        brandyarAnnual = annualBilling
-          ? baseA + extraSeats * extraA
-          : (baseM + extraSeats * extraM) * 12;
+        const baseOneTime = proLanPlan?.priceAnnualIrt ?? 14_900_000;
+        const extraOneTime = proLanPlan?.extraSeatAnnualIrt ?? 1_500_000;
+        brandyarAnnual = baseOneTime + extraSeats * extraOneTime;
       } else if (useEur) {
-        const baseM = (proLanPlan?.priceMonthlyEurCents ?? 2700) / 100;
-        const extraM = (proLanPlan?.extraSeatMonthlyEurCents ?? 280) / 100;
-        const baseA = (proLanPlan?.priceAnnualEurCents ?? 27000) / 100;
-        const extraA = (proLanPlan?.extraSeatAnnualEurCents ?? 2800) / 100;
-        brandyarAnnual = annualBilling
-          ? baseA + extraSeats * extraA
-          : (baseM + extraSeats * extraM) * 12;
+        const baseOneTime = (proLanPlan?.priceAnnualEurCents ?? 27000) / 100;
+        const extraOneTime = (proLanPlan?.extraSeatAnnualEurCents ?? 2800) / 100;
+        brandyarAnnual = baseOneTime + extraSeats * extraOneTime;
       } else {
-        const baseM = (proLanPlan?.priceMonthlyUsdCents ?? 2900) / 100;
-        const extraM = (proLanPlan?.extraSeatMonthlyUsdCents ?? 300) / 100;
-        const baseA = (proLanPlan?.priceAnnualUsdCents ?? 29000) / 100;
-        const extraA = (proLanPlan?.extraSeatAnnualUsdCents ?? 3000) / 100;
-        brandyarAnnual = annualBilling
-          ? baseA + extraSeats * extraA
-          : (baseM + extraSeats * extraM) * 12;
+        const baseOneTime = (proLanPlan?.priceAnnualUsdCents ?? 29000) / 100;
+        const extraOneTime = (proLanPlan?.extraSeatAnnualUsdCents ?? 3000) / 100;
+        brandyarAnnual = baseOneTime + extraSeats * extraOneTime;
       }
+      optionalRenewalAnnual = Math.round(brandyarAnnual * 0.25 * 100) / 100;
     } else if (seats <= (proPlan?.maxSeats ?? 500)) {
       const included = proPlan?.includedSeats ?? 10;
       const extraSeats = Math.max(0, seats - included);
@@ -493,6 +485,8 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
       savingsPct,
       annualHoursSaved,
       isEnterprise,
+      isPerpetualLan,
+      optionalRenewalAnnual,
     };
   }, [tools, seats, preferOffline, annualBilling, plans, isFa, useEur, locale]);
 
@@ -836,13 +830,21 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
             </div>
             <div className="flex items-center justify-between gap-2">
               <dt className="text-[#a1a1a6]">
-                {t({
-                  fa: 'هزینه سالانه برندیار',
-                  en: 'Brandyar Annual Cost',
-                  de: 'Brandyar Jahreskosten',
-                  it: 'Costo annuo Brandyar',
-                  es: 'Coste anual Brandyar',
-                })}
+                {calc.isPerpetualLan
+                  ? t({
+                      fa: 'لایسنس دائمی برندیار (یک‌بار پرداخت)',
+                      en: 'Brandyar Perpetual License (One-Time)',
+                      de: 'Brandyar Dauerlizenz (Einmalig)',
+                      it: 'Licenza perpetua Brandyar (Una tantum)',
+                      es: 'Licencia perpetua Brandyar (Pago único)',
+                    })
+                  : t({
+                      fa: 'هزینه سالانه برندیار',
+                      en: 'Brandyar Annual Cost',
+                      de: 'Brandyar Jahreskosten',
+                      it: 'Costo annuo Brandyar',
+                      es: 'Coste anual Brandyar',
+                    })}
               </dt>
               <dd className="font-semibold text-[#2997ff] tabular-nums">
                 {calc.isEnterprise
@@ -856,6 +858,22 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
                   : formatMoney(calc.brandyarAnnual, locale)}
               </dd>
             </div>
+            {calc.isPerpetualLan && (
+              <div className="flex items-center justify-between gap-2 text-[12.5px]">
+                <dt className="text-[#8e8e98]">
+                  {t({
+                    fa: 'تمدید اختیاری سالانه آپدیت (۲۵٪ از سال دوم)',
+                    en: 'Optional annual updates (25%, after yr 1)',
+                    de: 'Optionale Updates (25 %, ab Jahr 2)',
+                    it: 'Aggiornamenti opzionali (25%, dal 2° anno)',
+                    es: 'Actualizaciones opcionales (25 %, año 2+)',
+                  })}
+                </dt>
+                <dd className="text-[#c7c7cc] tabular-nums">
+                  {formatMoney(calc.optionalRenewalAnnual, locale)}
+                </dd>
+              </div>
+            )}
             <div className="flex items-center justify-between gap-2">
               <dt className="text-[#a1a1a6]">
                 {t({

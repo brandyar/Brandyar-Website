@@ -727,7 +727,7 @@ export const SEO_MODULE_PAGES: Record<
           },
           {
             question: 'Is commission payroll included in the Desktop editions?',
-            answer: 'Yes. Free covers 1 offline user forever, Pro (LAN) supports 10–25 office seats (annual Ed25519 license), and Cloud includes a 30-day free trial.',
+            answer: 'Yes. Free covers 1 offline user forever, Pro (LAN) is a one-time perpetual license for 10–25 office seats, and Cloud includes a 30-day free trial.',
           },
         ],
         closingHeading: 'Calculate accurate sales commissions in seconds, not days.',
@@ -1049,10 +1049,10 @@ export const SEO_MODULE_PAGES: Record<
       en: {
         eyebrow: 'Offline Desktop & Office LAN · Zero Cloud Dependency',
         h1: 'Business software that runs 100% offline and syncs across your office LAN.',
-        lead: 'Keep full sovereignty over your customer and financial records. Install Brandyar Desktop on Windows, macOS, or Linux in one click with zero server setup. Work solo offline for free forever, or connect 10–25 office seats over local Wi-Fi with Pro (LAN) monthly/annual Ed25519 licensing.',
+        lead: 'Keep full sovereignty over your customer and financial records. Install Brandyar Desktop on Windows, macOS, or Linux in one click with zero server setup. Work solo offline for free forever, or connect 10–25 office seats over local Wi-Fi with a one-time perpetual Pro (LAN) license.',
         highlights: [
           { value: '100% Offline', label: 'Works with zero internet and instant local speed' },
-          { value: 'Pro (LAN, 10–25 Seats)', label: 'Annual Ed25519 signed license with 14-day grace period' },
+          { value: 'Pro (LAN, 10–25 Seats)', label: 'One-time perpetual license · 1 yr free updates' },
           { value: '2-Way Cloud Sync', label: 'Move cleanly between Offline and Cloud anytime' },
         ],
         problemsHeading: 'Why teams refuse to be locked into cloud-only software.',
@@ -1070,7 +1070,7 @@ export const SEO_MODULE_PAGES: Record<
           {
             title: 'Fear of cloud vendor lock-in',
             before: 'Worrying that price hikes or account disputes could block access to years of company books.',
-            after: 'Even if a Pro (LAN) license expires, there is a 14-day grace period and your data is never locked or deleted.',
+            after: 'Pro (LAN) is a one-time perpetual license: even if you skip optional annual updates (25%) after year 1, the app and LAN never lock.',
           },
         ],
         featuresHeading: 'True deployment freedom without sacrificing modern UX.',
@@ -1085,12 +1085,12 @@ export const SEO_MODULE_PAGES: Record<
             description: 'With Pro (LAN), turn any office PC into the local host so changes made by 10–25 teammates appear live across Wi-Fi with zero manual refreshes.',
           },
           {
-            title: 'Free Forever · Pro (LAN) Annual',
-            description: '1 offline seat free forever (no LAN). Scale to 10–25 seats with Pro (LAN, $290/yr ($29/mo) base + $30/extra seat). Existing v1.0.9 and earlier 2–3 seat setups retain their access.',
+            title: 'Free Forever · Pro (LAN) Perpetual',
+            description: '1 offline seat free forever (no LAN). Scale to 10–25 seats with Pro (LAN, $290 one-time base + $30/extra seat; 1 yr free updates, optional 25%/yr renewal). Existing v1.0.9 and earlier 2–3 seat setups retain their access.',
           },
           {
             title: 'Zero Data Leaves Your Building',
-            description: 'Signed offline Ed25519 (BYL1) licensing works with zero internet phone-home, keeping sensitive books 100% inside your office.',
+            description: 'Your perpetual Pro (LAN) license works offline with zero internet phone-home, keeping sensitive books 100% inside your office forever. Cloud, AI & Store are separate.',
           },
           {
             title: 'Two-Way Cloud ↔ Offline Transfer',
@@ -1134,8 +1134,8 @@ export const SEO_MODULE_PAGES: Record<
             answer: 'Enable Host Mode on one office PC; Brandyar displays your local network address (such as 192.168.x.x:3000) so 10–25 licensed teammates on the same Wi-Fi can connect in seconds.',
           },
           {
-            question: 'What happens if our Pro (LAN) monthly or annual license expires?',
-            answer: 'You get a 14-day grace period, and your data is never locked or deleted. Your workspace remains safely accessible in read/export mode on your own hardware.',
+            question: 'What happens after year 1 on a perpetual Pro (LAN) license?',
+            answer: 'Nothing locks or stops. You own that version forever on your local network. After year 1, renewing updates & support (25% of license total/yr) is completely optional—cloud sync, AI, and storefront remain separate add-ons.',
           },
           {
             question: 'What if we later need remote access from home or other cities?',
@@ -1148,10 +1148,10 @@ export const SEO_MODULE_PAGES: Record<
       fa: {
         eyebrow: 'نرم‌افزار آفلاین و تحت شبکه داخلی دفتر (LAN) · بدون وابستگی به اینترنت',
         h1: 'نرم‌افزار فروش، CRM و حسابداری صددرصد آفلاین و تحت شبکه داخلی دفتر.',
-        lead: 'کار شما نباید با اختلال اینترنت متوقف شود و اطلاعات شرکتتان نباید گروگان اشتراک باشد. دسکتاپ برندیار با یک کلیک روی ویندوز، مک و لینوکس نصب می‌شود؛ تک‌کاربره شروع برای همیشه رایگان است و برای ۱۰ تا ۲۵ کاربر روی شبکه داخلی دفتر، لایسنس پرو (LAN) (ماهانه یا سالانه) (Ed25519) ارائه می‌شود.',
+        lead: 'کار شما نباید با اختلال اینترنت متوقف شود و اطلاعات شرکتتان نباید گروگان اشتراک باشد. دسکتاپ برندیار با یک کلیک روی ویندوز، مک و لینوکس نصب می‌شود؛ تک‌کاربره شروع برای همیشه رایگان است و برای ۱۰ تا ۲۵ کاربر روی شبکه داخلی دفتر، لایسنس دائمی و یک‌بار پرداخت پرو (LAN) ارائه می‌شود.',
         highlights: [
           { value: 'صددرصد آفلاین', label: 'سرعت فوری بدون نیاز به اینترنت و بدون سرور اضافه' },
-          { value: 'پرو (LAN، ۱۰ تا ۲۵ کاربر)', label: 'لایسنس سالانه آفلاین Ed25519 با دوره تنفس ۱۴ روزه' },
+          { value: 'پرو (LAN، ۱۰ تا ۲۵ کاربر)', label: 'لایسنس دائمی یک‌بار پرداخت · ۱ سال آپدیت رایگان' },
           { value: 'انتقال دوطرفه', label: 'جابه‌جایی راحت اطلاعات بین آفلاین و نسخه ابری' },
         ],
         problemsHeading: 'چرا بسیاری از شرکت‌ها و فروشگاه‌های ایران نسخه آفلاین و شبکه دفتر را انتخاب می‌کنند؟',
@@ -1169,7 +1169,7 @@ export const SEO_MODULE_PAGES: Record<
           {
             title: 'دغدغه محرمانگی اطلاعات مالی و مشتریان',
             before: 'نگرانی از نگهداری کل اطلاعات فروش، قیمت‌ها و دفاتر مالی روی سرورهای بیرونی.',
-            after: 'در نسخه آفلاین هیچ اطلاعاتی خارج نمی‌شود؛ حتی پس از پایان لایسنس پرو (LAN) دوره تنفس ۱۴ روزه دارید و دیتا هرگز قفل یا حذف نمی‌شود.',
+            after: 'در نسخه آفلاین هیچ اطلاعاتی خارج نمی‌شود؛ لایسنس پرو (LAN) دائمی است و پس از سال اول حتی بدون تمدید آپدیت (۲۵٪ اختیاری) هرگز قفل نمی‌شود.',
           },
         ],
         featuresHeading: 'آزادی کامل در نحوه استفاده، بدون از دست دادن رابط کاربری مدرن',
@@ -1184,12 +1184,12 @@ export const SEO_MODULE_PAGES: Record<
             description: 'با پرو (LAN) یک سیستم را میزبان کنید تا تغییرات ۱۰ تا ۲۵ همکار به‌صورت زنده و بدون نیاز به رفرش صفحه نمایش داده شود.',
           },
           {
-            title: 'شروع رایگان همیشگی · پرو (LAN) (ماهانه یا سالانه)',
-            description: '۱ کاربر آفلاین رایگان همیشگی (بدون LAN). برای ۱۰ تا ۲۵ کاربر: پایه ماهانه ۱٬۴۹۰٬۰۰۰ / سالانه ۱۴٬۹۰۰٬۰۰۰ تومان (۱۰ کاربر پایه، کاربر اضافه ۱٬۵۰۰٬۰۰۰ تومان در سال). کاربران قبلی نسخه ۱.۰.۹ و قبل‌تر (۲ یا ۳ نفره) دسترسی خود را حفظ می‌کنند.',
+            title: 'شروع رایگان همیشگی · پرو (LAN) دائمی (یک‌بار پرداخت)',
+            description: '۱ کاربر آفلاین رایگان همیشگی (بدون LAN). برای ۱۰ تا ۲۵ کاربر: ۱۴٬۹۰۰٬۰۰۰ تومان یک‌بار پرداخت (۱۰ کاربر پایه، کاربر اضافه ۱٬۵۰۰٬۰۰۰ تومان)، شامل ۱ سال آپدیت رایگان و تمدید اختیاری ۲۵٪ سالانه. کاربران قبلی نسخه ۱.۰.۹ و قبل‌تر (۲ یا ۳ نفره) دسترسی خود را حفظ می‌کنند.',
           },
           {
-            title: 'محرمانگی کامل و لایسنس آفلاین Ed25519',
-            description: 'لایسنس امضاشده آفلاین (BYL1) بدون نیاز به اینترنت کار می‌کند و هیچ داده‌ای از محیط شرکت خارج نمی‌شود.',
+            title: 'محرمانگی کامل و مالکیت دائمی محلی',
+            description: 'لایسنس دائمی آفلاین بدون نیاز به اینترنت کار می‌کند و هیچ داده‌ای از محیط شرکت خارج نمی‌شود. سرویس‌های ابری، هوش مصنوعی (AI) و فروشگاه مجزا هستند.',
           },
           {
             title: 'انتقال دوطرفه بین آفلاین و نسخه ابری',
@@ -1233,8 +1233,8 @@ export const SEO_MODULE_PAGES: Record<
             answer: 'خیلی ساده است؛ روی کامپیوتر اصلی حالت میزبان را روشن می‌کنید و سیستم یک آدرس داخلی (مثل 192.168.x.x:3000) نمایش می‌دهد تا ۱۰ تا ۲۵ کاربر روی همان وای‌فای وصل شوند.',
           },
           {
-            question: 'اگر دوره لایسنس پرو (LAN) (ماهانه یا سالانه) تمام شود چه اتفاقی می‌افتد؟',
-            answer: 'ابتدا ۱۴ روز دوره تنفس دارید و پس از آن هم هیچ اطلاعاتی قفل یا حذف نمی‌شود و داده‌هایتان همیشه در دسترس خودتان باقی می‌ماند.',
+            question: 'پس از پایان سال اول لایسنس دائمی پرو (LAN) چه اتفاقی می‌افتد؟',
+            answer: 'هیچ قفل یا محدودیتی ایجاد نمی‌شود. تمدید سالانه آپدیت و پشتیبانی (۲۵٪ مبلغ لایسنس) کاملاً اختیاری است و اگر تمدید نکنید، برنامه و شبکه داخلی روی همان نسخه برای همیشه فعال می‌مانند.',
           },
           {
             question: 'اگر بعدها بخواهیم از موبایل یا شعبه دیگر وصل شویم چطور؟',

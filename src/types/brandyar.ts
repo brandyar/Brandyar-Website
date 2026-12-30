@@ -48,6 +48,9 @@ export interface PublicPlan {
   extraSeatAnnualEurCents: number;
   trialDays?: number;
   annualOnly?: boolean;
+  billingModel?: 'subscription' | 'perpetual' | 'free' | 'custom';
+  includedSupportYears?: number;
+  maintenanceRenewalPercent?: number;
   maxDevicesPerUser?: number;
   graceDays?: number;
   customPricing?: boolean;
