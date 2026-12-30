@@ -60,14 +60,14 @@ export const HOME_COPY = {
     es: '01. A tu manera',
   },
   diff1Title: {
-    fa: 'محلی، شبکه دفتر یا کلود',
+    fa: 'محلی، شبکه دفتر یا ابری',
     en: 'Local, Office LAN, or Cloud',
     de: 'Lokal, Büronetz (LAN) oder Cloud',
     it: 'Locale, Rete LAN o Cloud',
     es: 'Local, Red LAN o Cloud',
   },
   diff1Body: {
-    fa: 'رایگان روی سیستم خودتان شروع کنید؛ هر وقت تیم بزرگ‌تر شد روی شبکه داخلی دفتر یا کلود ادامه دهید.',
+    fa: 'رایگان روی سیستم خودتان شروع کنید؛ هر وقت تیم بزرگ‌تر شد روی شبکه داخلی دفتر یا ابری ادامه دهید.',
     en: 'Start free on your own computer. Add up to 25 people over office Wi-Fi or move to the cloud whenever you need.',
     de: 'Starten Sie kostenlos auf Ihrem PC. Verbinden Sie bis zu 25 Kollegen über Büro-WLAN oder wechseln Sie jederzeit in die Cloud.',
     it: 'Parti gratis sul tuo computer. Collega fino a 25 persone sul Wi-Fi dell’ufficio o passa al Cloud quando ti serve.',
@@ -184,7 +184,7 @@ export const HOME_COPY = {
     es: 'Empieza gratis en tu equipo. Pasa a Red LAN o Cloud cuando quieras.',
   },
   deploySub: {
-    fa: 'اطلاعات شما هیچ‌وقت در یک سرویس قفل نمی‌شود. تک‌کاربره روی دسکتاپ کار کنید، با پرو LAN تا ۲۵ نفر در دفتر همگام شوید، با کلود تا ۵۰۰ کاربر رشد کنید یا استقرار اختصاصی بگیرید.',
+    fa: 'اطلاعات شما هیچ‌وقت در یک سرویس قفل نمی‌شود. تک‌کاربره روی دسکتاپ کار کنید، با شبکه تا ۲۵ نفر در دفتر همگام شوید، با پلن ابری تا ۵۰۰ کاربر رشد کنید یا استقرار اختصاصی بگیرید.',
     en: 'Never get locked into one host. Run Start locally for 1 user, connect 10–25 teammates over Office LAN, scale up to 500 on Cloud, or ask for a self-hosted setup.',
     de: 'Bleiben Sie unabhängig von einem Anbieter. Arbeiten Sie allein mit Start, verbinden Sie 10–25 Kollegen im Büronetzwerk (LAN), skalieren Sie bis 500 Nutzer in der Cloud oder nutzen Sie Self-Hosted.',
     it: 'Nessun vincolo di piattaforma. Usa Start in locale per 1 utente, collega 10–25 colleghi in rete LAN, scala fino a 500 in Cloud oppure scegli Self-Hosted.',
@@ -275,7 +275,7 @@ export const HOME_COPY = {
     es: '18 herramientas de IA, servidor MCP y webhooks listos para usar.',
   },
   aiSub: {
-    fa: 'در نسخه کلود از دستیار هوشمند به فارسی گزارش فروش، چک‌ها و بدهکاران را بخواهید یا مستقیم پیش‌فاکتور و کار ثبت کنید—دقیقاً در محدوده دسترسی خودتان. همچنین می‌توانید ابزارهایی مثل Claude، Cursor و n8n را وصل کنید.',
+    fa: 'در پلن ابری از دستیار هوشمند به فارسی گزارش فروش، چک‌ها و بدهکاران را بخواهید یا مستقیم پیش‌فاکتور و کار ثبت کنید—دقیقاً در محدوده دسترسی خودتان. همچنین می‌توانید ابزارهایی مثل Claude، Cursor و n8n را وصل کنید.',
     en: 'Ask the Cloud AI Copilot for overdue invoices, cash flow, or to draft quotes and tasks—always within your own permissions. Connect Claude, Cursor, or n8n through MCP and webhooks.',
     de: 'Fragen Sie den Cloud-KI-Copilot nach offenen Rechnungen oder Liquidität oder lassen Sie Angebote und Aufgaben anlegen – stets innerhalb Ihrer Rechte. Verbinden Sie Claude, Cursor oder n8n über MCP und Webhooks.',
     it: 'Chiedi all’AI Copilot su Cloud fatture scadute e flussi di cassa o crea preventivi e attività sempre nei limiti dei tuoi permessi. Collega Claude, Cursor o n8n tramite MCP e webhook.',
@@ -375,7 +375,7 @@ export const HOME_COPY = {
     es: 'Prueba Brandyar hoy mismo en tu operativa diaria.',
   },
   finalSub: {
-    fa: 'برای ۱ کاربر روی سیستم خودتان رایگان شروع کنید، یا با پرو LAN و کلود کل تیم را همگام کنید.',
+    fa: 'برای ۱ کاربر روی سیستم خودتان رایگان شروع کنید، یا با شبکه و ابری کل تیم را همگام کنید.',
     en: 'Start free on one computer, connect your office over LAN, or launch on Cloud in under a minute.',
     de: 'Starten Sie kostenlos auf einem PC, vernetzen Sie Ihr Büro per LAN oder starten Sie in einer Minute in der Cloud.',
     it: 'Parti gratis su un computer, collega l’ufficio in LAN oppure attiva il Cloud in meno di un minuto.',
@@ -404,7 +404,7 @@ export const HOME_BENTO_PILLARS: Record<SupportedLocale, HomeBentoPillar[]> = {
       specs: [
         'نمای لیست، کانبان و تقویم رنگی شمسی و میلادی',
         'ثبت پیگیری مستقیم از پرونده مشتری، معامله، قرارداد و فاکتور',
-        'همگام‌سازی لحظه‌ای چندکاربره روی کلود و شبکه دفتر بدون رفرش',
+        'همگام‌سازی لحظه‌ای چندکاربره روی ابری و شبکه دفتر بدون رفرش',
       ],
       routeId: 'product-modules',
       linkLabel: 'مشاهده وظایف و تقویم',

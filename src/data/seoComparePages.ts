@@ -17,11 +17,11 @@ export const SEO_COMPARE_PAGES: Record<
       en: {
         eyebrow: 'Compare · Brandyar vs Spreadsheets',
         h1: 'Replace scattered spreadsheets with one connected business system.',
-        lead: 'Excel and Google Sheets are great for quick calculations, but terrible as your CRM, inventory ledger, and accounting book. Brandyar replaces fragile spreadsheets with one unified workspace that stays free forever for 1 offline user and scales cleanly to Pro (LAN, 10–25 seats) or Cloud (10–500 seats).',
+        lead: 'Excel and Google Sheets are great for quick calculations, but terrible as your CRM, inventory ledger, and accounting book. Brandyar replaces fragile spreadsheets with one unified workspace that stays free forever for 1 offline user and scales cleanly to LAN (10–25 seats) or Cloud (10–500 seats).',
         highlights: [
           { value: 'Zero Broken Formulas', label: 'Stock, invoices & double-entry books sync automatically' },
           { value: 'Real Rep Privacy', label: 'No more sharing one master sheet with every employee' },
-          { value: '$0 Solo Forever', label: 'Start free offline solo; scale to Pro (LAN) or Cloud' },
+          { value: '$0 Solo Forever', label: 'Start free offline solo; scale to LAN or Cloud' },
         ],
         comparisonColA: 'Brandyar (Free Desktop or Cloud)',
         comparisonColB: 'Excel / Google Sheets',
@@ -55,7 +55,7 @@ export const SEO_COMPARE_PAGES: Record<
           },
           {
             criterion: 'Cost to Start',
-            brandyarFree: 'Start free forever (1 seat) · Pro (LAN, 10–25 seats) · 30-day Cloud trial',
+            brandyarFree: 'Start free forever (1 seat) · LAN (10–25 seats) · 30-day Cloud trial',
             typicalCompetitor: 'Free to start, expensive in lost hours and billing mistakes',
           },
         ],
@@ -64,7 +64,7 @@ export const SEO_COMPARE_PAGES: Record<
           {
             title: 'Version chaos across teammates',
             before: 'Final_Stock_v7_NEW.xlsx sits on one laptop while sales quotes from last week’s copy.',
-            after: 'Share one live workspace with 10–25 seats on Pro (LAN) or 10–500 seats on Cloud with zero file conflicts.',
+            after: 'Share one live workspace with 10–25 seats on LAN or 10–500 seats on Cloud with zero file conflicts.',
           },
           {
             title: 'Zero audit trail when numbers disagree',
@@ -110,7 +110,7 @@ export const SEO_COMPARE_PAGES: Record<
           {
             routeId: 'free',
             title: 'Free Offline Desktop Edition',
-            description: 'Everything included at $0 forever for 1 offline user—upgrade to Pro (LAN) anytime.',
+            description: 'Everything included at $0 forever for 1 offline user—upgrade to LAN anytime.',
           },
           {
             routeId: 'download',
@@ -135,7 +135,7 @@ export const SEO_COMPARE_PAGES: Record<
           },
           {
             question: 'Do we have to pay right away to leave spreadsheets?',
-            answer: 'No. Brandyar Start is free forever for 1 offline user with unlimited records, and Cloud includes a 30-day free trial. In-office teams (10–25 seats) can buy a one-time perpetual Pro (LAN) license.',
+            answer: 'No. Brandyar Start is free forever for 1 offline user with unlimited records, and Cloud includes a 30-day free trial. In-office teams (10–25 seats) can buy a one-time perpetual LAN license.',
           },
           {
             question: 'Can we still export reports when needed?',
@@ -143,20 +143,20 @@ export const SEO_COMPARE_PAGES: Record<
           },
           {
             question: 'Will our data stay private like local Excel files?',
-            answer: 'Yes. In Start and Pro (LAN) mode, your records stay 100% on your own hardware with zero external cloud upload.',
+            answer: 'Yes. In Start and LAN mode, your records stay 100% on your own hardware with zero external cloud upload.',
           },
         ],
         closingHeading: 'Retire spreadsheet patchwork for good.',
-        closingBody: 'Download Start for $0, equip 10–25 seats on Pro (LAN), or start a 30-day free Cloud trial.',
+        closingBody: 'Download Start for $0, equip 10–25 seats on LAN, or start a 30-day free Cloud trial.',
       },
       fa: {
         eyebrow: 'مقایسه · جایگزین اکسل برای فروش، انبار و حسابداری',
         h1: 'جایگزین اکسل برای مدیریت فروش، انبار و حسابداری: یکپارچه با شروع رایگان آفلاین.',
-        lead: 'اکسل برای محاسبات سریع عالی است، اما وقتی تبدیل به CRM، انبار و دفتر حساب شرکت می‌شود هر روز خطای فرمول، تداخل فایل و فراموشی پیگیری می‌سازد. برندیار تمام این فایل‌های پراکنده را در یک سیستم منظم جمع می‌کند؛ تک‌کاربره شروع همیشگی است و برای تیم‌ها روی پرو (LAN) یا ابر مقیاس‌پذیر می‌شود.',
+        lead: 'اکسل برای محاسبات سریع عالی است، اما وقتی تبدیل به CRM، انبار و دفتر حساب شرکت می‌شود هر روز خطای فرمول، تداخل فایل و فراموشی پیگیری می‌سازد. برندیار تمام این فایل‌های پراکنده را در یک سیستم منظم جمع می‌کند؛ تک‌کاربره انفرادی همیشگی است و برای تیم‌ها روی شبکه یا ابر مقیاس‌پذیر می‌شود.',
         highlights: [
           { value: 'بدون خطای فرمول', label: 'هماهنگی خودکار فروش، انبار و حسابداری دوبل' },
           { value: 'امنیت بانک مشتری', label: 'پایان اشتراک‌گذاری کل فایل مشتریان با همه کارمندان' },
-          { value: 'رایگان تک‌کاربره', label: 'شروع رایگان همیشگی + ارتقا به پرو (LAN) یا ابری' },
+          { value: 'رایگان تک‌کاربره', label: 'شروع رایگان همیشگی + ارتقا به شبکه یا ابری' },
         ],
         comparisonColA: 'برندیار (دسکتاپ رایگان یا ابری)',
         comparisonColB: 'فایل‌های اکسل و گوگل‌شیت',
@@ -190,7 +190,7 @@ export const SEO_COMPARE_PAGES: Record<
           },
           {
             criterion: 'هزینه شروع',
-            brandyarFree: 'رایگان همیشگی (۱ کاربر آفلاین) · پرو (LAN) (۱۰ تا ۲۵ کاربر) · ۳۰ روز تست کلود',
+            brandyarFree: 'رایگان همیشگی (۱ کاربر آفلاین) · شبکه (۱۰ تا ۲۵ کاربر) · ۳۰ روز تست ابری',
             typicalCompetitor: 'ظاهراً رایگان، ولی پرهزینه در اتلاف وقت، خطای فاکتور و از دست رفتن فروش',
           },
         ],
@@ -199,7 +199,7 @@ export const SEO_COMPARE_PAGES: Record<
           {
             title: 'سردرگمی بین نسخه‌های مختلف فایل‌ها',
             before: 'فایل «انبار-نهایی-جدید۲.xlsx» روی لپ‌تاپ یک نفر است و فروشنده روی فایل هفته پیش قیمت می‌دهد.',
-            after: 'در پرو (LAN، ۱۰ تا ۲۵ کاربر روی شبکه دفتر) یا کلود (۱۰ تا ۵۰۰ کاربر) همه روی یک اطلاعات لحظه‌ای کار می‌کنند.',
+            after: 'در شبکه (۱۰ تا ۲۵ کاربر روی شبکه دفتر) یا ابری (۱۰ تا ۵۰۰ کاربر) همه روی یک اطلاعات لحظه‌ای کار می‌کنند.',
           },
           {
             title: 'نبود تاریخچه وقتی عددها با هم نمی‌خوانند',
@@ -244,8 +244,8 @@ export const SEO_COMPARE_PAGES: Record<
         relatedLinks: [
           {
             routeId: 'free',
-            title: 'نسخه رایگان همیشگی تک‌کاربره شروع',
-            description: '۱ کاربر بدون هزینه، بدون سقف فاکتور و بدون محدودیت زمانی، با مسیر ارتقا به پرو (LAN).',
+            title: 'نسخه رایگان همیشگی تک‌کاربره انفرادی',
+            description: '۱ کاربر بدون هزینه، بدون سقف فاکتور و بدون محدودیت زمانی، با مسیر ارتقا به شبکه.',
           },
           {
             routeId: 'download',
@@ -254,7 +254,7 @@ export const SEO_COMPARE_PAGES: Record<
           },
           {
             routeId: 'compare-offline-vs-cloud',
-            title: 'مقایسه ۴ نسخه: Free، پرو (LAN)، ابری و سازمانی',
+            title: 'مقایسه ۴ نسخه: انفرادی، شبکه، ابری و سازمانی',
             description: 'انتخاب بهترین روش استفاده متناسب با اندازه تیم شما.',
           },
           {
@@ -270,7 +270,7 @@ export const SEO_COMPARE_PAGES: Record<
           },
           {
             question: 'برای کنار گذاشتن اکسل باید از روز اول هزینه اشتراک بپردازیم؟',
-            answer: 'خیر؛ نسخه تک‌کاربره شروع برای همیشه رایگان است و نسخه ابری هم ۳۰ روز تست کاملاً رایگان دارد. برای تیم‌های ۱۰ تا ۲۵ نفره داخل دفتر نیز لایسنس دائمی و یک‌بار پرداخت پرو (LAN) در دسترس است.',
+            answer: 'خیر؛ نسخه تک‌کاربره انفرادی برای همیشه رایگان است و نسخه ابری هم ۳۰ روز تست کاملاً رایگان دارد. برای تیم‌های ۱۰ تا ۲۵ نفره داخل دفتر نیز لایسنس دائمی و یک‌بار پرداخت شبکه در دسترس است.',
           },
           {
             question: 'اطلاعات ما مثل فایل اکسل در اختیار خودمان می‌ماند؟',
@@ -295,30 +295,30 @@ export const SEO_COMPARE_PAGES: Record<
       en: {
         eyebrow: 'Compare · Offline Desktop & LAN vs Cloud',
         h1: 'Offline Desktop & Office LAN vs Cloud: which edition fits your team?',
-        lead: 'Brandyar is built so you never get trapped in one deployment model. Compare our 4 editions—Start (1 local seat forever), Pro (LAN, 10–25 seats perpetual one-time license), Cloud (10–500 seats subscription), and custom Self-Hosted Enterprise—knowing you can transfer your workspace cleanly anytime.',
+        lead: 'Brandyar is built so you never get trapped in one deployment model. Compare our 4 editions—Start (1 local seat forever), LAN (10–25 seats perpetual one-time license), Cloud (10–500 seats subscription), and custom Self-Hosted Enterprise—knowing you can transfer your workspace cleanly anytime.',
         highlights: [
           { value: 'Same Core', label: 'Identical CRM, Inventory, Accounting & HR workflows' },
           { value: '2-Way Transfer', label: 'Move Offline ↔ Cloud cleanly whenever your needs change' },
-          { value: '4 Flexible Editions', label: 'Start free forever, Pro (LAN), or 30-day Cloud trial' },
+          { value: '4 Flexible Editions', label: 'Start free forever, LAN, or 30-day Cloud trial' },
         ],
-        comparisonColA: 'Desktop (Start / Pro LAN)',
+        comparisonColA: 'Desktop (Start / LAN)',
         comparisonColB: 'Cloud (Managed Web)',
-        freeComparisonHeading: 'Clear comparison: Desktop (Start / Pro LAN) vs Cloud.',
+        freeComparisonHeading: 'Clear comparison: Desktop (Start / LAN) vs Cloud.',
         freeComparisonSubheading: 'Choose based on where your team works and whether you need online customer channels.',
         freeComparisonRows: [
           {
             criterion: 'Pricing & Trial',
-            brandyarFree: 'Free: $0 forever (1 offline seat) · Pro (LAN): $290 one-time perpetual (10 seats, optional 25%/yr updates)',
+            brandyarFree: 'Free: $0 forever (1 offline seat) · LAN: $290 one-time perpetual (10 seats, optional 25%/yr updates)',
             typicalCompetitor: '30-day free trial, then $49/mo or $490/yr (10 seats included)',
           },
           {
             criterion: 'Internet Requirement',
-            brandyarFree: '100% offline; Pro (LAN) syncs teammates over local Office Wi-Fi / LAN',
+            brandyarFree: '100% offline; LAN syncs teammates over local Office Wi-Fi / LAN',
             typicalCompetitor: 'Accessible from anywhere on desktop, laptop, or mobile browser',
           },
           {
             criterion: 'Team Size',
-            brandyarFree: 'Start: 1 seat · Pro (LAN): 10 to 25 office seats (1 device/user)',
+            brandyarFree: 'Start: 1 seat · LAN: 10 to 25 office seats (1 device/user)',
             typicalCompetitor: '10 to 500 seats on Cloud (2 devices/user) · Custom Self-Hosted',
           },
           {
@@ -347,7 +347,7 @@ export const SEO_COMPARE_PAGES: Record<
           {
             title: 'Solo owner or in-office team (1 or 10–25 seats)',
             before: 'Paying monthly SaaS bills even though everyone works in the same room.',
-            after: 'Start offline solo for free ($0 forever), or buy a perpetual Pro (LAN, 10–25 seats) license with 1 year free updates and optional 25%/yr renewal—never locks.',
+            after: 'Start offline solo for free ($0 forever), or buy a perpetual LAN (10–25 seats) license with 1 year free updates and optional 25%/yr renewal—never locks.',
           },
           {
             title: 'Hybrid or remote team with online store (10 to 500 people)',
@@ -413,11 +413,11 @@ export const SEO_COMPARE_PAGES: Record<
         ],
         faqs: [
           {
-            question: 'Can I start on Free and move to Pro (LAN) or Cloud later?',
+            question: 'Can I start on Free and move to LAN or Cloud later?',
             answer: 'Yes. Brandyar supports complete two-way workspace transfers so all customers, invoices, stock counts, and journals move cleanly.',
           },
           {
-            question: 'Does Office LAN mode (Pro LAN) need a dedicated server computer?',
+            question: 'Does Office LAN mode (LAN) need a dedicated server computer?',
             answer: 'No. Any Windows, macOS, or Linux PC in your office can toggle Host Mode so 10–25 licensed teammates connect over your regular office Wi-Fi.',
           },
           {
@@ -433,33 +433,33 @@ export const SEO_COMPARE_PAGES: Record<
         closingBody: 'Download Offline Desktop free today or start a 30-day free Cloud trial.',
       },
       fa: {
-        eyebrow: 'مقایسه · دسکتاپ آفلاین و شبکه دفتر در برابر کلود',
+        eyebrow: 'مقایسه · دسکتاپ آفلاین و شبکه دفتر در برابر ابری',
         h1: 'مقایسه نرم‌افزار آفلاین و شبکه دفتر با نسخه ابری برندیار: کدام برای شما بهتر است؟',
-        lead: 'در برندیار مجبور نیستید برای همیشه در یک روش استفاده گیر کنید. مقایسه شفاف ۴ نسخه شروع (۱ کاربر آفلاین رایگان)، پرو (LAN) (۱۰ تا ۲۵ کاربر، لایسنس دائمی یک‌بار پرداخت)، کلود (۱۰ تا ۵۰۰ کاربر اشتراکی) و استقرار اختصاصی توافقی را ببینید.',
+        lead: 'در برندیار مجبور نیستید برای همیشه در یک روش استفاده گیر کنید. مقایسه شفاف ۴ پلن انفرادی (۱ کاربر آفلاین رایگان)، شبکه (۱۰ تا ۲۵ کاربر، لایسنس دائمی یک‌بار پرداخت)، ابری (۱۰ تا ۵۰۰ کاربر اشتراکی) و استقرار اختصاصی توافقی را ببینید.',
         highlights: [
           { value: 'یک نرم‌افزار واحد', label: 'امکانات CRM، انبار، حسابداری و پورسانت در همه نسخه‌ها یکسان است' },
           { value: 'انتقال دوطرفه', label: 'جابه‌جایی کامل بین آفلاین و ابری بدون حذف هیچ سابقه‌ای' },
-          { value: '۴ نسخه شفاف', label: 'شروع (رایگان)، پرو (LAN) (دائمی) یا ۳۰ روز تست ابری' },
+          { value: '۴ نسخه شفاف', label: 'انفرادی (رایگان)، شبکه (دائمی) یا ۳۰ روز تست ابری' },
         ],
-        comparisonColA: 'دسکتاپ (شروع / پرو LAN دائمی)',
+        comparisonColA: 'دسکتاپ (انفرادی / شبکه دائمی)',
         comparisonColB: 'نسخه ابری اشتراکی (Cloud)',
-        freeComparisonHeading: 'مقایسه دقیق مالکیت دائمی لوکال (شروع / پرو LAN) با اشتراک کلود',
+        freeComparisonHeading: 'مقایسه دقیق مالکیت دائمی لوکال (انفرادی / شبکه) با اشتراک ابری',
         freeComparisonSubheading: 'بر اساس محل کار تیم، تعداد کاربران و نیاز به فروش آنلاین تصمیم بگیرید:',
         freeComparisonRows: [
           {
             criterion: 'هزینه و مدل مالکیت',
-            brandyarFree: 'رایگان همیشگی · پرو (LAN): ۱۴٬۹۰۰٬۰۰۰ تومان یک‌بار پرداخت (دائمی، ۱۰ کاربر پایه)',
+            brandyarFree: 'رایگان همیشگی · شبکه: ۱۴٬۹۰۰٬۰۰۰ تومان یک‌بار پرداخت (دائمی، ۱۰ کاربر پایه)',
             typicalCompetitor: '۳۰ روز تست رایگان و پس از آن ماهانه ۲٬۴۹۰٬۰۰۰ / سالانه ۲۴٬۹۰۰٬۰۰۰ تومان (۱۰ کاربر پایه)',
           },
           {
             criterion: 'نیاز به اینترنت',
-            brandyarFree: 'کار صددرصد آفلاین؛ اتصال ۱۰ تا ۲۵ کاربر در پرو (LAN) روی وای‌فای دفتر',
+            brandyarFree: 'کار صددرصد آفلاین؛ اتصال ۱۰ تا ۲۵ کاربر در شبکه روی وای‌فای دفتر',
             typicalCompetitor: 'دسترسی از هر مکان روی موبایل، لپ‌تاپ و شعبه‌های مختلف',
           },
           {
             criterion: 'تعداد کاربران هم‌زمان',
-            brandyarFree: 'رایگان: ۱ کاربر · پرو (LAN): ۱۰ تا ۲۵ کاربر (۱ دستگاه/کاربر)',
-            typicalCompetitor: '۱۰ تا ۵۰۰ کاربر در کلود (۲ دستگاه/کاربر) · استقرار اختصاصی توافقی',
+            brandyarFree: 'رایگان: ۱ کاربر · شبکه: ۱۰ تا ۲۵ کاربر (۱ دستگاه/کاربر)',
+            typicalCompetitor: '۱۰ تا ۵۰۰ کاربر در پلن ابری (۲ دستگاه/کاربر) · استقرار اختصاصی توافقی',
           },
           {
             criterion: 'فروشگاه‌ساز آنلاین و پنل مشتریان',
@@ -487,12 +487,12 @@ export const SEO_COMPARE_PAGES: Record<
           {
             title: 'فریلنسر، مدیر تک‌کاربره یا تیم دفتر (۱ یا ۱۰ تا ۲۵ نفر)',
             before: 'پرداخت اشتراک ماهانه ابری در حالی که همه تیم در یک اتاق کنار هم کار می‌کنند.',
-            after: 'تک‌کاربره را با شروع (رایگان) آغاز کنید و برای ۱۰ تا ۲۵ کاربر داخل دفتر لایسنس دائمی و یک‌بار پرداخت پرو (LAN) بخرید (۱ سال آپدیت رایگان، تمدید اختیاری ۲۵٪ سالانه بدون قفل‌شدن).',
+            after: 'تک‌کاربره را با انفرادی (رایگان) آغاز کنید و برای ۱۰ تا ۲۵ کاربر داخل دفتر لایسنس دائمی و یک‌بار پرداخت شبکه بخرید (۱ سال آپدیت رایگان، تمدید اختیاری ۲۵٪ سالانه بدون قفل‌شدن).',
           },
           {
             title: 'تیم در حال رشد، دورکار یا دارای فروش آنلاین (۱۰ تا ۵۰۰ نفر)',
             before: 'نیاز به دسترسی مدیر و فروشنده‌ها از خارج دفتر یا اتصال مستقیم سایت فروشگاهی به انبار.',
-            after: 'کلود را ۳۰ روز رایگان تست کنید تا موبایل، فروشگاه ۵ قالبه، درگاه زیبال و دستیار هوشمند یکجا فعال باشد.',
+            after: 'نسخه ابری را ۳۰ روز رایگان تست کنید تا موبایل، فروشگاه ۵ قالبه، درگاه زیبال و دستیار هوشمند یکجا فعال باشد.',
           },
           {
             title: 'سازمان‌ها و هلدینگ‌های حساس به میزبانی داخلی (۱۰ تا ۵۰۰ نفر)',
@@ -558,11 +558,11 @@ export const SEO_COMPARE_PAGES: Record<
           },
           {
             question: 'برای شبکه داخلی دفتر باید سرور جداگانه بخریم؟',
-            answer: 'خیر؛ یکی از کامپیوترهای فعلی دفتر (ویندوز، مک یا لینوکس) حالت میزبان را روشن می‌کند و تیم ۱۰ تا ۲۵ نفره با لایسنس دائمی پرو (LAN) روی وای‌فای دفتر وصل می‌شوند.',
+            answer: 'خیر؛ یکی از کامپیوترهای فعلی دفتر (ویندوز، مک یا لینوکس) حالت میزبان را روشن می‌کند و تیم ۱۰ تا ۲۵ نفره با لایسنس دائمی شبکه روی وای‌فای دفتر وصل می‌شوند.',
           },
           {
             question: 'فروشگاه‌ساز ۵ قالبه و درگاه زیبال در کدام نسخه فعال است؟',
-            answer: 'فروشگاه‌ساز آنلاین، پنل مشتریان، درگاه زیبال، فرم جذب سرنخ وب‌سایت و دستیار هوشمند مخصوص کلود (با ۳۰ روز تست رایگان) و سازمانی است.',
+            answer: 'فروشگاه‌ساز آنلاین، پنل مشتریان، درگاه زیبال، فرم جذب سرنخ وب‌سایت و دستیار هوشمند مخصوص نسخه ابری (با ۳۰ روز تست رایگان) و سازمانی است.',
           },
           {
             question: 'شرکت‌های بزرگ می‌توانند نسخه ابری را روی سرور خودشان نصب کنند؟',
@@ -698,7 +698,7 @@ export const SEO_COMPARE_PAGES: Record<
         faqs: [
           {
             question: 'آیا فروشگاه‌ساز برندیار هزینه جداگانه روی اشتراک ابری دارد؟',
-            answer: 'خیر؛ فروشگاه‌ساز ۵ قالبه و پنل مشتریان بخشی از کلود برندیار هستند و هزینه جداگانه بابت فروشگاه‌ساز یا افزونه اتصال به حسابداری پرداخت نمی‌کنید.',
+            answer: 'خیر؛ فروشگاه‌ساز ۵ قالبه و پنل مشتریان بخشی از پلن ابری برندیار هستند و هزینه جداگانه بابت فروشگاه‌ساز یا افزونه اتصال به حسابداری پرداخت نمی‌کنید.',
           },
           {
             question: 'اگر سایت وردپرسی برای وبلاگ داشته باشیم می‌توانیم فروشگاه را روی ساب‌دامین برندیار بیاوریم؟',
@@ -825,7 +825,7 @@ export const SEO_COMPARE_PAGES: Record<
           },
           {
             routeId: 'free',
-            title: 'شروع رایگان تک‌کاربره شروع',
+            title: 'شروع رایگان تک‌کاربره انفرادی',
             description: 'همه بخش‌های اصلی برای ۱ کاربر آفلاین برای همیشه رایگان هستند.',
           },
           {
@@ -845,7 +845,7 @@ export const SEO_COMPARE_PAGES: Record<
           },
           {
             question: 'تیم‌های کوچک چطور می‌توانند بدون ریسک امتحان کنند؟',
-            answer: 'نسخه شروع برای ۱ کاربر آفلاین برای همیشه رایگان است، نسخه ابری ۳۰ روز تست رایگان بدون کارت بانکی دارد و برای تیم‌های ۱۰ تا ۲۵ نفره داخل دفتر لایسنس دائمی و یک‌بار پرداخت پرو (LAN) ارائه می‌شود.',
+            answer: 'پلن انفرادی برای ۱ کاربر آفلاین برای همیشه رایگان است، نسخه ابری ۳۰ روز تست رایگان بدون کارت بانکی دارد و برای تیم‌های ۱۰ تا ۲۵ نفره داخل دفتر لایسنس دائمی و یک‌بار پرداخت شبکه ارائه می‌شود.',
           },
           {
             question: 'امکان اتصال برندیار به ابزارهای دیگر شرکت مثل n8n وجود دارد؟',
@@ -867,10 +867,10 @@ export const SEO_COMPARE_PAGES: Record<
       en: {
         eyebrow: 'Compare · Brandyar vs Odoo',
         h1: 'Brandyar vs Odoo: calmer UX, native offline desktop, and zero implementation drag.',
-        lead: 'Odoo is powerful, but small and mid-size teams often face months of consultant setup, per-app pricing jumps, and cloud-only friction. Brandyar delivers 14 tightly connected business features out of the box, stays free forever offline solo, offers a perpetual Pro (LAN, 10–25 seats) license or Cloud subscription, and starts cleanly in minutes.',
+        lead: 'Odoo is powerful, but small and mid-size teams often face months of consultant setup, per-app pricing jumps, and cloud-only friction. Brandyar delivers 14 tightly connected business features out of the box, stays free forever offline solo, offers a perpetual LAN (10–25 seats) license or Cloud subscription, and starts cleanly in minutes.',
         highlights: [
           { value: 'Minutes to Launch', label: '5 built-in starter templates, zero consultant fees' },
-          { value: 'Offline & LAN Native', label: 'Start free forever; Pro (LAN) for 10–25 office seats' },
+          { value: 'Offline & LAN Native', label: 'Start free forever; LAN for 10–25 office seats' },
           { value: 'All Features Included', label: 'No surprise jump from "One App Free" to full paid suite' },
         ],
         comparisonColA: 'Brandyar',
@@ -914,7 +914,7 @@ export const SEO_COMPARE_PAGES: Record<
           {
             title: 'The "One App Free" pricing surprise',
             before: 'Starting free with CRM, then discovering that turning on Accounting and Inventory immediately multiplies monthly costs.',
-            after: 'All 14 toggleable feature areas are included transparently from day one—Start free forever, Pro (LAN, 10–25 seats), or 30 days free on Cloud.',
+            after: 'All 14 toggleable feature areas are included transparently from day one—Start free forever, LAN (10–25 seats), or 30 days free on Cloud.',
           },
           {
             title: 'Weeks spent configuring basic workflows',
@@ -936,7 +936,7 @@ export const SEO_COMPARE_PAGES: Record<
           },
           {
             title: 'Native Desktop & Office LAN Mode',
-            description: 'Work offline solo for free or sync 10–25 office PCs on Pro (LAN) over Wi-Fi with zero IT overhead.',
+            description: 'Work offline solo for free or sync 10–25 office PCs on LAN over Wi-Fi with zero IT overhead.',
           },
           {
             title: 'Built-In 5-Theme Storefront',
@@ -965,7 +965,7 @@ export const SEO_COMPARE_PAGES: Record<
           {
             routeId: 'free',
             title: 'Free Offline Desktop Edition',
-            description: 'Try all core features offline solo for $0 forever; upgrade to Pro (LAN) anytime.',
+            description: 'Try all core features offline solo for $0 forever; upgrade to LAN anytime.',
           },
           {
             routeId: 'pricing',
@@ -989,7 +989,7 @@ export const SEO_COMPARE_PAGES: Record<
           },
           {
             question: 'How does Brandyar handle self-hosting compared to Odoo Community/Enterprise?',
-            answer: 'Solo users get Start free forever; 10–25 seat offices buy a one-time perpetual Pro (LAN) license; larger teams can subscribe to Cloud or contact us for custom Enterprise deployments.',
+            answer: 'Solo users get Start free forever; 10–25 seat offices buy a one-time perpetual LAN license; larger teams can subscribe to Cloud or contact us for custom Enterprise deployments.',
           },
           {
             question: 'Can we test Cloud before deciding?',
@@ -997,7 +997,7 @@ export const SEO_COMPARE_PAGES: Record<
           },
         ],
         closingHeading: 'Get unified ERP power without the ERP implementation headache.',
-        closingBody: 'Start your 30-day free Cloud trial, download Free offline, or equip 10–25 seats on Pro (LAN).',
+        closingBody: 'Start your 30-day free Cloud trial, download Free offline, or equip 10–25 seats on LAN.',
       },
     },
   },
@@ -1014,7 +1014,7 @@ export const SEO_COMPARE_PAGES: Record<
         lead: 'Zoho splits your business across Zoho CRM, Zoho Books, Zoho Inventory, Zoho Projects, and Zoho Payroll, each with its own UI and sync bridges. Brandyar unites all 14 business features inside one calm system that also runs 100% offline on Desktop & Office LAN.',
         highlights: [
           { value: '1 Unified App', label: 'No sync delays between CRM, Books, Inventory & Projects' },
-          { value: 'Offline & LAN Ready', label: 'Start free forever · Pro (LAN) for 10–25 seats' },
+          { value: 'Offline & LAN Ready', label: 'Start free forever · LAN for 10–25 seats' },
           { value: 'Built-In Commissions', label: 'Tiered sales commission payroll natively connected to CRM' },
         ],
         comparisonColA: 'Brandyar',
@@ -1049,7 +1049,7 @@ export const SEO_COMPARE_PAGES: Record<
           },
           {
             criterion: 'Free Starting Point',
-            brandyarFree: 'Start (1 local seat forever) · Pro (LAN, 10–25 seats) · 30-day Cloud trial',
+            brandyarFree: 'Start (1 local seat forever) · LAN (10–25 seats) · 30-day Cloud trial',
             typicalCompetitor: 'Fragmented free limits per individual app',
           },
         ],
@@ -1133,7 +1133,7 @@ export const SEO_COMPARE_PAGES: Record<
           },
           {
             question: 'Does Brandyar work offline unlike cloud-only suites?',
-            answer: 'Yes. Brandyar runs 100% offline solo for free on Windows, macOS, and Linux, and syncs 10–25 office PCs over Wi-Fi with a one-time perpetual Pro (LAN) license.',
+            answer: 'Yes. Brandyar runs 100% offline solo for free on Windows, macOS, and Linux, and syncs 10–25 office PCs over Wi-Fi with a one-time perpetual LAN license.',
           },
           {
             question: 'How long is the Cloud free trial?',

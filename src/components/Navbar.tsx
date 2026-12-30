@@ -118,7 +118,7 @@ function getCoreModuleChildren(locale: SupportedLocale): { routeId: RouteId; lab
       { routeId: 'module-projects-contracts', label: 'پروژه و قرارداد', desc: 'کانبان، زمان‌سنج و قسط‌بندی' },
       { routeId: 'module-hr-payroll', label: 'حقوق و پورسانت', desc: 'پورسانت پلکانی و فیش حقوقی' },
       { routeId: 'module-storefront', label: 'فروشگاه آنلاین', desc: '۵ قالب متصل به انبار' },
-      { routeId: 'module-offline-lan', label: 'محلی و شبکه دفتر', desc: 'شروع ۱ نفره و پرو LAN' },
+      { routeId: 'module-offline-lan', label: 'محلی و شبکه دفتر', desc: 'شروع ۱ نفره و شبکه' },
     ];
   }
   if (locale === 'de') {
@@ -131,7 +131,7 @@ function getCoreModuleChildren(locale: SupportedLocale): { routeId: RouteId; lab
       { routeId: 'module-projects-contracts', label: 'Projekte & Verträge', desc: 'Kanban, Zeiten & Meilensteine' },
       { routeId: 'module-hr-payroll', label: 'HR & Provisionen', desc: 'Staffelprovision & Abrechnung' },
       { routeId: 'module-storefront', label: 'Onlineshop', desc: '5 Themes live am Lager' },
-      { routeId: 'module-offline-lan', label: 'Lokal & Büronetz (LAN)', desc: 'Start (1 Platz) & Pro (LAN)' },
+      { routeId: 'module-offline-lan', label: 'Lokal & Büronetz (LAN)', desc: 'Start (1 Platz) & LAN' },
     ];
   }
   if (locale === 'it') {
@@ -144,7 +144,7 @@ function getCoreModuleChildren(locale: SupportedLocale): { routeId: RouteId; lab
       { routeId: 'module-projects-contracts', label: 'Progetti e Contratti', desc: 'Kanban, ore e traguardi' },
       { routeId: 'module-hr-payroll', label: 'HR e Provvigioni', desc: 'Scaglioni vendite e cedolini' },
       { routeId: 'module-storefront', label: 'Store Online', desc: '5 temi sincronizzati live' },
-      { routeId: 'module-offline-lan', label: 'Locale e Rete LAN', desc: 'Start (1 utente) e Pro (LAN)' },
+      { routeId: 'module-offline-lan', label: 'Locale e Rete LAN', desc: 'Start (1 utente) e LAN' },
     ];
   }
   if (locale === 'es') {
@@ -157,7 +157,7 @@ function getCoreModuleChildren(locale: SupportedLocale): { routeId: RouteId; lab
       { routeId: 'module-projects-contracts', label: 'Proyectos y Contratos', desc: 'Kanban, tiempos e hitos' },
       { routeId: 'module-hr-payroll', label: 'RR. HH. y Comisiones', desc: 'Comisiones escalonadas y nómina' },
       { routeId: 'module-storefront', label: 'Tienda Online', desc: '5 temas conectados al stock' },
-      { routeId: 'module-offline-lan', label: 'Local y Red LAN', desc: 'Start (1 usuario) y Pro (LAN)' },
+      { routeId: 'module-offline-lan', label: 'Local y Red LAN', desc: 'Start (1 usuario) y LAN' },
     ];
   }
   return [
@@ -169,7 +169,7 @@ function getCoreModuleChildren(locale: SupportedLocale): { routeId: RouteId; lab
     { routeId: 'module-projects-contracts', label: 'Projects & Contracts', desc: 'Kanban, timers & milestones' },
     { routeId: 'module-hr-payroll', label: 'HR & Commissions', desc: 'Tiered sales payouts & payroll' },
     { routeId: 'module-storefront', label: 'Online Storefront', desc: '5 inventory-synced themes' },
-    { routeId: 'module-offline-lan', label: 'Local & Office LAN', desc: 'Start (1 seat) & Pro (LAN)' },
+    { routeId: 'module-offline-lan', label: 'Local & Office LAN', desc: 'Start (1 seat) & LAN' },
   ];
 }
 

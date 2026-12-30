@@ -66,7 +66,7 @@ const RELEASE_HISTORY: ReleaseEntry[] = [
       fa: [
         'کارتابل مرکزی وظایف، پیگیری‌ها و تقویم رنگی در سه نمای لیست، کانبان و تقویم با تب «سپرده‌شده توسط من»، ثبت سریع پیگیری و زنجیره «تکمیل و پیگیری بعدی»',
         'دسترسی ۳ سطحی داده‌ها (فقط خودش، دپارتمان خودش، کل شرکت) با اعمال روی سرور در لیست‌ها، وظایف، جستجو، اکسل و دستیار هوشمند',
-        'همگام‌سازی زنده چندکاربره: تغییرات همکاران هم در کلود و هم روی شبکه داخلی دفتر بدون رفرش صفحه نمایش داده می‌شود',
+        'همگام‌سازی زنده چندکاربره: تغییرات همکاران هم در پلن ابری و هم روی شبکه داخلی دفتر بدون رفرش صفحه نمایش داده می‌شود',
         'صدور فاکتور مستقیم و دستی بدون نیاز به تعریف قبلی کالا در انبار + امکان ویرایش ارزش مشتری و تبدیل معامله برنده به پیش‌فاکتور یا سفارش',
       ],
       de: [
@@ -107,14 +107,14 @@ const RELEASE_HISTORY: ReleaseEntry[] = [
     },
     title: {
       en: 'Faster Office LAN synchronization & reliable Cloud ↔ Offline transfers',
-      fa: 'بهبود سرعت شبکه داخلی دفتر و پایداری انتقال بین کلود و دسکتاپ',
+      fa: 'بهبود سرعت شبکه داخلی دفتر و پایداری انتقال بین ابری و دسکتاپ',
       de: 'Schnellere LAN-Synchronisierung & stabilere Cloud-↔-Desktop-Transfers',
       it: 'Sincronizzazione LAN più rapida e trasferimenti Cloud ↔ Desktop ancora più affidabili',
       es: 'Sincronización LAN más rápida y transferencias Cloud ↔ Desktop más fiables',
     },
     summary: {
       en: 'Focused on rock-solid local performance for Windows, macOS, and Linux offices over Wi-Fi LAN (legacy v1.0.9 and earlier 2–3 seat setups retain their access), plus smoother workspace transfers to and from Cloud.',
-      fa: 'تمرکز این نسخه روی پایداری بیشتر در دفاتر استفاده‌کننده از شبکه داخلی دفتر (نصب‌های قدیمی‌تر نسخه ۱.۰.۹ و قبل‌تر با ۲ یا ۳ کاربر دسترسی خود را حفظ می‌کنند) و انتقال مطمئن‌تر اطلاعات بین دسکتاپ و کلود بوده است.',
+      fa: 'تمرکز این نسخه روی پایداری بیشتر در دفاتر استفاده‌کننده از شبکه داخلی دفتر (نصب‌های قدیمی‌تر نسخه ۱.۰.۹ و قبل‌تر با ۲ یا ۳ کاربر دسترسی خود را حفظ می‌کنند) و انتقال مطمئن‌تر اطلاعات بین دسکتاپ و ابری بوده است.',
       de: 'Fokus auf maximale Stabilität im lokalen Büronetzwerk (LAN) unter Windows, macOS und Linux sowie noch reibungslosere Komplett-Transfers zwischen Desktop und Cloud.',
       it: 'Ottimizzazione delle prestazioni locali in Rete d’ufficio (LAN) su Windows, macOS e Linux, insieme a trasferimenti ancora più fluidi tra Desktop e Cloud.',
       es: 'Enfocado en máxima estabilidad local en Red de oficina (LAN) en Windows, macOS y Linux, además de transferencias más fluidas entre Desktop y Cloud.',
@@ -129,7 +129,7 @@ const RELEASE_HISTORY: ReleaseEntry[] = [
       fa: [
         'اتصال مجدد سریع‌تر سیستم‌های همکار به کامپیوتر میزبان در شبکه داخلی دفتر',
         'تقویت اعمال تفکیک دسترسی کارشناسان فروش در جستجوها، گزارش‌ها و دستیار هوشمند',
-        'بهبود انتقال دوطرفه اطلاعات میان نسخه دسکتاپ و کلود',
+        'بهبود انتقال دوطرفه اطلاعات میان نسخه دسکتاپ و ابری',
         'به‌روزرسانی نصاب‌های رسمی و امضاشده برای ویندوز، مک (Apple Silicon و Intel) و لینوکس',
       ],
       de: [
@@ -184,7 +184,7 @@ const RELEASE_HISTORY: ReleaseEntry[] = [
     },
     highlights: {
       en: [
-        '10 live read tools and 8 audited action tools inside Pro Cloud AI Copilot',
+        '10 live read tools and 8 audited action tools inside Cloud AI Copilot',
         'Native 6-tool JSON-RPC MCP Server for Claude Desktop, Cursor, and enterprise AI agents',
         '5 real event triggers (order.confirmed, deal.won, invoice.paid, stock.low, lead.captured) with 1-click Test Run',
         'Scoped API Keys with instant one-click revocation for Enterprise workspaces',
@@ -196,19 +196,19 @@ const RELEASE_HISTORY: ReleaseEntry[] = [
         'کلیدهای API محدودشده با قابلیت غیرفعال‌سازی فوری در نسخه سازمانی',
       ],
       de: [
-        '10 Live-Lese-Tools und 8 protokollierte Aktions-Tools im Pro Cloud KI-Copilot',
+        '10 Live-Lese-Tools und 8 protokollierte Aktions-Tools im Cloud KI-Copilot',
         'Nativer JSON-RPC-MCP-Server mit 6 Tools für Claude Desktop, Cursor und Agenten',
         '5 echte Ereignis-Auslöser (order.confirmed, deal.won, invoice.paid, stock.low, lead.captured) mit 1-Klick-Testlauf',
         'Berechtigte API-Schlüssel mit Sofort-Widerruf für Enterprise-Arbeitsbereiche',
       ],
       it: [
-        '10 strumenti di lettura live e 8 strumenti di azione tracciati nel Copilot IA di Pro Cloud',
+        '10 strumenti di lettura live e 8 strumenti di azione tracciati nel Copilot IA di Cloud',
         'Server MCP JSON-RPC nativo con 6 strumenti per Claude Desktop, Cursor e agenti aziendali',
         '5 trigger reali (order.confirmed, deal.won, invoice.paid, stock.low, lead.captured) con test in 1 clic',
         'Chiavi API mirate con revoca istantanea in un clic per i workspace Enterprise',
       ],
       es: [
-        '10 herramientas de consulta y 8 herramientas de acción auditadas en el Copiloto IA de Pro Cloud',
+        '10 herramientas de consulta y 8 herramientas de acción auditadas en el Copiloto IA de Cloud',
         'Servidor MCP JSON-RPC nativo con 6 herramientas para Claude Desktop, Cursor y agentes',
         '5 disparadores reales (order.confirmed, deal.won, invoice.paid, stock.low, lead.captured) con prueba en 1 clic',
         'Claves API acotadas con revocación instantánea en un clic para Enterprise',
@@ -384,10 +384,10 @@ export function ChangelogView({ locale, release, onNavigate }: ChangelogViewProp
             <p className="mt-4 text-[17px] leading-[1.7] text-[#6e6e73] dark:text-[#b4b4bd]">
               {t({
                 fa: 'فهرست شفاف به‌روزرسانی‌های نسخه دسکتاپ آفلاین، شبکه دفتر و نسخه ابری برندیار. آخرین نسخه رسمی به‌صورت زنده از سرور انتشار دریافت می‌شود.',
-                en: 'A transparent log of improvements across Brandyar Offline Desktop, Office LAN, Pro Cloud, and Enterprise. Latest desktop release details sync live from dl.brandyar.com.',
-                de: 'Ein transparentes Protokoll aller Verbesserungen für Offline-Desktop, Büronetzwerk (LAN), Pro Cloud und Enterprise. Die aktuelle Desktop-Version wird live von dl.brandyar.com geladen.',
-                it: 'Un registro trasparente dei miglioramenti su Desktop offline, Rete d’ufficio (LAN), Pro Cloud ed Enterprise. L’ultima versione Desktop si aggiorna live da dl.brandyar.com.',
-                es: 'Un historial transparente de mejoras en Desktop offline, Red de oficina (LAN), Pro Cloud y Enterprise. La última versión de escritorio se sincroniza en vivo desde dl.brandyar.com.',
+                en: 'A transparent log of improvements across Brandyar Offline Desktop, Office LAN, Cloud, and Enterprise. Latest desktop release details sync live from dl.brandyar.com.',
+                de: 'Ein transparentes Protokoll aller Verbesserungen für Offline-Desktop, Büronetzwerk (LAN), Cloud und Enterprise. Die aktuelle Desktop-Version wird live von dl.brandyar.com geladen.',
+                it: 'Un registro trasparente dei miglioramenti su Desktop offline, Rete d’ufficio (LAN), Cloud ed Enterprise. L’ultima versione Desktop si aggiorna live da dl.brandyar.com.',
+                es: 'Un historial transparente de mejoras en Desktop offline, Red de oficina (LAN), Cloud y Enterprise. La última versión de escritorio se sincroniza en vivo desde dl.brandyar.com.',
               })}
             </p>
           </div>

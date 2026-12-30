@@ -45,7 +45,7 @@ const GUIDES_BY_LOCALE: Record<SupportedLocale, GuideEntry[]> = {
   fa: [
     {
       num: '۰۱.',
-      title: 'نصب و شروع کار با پلن شروع (رایگان دسکتاپ)',
+      title: 'نصب و شروع کار با پلن انفرادی (رایگان دسکتاپ)',
       body: 'فایل نصب متناسب با سیستم‌عامل خود (ویندوز، مک Apple Silicon یا Intel، یا لینوکس) را از صفحه دانلود دریافت و نصب کنید. برنامه بدون نیاز به اینترنت و بدون نصب هیچ سرور جداگانه‌ای روی کامپیوتر شما اجرا می‌شود.',
       points: [
         'رایگان همیشگی برای ۱ کاربر روی یک سیستم محلی، بدون شبکه دفتر',
@@ -55,8 +55,8 @@ const GUIDES_BY_LOCALE: Record<SupportedLocale, GuideEntry[]> = {
     },
     {
       num: '۰۲.',
-      title: 'اشتراک‌گذاری روی شبکه داخلی دفتر — پرو LAN',
-      body: 'با خرید یک‌بار و دائمی لایسنس پرو LAN و روشن کردن حالت میزبان شبکه روی یکی از کامپیوترهای دفتر، ۱۰ تا ۲۵ همکار روی وای‌فای یا شبکه داخلی دفتر به‌صورت زنده با هم کار می‌کنند.',
+      title: 'اشتراک‌گذاری روی شبکه داخلی دفتر — شبکه',
+      body: 'با خرید یک‌بار و دائمی لایسنس شبکه و روشن کردن حالت میزبان شبکه روی یکی از کامپیوترهای دفتر، ۱۰ تا ۲۵ همکار روی وای‌فای یا شبکه داخلی دفتر به‌صورت زنده با هم کار می‌کنند.',
       points: [
         'هیچ بخشی از اطلاعات مالی و مشتریان از شبکه داخلی دفتر خارج نمی‌شود',
         'شامل ۱ سال آپدیت و پشتیبانی رایگان · تمدید اختیاری سالانه ۲۵٪؛ بدون قفل‌شدن برنامه حتی در صورت عدم تمدید',
@@ -64,10 +64,10 @@ const GUIDES_BY_LOCALE: Record<SupportedLocale, GuideEntry[]> = {
     },
     {
       num: '۰۳.',
-      title: 'انتقال دوطرفه اطلاعات بین دسکتاپ و کلود',
-      body: 'در بخش تنظیمات برندیار، ابزار انتقال کامل فضای کاری تمام مشتریان، سفارش‌ها، کاردکس انبار، قراردادها، فایل‌ها و اسناد حسابداری دوبل را بین دسکتاپ و نسخه کلود منتقل می‌کند.',
+      title: 'انتقال دوطرفه اطلاعات بین دسکتاپ و ابری',
+      body: 'در بخش تنظیمات برندیار، ابزار انتقال کامل فضای کاری تمام مشتریان، سفارش‌ها، کاردکس انبار، قراردادها، فایل‌ها و اسناد حسابداری دوبل را بین دسکتاپ و پلن ابری منتقل می‌کند.',
       points: [
-        'می‌توانید رایگان و محلی شروع کنید و هنگام رشد تیم بدون دوباره‌کاری به کلود بروید',
+        'می‌توانید رایگان و محلی شروع کنید و هنگام رشد تیم بدون دوباره‌کاری به پلن ابری بروید',
         'هر زمان خواستید نسخه کامل اطلاعات ابری خود را به دسکتاپ برگردانید',
       ],
     },
@@ -103,8 +103,8 @@ const GUIDES_BY_LOCALE: Record<SupportedLocale, GuideEntry[]> = {
     },
     {
       num: '02.',
-      title: 'Activate Office LAN — Pro (LAN)',
-      body: 'Activate a one-time perpetual Pro (LAN) license key and enable Host Mode on one workstation. Between 10 and 25 teammates connect over office Wi-Fi or Ethernet with real-time multi-user sync.',
+      title: 'Activate Office LAN — LAN',
+      body: 'Activate a one-time perpetual LAN license key and enable Host Mode on one workstation. Between 10 and 25 teammates connect over office Wi-Fi or Ethernet with real-time multi-user sync.',
       points: [
         'Zero operational data ever leaves your physical building',
         'Includes 1 year free updates & support · optional 25%/yr renewal; never locks if you do not renew',
@@ -113,9 +113,9 @@ const GUIDES_BY_LOCALE: Record<SupportedLocale, GuideEntry[]> = {
     {
       num: '03.',
       title: 'Bidirectional Cloud ↔ Offline Workspace Transfer',
-      body: 'Brandyar’s built-in transfer tool moves complete workspace backups, customers, deals, stock Kardex, contracts, files, and balanced double-entry journals, between Offline Desktop and Pro Cloud (my.brandyar.com) in both directions.',
+      body: 'Brandyar’s built-in transfer tool moves complete workspace backups, customers, deals, stock Kardex, contracts, files, and balanced double-entry journals, between Offline Desktop and Cloud (my.brandyar.com) in both directions.',
       points: [
-        'Start free offline and scale cleanly to Pro Cloud with zero manual re-entry',
+        'Start free offline and scale cleanly to Cloud with zero manual re-entry',
         'Pull complete local copies back to Desktop anytime for full data sovereignty',
       ],
     },
@@ -151,8 +151,8 @@ const GUIDES_BY_LOCALE: Record<SupportedLocale, GuideEntry[]> = {
     },
     {
       num: '02.',
-      title: 'Büronetzwerk aktivieren — Pro (LAN)',
-      body: 'Aktivieren Sie eine dauerhafte Pro (LAN)-Lizenz als Einmalzahlung und schalten Sie auf einem Arbeitsplatz den Host-Modus ein. 10 bis 25 Teammitglieder arbeiten über WLAN oder Ethernet live zusammen.',
+      title: 'Büronetzwerk aktivieren — LAN',
+      body: 'Aktivieren Sie eine dauerhafte LAN-Lizenz als Einmalzahlung und schalten Sie auf einem Arbeitsplatz den Host-Modus ein. 10 bis 25 Teammitglieder arbeiten über WLAN oder Ethernet live zusammen.',
       points: [
         'Keine Geschäftsdaten verlassen jemals Ihr Firmengebäude',
         '1 Jahr kostenlose Updates & Support · optional 25 %/Jahr; läuft ohne Verlängerung dauerhaft weiter',
@@ -161,9 +161,9 @@ const GUIDES_BY_LOCALE: Record<SupportedLocale, GuideEntry[]> = {
     {
       num: '03.',
       title: 'Beidseitige Übertragung Cloud ↔ Desktop',
-      body: 'Das integrierte Transfer-Werkzeug überträgt komplette Arbeitsbereiche — Kunden, Aufträge, Lagerbewegungen, Verträge, Dateien und doppelte Buchungen — in beide Richtungen zwischen Desktop und Pro Cloud.',
+      body: 'Das integrierte Transfer-Werkzeug überträgt komplette Arbeitsbereiche — Kunden, Aufträge, Lagerbewegungen, Verträge, Dateien und doppelte Buchungen — in beide Richtungen zwischen Desktop und Cloud.',
       points: [
-        'Kostenlos lokal starten und ohne Neuerfassung in die Pro Cloud wechseln',
+        'Kostenlos lokal starten und ohne Neuerfassung in die Cloud wechseln',
         'Jederzeit eine vollständige lokale Kopie aus der Cloud zurück auf den Desktop holen',
       ],
     },
@@ -199,8 +199,8 @@ const GUIDES_BY_LOCALE: Record<SupportedLocale, GuideEntry[]> = {
     },
     {
       num: '02.',
-      title: 'Attiva la Rete d’ufficio — Pro (LAN)',
-      body: 'Attiva una licenza perpetua Pro (LAN) una tantum e abilita la modalità Host su una postazione. Da 10 a 25 colleghi lavorano insieme in tempo reale su Wi-Fi o Ethernet aziendale.',
+      title: 'Attiva la Rete d’ufficio — LAN',
+      body: 'Attiva una licenza perpetua LAN una tantum e abilita la modalità Host su una postazione. Da 10 a 25 colleghi lavorano insieme in tempo reale su Wi-Fi o Ethernet aziendale.',
       points: [
         'Nessun dato operativo esce mai dalla sede della tua azienda',
         '1 anno di aggiornamenti e supporto inclusi · rinnovo opzionale 25%/anno; nessun blocco senza rinnovo',
@@ -209,9 +209,9 @@ const GUIDES_BY_LOCALE: Record<SupportedLocale, GuideEntry[]> = {
     {
       num: '03.',
       title: 'Trasferimento bidirezionale Cloud ↔ Desktop',
-      body: 'Lo strumento integrato sposta l’intero spazio di lavoro — clienti, trattative, movimentazioni magazzino, contratti, file e scritture in partita doppia — in entrambe le direzioni tra Desktop offline e Pro Cloud.',
+      body: 'Lo strumento integrato sposta l’intero spazio di lavoro — clienti, trattative, movimentazioni magazzino, contratti, file e scritture in partita doppia — in entrambe le direzioni tra Desktop offline e Cloud.',
       points: [
-        'Inizia gratis offline e passa a Pro Cloud senza reinserire alcun dato',
+        'Inizia gratis offline e passa a Cloud senza reinserire alcun dato',
         'Riporta in qualsiasi momento una copia completa dal Cloud al tuo Desktop',
       ],
     },
@@ -247,8 +247,8 @@ const GUIDES_BY_LOCALE: Record<SupportedLocale, GuideEntry[]> = {
     },
     {
       num: '02.',
-      title: 'Activa la Red de oficina — Pro (LAN)',
-      body: 'Activa una licencia perpetua Pro (LAN) de pago único y habilita el Modo Host en un equipo. Entre 10 y 25 compañeros trabajan en tiempo real a través del Wi-Fi o cable de la oficina.',
+      title: 'Activa la Red de oficina — LAN',
+      body: 'Activa una licencia perpetua LAN de pago único y habilita el Modo Host en un equipo. Entre 10 y 25 compañeros trabajan en tiempo real a través del Wi-Fi o cable de la oficina.',
       points: [
         'Ningún dato operativo sale nunca de tu oficina',
         '1 año de actualizaciones y soporte gratis · renovación opcional 25 %/año; nunca se bloquea sin renovar',
@@ -257,9 +257,9 @@ const GUIDES_BY_LOCALE: Record<SupportedLocale, GuideEntry[]> = {
     {
       num: '03.',
       title: 'Transferencia bidireccional Cloud ↔ Desktop',
-      body: 'La herramienta integrada mueve el espacio de trabajo completo —clientes, pedidos, kárdex de almacén, contratos, archivos y asientos de partida doble— en ambos sentidos entre Desktop offline y Pro Cloud.',
+      body: 'La herramienta integrada mueve el espacio de trabajo completo —clientes, pedidos, kárdex de almacén, contratos, archivos y asientos de partida doble— en ambos sentidos entre Desktop offline y Cloud.',
       points: [
-        'Empieza gratis en local y pasa a Pro Cloud sin volver a cargar información',
+        'Empieza gratis en local y pasa a Cloud sin volver a cargar información',
         'Descarga copias locales completas desde Cloud a tu escritorio cuando quieras',
       ],
     },
@@ -291,7 +291,7 @@ const ECOSYSTEM_BY_LOCALE: Record<SupportedLocale, { title: string; body: string
       body: 'اجرای سبک و سریع روی ویندوز، مک (Apple Silicon و Intel) و لینوکس بدون نیاز به اینترنت، همراه با آپدیت خودکار و اشتراک‌گذاری روی شبکه داخلی دفتر.',
     },
     {
-      title: 'نسخه کلود حرفه‌ای',
+      title: 'پلن ابری حرفه‌ای',
       body: 'دسترسی از هر جا و روی هر دستگاه، ۳۰ روز تست رایگان، دستیار هوشمند با ۱۸ ابزار، لینک پرداخت آنلاین زیبال و انتقال دوطرفه با دسکتاپ.',
     },
     {
@@ -317,7 +317,7 @@ const ECOSYSTEM_BY_LOCALE: Record<SupportedLocale, { title: string; body: string
       body: 'Fast native binaries for Windows, macOS (Apple Silicon & Intel), and Linux with zero-setup local storage, signed updates via dl.brandyar.com, and Office LAN sharing.',
     },
     {
-      title: 'Pro Cloud Workspace (my.brandyar.com)',
+      title: 'Cloud Workspace (my.brandyar.com)',
       body: 'Managed Cloud infrastructure, anywhere access, 30-day free trial, 18-tool AI Copilot, Stripe/PayPal payment links, and bidirectional Desktop transfers.',
     },
     {
@@ -343,7 +343,7 @@ const ECOSYSTEM_BY_LOCALE: Record<SupportedLocale, { title: string; body: string
       body: 'Schnelle native Apps für Windows, macOS (Apple Silicon & Intel) und Linux mit lokaler Datenhaltung, signierten Updates über dl.brandyar.com und LAN-Freigabe.',
     },
     {
-      title: 'Pro Cloud Arbeitsbereich (my.brandyar.com)',
+      title: 'Cloud Arbeitsbereich (my.brandyar.com)',
       body: 'Verwaltete Cloud-Infrastruktur, Zugriff von überall, 30 Tage kostenloser Test, KI-Copilot mit 18 Werkzeugen, Stripe-/PayPal-Links und Cloud-↔-Desktop-Transfer.',
     },
     {
@@ -369,7 +369,7 @@ const ECOSYSTEM_BY_LOCALE: Record<SupportedLocale, { title: string; body: string
       body: 'Applicazioni native veloci per Windows, macOS (Apple Silicon e Intel) e Linux con archivio locale pronto all’uso, aggiornamenti firmati e condivisione LAN.',
     },
     {
-      title: 'Workspace Pro Cloud (my.brandyar.com)',
+      title: 'Workspace Cloud (my.brandyar.com)',
       body: 'Infrastruttura Cloud gestita, accesso ovunque, 30 giorni di prova gratuita, Copilot IA con 18 strumenti, link Stripe/PayPal e trasferimento bidirezionale.',
     },
     {
@@ -395,7 +395,7 @@ const ECOSYSTEM_BY_LOCALE: Record<SupportedLocale, { title: string; body: string
       body: 'Aplicaciones nativas rápidas para Windows, macOS (Apple Silicon e Intel) y Linux con almacenamiento local inmediato, actualizaciones firmadas y red LAN.',
     },
     {
-      title: 'Espacio Pro Cloud (my.brandyar.com)',
+      title: 'Espacio Cloud (my.brandyar.com)',
       body: 'Infraestructura Cloud gestionada, acceso desde cualquier lugar, 30 días gratis, Copiloto IA con 18 herramientas, cobros Stripe/PayPal y transferencia bidireccional.',
     },
     {
@@ -758,13 +758,13 @@ totalPrice     = basePrice + extraSeats * extraSeatUnitPrice`}
                         {t({ fa: 'ویژگی', en: 'Specification', de: 'Merkmal', it: 'Specifica', es: 'Característica' })}
                       </th>
                       <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                        {t({ fa: 'شروع', en: 'Start', de: 'Start', it: 'Start', es: 'Start' })}
+                        {t({ fa: 'انفرادی', en: 'Start', de: 'Start', it: 'Start', es: 'Start' })}
                       </th>
                       <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
-                        {t({ fa: 'پرو LAN', en: 'Pro (LAN)', de: 'Pro (LAN)', it: 'Pro (LAN)', es: 'Pro (LAN)' })}
+                        {t({ fa: 'شبکه', en: 'LAN', de: 'LAN', it: 'LAN', es: 'LAN' })}
                       </th>
                       <th className="px-4 py-3.5 text-start font-semibold text-[#0071e3] dark:text-[#2997ff]">
-                        {t({ fa: 'کلود', en: 'Cloud', de: 'Cloud', it: 'Cloud', es: 'Cloud' })}
+                        {t({ fa: 'ابری', en: 'Cloud', de: 'Cloud', it: 'Cloud', es: 'Cloud' })}
                       </th>
                       <th className="px-4 py-3.5 text-start font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                         {t({

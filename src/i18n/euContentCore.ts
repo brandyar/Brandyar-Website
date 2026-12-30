@@ -71,9 +71,9 @@ export const EU_ARCHITECTURE_STATS: { value: EuText; label: EuText }[] = [
   {
     value: { de: '4 Editionen', it: '4 Edizioni', es: '4 Ediciones' },
     label: {
-      de: 'Start, Pro (LAN), Cloud oder Self-Hosted',
-      it: 'Start, Pro (LAN), Cloud o Self-Hosted',
-      es: 'Start, Pro (LAN), Cloud o Self-Hosted',
+      de: 'Start, LAN, Cloud oder Self-Hosted',
+      it: 'Start, LAN, Cloud o Self-Hosted',
+      es: 'Start, LAN, Cloud o Self-Hosted',
     },
   },
   {
@@ -480,7 +480,7 @@ export const EU_DEPLOYMENT_MODES: Record<
       it: 'Pagamento unico · Perpetua · 10–25 utenti',
       es: 'Pago único · Perpetua · 10–25 usuarios',
     },
-    title: { de: 'Pro (LAN)', it: 'Pro (LAN)', es: 'Pro (LAN)' },
+    title: { de: 'LAN', it: 'LAN', es: 'LAN' },
     subtitle: {
       de: 'Dauerhaftes lokales Eigentum · Büronetz (LAN)',
       it: 'Proprietà locale perpetua · Rete d’ufficio (LAN)',
@@ -1242,19 +1242,19 @@ export const EU_PLAN_HIGHLIGHTS: Record<string, EuList> = {
       '1 Benutzer auf einem lokalen Computer (ohne LAN)',
       'Lokale Datenspeicherung, funktioniert komplett offline',
       'CRM, Vertrieb & Rechnungen, Lager, Finanzen & Aufgaben',
-      'Lokale Backups und einfacher Wechsel zu Pro (LAN) oder Cloud',
+      'Lokale Backups und einfacher Wechsel zu LAN oder Cloud',
     ],
     it: [
       '1 utente su un singolo computer locale (senza LAN)',
       'Archiviazione locale integrata, funziona offline',
       'CRM, Vendite e Fatture, Magazzino, Finanza e Attività',
-      'Backup locali e passaggio semplice a Pro (LAN) o Cloud',
+      'Backup locali e passaggio semplice a LAN o Cloud',
     ],
     es: [
       '1 usuario en un ordenador local (sin LAN)',
       'Almacenamiento local integrado, funciona sin conexión',
       'CRM, Ventas y Facturación, Inventario, Finanzas y Tareas',
-      'Copias locales y actualización sencilla a Pro (LAN) o Cloud',
+      'Copias locales y actualización sencilla a LAN o Cloud',
     ],
   },
   pro_lan: {

@@ -38,9 +38,9 @@ const P = {
   monthly: { fa: 'ماهانه', en: 'Monthly', de: 'Monatlich', it: 'Mensile', es: 'Mensual' },
   annual: { fa: 'سالانه', en: 'Annual', de: 'Jährlich', it: 'Annuale', es: 'Anual' },
   currencySr: { fa: 'ارز', en: 'Currency', de: 'Währung', it: 'Valuta', es: 'Divisa' },
-  startTitle: { fa: 'شروع', en: 'Start', de: 'Start', it: 'Start', es: 'Start' },
-  proLanTitle: { fa: 'پرو LAN', en: 'Pro (LAN)', de: 'Pro (LAN)', it: 'Pro (LAN)', es: 'Pro (LAN)' },
-  cloudTitle: { fa: 'کلود', en: 'Cloud', de: 'Cloud', it: 'Cloud', es: 'Cloud' },
+  startTitle: { fa: 'انفرادی', en: 'Start', de: 'Start', it: 'Start', es: 'Start' },
+  proLanTitle: { fa: 'شبکه', en: 'LAN', de: 'LAN', it: 'LAN', es: 'LAN' },
+  cloudTitle: { fa: 'ابری', en: 'Cloud', de: 'Cloud', it: 'Cloud', es: 'Cloud' },
   startEyebrow: {
     fa: 'رایگان همیشگی · تک‌کاربره محلی',
     en: 'Free Forever · 1 Local Seat',
@@ -107,7 +107,7 @@ const P = {
     es: 'Comprar licencia perpetua',
   },
   ctaCloud: {
-    fa: 'شروع با نسخه کلود',
+    fa: 'شروع با پلن ابری',
     en: 'Start with Cloud',
     de: 'Mit Cloud starten',
     it: 'Inizia con Cloud',
@@ -147,7 +147,7 @@ const P = {
     es: 'Límite red LAN: 25 usuarios',
   },
   cloudCeiling: {
-    fa: 'تا ۵۰۰ کاربر در کلود',
+    fa: 'تا ۵۰۰ کاربر در پلن ابری',
     en: 'Up to 500 Cloud seats',
     de: 'Bis zu 500 Cloud-Plätze',
     it: 'Fino a 500 utenti in Cloud',
@@ -161,7 +161,7 @@ const P = {
     es: 'Incluye 2 meses gratis con facturación anual',
   },
   ctaCloudWs: {
-    fa: 'شروع با نسخه کلود',
+    fa: 'شروع با پلن ابری',
     en: 'Start Cloud Workspace',
     de: 'Cloud-Workspace starten',
     it: 'Avvia workspace Cloud',
@@ -402,7 +402,7 @@ export function PricingSection({
         </div>
       </div>
 
-      {/* 3 Core Cards Side-by-Side (Start, Pro LAN, Cloud) */}
+      {/* 3 Core Cards Side-by-Side (Start, LAN, Cloud) */}
       <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
         {coreCards.map((plan) => {
           const code = plan.code.toLowerCase();

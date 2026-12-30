@@ -382,7 +382,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
     const proPlan = plans.find((p) => p.code === 'pro');
 
     let recommendedName = t({
-      fa: 'کلود',
+      fa: 'ابری',
       en: 'Brandyar Cloud',
       de: 'Brandyar Cloud',
       it: 'Brandyar Cloud',
@@ -395,7 +395,7 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
     let optionalRenewalAnnual = 0;
     if (seats === 1 && preferOffline) {
       recommendedName = t({
-        fa: 'شروع · ۱ کاربر محلی رایگان',
+        fa: 'انفرادی · ۱ کاربر محلی رایگان',
         en: 'Start (1 local seat · Free)',
         de: 'Start (1 lokaler Platz · Kostenlos)',
         it: 'Start (1 utente locale · Gratis)',
@@ -405,11 +405,11 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
     } else if (seats <= (proLanPlan?.maxSeats ?? 25) && preferOffline) {
       isPerpetualLan = true;
       recommendedName = t({
-        fa: 'پرو LAN · دائمی (۱۰ تا ۲۵ کاربر)',
-        en: 'Brandyar Pro (LAN · Perpetual, 10–25 seats)',
-        de: 'Brandyar Pro (LAN · Dauerhaft, 10–25 Nutzer)',
-        it: 'Brandyar Pro (LAN · Perpetua, 10–25 utenti)',
-        es: 'Brandyar Pro (LAN · Perpetua, 10–25 usuarios)',
+        fa: 'شبکه · دائمی (۱۰ تا ۲۵ کاربر)',
+        en: 'Brandyar LAN (Perpetual, 10–25 seats)',
+        de: 'Brandyar LAN (Dauerhaft, 10–25 Nutzer)',
+        it: 'Brandyar LAN (Perpetua, 10–25 utenti)',
+        es: 'Brandyar LAN (Perpetua, 10–25 usuarios)',
       });
       const included = proLanPlan?.includedSeats ?? 10;
       const extraSeats = Math.max(0, seats - included);
@@ -567,16 +567,16 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
               </span>
               <span>
                 {t({
-                  fa: '۱۰ تا ۲۵ (پرو LAN)',
-                  en: '10–25 (Pro LAN)',
-                  de: '10–25 (Pro LAN)',
-                  it: '10–25 (Pro LAN)',
-                  es: '10–25 (Pro LAN)',
+                  fa: '۱۰ تا ۲۵ (شبکه)',
+                  en: '10–25 (LAN)',
+                  de: '10–25 (LAN)',
+                  it: '10–25 (LAN)',
+                  es: '10–25 (LAN)',
                 })}
               </span>
               <span>
                 {t({
-                  fa: 'تا ۵۰۰ کلود',
+                  fa: 'تا ۵۰۰ ابری',
                   en: 'Up to 500 Cloud',
                   de: 'Bis 500 Cloud',
                   it: 'Fino a 500 Cloud',
@@ -640,11 +640,11 @@ export function StackSavingsCalculator({ locale, plans }: StackSavingsCalculator
               <div>
                 <span className="block text-[13.5px] font-semibold text-[#1d1d1f] dark:text-[#fafafa]">
                   {t({
-                    fa: 'حالت محلی / شبکه دفتر (شروع / پرو LAN)',
-                    en: 'Local / LAN (Start / Pro LAN)',
-                    de: 'Lokal / LAN (Start / Pro LAN)',
-                    it: 'Locale / LAN (Start / Pro LAN)',
-                    es: 'Local / LAN (Start / Pro LAN)',
+                    fa: 'حالت محلی / شبکه دفتر (شروع / شبکه)',
+                    en: 'Local / LAN (Start / LAN)',
+                    de: 'Lokal / LAN (Start / LAN)',
+                    it: 'Locale / LAN (Start / LAN)',
+                    es: 'Local / LAN (Start / LAN)',
                   })}
                 </span>
                 <span className="mt-0.5 block text-[12px] text-[#6e6e73] dark:text-[#b4b4bd]">

@@ -333,18 +333,18 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
     de: {
       title: 'Brandyar Handbuch – Desktop, LAN, Cloud & Rollen',
       description:
-        'Schritt-für-Schritt-Anleitungen für Desktop-Start, Büronetzwerk (Pro LAN), Datenübertragung zwischen Desktop und Cloud sowie 3-stufige Rollenrechte.',
+        'Schritt-für-Schritt-Anleitungen für Desktop-Start, Büronetzwerk (LAN), Datenübertragung zwischen Desktop und Cloud sowie 3-stufige Rollenrechte.',
       keywords:
         'Brandyar Anleitung, Desktop Installation, Büronetzwerk LAN einrichten, Cloud Offline Migration, Rollenrechte 3 Stufen',
       h1: 'Einrichtungsleitfäden für Desktop, Büronetzwerk und Cloud.',
       summary:
-        'Alles für einen schnellen Start – von der lokalen Installation über Pro (LAN) bis zur Datenmigration und Rechtevergabe.',
+        'Alles für einen schnellen Start – von der lokalen Installation über LAN bis zur Datenmigration und Rechtevergabe.',
       breadcrumb: 'Anleitungen',
     },
     it: {
       title: 'Guide di configurazione Brandyar – Desktop, LAN e Cloud',
       description:
-        'Guide pratiche per installare Desktop Start, attivare la rete ufficio Pro (LAN), trasferire i dati tra Desktop e Cloud e configurare i permessi.',
+        'Guide pratiche per installare Desktop Start, attivare la rete ufficio LAN, trasferire i dati tra Desktop e Cloud e configurare i permessi.',
       keywords:
         'guida Brandyar, installazione desktop offline, configurazione rete locale LAN, migrazione Cloud Desktop, permessi a 3 livelli',
       h1: 'Guide rapide per Desktop, rete d’ufficio e Cloud.',
@@ -355,7 +355,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
     es: {
       title: 'Guías de configuración Brandyar – Escritorio, LAN y Cloud',
       description:
-        'Guías paso a paso para instalar Start en escritorio, activar Pro (LAN) en oficina, migrar datos entre Escritorio y Cloud y configurar permisos.',
+        'Guías paso a paso para instalar Start en escritorio, activar LAN en oficina, migrar datos entre Escritorio y Cloud y configurar permisos.',
       keywords:
         'guía Brandyar, instalación escritorio offline, configurar red local LAN, migración Cloud Escritorio, permisos 3 niveles',
       h1: 'Guías de puesta en marcha para Escritorio, LAN y Cloud.',
@@ -401,36 +401,36 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
   },
   pricing: {
     de: {
-      title: 'Brandyar Preise – Start, Pro (LAN) Dauerlizenz & Cloud',
+      title: 'Brandyar Preise – Start, LAN Dauerlizenz & Cloud',
       description:
-        'Preise in Euro: Start gratis, Pro (LAN) 270 € einmalig dauerhaft (10–25 Plätze, 1 Jahr Updates), Cloud ab 45 €/Monat.',
+        'Preise in Euro: Start gratis, LAN 270 € einmalig dauerhaft (10–25 Plätze, 1 Jahr Updates), Cloud ab 45 €/Monat.',
       keywords:
-        'Brandyar Preise, kostenlose ERP Software, Pro LAN Dauerlizenz, Einmalzahlung ERP, Cloud ERP Preise Euro, Self-Hosted Enterprise',
-      h1: 'Kostenlos lokal starten. Pro (LAN) dauerhaft nutzen oder in die Cloud wachsen.',
+        'Brandyar Preise, kostenlose ERP Software, LAN Dauerlizenz, Einmalzahlung ERP, Cloud ERP Preise Euro, Self-Hosted Enterprise',
+      h1: 'Kostenlos lokal starten. LAN dauerhaft nutzen oder in die Cloud wachsen.',
       summary:
-        'Start kostenlos, Pro (LAN) einmalig 270 € dauerhaft (optional 25 %/Jahr Updates), Cloud-Abo ab 45 €/Monat sowie Self-Hosted Enterprise.',
+        'Start kostenlos, LAN einmalig 270 € dauerhaft (optional 25 %/Jahr Updates), Cloud-Abo ab 45 €/Monat sowie Self-Hosted Enterprise.',
       breadcrumb: 'Preise',
     },
     it: {
-      title: 'Prezzi Brandyar – Start, Pro (LAN) perpetua e Cloud',
+      title: 'Prezzi Brandyar – Start, LAN perpetua e Cloud',
       description:
-        'Prezzi in euro: Start gratis, Pro (LAN) 270 € una tantum perpetua (10–25 utenti, 1 anno aggiornamenti), Cloud da 45 €/mese.',
+        'Prezzi in euro: Start gratis, LAN 270 € una tantum perpetua (10–25 utenti, 1 anno aggiornamenti), Cloud da 45 €/mese.',
       keywords:
-        'prezzi Brandyar, gestionale gratis, licenza perpetua Pro LAN, prezzi Cloud ERP euro, Self-Hosted Enterprise, calcolatore utenti',
-      h1: 'Inizia gratis in locale. Scegli Pro (LAN) perpetua o Cloud.',
+        'prezzi Brandyar, gestionale gratis, licenza perpetua LAN, prezzi Cloud ERP euro, Self-Hosted Enterprise, calcolatore utenti',
+      h1: 'Inizia gratis in locale. Scegli LAN perpetua o Cloud.',
       summary:
-        'Start gratis, Pro (LAN) 270 € una tantum perpetua (rinnovo opzionale 25%/anno), Cloud da 45 €/mese e Self-Hosted su misura.',
+        'Start gratis, LAN 270 € una tantum perpetua (rinnovo opzionale 25%/anno), Cloud da 45 €/mese e Self-Hosted su misura.',
       breadcrumb: 'Prezzi',
     },
     es: {
-      title: 'Precios Brandyar – Start, Pro LAN perpetua y Cloud',
+      title: 'Precios Brandyar – Start, LAN perpetua y Cloud',
       description:
-        'Precios en euros: Start gratis, Pro (LAN) 270 € pago único perpetuo (10–25 usuarios, 1 año actualizaciones), Cloud desde 45 €/mes.',
+        'Precios en euros: Start gratis, LAN 270 € pago único perpetuo (10–25 usuarios, 1 año actualizaciones), Cloud desde 45 €/mes.',
       keywords:
-        'precios Brandyar, ERP gratis escritorio, licencia perpetua Pro LAN, pago único ERP, precios Cloud ERP euros, Self-Hosted Enterprise',
-      h1: 'Empieza gratis en local. Compra Pro (LAN) perpetua o usa Cloud.',
+        'precios Brandyar, ERP gratis escritorio, licencia perpetua LAN, pago único ERP, precios Cloud ERP euros, Self-Hosted Enterprise',
+      h1: 'Empieza gratis en local. Compra LAN perpetua o usa Cloud.',
       summary:
-        'Start gratis, Pro (LAN) 270 € pago único perpetuo (25 %/año opcional), Cloud desde 45 €/mes y Self-Hosted a medida.',
+        'Start gratis, LAN 270 € pago único perpetuo (25 %/año opcional), Cloud desde 45 €/mes y Self-Hosted a medida.',
       breadcrumb: 'Precios',
     },
   },
@@ -478,7 +478,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
         'Brandyar Download, Offline ERP Windows, macOS Apple Silicon ERP, Linux AppImage Buchhaltung, kostenlose Desktop CRM App',
       h1: 'Schnelle Offline-Desktop-App für Ihren Computer.',
       summary:
-        'Kostenlos für 1 Nutzer auf einem PC. Für 10 bis 25 Personen im Büronetzwerk aktivieren Sie jederzeit eine Pro-(LAN)-Lizenz.',
+        'Kostenlos für 1 Nutzer auf einem PC. Für 10 bis 25 Personen im Büronetzwerk aktivieren Sie jederzeit eine dauerhafte LAN-Lizenz.',
       breadcrumb: 'Download',
     },
     it: {
@@ -489,7 +489,7 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
         'download Brandyar, gestionale offline Windows, ERP macOS Apple Silicon, gestionale Linux AppImage, app CRM gratis',
       h1: 'App Desktop veloce e offline per il tuo computer.',
       summary:
-        'Gratis per sempre per 1 utente in locale. Quando il team cresce, attiva una licenza Pro (LAN) da 10 a 25 utenti in ufficio.',
+        'Gratis per sempre per 1 utente in locale. Quando il team cresce, attiva una licenza LAN da 10 a 25 utenti in ufficio.',
       breadcrumb: 'Download',
     },
     es: {
@@ -500,40 +500,40 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
         'descargar Brandyar, ERP offline Windows, software macOS Apple Silicon, ERP Linux AppImage, CRM escritorio gratis',
       h1: 'App de escritorio rápida y sin conexión para tu ordenador.',
       summary:
-        'Gratis para siempre para 1 usuario en local. Activa una licencia Pro (LAN) cuando tu oficina necesite de 10 a 25 usuarios.',
+        'Gratis para siempre para 1 usuario en local. Activa una licencia LAN cuando tu oficina necesite de 10 a 25 usuarios.',
       breadcrumb: 'Descargar',
     },
   },
   demo: {
     de: {
-      title: 'Kontakt & Demo – Pro (LAN) Lizenz & Self-Hosted Beratung',
+      title: 'Kontakt & Demo – LAN Lizenz & Self-Hosted Beratung',
       description:
-        'Sprechen Sie mit unserem Team für eine persönliche Demo, eine Pro-(LAN)-Bürolizenz oder eine individuelle Self-Hosted-Bereitstellung.',
+        'Sprechen Sie mit unserem Team für eine persönliche Demo, eine dauerhafte LAN-Bürolizenz oder eine individuelle Self-Hosted-Bereitstellung.',
       keywords:
-        'Brandyar Kontakt, ERP Demo buchen, Pro LAN Lizenz anfragen, Self-Hosted Beratung, Enterprise Anfrage',
-      h1: 'Sprechen Sie mit unserem Team über Demo, Pro (LAN) oder Self-Hosted.',
+        'Brandyar Kontakt, ERP Demo buchen, LAN Lizenz anfragen, Self-Hosted Beratung, Enterprise Anfrage',
+      h1: 'Sprechen Sie mit unserem Team über Demo, LAN oder Self-Hosted.',
       summary:
         'Wir unterstützen Sie bei der passenden Einrichtung für Ihr Büro, Ihre Cloud-Umgebung oder eigene Server.',
       breadcrumb: 'Kontakt & Demo',
     },
     it: {
-      title: 'Contatti e Demo – Licenza Pro (LAN) e Self-Hosted',
+      title: 'Contatti e Demo – Licenza LAN e Self-Hosted',
       description:
-        'Contatta il team Brandyar per una demo dedicata, una licenza Pro (LAN) per il tuo ufficio o un’installazione Self-Hosted su misura.',
+        'Contatta il team Brandyar per una demo dedicata, una licenza LAN per il tuo ufficio o un’installazione Self-Hosted su misura.',
       keywords:
-        'contatti Brandyar, richiedi demo ERP, licenza Pro LAN, installazione Self-Hosted, consulenza Enterprise',
-      h1: 'Parla con il nostro team per demo, Pro (LAN) o Self-Hosted.',
+        'contatti Brandyar, richiedi demo ERP, licenza LAN, installazione Self-Hosted, consulenza Enterprise',
+      h1: 'Parla con il nostro team per demo, LAN o Self-Hosted.',
       summary:
         'Ti aiutiamo a scegliere e configurare la soluzione giusta per ufficio, Cloud o server dedicati.',
       breadcrumb: 'Contatti e Demo',
     },
     es: {
-      title: 'Contacto y Demo – Licencia Pro (LAN) y Self-Hosted',
+      title: 'Contacto y Demo – Licencia LAN y Self-Hosted',
       description:
-        'Habla con el equipo de Brandyar para solicitar una demo, activar una licencia Pro (LAN) de oficina o planificar un despliegue Self-Hosted.',
+        'Habla con el equipo de Brandyar para solicitar una demo, activar una licencia LAN de oficina o planificar un despliegue Self-Hosted.',
       keywords:
-        'contacto Brandyar, solicitar demo ERP, licencia Pro LAN, despliegue Self-Hosted, consulta Enterprise',
-      h1: 'Habla con nuestro equipo sobre demo, Pro (LAN) o Self-Hosted.',
+        'contacto Brandyar, solicitar demo ERP, licencia LAN, despliegue Self-Hosted, consulta Enterprise',
+      h1: 'Habla con nuestro equipo sobre demo, LAN o Self-Hosted.',
       summary:
         'Te ayudamos a elegir y configurar la mejor opción para tu oficina, Cloud o servidores propios.',
       breadcrumb: 'Contacto y Demo',
@@ -1135,9 +1135,9 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
     de: {
       title: 'Offline Desktop & Büronetzwerk (LAN) ERP | Brandyar',
       description:
-        'Arbeiten Sie 100 % offline mit Start (1 Nutzer kostenlos) oder im Team über Ihr Büronetzwerk mit Pro (LAN) für 10–25 Nutzer und Live-Synchronisation.',
+        'Arbeiten Sie 100 % offline mit Start (1 Nutzer kostenlos) oder im Team über Ihr Büronetzwerk mit LAN für 10–25 Nutzer und Live-Synchronisation.',
       keywords:
-        'Offline ERP Software, Büronetzwerk LAN Software, lokale Buchhaltung ohne Cloud, Pro LAN Lizenz, Desktop CRM',
+        'Offline ERP Software, Büronetzwerk LAN Software, lokale Buchhaltung ohne Cloud, LAN Lizenz, Desktop CRM',
       h1: 'Volle Geschwindigkeit offline – und Live-Sync im Büronetzwerk.',
       summary:
         'Keine Internetabhängigkeit, keine externe Serverinstallation: lokal starten oder mit bis zu 25 Kollegen im LAN zusammenarbeiten.',
@@ -1146,9 +1146,9 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
     it: {
       title: 'Gestionale Offline Desktop e Rete Ufficio (LAN) – Brandyar',
       description:
-        'Lavora al 100% offline con Start (1 utente gratis) o in team sulla rete locale d’ufficio con Pro (LAN) da 10 a 25 utenti in tempo reale.',
+        'Lavora al 100% offline con Start (1 utente gratis) o in team sulla rete locale d’ufficio con LAN da 10 a 25 utenti in tempo reale.',
       keywords:
-        'gestionale offline desktop, software rete locale LAN, ERP senza internet, licenza Pro LAN, lavoro in ufficio',
+        'gestionale offline desktop, software rete locale LAN, ERP senza internet, licenza LAN, lavoro in ufficio',
       h1: 'Operatività completa offline e sincronizzazione live sulla rete d’ufficio.',
       summary:
         'Nessun server esterno da configurare: lavora in locale da solo o con 10–25 colleghi sul Wi-Fi dell’ufficio.',
@@ -1157,9 +1157,9 @@ export const EU_ROUTE_SEO: EuRouteSeoMap = {
     es: {
       title: 'ERP Offline de Escritorio y Red Local (LAN) | Brandyar',
       description:
-        'Trabaja 100 % sin conexión con Start (1 usuario gratis) o en equipo sobre la red local con Pro (LAN) de 10 a 25 usuarios con sincronización en vivo.',
+        'Trabaja 100 % sin conexión con Start (1 usuario gratis) o en equipo sobre la red local con LAN de 10 a 25 usuarios con sincronización en vivo.',
       keywords:
-        'ERP offline escritorio, software red local LAN, gestión sin internet, licencia Pro LAN, trabajo colaborativo oficina',
+        'ERP offline escritorio, software red local LAN, gestión sin internet, licencia LAN, trabajo colaborativo oficina',
       h1: 'Trabajo 100 % offline y sincronización en vivo en la red de oficina.',
       summary:
         'Sin servidores complicados ni dependencia de internet: trabaja solo en local o conecta de 10 a 25 compañeros por LAN.',

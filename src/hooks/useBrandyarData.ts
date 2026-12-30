@@ -37,7 +37,7 @@ export const CLIENT_FALLBACK_PLANS: PublicPlan[] = [
   {
     code: 'free',
     slug: 'free',
-    nameFa: 'شروع',
+    nameFa: 'انفرادی',
     nameEn: 'Start',
     includedSeats: 1,
     maxSeats: 1,
@@ -63,8 +63,8 @@ export const CLIENT_FALLBACK_PLANS: PublicPlan[] = [
   {
     code: 'pro_lan',
     slug: 'pro_lan',
-    nameFa: 'پرو LAN',
-    nameEn: 'Pro (LAN)',
+    nameFa: 'شبکه',
+    nameEn: 'LAN',
     includedSeats: 10,
     maxSeats: 25,
     priceMonthlyIrt: 14900000,
@@ -91,7 +91,7 @@ export const CLIENT_FALLBACK_PLANS: PublicPlan[] = [
   {
     code: 'pro',
     slug: 'pro',
-    nameFa: 'کلود',
+    nameFa: 'ابری',
     nameEn: 'Cloud',
     includedSeats: 10,
     maxSeats: 500,

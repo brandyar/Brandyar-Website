@@ -103,14 +103,14 @@ export function HomeView({
 
   const heroMicroStrip =
     locale === 'fa'
-      ? `${osName} · شروع رایگان برای ۱ کاربر · پرو LAN تا ۲۵ کاربر · انتقال آزاد دیتا`
+      ? `${osName} · شروع رایگان برای ۱ کاربر · شبکه تا ۲۵ کاربر · انتقال آزاد دیتا`
       : locale === 'de'
-        ? `${osName} · Kostenlos für 1 Nutzer · Pro (LAN) bis 25 Plätze · Jederzeit Daten mitnehmen`
+        ? `${osName} · Kostenlos für 1 Nutzer · LAN bis 25 Plätze · Jederzeit Daten mitnehmen`
         : locale === 'it'
-          ? `${osName} · Gratis per 1 utente · Pro (LAN) fino a 25 posti · Sposta i dati quando vuoi`
+          ? `${osName} · Gratis per 1 utente · LAN fino a 25 posti · Sposta i dati quando vuoi`
           : locale === 'es'
-            ? `${osName} · Gratis para 1 usuario · Pro (LAN) hasta 25 plazas · Mueve tus datos cuando quieras`
-            : `${osName} · Free for 1 user · Pro (LAN) up to 25 seats · Move your data anytime`;
+            ? `${osName} · Gratis para 1 usuario · LAN hasta 25 plazas · Mueve tus datos cuando quieras`
+            : `${osName} · Free for 1 user · LAN up to 25 seats · Move your data anytime`;
 
   const aiFooterNote =
     locale === 'fa'
@@ -121,7 +121,7 @@ export function HomeView({
           ? `In più ${AI_COPILOT_TOOLS.length} strumenti AI Copilot nativi direttamente nella barra Cloud.`
           : locale === 'es'
             ? `Además de ${AI_COPILOT_TOOLS.length} herramientas nativas de AI Copilot dentro del panel Cloud.`
-            : `Plus ${AI_COPILOT_TOOLS.length} native AI Copilot tools directly inside the Pro Cloud workspace sidebar.`;
+            : `Plus ${AI_COPILOT_TOOLS.length} native AI Copilot tools directly inside the Cloud workspace sidebar.`;
 
   const allFaqsLinkLabel =
     locale === 'fa'

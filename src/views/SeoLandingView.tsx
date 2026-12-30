@@ -327,7 +327,7 @@ const LANDING_UI: Record<
     closingTrial: 'Start 30-Day Free Cloud Trial',
   },
   fa: {
-    defaultColA: 'برندیار شروع (رایگان)',
+    defaultColA: 'برندیار انفرادی (رایگان)',
     defaultColB: 'نرم‌افزارهای به‌ظاهر رایگان',
     downloadFreeDesktop: 'دانلود رایگان نسخه دسکتاپ',
     tryCloudShort: 'تست رایگان ۳۰ روزه ابری',
@@ -340,7 +340,7 @@ const LANDING_UI: Record<
     withBrandyarLabel: 'با برندیار',
     faqEyebrow: 'پرسش‌های متداول',
     faqHeading: 'پاسخ شفاف به سوالات رایج شما',
-    closingDownload: 'دانلود دسکتاپ شروع (رایگان)',
+    closingDownload: 'دانلود دسکتاپ انفرادی (رایگان)',
     closingTrial: 'شروع ۳۰ روز تست رایگان ابری',
   },
   de: {

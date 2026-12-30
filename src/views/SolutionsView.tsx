@@ -50,9 +50,9 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
       summary:
         'قطع اینترنت نباید فروش، صدور فاکتور، انبار و حسابداری شرکت را متوقف کند. نسخه دسکتاپ برندیار بدون نیاز به اینترنت و سرور جداگانه کار می‌کند و روی شبکه داخلی دفتر تغییرات همکاران به‌صورت زنده و بدون رفرش نمایش داده می‌شود.',
       points: [
-        'همگام‌سازی زنده چندکاربره: تغییرات همکاران روی شبکه دفتر و کلود بدون رفرش صفحه دیده می‌شود',
-        'شروع تک‌کاربره رایگان یا لایسنس دائمی پرو LAN (۱۰ تا ۲۵ کاربر، یک‌بار پرداخت، ۱ سال آپدیت رایگان، تمدید اختیاری ۲۵٪)',
-        'انتقال کامل و دوطرفه اطلاعات هر زمان قصد مهاجرت به کلود یا برگشت به دسکتاپ را داشتید',
+        'همگام‌سازی زنده چندکاربره: تغییرات همکاران روی شبکه دفتر و ابری بدون رفرش صفحه دیده می‌شود',
+        'انفرادی تک‌کاربره رایگان یا لایسنس دائمی شبکه (۱۰ تا ۲۵ کاربر، یک‌بار پرداخت، ۱ سال آپدیت رایگان، تمدید اختیاری ۲۵٪)',
+        'انتقال کامل و دوطرفه اطلاعات هر زمان قصد مهاجرت به پلن ابری یا برگشت به دسکتاپ را داشتید',
       ],
       ctaRoute: 'download',
       ctaLabel: 'دانلود رایگان نسخه دسکتاپ',
@@ -127,8 +127,8 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
       summary:
         'Internet downtime should never halt invoicing, inventory, or accounting. Brandyar’s Desktop app runs 100% offline with zero manual server setup and activates Host Mode over office Wi-Fi/Ethernet so teammate changes appear live with zero manual page refreshes.',
       points: [
-        'Real-Time Multi-User Sync: Changes made by teammates appear live across Office LAN (Pro LAN) and Cloud with zero manual page refreshes',
-        'Forever-free solo desktop (Start) or one-time perpetual Pro (LAN) license for 10–25 office seats (1 yr free updates, optional 25% renewal)',
+        'Real-Time Multi-User Sync: Changes made by teammates appear live across LAN and Cloud with zero manual page refreshes',
+        'Forever-free solo desktop (Start) or one-time perpetual LAN license for 10–25 office seats (1 yr free updates, optional 25% renewal)',
         'Confirmed bidirectional Cloud ↔ Offline transfer whenever your team expands remotely',
       ],
       ctaRoute: 'download',
@@ -167,7 +167,7 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
     {
       id: 'storefront-portal',
       index: '05.',
-      kicker: '5-Theme Storefront & Client Portal (Pro Cloud)',
+      kicker: '5-Theme Storefront & Client Portal (Cloud)',
       title: 'Zero-Plugin Inventory-Synced Storefront & Self-Service Portal',
       summary:
         'Stop fighting fragile e-commerce sync plugins. Publish Brandyar’s catalog directly on your custom domain using 5 built-in editorial themes (Minimal Studio, Editorial Retail, B2B Supply Catalog, Luxury Atelier Dark, Artisan & Organic) alongside a self-service Customer Portal.',
@@ -177,7 +177,7 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
         'Customer Portal for quote approval, project/order tracking, and Stripe/PayPal online pay',
       ],
       ctaRoute: 'pricing',
-      ctaLabel: 'Compare Pro Cloud & 30-day trial',
+      ctaLabel: 'Compare Cloud & 30-day trial',
     },
   ],
   de: [
@@ -205,7 +205,7 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
         'Ein Internetausfall darf Faktura, Lager oder Buchhaltung nicht stoppen. Die Desktop-App läuft ohne eigenen Server komplett lokal und synchronisiert im Büronetzwerk (LAN) alle Änderungen im Team in Echtzeit ohne Neuladen.',
       points: [
         'Echtzeit-Synchronisierung: Änderungen von Kolleginnen und Kollegen erscheinen live im LAN und in der Cloud',
-        'Kostenlos für 1 Nutzer lokal (Start) oder dauerhafte Pro (LAN)-Lizenz für 10–25 Plätze (1 Jahr Updates inkl., optional 25 %)',
+        'Kostenlos für 1 Nutzer lokal (Start) oder dauerhafte LAN-Lizenz für 10–25 Plätze (1 Jahr Updates inkl., optional 25 %)',
         'Vollständige Übertragung in beide Richtungen zwischen Cloud und Desktop, wann immer Sie wechseln möchten',
       ],
       ctaRoute: 'download',
@@ -244,7 +244,7 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
     {
       id: 'storefront-portal',
       index: '05.',
-      kicker: 'Online-Shop mit 5 Designs & Kundenportal (Pro Cloud)',
+      kicker: 'Online-Shop mit 5 Designs & Kundenportal (Cloud)',
       title: 'Shop direkt mit dem Lager verbunden + Self-Service-Kundenportal',
       summary:
         'Schluss mit störanfälligen Shop-Plugins: Veröffentlichen Sie Ihren Katalog auf eigener Domain mit 5 fertigen Designs inklusive B2B-Großhandelskatalog sowie einem Kundenportal für Freigaben und Online-Zahlung.',
@@ -254,7 +254,7 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
         'Kundenportal zur Angebotsfreigabe, Auftragsverfolgung und direkten Zahlung per Stripe oder PayPal',
       ],
       ctaRoute: 'pricing',
-      ctaLabel: 'Pro Cloud & 30-Tage-Test vergleichen',
+      ctaLabel: 'Cloud & 30-Tage-Test vergleichen',
     },
   ],
   it: [
@@ -282,7 +282,7 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
         'Un guasto alla connessione non deve bloccare vendite, magazzino o contabilità. L’app Desktop funziona offline senza configurare server e in modalità Rete d’ufficio (LAN) sincronizza i colleghi in tempo reale senza ricaricare la pagina.',
       points: [
         'Sincronizzazione multi-utente live: le modifiche del team appaiono subito in LAN e in Cloud',
-        'Start gratuito per 1 utente locale oppure licenza perpetua Pro (LAN) per 10–25 colleghi (1 anno aggiornamenti incl., opzionale 25%)',
+        'Start gratuito per 1 utente locale oppure licenza perpetua LAN per 10–25 colleghi (1 anno aggiornamenti incl., opzionale 25%)',
         'Trasferimento completo e bidirezionale Cloud ↔ Desktop ogni volta che cambia il modo di lavorare',
       ],
       ctaRoute: 'download',
@@ -321,7 +321,7 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
     {
       id: 'storefront-portal',
       index: '05.',
-      kicker: 'Negozio online a 5 temi e Portale Clienti (Pro Cloud)',
+      kicker: 'Negozio online a 5 temi e Portale Clienti (Cloud)',
       title: 'E-commerce collegato al magazzino senza plugin + Portale Clienti',
       summary:
         'Basta sincronizzazioni fragili tra sito e gestionale: pubblica il catalogo Brandyar sul tuo dominio con 5 temi pronti (incluso Catalogo B2B) e offri un Portale Clienti per approvare preventivi e pagare online.',
@@ -331,7 +331,7 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
         'Portale Clienti per confermare offerte, seguire ordini/progetti e pagare con Stripe o PayPal',
       ],
       ctaRoute: 'pricing',
-      ctaLabel: 'Confronta Pro Cloud e 30 giorni gratis',
+      ctaLabel: 'Confronta Cloud e 30 giorni gratis',
     },
   ],
   es: [
@@ -359,7 +359,7 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
         'Una caída de internet nunca debe frenar tus facturas, inventario o contabilidad. La app de escritorio funciona localmente sin configurar servidores y en Red de oficina (LAN) sincroniza al equipo en tiempo real sin recargar.',
       points: [
         'Sincronización multiusuario en vivo: los cambios de tus compañeros aparecen al instante en LAN y Cloud',
-        'Start gratis para 1 usuario local o licencia perpetua Pro (LAN) para 10–25 usuarios (1 año actualizaciones incl., opcional 25 %)',
+        'Start gratis para 1 usuario local o licencia perpetua LAN para 10–25 usuarios (1 año actualizaciones incl., opcional 25 %)',
         'Transferencia completa bidireccional Cloud ↔ Desktop cuando decidas cambiar de modalidad',
       ],
       ctaRoute: 'download',
@@ -398,7 +398,7 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
     {
       id: 'storefront-portal',
       index: '05.',
-      kicker: 'Tienda online con 5 temas y Portal de Clientes (Pro Cloud)',
+      kicker: 'Tienda online con 5 temas y Portal de Clientes (Cloud)',
       title: 'Tienda sincronizada con tu almacén sin plugins + Portal de Clientes',
       summary:
         'Olvídate de plugins que rompen la sincronización. Publica el catálogo de Brandyar en tu dominio propio con 5 temas integrados (incluido catálogo B2B) y ofrece un Portal de Clientes para aprobar presupuestos y pagar online.',
@@ -408,7 +408,7 @@ const BUSINESS_NEEDS_BY_LOCALE: Record<SupportedLocale, BusinessNeedItem[]> = {
         'Portal de Clientes para aprobar presupuestos, seguir pedidos/proyectos y pagar con Stripe o PayPal',
       ],
       ctaRoute: 'pricing',
-      ctaLabel: 'Comparar Pro Cloud y prueba de 30 días',
+      ctaLabel: 'Comparar Cloud y prueba de 30 días',
     },
   ],
 };

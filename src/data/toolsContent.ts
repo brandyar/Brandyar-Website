@@ -70,7 +70,7 @@ export function getToolsHubCards(locale: SupportedLocale): ToolCardSummary[] {
           'ببینید پرداخت اشتراک‌های جداگانه برای CRM، حسابداری، انبارداری و سایت فروشگاهی چقدر در سال هزینه و وقت از تیمتان می‌گیرد.',
         highlights: [
           'مقایسه زنده با تعرفه شفاف برندیار بر اساس تعداد کاربران',
-          'پیشنهاد خودکار رایگان (۱ کاربر) یا پرو (LAN) و کلود',
+          'پیشنهاد خودکار رایگان (۱ کاربر) یا شبکه و ابری',
           'محاسبه ساعات دوباره‌کاری صرفه‌جویی‌شده در طول سال',
         ],
         cta: 'محاسبه صرفه‌جویی سالانه',
@@ -114,7 +114,7 @@ export function getToolsHubCards(locale: SupportedLocale): ToolCardSummary[] {
           'Ermitteln Sie, wie viel Ihr Unternehmen jährlich für getrennte CRM-, Buchhaltungs-, Lager-, Shop- und Projekt-Abos im Vergleich zu Brandyar zahlt.',
         highlights: [
           'Wählen Sie Ihre aktuellen Einzel-Abos aus und passen Sie die Beträge an',
-          'Live-Vergleich mit Start, Pro (LAN, 10–25 Nutzer) und Cloud (10–500 Nutzer)',
+          'Live-Vergleich mit Start, LAN (10–25 Nutzer) und Cloud (10–500 Nutzer)',
           'Berechnet jährliche Kostenersparnis und gesparte Abstimmungsstunden',
         ],
         cta: 'Ersparnis berechnen',
@@ -158,7 +158,7 @@ export function getToolsHubCards(locale: SupportedLocale): ToolCardSummary[] {
           'Scopri quanto spende ogni anno il tuo team in abbonamenti separati per CRM, contabilità, magazzino, e-commerce e progetti rispetto a Brandyar.',
         highlights: [
           'Seleziona gli strumenti che paghi oggi e inserisci il costo reale',
-          'Confronto live con Start, Pro (LAN, 10–25) e Cloud (10–500)',
+          'Confronto live con Start, LAN (10–25) e Cloud (10–500)',
           'Stima il risparmio annuo e le ore di lavoro manuale recuperate',
         ],
         cta: 'Calcola il risparmio annuo',
@@ -202,7 +202,7 @@ export function getToolsHubCards(locale: SupportedLocale): ToolCardSummary[] {
           'Calcula cuánto gasta tu empresa al año en suscripciones separadas de CRM, contabilidad, inventario, tienda y proyectos frente a Brandyar.',
         highlights: [
           'Marca las suscripciones que pagas hoy y ajusta su coste mensual',
-          'Comparativa live con Start, Pro (LAN, 10–25) y Cloud (10–500)',
+          'Comparativa live con Start, LAN (10–25) y Cloud (10–500)',
           'Estima ahorro anual en efectivo y horas ahorradas sin duplicar tareas',
         ],
         cta: 'Calcular ahorro anual',
@@ -245,7 +245,7 @@ export function getToolsHubCards(locale: SupportedLocale): ToolCardSummary[] {
         'Calculate how much your team spends every year across separate CRM, accounting, inventory, storefront, and project subscriptions compared to Brandyar.',
       highlights: [
         'Toggle the disconnected subscriptions your team currently pays for',
-        'Live comparison with Brandyar Start, Pro (LAN, 10–25), and Cloud (10–500)',
+        'Live comparison with Brandyar Start, LAN (10–25), and Cloud (10–500)',
         'Estimates annual cash savings plus manual reconciliation hours saved',
       ],
       cta: 'Calculate Annual Savings',
@@ -269,7 +269,7 @@ export function getToolPageCopy(
         relatedFreeLabel: 'نسخه رایگان همیشگی (۱ کاربر آفلاین)',
         ctaHeading: 'همین محاسبات را به‌صورت خودکار در کسب‌وکارتان اجرا کنید.',
         ctaBody:
-          'در برندیار پورسانت فروشندگان، مالیات ارزش‌افزوده، کسر انبار و اسناد حسابداری دوبل خودکار با هر فاکتور ثبت می‌شوند. رایگان و آفلاین شروع کنید و با رشد تیم به پرو (LAN) یا کلود ارتقا دهید.',
+          'در برندیار پورسانت فروشندگان، مالیات ارزش‌افزوده، کسر انبار و اسناد حسابداری دوبل خودکار با هر فاکتور ثبت می‌شوند. رایگان و آفلاین شروع کنید و با رشد تیم به شبکه یا ابری ارتقا دهید.',
         faqs: [
           {
             question: 'آیا استفاده از این ابزارهای آنلاین واقعاً رایگان و بدون ثبت‌نام است؟',
@@ -284,7 +284,7 @@ export function getToolPageCopy(
           {
             question: 'تفاوت این ابزارها با نسخه رایگان دسکتاپ برندیار چیست؟',
             answer:
-              'این ابزارهای تحت وب برای محاسبه سریع و لحظه‌ای هستند. اگر می‌خواهید فاکتورها، مشتریان، انبار و فیش حقوقی تیم را به‌صورت دائمی و آفلاین ثبت و نگهداری کنید، می‌توانید نسخه رایگان (۱ کاربر آفلاین) را دانلود کنید یا برای تیم‌های ۱۰ تا ۲۵ نفره لایسنس دائمی یک‌بار پرداخت پرو (LAN) بخرید.',
+              'این ابزارهای تحت وب برای محاسبه سریع و لحظه‌ای هستند. اگر می‌خواهید فاکتورها، مشتریان، انبار و فیش حقوقی تیم را به‌صورت دائمی و آفلاین ثبت و نگهداری کنید، می‌توانید نسخه رایگان (۱ کاربر آفلاین) را دانلود کنید یا برای تیم‌های ۱۰ تا ۲۵ نفره لایسنس دائمی یک‌بار پرداخت شبکه بخرید.',
           },
         ],
       };
@@ -316,7 +316,7 @@ export function getToolPageCopy(
           {
             question: 'Kann ich Rechnungen und Provisionen dauerhaft kostenlos speichern?',
             answer:
-              'Ja. Mit Brandyar Start für Windows, macOS und Linux verwalten Sie unbegrenzte Kunden, Rechnungen und Lagerbewegungen für 1 Nutzer dauerhaft kostenlos offline. Teams erweitern nahtlos auf Pro (LAN) oder Cloud.',
+              'Ja. Mit Brandyar Start für Windows, macOS und Linux verwalten Sie unbegrenzte Kunden, Rechnungen und Lagerbewegungen für 1 Nutzer dauerhaft kostenlos offline. Teams erweitern nahtlos auf LAN oder Cloud.',
           },
         ],
       };
@@ -333,7 +333,7 @@ export function getToolPageCopy(
         relatedFreeLabel: 'Inizia gratis per sempre (1 utente Desktop locale)',
         ctaHeading: 'Automatizza questi calcoli direttamente nel tuo gestionale.',
         ctaBody:
-          'In Brandyar provvigioni, IVA, scarico magazzino e scritture in partita doppia si aggiornano automaticamente a ogni ordine. Inizia gratis offline o cresci con Pro (LAN) e Cloud.',
+          'In Brandyar provvigioni, IVA, scarico magazzino e scritture in partita doppia si aggiornano automaticamente a ogni ordine. Inizia gratis offline o cresci con LAN e Cloud.',
         faqs: [
           {
             question: 'Questi calcolatori sono davvero gratuiti e senza registrazione?',
@@ -348,7 +348,7 @@ export function getToolPageCopy(
           {
             question: 'Posso salvare fatture e provvigioni in modo permanente gratuitamente?',
             answer:
-              'Sì. Scarica Brandyar Start per Windows, macOS o Linux per gestire clienti, fatture, magazzino e cedolini offline per sempre con 1 utente. Per team più grandi ci sono Pro (LAN) e Cloud.',
+              'Sì. Scarica Brandyar Start per Windows, macOS o Linux per gestire clienti, fatture, magazzino e cedolini offline per sempre con 1 utente. Per team più grandi ci sono LAN e Cloud.',
           },
         ],
       };
@@ -365,7 +365,7 @@ export function getToolPageCopy(
         relatedFreeLabel: 'Empieza gratis para siempre (1 usuario en Desktop)',
         ctaHeading: 'Automatiza estos cálculos dentro de tu espacio de trabajo.',
         ctaBody:
-          'Brandyar calcula comisiones escalonadas, IVA multidivisa, salidas de almacén y partida doble automáticamente en cada pedido. Empieza gratis offline o pasa a Pro (LAN) y Cloud.',
+          'Brandyar calcula comisiones escalonadas, IVA multidivisa, salidas de almacén y partida doble automáticamente en cada pedido. Empieza gratis offline o pasa a LAN y Cloud.',
         faqs: [
           {
             question: '¿Son realmente gratuitas y sin registro estas calculadoras?',
@@ -380,7 +380,7 @@ export function getToolPageCopy(
           {
             question: '¿Puedo guardar mis facturas y liquidaciones gratis para siempre?',
             answer:
-              'Sí. Descarga Brandyar Start para Windows, macOS o Linux para llevar clientes, facturas, almacén y nóminas offline gratis con 1 usuario. Los equipos escalan a Pro (LAN) o Cloud.',
+              'Sí. Descarga Brandyar Start para Windows, macOS o Linux para llevar clientes, facturas, almacén y nóminas offline gratis con 1 usuario. Los equipos escalan a LAN o Cloud.',
           },
         ],
       };
@@ -396,7 +396,7 @@ export function getToolPageCopy(
       relatedFreeLabel: 'Start free forever (1 seat on Desktop)',
       ctaHeading: 'Automate these calculations inside your live workspace.',
       ctaBody:
-        'Brandyar runs tiered commission payroll, multi-currency VAT invoicing, stock deduction, and balanced double-entry accounting automatically on every order. Start offline for free today, or scale to Pro (LAN) and Cloud.',
+        'Brandyar runs tiered commission payroll, multi-currency VAT invoicing, stock deduction, and balanced double-entry accounting automatically on every order. Start offline for free today, or scale to LAN and Cloud.',
       faqs: [
         {
           question: 'Are these online calculators completely free with no signup?',
@@ -411,7 +411,7 @@ export function getToolPageCopy(
         {
           question: 'Can I save my invoices and commission runs permanently for free?',
           answer:
-            'Yes. Download Brandyar Start for Windows, macOS, or Linux to store unlimited customers, invoices, inventory movements, and payroll runs 100% offline forever for 1 user. Teams can buy a one-time perpetual Pro (LAN, 10–25 seats) license or subscribe to Cloud (10–500 seats).',
+            'Yes. Download Brandyar Start for Windows, macOS, or Linux to store unlimited customers, invoices, inventory movements, and payroll runs 100% offline forever for 1 user. Teams can buy a one-time perpetual LAN (10–25 seats) license or subscribe to Cloud (10–500 seats).',
         },
       ],
     };
@@ -619,7 +619,7 @@ export function getToolPageCopy(
           {
             question: 'چطور می‌توانم فاکتورهای رسمی را با تقویم شمسی و نگهداری سوابق صادر کنم؟',
             answer:
-              'نسخه رایگان برندیار برای ۱ کاربر آفلاین برای همیشه رایگان است و صدور نامحدود فاکتور با تقویم شمسی، دفتر چک صیادی و ۱۲ بخش حسابداری دوبل را در اختیار شما می‌گذارد. برای کار تیمی روی شبکه دفتر می‌توانید لایسنس دائمی پرو (LAN) تهیه کنید.',
+              'نسخه رایگان برندیار برای ۱ کاربر آفلاین برای همیشه رایگان است و صدور نامحدود فاکتور با تقویم شمسی، دفتر چک صیادی و ۱۲ بخش حسابداری دوبل را در اختیار شما می‌گذارد. برای کار تیمی روی شبکه دفتر می‌توانید لایسنس دائمی شبکه تهیه کنید.',
           },
         ],
       };
@@ -769,12 +769,12 @@ export function getToolPageCopy(
       relatedFreeLabel: 'مشاهده تعرفه شفاف و ۳۰ روز تست رایگان ابری',
       ctaHeading: 'یک نرم‌افزار منظم به جای ۵ اشتراک و ۱۰ فایل اکسل.',
       ctaBody:
-        'رایگان و آفلاین را همین امروز روی دسکتاپ شروع کنید؛ و با رشد تیم، روی شبکه دفتر (پرو (LAN)، ۱۰ تا ۲۵ کاربر) یا کلود (۱۰ تا ۵۰۰ کاربر با ۳۰ روز تست رایگان) مقیاس‌پذیر شوید.',
+        'رایگان و آفلاین را همین امروز روی دسکتاپ شروع کنید؛ و با رشد تیم، روی شبکه دفتر (شبکه، ۱۰ تا ۲۵ کاربر) یا ابری (۱۰ تا ۵۰۰ کاربر با ۳۰ روز تست رایگان) مقیاس‌پذیر شوید.',
       faqs: [
         {
           question: 'چطور هزینه برندیار در این محاسبه‌گر به دست می‌آید؟',
           answer:
-            'برای ۱ کاربر آفلاین (رایگان) هزینه دقیقاً صفر تومان است. برای تیم‌های ۱۰ تا ۲۵ نفره روی شبکه داخلی دفتر، لایسنس دائمی و یک‌بار پرداخت پرو (LAN) محاسبه می‌شود (شامل ۱ سال آپدیت رایگان و تمدید اختیاری ۲۵٪ سالانه) و برای کلود (۱۰ تا ۵۰۰ کاربر) اشتراک شفاف «پلن پایه + کاربر اضافه» (همراه با ۲ ماه رایگان در خرید سالانه) نمایش داده می‌شود. برای استقرار اختصاصی (Self-Hosted)، قیمت‌گذاری توافقی است و با تماس با ما پیشنهاد اختصاصی دریافت می‌کنید.',
+            'برای ۱ کاربر آفلاین (رایگان) هزینه دقیقاً صفر تومان است. برای تیم‌های ۱۰ تا ۲۵ نفره روی شبکه داخلی دفتر، لایسنس دائمی و یک‌بار پرداخت شبکه محاسبه می‌شود (شامل ۱ سال آپدیت رایگان و تمدید اختیاری ۲۵٪ سالانه) و برای ابری (۱۰ تا ۵۰۰ کاربر) اشتراک شفاف «پلن پایه + کاربر اضافه» (همراه با ۲ ماه رایگان در خرید سالانه) نمایش داده می‌شود. برای استقرار اختصاصی (Self-Hosted)، قیمت‌گذاری توافقی است و با تماس با ما پیشنهاد اختصاصی دریافت می‌کنید.',
         },
         {
           question: 'منظور از ساعات دوباره‌کاری صرفه‌جویی‌شده چیست؟',
@@ -801,12 +801,12 @@ export function getToolPageCopy(
       relatedFreeLabel: 'Transparente Preise von Brandyar ansehen',
       ctaHeading: 'Ersetzen Sie fünf getrennte Abos durch eine ruhige Plattform.',
       ctaBody:
-        'Starten Sie heute kostenlos für 0 € auf dem Desktop (Start) und erweitern Sie nahtlos auf Pro (LAN, 10–25 Nutzer) oder Cloud (10–500 Nutzer, 30 Tage gratis).',
+        'Starten Sie heute kostenlos für 0 € auf dem Desktop (Start) und erweitern Sie nahtlos auf LAN (10–25 Nutzer) oder Cloud (10–500 Nutzer, 30 Tage gratis).',
       faqs: [
         {
           question: 'Wie werden die Kosten von Brandyar hier berechnet?',
           answer:
-            'Für 1 lokalen Nutzer auf dem Desktop (Start) kostet Brandyar dauerhaft 0 €. Für 10–25 Nutzer im Büronetzwerk wird Pro (LAN) und für die Cloud (10–500 Nutzer) die transparente Formel „Grundpaket + Zusatzplätze“ (inkl. 2 Gratismonaten bei Jahreszahlung) angewendet.',
+            'Für 1 lokalen Nutzer auf dem Desktop (Start) kostet Brandyar dauerhaft 0 €. Für 10–25 Nutzer im Büronetzwerk wird LAN und für die Cloud (10–500 Nutzer) die transparente Formel „Grundpaket + Zusatzplätze“ (inkl. 2 Gratismonaten bei Jahreszahlung) angewendet.',
         },
         {
           question: 'Warum zeigt der Rechner eingesparte Arbeitsstunden?',
@@ -833,12 +833,12 @@ export function getToolPageCopy(
       relatedFreeLabel: 'Esplora i prezzi trasparenti di Brandyar',
       ctaHeading: 'Sostituisci cinque abbonamenti separati con un’unica piattaforma.',
       ctaBody:
-        'Inizia gratis a 0 € su Desktop (Start) e scala in Rete d’ufficio Pro (LAN, 10–25 utenti) o Cloud (10–500 utenti, 30 giorni di prova gratuita).',
+        'Inizia gratis a 0 € su Desktop (Start) e scala in Rete d’ufficio LAN (10–25 utenti) o Cloud (10–500 utenti, 30 giorni di prova gratuita).',
       faqs: [
         {
           question: 'Come viene calcolato il costo di Brandyar in questo confronto?',
           answer:
-            'Per 1 utente locale (Start) Brandyar costa 0 € per sempre. Per 10–25 utenti in LAN viene applicato il listino Pro (LAN), mentre per Cloud (10–500 utenti) si usa la formula trasparente Base + utenti extra con 2 mesi gratis sul piano annuale.',
+            'Per 1 utente locale (Start) Brandyar costa 0 € per sempre. Per 10–25 utenti in LAN viene applicato il listino LAN, mentre per Cloud (10–500 utenti) si usa la formula trasparente Base + utenti extra con 2 mesi gratis sul piano annuale.',
         },
         {
           question: 'Perché il calcolatore include le ore di lavoro recuperate?',
@@ -865,12 +865,12 @@ export function getToolPageCopy(
       relatedFreeLabel: 'Ver precios transparentes de Brandyar',
       ctaHeading: 'Sustituye cinco suscripciones distintas por una plataforma clara.',
       ctaBody:
-        'Empieza gratis por 0 € en Desktop (Start) y escala a Red de oficina Pro (LAN, 10–25 usuarios) o Cloud (10–500 usuarios, 30 días de prueba gratis).',
+        'Empieza gratis por 0 € en Desktop (Start) y escala a Red de oficina LAN (10–25 usuarios) o Cloud (10–500 usuarios, 30 días de prueba gratis).',
       faqs: [
         {
           question: '¿Cómo se calcula el coste de Brandyar en esta comparativa?',
           answer:
-            'Con 1 usuario local (Start) Brandyar cuesta 0 € para siempre. Para 10–25 usuarios en LAN se aplica Pro (LAN) y para Cloud (10–500 usuarios) la fórmula clara de plan base más usuarios extra con 2 meses gratis en pago anual.',
+            'Con 1 usuario local (Start) Brandyar cuesta 0 € para siempre. Para 10–25 usuarios en LAN se aplica LAN y para Cloud (10–500 usuarios) la fórmula clara de plan base más usuarios extra con 2 meses gratis en pago anual.',
         },
         {
           question: '¿Por qué se incluyen las horas ahorradas al año?',
@@ -896,12 +896,12 @@ export function getToolPageCopy(
     relatedFreeLabel: 'Inspect Brandyar transparent seat pricing',
     ctaHeading: 'Replace five disconnected subscriptions with one calm platform.',
     ctaBody:
-      'Start offline for free today at $0 on Start, buy a perpetual Pro (LAN, 10–25 seats) license for your office, or subscribe to Cloud (10–500 seats, 30-day free trial).',
+      'Start offline for free today at $0 on Start, buy a perpetual LAN (10–25 seats) license for your office, or subscribe to Cloud (10–500 seats, 30-day free trial).',
     faqs: [
       {
         question: 'How is Brandyar’s cost calculated in this comparison?',
         answer:
-          'When you work solo offline (1 seat on Start), Brandyar costs $0 forever. For 10–25 seat Office LAN teams, one-time perpetual Pro (LAN) pricing is shown (with 1 year free updates and optional 25%/yr renewal). For Cloud (10–500 seats), this calculator applies Brandyar’s Base + Extra Seat formula including 2 months free on annual billing. For Self-Hosted Enterprise deployments, pricing is custom—contact us for a tailored proposal.',
+          'When you work solo offline (1 seat on Start), Brandyar costs $0 forever. For 10–25 seat Office LAN teams, one-time perpetual LAN pricing is shown (with 1 year free updates and optional 25%/yr renewal). For Cloud (10–500 seats), this calculator applies Brandyar’s Base + Extra Seat formula including 2 months free on annual billing. For Self-Hosted Enterprise deployments, pricing is custom—contact us for a tailored proposal.',
       },
       {
         question: 'Why does the calculator include manual reconciliation hours?',

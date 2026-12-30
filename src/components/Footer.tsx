@@ -24,7 +24,7 @@ interface FooterProps {
 const F = {
   logoAlt: { fa: 'لوگوی برندیار', en: 'Brandyar logo', de: 'Brandyar-Logo', it: 'Logo Brandyar', es: 'Logo de Brandyar' },
   tagline: {
-    fa: 'فروش، مشتریان، انبار، پروژه و حسابداری دوبل در یک نرم‌افزار؛ روی کامپیوتر، شبکه دفتر یا کلود.',
+    fa: 'فروش، مشتریان، انبار، پروژه و حسابداری دوبل در یک نرم‌افزار؛ روی کامپیوتر، شبکه دفتر یا ابری.',
     en: 'CRM, sales, inventory, projects, and accounting in one app—on desktop, office LAN, or cloud.',
     de: 'CRM, Vertrieb, Lager, Projekte und Buchhaltung in einer App – lokal, im Büronetzwerk oder in der Cloud.',
     it: 'CRM, vendite, magazzino, progetti e contabilità in un’unica app: desktop, rete LAN o cloud.',
@@ -43,7 +43,7 @@ const F = {
   lan: { fa: 'محلی و شبکه دفتر', en: 'Desktop & Office LAN', de: 'Desktop & Büronetz (LAN)', it: 'Desktop e Rete LAN', es: 'Escritorio y Red LAN' },
 
   colSolutions: { fa: 'شروع رایگان و راهکارها', en: 'Free, Industries & Compare', de: 'Start, Branchen & Vergleich', it: 'Gratis, Settori e Confronti', es: 'Gratis, Sectores y Comparativas' },
-  freeMain: { fa: 'پلن شروع رایگان', en: 'Free Business Software', de: 'Kostenlose Business-Software', it: 'Gestionale Gratis', es: 'Software Empresarial Gratis' },
+  freeMain: { fa: 'پلن انفرادی رایگان', en: 'Free Business Software', de: 'Kostenlose Business-Software', it: 'Gestionale Gratis', es: 'Software Empresarial Gratis' },
   freeCrm: { fa: 'CRM رایگان', en: 'Free Offline CRM', de: 'Kostenloses Offline-CRM', it: 'CRM Offline Gratis', es: 'CRM Offline Gratis' },
   freeAcc: { fa: 'حسابداری رایگان', en: 'Free Accounting', de: 'Kostenlose Buchhaltung', it: 'Contabilità Gratis', es: 'Contabilidad Gratis' },
   freeInv: { fa: 'انبارداری رایگان', en: 'Free Inventory', de: 'Kostenlose Lagerverwaltung', it: 'Magazzino Gratis', es: 'Inventario Gratis' },

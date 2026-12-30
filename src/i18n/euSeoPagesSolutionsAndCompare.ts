@@ -200,7 +200,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       faqs: [
         { question: 'Wie schützt Brandyar vertrauliche Kunden- und Finanzdaten im Team?', answer: 'Über feingranulare Rollenrechte je Modul sowie den 3-Stufen-Datenschutz (nur eigene, Team oder alle Datensätze).' },
         { question: 'Kann der KI-Copilot Daten abrufen, für die ein Nutzer keine Rechte hat?', answer: 'Nein. Jede KI- und MCP-Abfrage wird strikt im Sicherheitskontext des angemeldeten Benutzers ausgeführt.' },
-        { question: 'Kann ich Brandyar komplett ohne Cloud betreiben?', answer: 'Ja. Mit Brandyar Start (1 PC offline), Brandyar Pro (Büronetzwerk LAN) oder Self-Hosted bleiben alle Daten bei Ihnen.' },
+        { question: 'Kann ich Brandyar komplett ohne Cloud betreiben?', answer: 'Ja. Mit Brandyar Start (1 PC offline), Brandyar LAN (Büronetzwerk) oder Self-Hosted bleiben alle Daten bei Ihnen.' },
       ],
       closingHeading: 'Sicherheit, die den Arbeitsalltag nicht ausbremst.',
       closingBody: 'Prüfen Sie unsere Betriebsmodelle oder vereinbaren Sie ein Gespräch zu Ihren Sicherheitsanforderungen.',
@@ -239,14 +239,14 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
         { title: 'AI Copilot e MCP protetti', description: 'Tutti i 18 strumenti AI e 6 strumenti MCP rispettano rigorosamente i permessi.' },
         { title: 'Chiavi API con permessi mirati', description: 'Limita ogni integrazione esterna ai soli dati necessari.' },
         { title: 'Log operativi completi', description: 'Cronologia chiara di documenti, approvazioni e automazioni.' },
-        { title: 'Libertà di distribuzione', description: 'Scegli Desktop offline, Pro in LAN, Cloud o Self-Hosted in base alle tue esigenze.' },
+        { title: 'Libertà di distribuzione', description: 'Scegli Desktop offline, LAN, Cloud o Self-Hosted in base alle tue esigenze.' },
       ],
       relatedHeading: 'Esplora architettura e modalità operative',
       relatedRoutes: ['module-offline-lan', 'deploy-self-hosted', 'product-ai', 'about'],
       faqs: [
         { question: 'Come protegge i dati tra colleghi e reparti?', answer: 'Grazie a permessi granulari per modulo e alla visibilità a 3 livelli (solo propri, di team o aziendale).' },
         { question: 'L’AI Copilot può leggere dati non autorizzati?', answer: 'No. Ogni operazione dell’AI Copilot e del server MCP rispetta esattamente i diritti dell’utente collegato.' },
-        { question: 'Posso tenere tutti i dati fuori dal cloud?', answer: 'Sì: con Start (offline), Pro (rete locale LAN) o Self-Hosted i dati restano esclusivamente presso di te.' },
+        { question: 'Posso tenere tutti i dati fuori dal cloud?', answer: 'Sì: con Start (offline), LAN (rete locale) o Self-Hosted i dati restano esclusivamente presso di te.' },
       ],
       closingHeading: 'Sicurezza concreta senza rallentare il lavoro.',
       closingBody: 'Confronta i modelli di distribuzione o prenota una demo per approfondire i requisiti di sicurezza.',
@@ -292,7 +292,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       faqs: [
         { question: '¿Cómo protege Brandyar los datos entre distintos equipos?', answer: 'Con permisos detallados por módulo y privacidad en 3 niveles (solo propios, equipo o empresa completa).' },
         { question: '¿Puede la IA consultar información fuera de los permisos del usuario?', answer: 'No. Tanto AI Copilot como MCP respetan siempre los permisos exactos de la cuenta conectada.' },
-        { question: '¿Podemos trabajar completamente fuera de la nube?', answer: 'Sí. Con Brandyar Start (offline), Pro (red local LAN) o Self-Hosted todos los datos permanecen en tu infraestructura.' },
+        { question: '¿Podemos trabajar completamente fuera de la nube?', answer: 'Sí. Con Brandyar Start (offline), LAN (red local) o Self-Hosted todos los datos permanecen en tu infraestructura.' },
       ],
       closingHeading: 'Control y seguridad sin frenar a tu equipo.',
       closingBody: 'Explora nuestras opciones de despliegue o solicita una demo para revisar tus requisitos.',
@@ -340,7 +340,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       faqs: [
         { question: 'Können Vertriebler nur ihre eigenen Kunden sehen?', answer: 'Ja. Über den 3-Stufen-Datenschutz stellen Sie genau ein, ob Mitarbeitende nur eigene Kunden, ihr Team oder alle Kontakte sehen.' },
         { question: 'Werden Provisionen automatisch berechnet?', answer: 'Ja. Sobald Aufträge bestätigt oder Rechnungen bezahlt sind, berechnet Brandyar die Provisionen nach Ihren hinterlegten Staffeln.' },
-        { question: 'Wie viele Nutzer unterstützt Brandyar für Vertriebsteams?', answer: 'Sie starten kostenlos allein (Start), arbeiten mit 10–25 Nutzern im Büronetzwerk (Pro LAN) oder skalieren in der Cloud bis 500 Nutzer.' },
+        { question: 'Wie viele Nutzer unterstützt Brandyar für Vertriebsteams?', answer: 'Sie starten kostenlos allein (Start), arbeiten mit 10–25 Nutzern im Büronetzwerk (LAN) oder skalieren in der Cloud bis 500 Nutzer.' },
       ],
       closingHeading: 'Mehr Abschlüsse, weniger Verwaltungsaufwand.',
       closingBody: 'Testen Sie die Vertriebsvorlage 30 Tage kostenlos in der Cloud oder nutzen Sie unseren Provisionsrechner.',
@@ -386,7 +386,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       faqs: [
         { question: 'Ogni venditore può vedere solo i propri clienti?', answer: 'Sì. La visibilità a 3 livelli permette di limitare l’accesso ai soli clienti assegnati, al team o all’intero archivio.' },
         { question: 'Le provvigioni si calcolano automaticamente?', answer: 'Sì, in base alle regole fisse o a scaglioni collegate alle vendite o agli incassi registrati.' },
-        { question: 'Quanti utenti commerciali posso aggiungere?', answer: 'Da 1 utente gratuito (Start) fino a 10–25 in rete d’ufficio (Pro LAN) o 10–500 utenti in Cloud.' },
+        { question: 'Quanti utenti commerciali posso aggiungere?', answer: 'Da 1 utente gratuito (Start) fino a 10–25 in rete d’ufficio (LAN) o 10–500 utenti in Cloud.' },
       ],
       closingHeading: 'Dai ritmo alle vendite senza perdere il controllo.',
       closingBody: 'Prova il modello per team commerciali 30 giorni gratis in Cloud o simula i compensi nel calcolatore provvigioni.',
@@ -432,7 +432,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       faqs: [
         { question: '¿Cada comercial puede ver únicamente sus propios clientes?', answer: 'Sí. La privacidad en 3 niveles permite restringir la vista a cuentas propias, de equipo o globales.' },
         { question: '¿Las comisiones se calculan automáticamente?', answer: 'Sí, según tramos o porcentajes configurados sobre ventas cerradas o cobros efectivos.' },
-        { question: '¿Cuántos usuarios comerciales admite Brandyar?', answer: 'Desde 1 puesto gratis (Start), 10–25 puestos en red de oficina (Pro LAN) hasta 500 usuarios en Cloud.' },
+        { question: '¿Cuántos usuarios comerciales admite Brandyar?', answer: 'Desde 1 puesto gratis (Start), 10–25 puestos en red de oficina (LAN) hasta 500 usuarios en Cloud.' },
       ],
       closingHeading: 'Más cierres comerciales y menos trabajo manual.',
       closingBody: 'Prueba la plantilla comercial gratis 30 días en Cloud o simula incentivos en nuestra calculadora.',
@@ -479,7 +479,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       relatedRoutes: ['module-inventory', 'module-sales-invoicing', 'module-accounting', 'module-offline-lan'],
       faqs: [
         { question: 'Kann Brandyar mehrere Lagerorte und Umlagerungen abbilden?', answer: 'Ja. Sie verwalten mehrere Lagerorte, Reservierungen je Auftrag und protokollierte Umlagerungen.' },
-        { question: 'Eignet sich Brandyar für Lager mit unsicherer Internetverbindung?', answer: 'Ja. Mit Brandyar Pro im Büronetzwerk (LAN) arbeiten Einkauf, Lager und Faktura lokal und unterbrechungsfrei.' },
+        { question: 'Eignet sich Brandyar für Lager mit unsicherer Internetverbindung?', answer: 'Ja. Mit Brandyar LAN im Büronetzwerk arbeiten Einkauf, Lager und Faktura lokal und unterbrechungsfrei.' },
         { question: 'Werden offene Posten und Wareneinsatz automatisch verbucht?', answer: 'Ja. Jeder Verkauf und Einkauf aktualisiert Bestand, Debitoren/Kreditoren und doppelte Buchführung zugleich.' },
       ],
       closingHeading: 'Ordnung in Lager, B2B-Vertrieb und Buchhaltung.',
@@ -525,7 +525,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       relatedRoutes: ['module-inventory', 'module-sales-invoicing', 'module-accounting', 'module-offline-lan'],
       faqs: [
         { question: 'Gestisce più depositi e trasferimenti tra magazzini?', answer: 'Sì, con giacenza fisica, impegnata e disponibile aggiornate per ciascuna sede.' },
-        { question: 'Funziona bene in un magazzino con connessione instabile?', answer: 'Sì: con Brandyar Pro su rete locale (LAN) uffici e magazzino lavorano senza interruzioni.' },
+        { question: 'Funziona bene in un magazzino con connessione instabile?', answer: 'Sì: con Brandyar LAN su rete locale uffici e magazzino lavorano senza interruzioni.' },
         { question: 'Vendite e acquisti aggiornano automaticamente la contabilità?', answer: 'Sì, ogni movimento aggiorna magazzino, scadenzario e scritture in partita doppia.' },
       ],
       closingHeading: 'Controllo totale su depositi, ordini B2B e incassi.',
@@ -571,7 +571,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       relatedRoutes: ['module-inventory', 'module-sales-invoicing', 'module-accounting', 'module-offline-lan'],
       faqs: [
         { question: '¿Permite gestionar varios almacenes y traspasos internos?', answer: 'Sí, mostrando stock físico, reservado y disponible en cada ubicación.' },
-        { question: '¿Funciona si la conexión a Internet del almacén es irregular?', answer: 'Sí. Con Brandyar Pro en red de oficina (LAN) todo el equipo sigue operando sin cortes.' },
+        { question: '¿Funciona si la conexión a Internet del almacén es irregular?', answer: 'Sí. Con Brandyar LAN en red de oficina todo el equipo sigue operando sin cortes.' },
         { question: '¿Se actualizan inventario y contabilidad automáticamente?', answer: 'Sí: cada compra y venta actualiza existencias, cartera y partida doble al unísono.' },
       ],
       closingHeading: 'Tu distribución B2B ordenada de almacén a contabilidad.',
@@ -760,7 +760,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       faqs: [
         { question: 'Greifen Ladengeschäft und Online-Shop auf denselben Bestand zu?', answer: 'Ja. Jeder Verkauf im Laden oder online aktualisiert denselben Bestand in Echtzeit.' },
         { question: 'Brauche ich zusätzliche Plugins für den Online-Shop?', answer: 'Nein. Der Online-Shop mit 5 Themes ist fest in Brandyar integriert.' },
-        { question: 'Funktioniert der Ladenbetrieb auch bei Internetproblemen?', answer: 'Mit Brandyar Start oder Pro im Büronetzwerk (LAN) läuft der lokale Betrieb auch offline weiter.' },
+        { question: 'Funktioniert der Ladenbetrieb auch bei Internetproblemen?', answer: 'Mit Brandyar Start oder LAN im Büronetzwerk läuft der lokale Betrieb auch offline weiter.' },
       ],
       closingHeading: 'Laden, Lager und Online-Shop endlich aus einem Guss.',
       closingBody: 'Testen Sie Brandyar für Handel & Shop 30 Tage kostenlos in der Cloud oder starten Sie lokal.',
@@ -806,7 +806,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       faqs: [
         { question: 'Negozio fisico ed e-commerce condividono lo stesso magazzino?', answer: 'Sì: ogni acquisto al banco o sul web aggiorna in tempo reale la stessa giacenza.' },
         { question: 'Devo installare connettori esterni per il sito?', answer: 'No. Il negozio online con 5 temi è integrato nativamente in Brandyar.' },
-        { question: 'Posso lavorare anche se la connessione ha problemi?', answer: 'Con Start o Pro su rete locale (LAN) il gestionale opera in locale senza interruzioni.' },
+        { question: 'Posso lavorare anche se la connessione ha problemi?', answer: 'Con Start o LAN su rete locale il gestionale opera in locale senza interruzioni.' },
       ],
       closingHeading: 'Gestisci negozio, magazzino ed e-commerce in un solo posto.',
       closingBody: 'Prova Brandyar Cloud gratis per 30 giorni oppure scarica Brandyar Start.',
@@ -852,7 +852,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       faqs: [
         { question: '¿Comparten exactamente el mismo stock la tienda física y la web?', answer: 'Sí. Toda venta en mostrador u online actualiza el inventario en tiempo real.' },
         { question: '¿Hace falta un plugin externo para crear la tienda?', answer: 'No. La tienda online con 5 temas viene integrada de serie en Brandyar.' },
-        { question: '¿Puedo trabajar sin depender de Internet en local?', answer: 'Con Brandyar Start o Pro en red local (LAN) la operativa interna sigue funcionando sin cortes.' },
+        { question: '¿Puedo trabajar sin depender de Internet en local?', answer: 'Con Brandyar Start o LAN en red local la operativa interna sigue funcionando sin cortes.' },
       ],
       closingHeading: 'Tu tienda física, tu almacén y tu web en perfecta sincronía.',
       closingBody: 'Prueba Brandyar Cloud gratis 30 días o descarga Brandyar Start en tu ordenador.',
@@ -1007,7 +1007,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
         { value: 'Kostenloser Start', label: 'Starten Sie offline mit Brandyar Start ohne laufende Gebühr' },
         { value: '1 Datenquelle', label: 'Kein Versions-Chaos mit „Final_v7_neu.xlsx“ mehr' },
       ],
-      comparisonColA: 'Brandyar (Start / Pro / Cloud)',
+      comparisonColA: 'Brandyar (Start / LAN / Cloud)',
       comparisonColB: 'Excel & Google Sheets',
       freeComparisonHeading: 'Wo Tabellen im Tagesgeschäft an ihre Grenzen stoßen.',
       freeComparisonSubheading: 'Ein sachlicher Vergleich zwischen manuellen Arbeitsmappen und einem integrierten Business-OS.',
@@ -1063,7 +1063,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
         { value: 'Partenza gratuita', label: 'Inizia offline con Brandyar Start senza canone mensile' },
         { value: 'Un solo archivio', label: 'Addio file duplicati come «Clienti_definitivo_v8.xlsx»' },
       ],
-      comparisonColA: 'Brandyar (Start / Pro / Cloud)',
+      comparisonColA: 'Brandyar (Start / LAN / Cloud)',
       comparisonColB: 'Excel e Google Sheets',
       freeComparisonHeading: 'Dove i fogli di calcolo iniziano a frenare l’azienda.',
       freeComparisonSubheading: 'Un confronto chiaro tra cartelle di lavoro manuali e un Business OS integrato.',
@@ -1119,7 +1119,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
         { value: 'Inicio gratuito', label: 'Empieza sin conexión con Brandyar Start sin cuotas' },
         { value: 'Una sola fuente', label: 'Adiós a los archivos «Clientes_final_v9.xlsx»' },
       ],
-      comparisonColA: 'Brandyar (Start / Pro / Cloud)',
+      comparisonColA: 'Brandyar (Start / LAN / Cloud)',
       comparisonColB: 'Excel y Google Sheets',
       freeComparisonHeading: 'Dónde las hojas de cálculo empiezan a frenar tu negocio.',
       freeComparisonSubheading: 'Comparativa directa entre archivos manuales y un Business OS integrado.',
@@ -1170,21 +1170,21 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
   },
   'compare-offline-vs-cloud': {
     de: {
-      eyebrow: 'Vergleich · Start (Offline), Pro (Büronetzwerk LAN) & Cloud',
-      lead: 'Bei den meisten Anbietern gilt: Entweder alte Offline-Software oder reiner Cloud-Zwang. Brandyar bietet denselben modernen Funktionsumfang lokal auf einem PC (Start), im Büronetzwerk LAN (Pro) und in der Cloud.',
+      eyebrow: 'Vergleich · Start (Offline), LAN (Büronetzwerk) & Cloud',
+      lead: 'Bei den meisten Anbietern gilt: Entweder alte Offline-Software oder reiner Cloud-Zwang. Brandyar bietet denselben modernen Funktionsumfang lokal auf einem PC (Start), im Büronetzwerk (LAN) und in der Cloud.',
       highlights: [
         { value: 'Start (1 PC offline)', label: 'Kostenlos lokal ohne Internet – ideal für Einzelstarter' },
-        { value: 'Pro (10–25 im LAN)', label: 'Schnelles Büronetzwerk mit lokaler Datenhoheit' },
+        { value: 'LAN (10–25 Nutzer)', label: 'Schnelles Büronetzwerk mit lokaler Datenhoheit' },
         { value: 'Cloud (10–500)', label: 'Zugriff überall für Filialen, Außendienst & Homeoffice' },
       ],
-      comparisonColA: 'Start (Offline) & Pro (LAN)',
+      comparisonColA: 'Start (Offline) & LAN',
       comparisonColB: 'Brandyar Cloud',
       freeComparisonHeading: 'Das richtige Betriebsmodell für Ihre Arbeitsweise.',
       freeComparisonSubheading: 'Alle Editionen nutzen dieselbe Oberfläche – und Sie können jederzeit wechseln.',
       freeComparisonRows: [
         { criterion: 'Datenstandort', brandyarFree: 'Direkt auf Ihrem PC oder im lokalen Büronetzwerk (LAN)', typicalCompetitor: 'Verwaltete Cloud mit automatischen Backups' },
-        { criterion: 'Internetabhängigkeit', brandyarFree: 'Start 100 % offline; Pro läuft stabil im internen LAN', typicalCompetitor: 'Zugriff per Browser weltweit mit Internetverbindung' },
-        { criterion: 'Teamgröße', brandyarFree: 'Start: 1 Platz gratis · Pro: 10 bis 25 Arbeitsplätze im LAN', typicalCompetitor: 'Cloud: 10 bis 500 Benutzer über beliebige Standorte' },
+        { criterion: 'Internetabhängigkeit', brandyarFree: 'Start 100 % offline; LAN läuft stabil im internen LAN', typicalCompetitor: 'Zugriff per Browser weltweit mit Internetverbindung' },
+        { criterion: 'Teamgröße', brandyarFree: 'Start: 1 Platz gratis · LAN: 10 bis 25 Arbeitsplätze im LAN', typicalCompetitor: 'Cloud: 10 bis 500 Benutzer über beliebige Standorte' },
         { criterion: 'Online-Shop & Fernzugriff', brandyarFree: 'Ideal für ein Büro oder Lager ohne Außenstellen', typicalCompetitor: 'Ideal für Außendienst, Filialen, Homeoffice & Online-Shop' },
       ],
       problemsHeading: 'Ohne Fehlkauf starten – flexibel mitwachsen',
@@ -1192,7 +1192,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
         {
           title: 'Büro & Lager ohne Internetrisiko',
           before: 'Eine gestörte Leitung legt bei reinen Cloud-Systemen den gesamten Betrieb lahm.',
-          after: 'Mit Brandyar Start oder Pro (LAN) laufen Verkauf, Lager und Buchhaltung im eigenen Netz weiter.',
+          after: 'Mit Brandyar Start oder LAN laufen Verkauf, Lager und Buchhaltung im eigenen Netz weiter.',
         },
         {
           title: 'Verteilte Teams jederzeit verbunden',
@@ -1208,7 +1208,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       featuresHeading: 'Was alle Editionen gemeinsam haben',
       featuresSubheading: 'Keine abgespeckte Desktop-Version und keine Feature-Lücken.',
       features: [
-        { title: 'Identische Oberfläche', description: 'Kein Umdenken beim Wechsel von Start zu Pro (LAN) oder in die Cloud.' },
+        { title: 'Identische Oberfläche', description: 'Kein Umdenken beim Wechsel von Start zu LAN oder in die Cloud.' },
         { title: 'Alle 14 Geschäftsmodule', description: 'CRM, Verkauf, doppelte Buchführung, Mehrlager, Projekte und Provisionen.' },
         { title: '3-Stufen-Datenschutz', description: 'Dieselben feingranularen Rollen- und Sichtbarkeitsregeln in jeder Team-Edition.' },
         { title: 'PEPPOL, Reverse Charge & Mehrwährung', description: 'Internationale Abrechnung lokal wie in der Cloud verfügbar.' },
@@ -1218,29 +1218,29 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       relatedHeading: 'Weiterführende Seiten zu Betrieb & Preisen',
       relatedRoutes: ['module-offline-lan', 'deploy-self-hosted', 'pricing', 'download'],
       faqs: [
-        { question: 'Wann ist Pro (LAN) besser als Cloud?', answer: 'Wenn Ihr Team (10–25 Personen) an einem Standort arbeitet, Daten strikt im Haus bleiben sollen und maximale Unabhängigkeit vom Internet zählt.' },
+        { question: 'Wann ist LAN besser als Cloud?', answer: 'Wenn Ihr Team (10–25 Personen) an einem Standort arbeitet, Daten strikt im Haus bleiben sollen und maximale Unabhängigkeit vom Internet zählt.' },
         { question: 'Wann ist Brandyar Cloud die bessere Wahl?', answer: 'Sobald Sie mehrere Filialen, Außendienst, Homeoffice oder den integrierten Online-Shop nutzen.' },
-        { question: 'Kann ich kostenlos mit Start beginnen und später wechseln?', answer: 'Ja. Sie laden Brandyar Start herunter und migrieren später bei Bedarf direkt auf Pro (LAN) oder Cloud.' },
+        { question: 'Kann ich kostenlos mit Start beginnen und später wechseln?', answer: 'Ja. Sie laden Brandyar Start herunter und migrieren später bei Bedarf direkt auf LAN oder Cloud.' },
       ],
       closingHeading: 'Wählen Sie heute das passende Modell – bleiben Sie flexibel für morgen.',
       closingBody: 'Laden Sie Brandyar Start kostenlos herunter oder testen Sie Brandyar Cloud 30 Tage unverbindlich.',
     },
     it: {
-      eyebrow: 'Confronto · Start (Offline), Pro (Rete LAN) e Cloud',
-      lead: 'Di solito devi scegliere tra vecchi gestionali locali o l’obbligo del cloud. Brandyar offre la stessa piattaforma moderna in locale su 1 PC (Start), in rete d’ufficio LAN (Pro) oppure in Cloud.',
+      eyebrow: 'Confronto · Start (Offline), LAN (Rete locale) e Cloud',
+      lead: 'Di solito devi scegliere tra vecchi gestionali locali o l’obbligo del cloud. Brandyar offre la stessa piattaforma moderna in locale su 1 PC (Start), in rete d’ufficio (LAN) oppure in Cloud.',
       highlights: [
         { value: 'Start (1 PC offline)', label: 'Gratis in locale senza Internet per iniziare subito' },
-        { value: 'Pro (10–25 in LAN)', label: 'Rete interna veloce con piena sovranità dei dati' },
+        { value: 'LAN (10–25 utenti)', label: 'Rete interna veloce con piena sovranità dei dati' },
         { value: 'Cloud (10–500)', label: 'Accesso ovunque per filiali, agenti e lavoro da remoto' },
       ],
-      comparisonColA: 'Start (Offline) e Pro (LAN)',
+      comparisonColA: 'Start (Offline) e LAN',
       comparisonColB: 'Brandyar Cloud',
       freeComparisonHeading: 'Scegli il modello giusto per come lavora la tua azienda.',
       freeComparisonSubheading: 'Stessa interfaccia su tutte le edizioni e passaggio libero quando le esigenze cambiano.',
       freeComparisonRows: [
         { criterion: 'Dove stanno i dati', brandyarFree: 'Sul tuo computer o nella rete locale d’ufficio (LAN)', typicalCompetitor: 'Cloud gestito con backup automatici' },
-        { criterion: 'Dipendenza da Internet', brandyarFree: 'Start 100% offline; Pro gira sulla LAN interna', typicalCompetitor: 'Accesso da browser ovunque con connessione' },
-        { criterion: 'Dimensione del team', brandyarFree: 'Start: 1 utente gratis · Pro: 10–25 utenti in LAN', typicalCompetitor: 'Cloud: da 10 a 500 utenti su più sedi' },
+        { criterion: 'Dipendenza da Internet', brandyarFree: 'Start 100% offline; LAN gira sulla LAN interna', typicalCompetitor: 'Accesso da browser ovunque con connessione' },
+        { criterion: 'Dimensione del team', brandyarFree: 'Start: 1 utente gratis · LAN: 10–25 utenti in LAN', typicalCompetitor: 'Cloud: da 10 a 500 utenti su più sedi' },
         { criterion: 'E-commerce e remoto', brandyarFree: 'Perfetto per sede singola, ufficio o magazzino', typicalCompetitor: 'Ideale per più sedi, venditori esterni e negozio online' },
       ],
       problemsHeading: 'Parti senza vincoli e scala senza cambiare software',
@@ -1248,7 +1248,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
         {
           title: 'Continuità totale in sede e magazzino',
           before: 'Un guasto alla connessione ferma l’intero ufficio nei gestionali solo cloud.',
-          after: 'Con Start o Pro (LAN) vendite, magazzino e contabilità continuano a girare in locale.',
+          after: 'Con Start o LAN vendite, magazzino e contabilità continuano a girare in locale.',
         },
         {
           title: 'Team distribuiti sempre allineati',
@@ -1258,7 +1258,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
         {
           title: 'Nessun cambio gestionale quando cresci',
           before: 'Chi inizia con un software offline deve ricominciare da capo quando assume personale.',
-          after: 'Interfaccia, moduli e database restano gli stessi passando da Start a Pro o Cloud.',
+          after: 'Interfaccia, moduli e database restano gli stessi passando da Start a LAN o Cloud.',
         },
       ],
       featuresHeading: 'Cosa condividono tutte le edizioni',
@@ -1274,29 +1274,29 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       relatedHeading: 'Approfondisci modalità di installazione e prezzi',
       relatedRoutes: ['module-offline-lan', 'deploy-self-hosted', 'pricing', 'download'],
       faqs: [
-        { question: 'Quando conviene Pro (LAN) rispetto al Cloud?', answer: 'Quando il team (10–25 persone) opera nella stessa sede, vuoi i dati in casa e massima continuità anche senza Internet.' },
+        { question: 'Quando conviene LAN rispetto al Cloud?', answer: 'Quando il team (10–25 persone) opera nella stessa sede, vuoi i dati in casa e massima continuità anche senza Internet.' },
         { question: 'Quando è meglio Brandyar Cloud?', answer: 'Quando hai più filiali, agenti sul territorio, lavoro da remoto o vuoi pubblicare il negozio online.' },
-        { question: 'Posso partire gratis con Start e cambiare dopo?', answer: 'Sì, scarichi Start oggi e migri a Pro (LAN) o Cloud appena serve.' },
+        { question: 'Posso partire gratis con Start e cambiare dopo?', answer: 'Sì, scarichi Start oggi e migri a LAN o Cloud appena serve.' },
       ],
       closingHeading: 'Scegli oggi la modalità ideale e cambiala quando vuoi.',
       closingBody: 'Scarica Brandyar Start gratis oppure inizia i 30 giorni di prova di Brandyar Cloud.',
     },
     es: {
-      eyebrow: 'Comparativa · Start (Offline), Pro (Red LAN) y Cloud',
-      lead: 'Casi todos los proveedores te obligan a elegir entre programas locales anticuados o depender siempre de la nube. Brandyar te da la misma plataforma moderna en 1 PC offline (Start), en red de oficina LAN (Pro) o en Cloud.',
+      eyebrow: 'Comparativa · Start (Offline), LAN (Red local) y Cloud',
+      lead: 'Casi todos los proveedores te obligan a elegir entre programas locales anticuados o depender siempre de la nube. Brandyar te da la misma plataforma moderna en 1 PC offline (Start), en red de oficina (LAN) o en Cloud.',
       highlights: [
         { value: 'Start (1 PC offline)', label: 'Gratis en local sin Internet para empezar sin barreras' },
-        { value: 'Pro (10–25 en LAN)', label: 'Red interna rápida con control total de tus datos' },
+        { value: 'LAN (10–25 puestos)', label: 'Red interna rápida con control total de tus datos' },
         { value: 'Cloud (10–500)', label: 'Acceso desde cualquier lugar para sedes y teletrabajo' },
       ],
-      comparisonColA: 'Start (Offline) y Pro (LAN)',
+      comparisonColA: 'Start (Offline) y LAN',
       comparisonColB: 'Brandyar Cloud',
       freeComparisonHeading: 'Elige el despliegue que encaja con tu forma de trabajar.',
       freeComparisonSubheading: 'Misma interfaz en todas las ediciones y libertad total para migrar al crecer.',
       freeComparisonRows: [
         { criterion: 'Ubicación de los datos', brandyarFree: 'En tu PC o dentro de tu red de oficina (LAN)', typicalCompetitor: 'Nube gestionada con copias automáticas' },
-        { criterion: 'Dependencia de Internet', brandyarFree: 'Start 100 % offline; Pro funciona en tu LAN interna', typicalCompetitor: 'Acceso web mundial con conexión a Internet' },
-        { criterion: 'Tamaño de equipo', brandyarFree: 'Start: 1 puesto gratis · Pro: 10–25 puestos en LAN', typicalCompetitor: 'Cloud: de 10 a 500 usuarios en varias sedes' },
+        { criterion: 'Dependencia de Internet', brandyarFree: 'Start 100 % offline; LAN funciona en tu LAN interna', typicalCompetitor: 'Acceso web mundial con conexión a Internet' },
+        { criterion: 'Tamaño de equipo', brandyarFree: 'Start: 1 puesto gratis · LAN: 10–25 puestos en LAN', typicalCompetitor: 'Cloud: de 10 a 500 usuarios en varias sedes' },
         { criterion: 'Tienda online y remoto', brandyarFree: 'Ideal para oficina única o almacén local', typicalCompetitor: 'Ideal para sucursales, comerciales externos y tienda online' },
       ],
       problemsHeading: 'Empieza sin equivocarte y evoluciona sin cambiar de sistema',
@@ -1304,7 +1304,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
         {
           title: 'Oficina y almacén sin parones por cortes de red',
           before: 'Un fallo de Internet detiene por completo a las herramientas solo web.',
-          after: 'Con Start o Pro (LAN) ventas, almacén y contabilidad siguen funcionando en tu red local.',
+          after: 'Con Start o LAN ventas, almacén y contabilidad siguen funcionando en tu red local.',
         },
         {
           title: 'Equipos distribuidos conectados en todo momento',
@@ -1314,13 +1314,13 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
         {
           title: 'Crecimiento sin reimplantaciones',
           before: 'Quien empieza en local suele verse obligado a cambiar de programa al crecer.',
-          after: 'Interfaz, módulos y base de datos son los mismos al pasar de Start a Pro o Cloud.',
+          after: 'Interfaz, módulos y base de datos son los mismos al pasar de Start a LAN o Cloud.',
         },
       ],
       featuresHeading: 'Lo que comparten todas las ediciones',
       featuresSubheading: 'Sin versiones de escritorio recortadas ni diferencias de experiencia.',
       features: [
-        { title: 'Misma interfaz limpia', description: 'Cero curva de reaprendizaje al pasar de Start a Pro (LAN) o Cloud.' },
+        { title: 'Misma interfaz limpia', description: 'Cero curva de reaprendizaje al pasar de Start a LAN o Cloud.' },
         { title: 'Los 14 módulos completos', description: 'CRM, ventas, partida doble, inventario multialmacén, proyectos y comisiones.' },
         { title: 'Privacidad en 3 niveles', description: 'Los mismos roles granulares en red local (LAN) y en la nube.' },
         { title: 'PEPPOL, IVA UE y multidivisa', description: 'Facturación internacional disponible tanto en local como en Cloud.' },
@@ -1330,9 +1330,9 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       relatedHeading: 'Explora opciones de despliegue y precios',
       relatedRoutes: ['module-offline-lan', 'deploy-self-hosted', 'pricing', 'download'],
       faqs: [
-        { question: '¿Cuándo conviene elegir Pro (LAN) frente a Cloud?', answer: 'Cuando tu equipo (10–25 personas) trabaja en una misma oficina, priorizas datos locales y quieres operar sin depender de Internet.' },
+        { question: '¿Cuándo conviene elegir LAN frente a Cloud?', answer: 'Cuando tu equipo (10–25 personas) trabaja en una misma oficina, priorizas datos locales y quieres operar sin depender de Internet.' },
         { question: '¿Cuándo es mejor Brandyar Cloud?', answer: 'Cuando tienes varias sucursales, equipo remoto, fuerza comercial en ruta o tienda online.' },
-        { question: '¿Puedo empezar gratis con Start y pasar luego a Pro o Cloud?', answer: 'Sí. Descargas Start hoy y migras tus datos en cuanto necesites más puestos.' },
+        { question: '¿Puedo empezar gratis con Start y pasar luego a LAN o Cloud?', answer: 'Sí. Descargas Start hoy y migras tus datos en cuanto necesites más puestos.' },
       ],
       closingHeading: 'Elige hoy cómo desplegar y mantén la libertad mañana.',
       closingBody: 'Descarga Brandyar Start gratis o inicia tu prueba gratuita de 30 días en Brandyar Cloud.',
@@ -1344,7 +1344,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       lead: 'Odoo ist mächtig, führt aber oft zu teuren Implementierungsprojekten, App-Aufpreisen und komplexen Upgrades. Brandyar liefert 14 vernetzte Kernmodule mit klarer Bedienung, nativer Offline-/LAN-Option und planbaren Preisen – ohne Beraterarmee.',
       highlights: [
         { value: 'Tage statt Monate', label: 'Startklar mit 5 Vorlagen statt langwieriger ERP-Beratung' },
-        { value: 'Start & Pro (LAN)', label: 'Kostenloser Offline-Desktop & lokales Büronetzwerk inklusive' },
+        { value: 'Start & LAN', label: 'Kostenloser Offline-Desktop & lokales Büronetzwerk inklusive' },
         { value: 'Klare Preise', label: 'Keine versteckten Zusatzkosten für jedes benötigte Modul' },
       ],
       comparisonColA: 'Brandyar',
@@ -1353,7 +1353,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       freeComparisonSubheading: 'Wann ein fokussiertes Business-OS schneller ans Ziel führt als ein klassischer ERP-Baukasten.',
       freeComparisonRows: [
         { criterion: 'Einrichtungszeit & Beratung', brandyarFree: 'Am selben Tag einsatzbereit mit 5 fertigen Vorlagen', typicalCompetitor: 'Häufig wochenlange Einrichtung & externe Partnerkosten' },
-        { criterion: 'Offline-Desktop & Büro-LAN', brandyarFree: 'Nativer Desktop (Start gratis offline, Pro im LAN)', typicalCompetitor: 'Browser-fokussiert; lokaler Server erfordert IT-Wartung' },
+        { criterion: 'Offline-Desktop & Büro-LAN', brandyarFree: 'Nativer Desktop (Start gratis offline, LAN)', typicalCompetitor: 'Browser-fokussiert; lokaler Server erfordert IT-Wartung' },
         { criterion: 'Preismodell bei mehreren Modulen', brandyarFree: 'Alle 14 Module im Plan enthalten – transparente Teamstufen', typicalCompetitor: 'Oft ab der 2. App kostenpflichtig pro Benutzer + Customizing' },
         { criterion: 'Bedienung im Alltag', brandyarFree: 'Eine ruhige, einheitliche Oberfläche für das ganze Team', typicalCompetitor: 'Komplexe Menüs und unterschiedliche App-Konzepte' },
       ],
@@ -1379,7 +1379,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       featuresSubheading: 'Die Funktionen, die 95 % aller Handels-, Vertriebs- und Dienstleistungsfirmen wirklich brauchen.',
       features: [
         { title: '14 vernetzte Kernmodule', description: 'CRM, Verkauf, doppelte Buchführung, Mehrlager, Projekte, Verträge, HR und Shop.' },
-        { title: 'Start (Gratis) & Pro (LAN)', description: 'Echte Offline- und Büronetzwerk-Nutzung ohne eigene Server-Administration.' },
+        { title: 'Start (Gratis) & LAN', description: 'Echte Offline- und Büronetzwerk-Nutzung ohne eigene Server-Administration.' },
         { title: '3-Stufen-Datenschutz inklusive', description: 'Saubere Kundentrennung im Vertrieb ohne Zusatz-Plugins oder Programmierung.' },
         { title: 'PEPPOL, Reverse Charge & Stripe', description: 'Internationale Standards und Online-Zahlungslinks direkt an Bord.' },
         { title: 'KI-Copilot & MCP-Server', description: 'Moderne KI-Unterstützung mit strenger Rechteprüfung ohne Bastellösung.' },
@@ -1400,7 +1400,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       lead: 'Odoo è potente ma spesso comporta mesi di configurazione, costi di consulenza e moduli aggiuntivi. Brandyar offre 14 moduli integrati, interfaccia pulita, modalità Offline/LAN nativa e prezzi chiari senza complicazioni.',
       highlights: [
         { value: 'Giorni, non mesi', label: 'Operativo subito con 5 modelli pronti senza consulenti' },
-        { value: 'Start e Pro (LAN)', label: 'App Desktop offline gratuita e rete locale già pronte' },
+        { value: 'Start e LAN', label: 'App Desktop offline gratuita e rete locale già pronte' },
         { value: 'Prezzi trasparenti', label: 'Tutti i 14 moduli inclusi senza sorprese per app extra' },
       ],
       comparisonColA: 'Brandyar',
@@ -1409,7 +1409,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       freeComparisonSubheading: 'Quando un Business OS focalizzato batte un ERP complesso da personalizzare.',
       freeComparisonRows: [
         { criterion: 'Avviamento e consulenza', brandyarFree: 'Pronto in giornata con 5 modelli già configurati', typicalCompetitor: 'Spesso settimane di setup e partner esterni' },
-        { criterion: 'Desktop offline e rete LAN', brandyarFree: 'App Desktop nativa (Start gratis offline, Pro in LAN)', typicalCompetitor: 'Pensato per browser; server locale richiede gestione IT' },
+        { criterion: 'Desktop offline e rete LAN', brandyarFree: 'App Desktop nativa (Start gratis offline, LAN)', typicalCompetitor: 'Pensato per browser; server locale richiede gestione IT' },
         { criterion: 'Costo con più moduli attivi', brandyarFree: 'Tutti i 14 moduli compresi nei piani trasparenti', typicalCompetitor: 'Canone per utente più personalizzazioni e moduli terzi' },
         { criterion: 'Semplicità d’uso quotidiana', brandyarFree: 'Interfaccia coerente e leggera per tutto il team', typicalCompetitor: 'Menu articolati e curva di apprendimento lunga' },
       ],
@@ -1435,7 +1435,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       featuresSubheading: 'Ciò che serve davvero a vendite, commercio, agenzie e amministrazione.',
       features: [
         { title: '14 moduli connessi', description: 'CRM, vendite, partita doppia, magazzino multi-sede, progetti, HR e negozio.' },
-        { title: 'Start (Gratis) e Pro (LAN)', description: 'Lavoro offline o in rete d’ufficio senza amministrare server complessi.' },
+        { title: 'Start (Gratis) e LAN', description: 'Lavoro offline o in rete d’ufficio senza amministrare server complessi.' },
         { title: 'Visibilità a 3 livelli inclusa', description: 'Protezione del portafoglio clienti nativa senza codice aggiuntivo.' },
         { title: 'PEPPOL, Reverse Charge e Stripe', description: 'Standard europei e incassi online già integrati.' },
         { title: 'AI Copilot e server MCP', description: 'Assistente AI nel pieno rispetto dei ruoli aziendali.' },
@@ -1456,7 +1456,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       lead: 'Odoo ofrece gran amplitud, pero suele exigir meses de implantación, consultoría externa y costes crecientes por personalización. Brandyar reúne 14 módulos conectados con experiencia limpia, opción Offline/LAN nativa y precios claros.',
       highlights: [
         { value: 'Días, no meses', label: 'Operativo al instante con 5 plantillas sin consultores' },
-        { value: 'Start y Pro (LAN)', label: 'Escritorio offline gratis y red de oficina incluidos' },
+        { value: 'Start y LAN', label: 'Escritorio offline gratis y red de oficina incluidos' },
         { value: 'Precios claros', label: 'Los 14 módulos incluidos sin recargos por cada app' },
       ],
       comparisonColA: 'Brandyar',
@@ -1465,7 +1465,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       freeComparisonSubheading: 'Cuándo un Business OS enfocado te lleva a resultados mucho antes que un ERP tradicional.',
       freeComparisonRows: [
         { criterion: 'Tiempo de implantación', brandyarFree: 'Listo el mismo día con 5 plantillas sectoriales', typicalCompetitor: 'Habitualmente semanas y costes de implantador' },
-        { criterion: 'Escritorio offline y LAN', brandyarFree: 'App Desktop nativa (Start gratis offline, Pro en LAN)', typicalCompetitor: 'Basado en navegador; servidor local exige gestión TI' },
+        { criterion: 'Escritorio offline y LAN', brandyarFree: 'App Desktop nativa (Start gratis offline, LAN)', typicalCompetitor: 'Basado en navegador; servidor local exige gestión TI' },
         { criterion: 'Coste al activar varios módulos', brandyarFree: 'Los 14 módulos incluidos con precios transparentes', typicalCompetitor: 'Pago por usuario más módulos externos y desarrollos' },
         { criterion: 'Curva de aprendizaje', brandyarFree: 'Interfaz coherente y serena para todo el equipo', typicalCompetitor: 'Menús densos y experiencia desigual entre apps' },
       ],
@@ -1491,7 +1491,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       featuresSubheading: 'Las capacidades esenciales para ventas, comercio, servicios y finanzas.',
       features: [
         { title: '14 módulos integrados', description: 'CRM, ventas, partida doble, inventario multialmacén, proyectos, RR. HH. y tienda.' },
-        { title: 'Start (Gratis) y Pro (LAN)', description: 'Trabajo offline o en red de oficina sin mantener servidores complejos.' },
+        { title: 'Start (Gratis) y LAN', description: 'Trabajo offline o en red de oficina sin mantener servidores complejos.' },
         { title: 'Privacidad en 3 niveles nativa', description: 'Protege la cartera comercial sin programar extensiones.' },
         { title: 'PEPPOL, IVA UE y Stripe', description: 'Facturación europea y cobros online incluidos de origen.' },
         { title: 'AI Copilot y servidor MCP', description: 'IA integrada respetando estrictamente los permisos de cada usuario.' },
@@ -1511,7 +1511,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
   'compare-zoho': {
     de: {
       eyebrow: 'Vergleich · Brandyar vs. Zoho One',
-      lead: 'Zoho bündelt dutzende separate Einzel-Apps unter einem Dach – oft mit getrennten Oberflächen, Synchronisationsregeln und reiner Cloud-Pflicht. Brandyar bietet ein echtes, aus einem Guss gebautes System für Desktop (Start/Pro LAN) und Cloud.',
+      lead: 'Zoho bündelt dutzende separate Einzel-Apps unter einem Dach – oft mit getrennten Oberflächen, Synchronisationsregeln und reiner Cloud-Pflicht. Brandyar bietet ein echtes, aus einem Guss gebautes System für Desktop (Start/LAN) und Cloud.',
       highlights: [
         { value: '1 Datenmodell', label: 'Keine Synchronisation zwischen separaten CRM- & Fibu-Apps' },
         { value: 'Offline & LAN fähig', label: 'Arbeiten Sie auch ohne Internet – lokal oder im Büro' },
@@ -1523,7 +1523,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       freeComparisonSubheading: 'Wo ein einheitliches Datenmodell Zeit, Pflege und Lizenzkosten spart.',
       freeComparisonRows: [
         { criterion: 'Architektur & Datensynchronisation', brandyarFree: 'Eine einzige Datenbank für CRM, Lager, Projekte & Fibu', typicalCompetitor: 'Getrennte Apps (CRM, Books, Inventory, Projects) mit Sync-Regeln' },
-        { criterion: 'Offline-Desktop & Büro-LAN', brandyarFree: 'Start (gratis offline) & Pro (Büronetzwerk LAN) nativ', typicalCompetitor: 'Reine Cloud-Plattform ohne Offline- oder LAN-Betrieb' },
+        { criterion: 'Offline-Desktop & Büro-LAN', brandyarFree: 'Start (gratis offline) & LAN (Büronetzwerk) nativ', typicalCompetitor: 'Reine Cloud-Plattform ohne Offline- oder LAN-Betrieb' },
         { criterion: 'Kostenloser Einstieg', brandyarFree: 'Volle Suite dauerhaft kostenlos für 1 lokalen Platz', typicalCompetitor: 'Stark eingeschränkte Einzel-Gratispläne mit App-Grenzen' },
         { criterion: 'Einheitliche Benutzeroberfläche', brandyarFree: 'Eine ruhige Oberfläche für alle 14 Module', typicalCompetitor: 'Unterschiedliche Bedienkonzepte und Rechte je Einzel-App' },
       ],
@@ -1542,7 +1542,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
         {
           title: 'Freie Wahl bei Datenstandort & Betrieb',
           before: 'Sie sind dauerhaft an eine reine Cloud-Umgebung gebunden.',
-          after: 'Wählen Sie flexibel zwischen lokalem Desktop (Start), Büronetzwerk (Pro LAN), Cloud oder Self-Hosted.',
+          after: 'Wählen Sie flexibel zwischen lokalem Desktop (Start), Büronetzwerk (LAN), Cloud oder Self-Hosted.',
         },
       ],
       featuresHeading: 'Alles aus einer Hand – spürbar einfacher',
@@ -1558,7 +1558,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       relatedHeading: 'Weitere Vergleiche & Rechner',
       relatedRoutes: ['compare-odoo', 'tool-stack-savings', 'pricing', 'download'],
       faqs: [
-        { question: 'Was ist der Hauptunterschied zwischen Brandyar und Zoho One?', answer: 'Zoho verbindet viele eigenständige Apps über Schnittstellen und läuft nur in der Cloud. Brandyar ist ein einziges integriertes System mit einer Datenbank – verfügbar lokal (Start/Pro LAN), in der Cloud und Self-Hosted.' },
+        { question: 'Was ist der Hauptunterschied zwischen Brandyar und Zoho One?', answer: 'Zoho verbindet viele eigenständige Apps über Schnittstellen und läuft nur in der Cloud. Brandyar ist ein einziges integriertes System mit einer Datenbank – verfügbar lokal (Start/LAN), in der Cloud und Self-Hosted.' },
         { question: 'Brauche ich bei Brandyar Synchronisationsregeln zwischen CRM und Buchhaltung?', answer: 'Nein. Kunden, Artikel, Rechnungen, Lager und Buchungen greifen nativ auf dieselben Daten zu.' },
         { question: 'Kann ich Brandyar vorab ohne Risiko testen?', answer: 'Ja: entweder dauerhaft kostenlos lokal mit Brandyar Start oder 30 Tage unverbindlich in der Brandyar Cloud.' },
       ],
@@ -1567,7 +1567,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
     },
     it: {
       eyebrow: 'Confronto · Brandyar vs Zoho One',
-      lead: 'Zoho riunisce decine di app distinte sotto un unico abbonamento, con interfacce diverse, regole di sincronizzazione e vincolo solo cloud. Brandyar è un unico sistema coerente disponibile in locale (Start/Pro LAN) e in Cloud.',
+      lead: 'Zoho riunisce decine di app distinte sotto un unico abbonamento, con interfacce diverse, regole di sincronizzazione e vincolo solo cloud. Brandyar è un unico sistema coerente disponibile in locale (Start/LAN) e in Cloud.',
       highlights: [
         { value: '1 solo database', label: 'Nessuna sincronizzazione tra app CRM, stock e contabilità' },
         { value: 'Offline e LAN', label: 'Lavora anche senza Internet sul tuo PC o in rete d’ufficio' },
@@ -1579,7 +1579,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       freeComparisonSubheading: 'Dove un modello dati nativo elimina attriti, tempi di setup e sincronizzazioni.',
       freeComparisonRows: [
         { criterion: 'Architettura e sincronizzazione', brandyarFree: 'Un unico database per CRM, magazzino, progetti e conti', typicalCompetitor: 'App separate (CRM, Books, Inventory) con regole di sync' },
-        { criterion: 'Desktop offline e rete LAN', brandyarFree: 'Start (gratis offline) e Pro (rete LAN) nativi', typicalCompetitor: 'Solo cloud, nessun utilizzo offline o in LAN locale' },
+        { criterion: 'Desktop offline e rete LAN', brandyarFree: 'Start (gratis offline) e LAN (rete locale) nativi', typicalCompetitor: 'Solo cloud, nessun utilizzo offline o in LAN locale' },
         { criterion: 'Ingresso gratuito', brandyarFree: 'Suite completa gratis per sempre per 1 utente locale', typicalCompetitor: 'Piani gratis separati e limitati per singola app' },
         { criterion: 'Esperienza e permessi', brandyarFree: 'Un’unica console ruoli e visibilità a 3 livelli', typicalCompetitor: 'Impostazioni e menu diversi dentro ogni applicazione' },
       ],
@@ -1598,7 +1598,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
         {
           title: 'Libertà su dove vivono i dati',
           before: 'Sei legato per sempre a un servizio esclusivamente cloud.',
-          after: 'Scegli liberamente tra Desktop offline (Start), rete LAN (Pro), Cloud o Self-Hosted.',
+          after: 'Scegli liberamente tra Desktop offline (Start), rete locale (LAN), Cloud o Self-Hosted.',
         },
       ],
       featuresHeading: 'Tutto insieme, costruito come un solo prodotto',
@@ -1614,7 +1614,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       relatedHeading: 'Altri confronti e strumenti utili',
       relatedRoutes: ['compare-odoo', 'tool-stack-savings', 'pricing', 'download'],
       faqs: [
-        { question: 'Qual è la differenza principale tra Brandyar e Zoho One?', answer: 'Zoho collega molte app separate solo in cloud. Brandyar è una singola piattaforma unificata con un solo database, disponibile offline (Start), in rete locale (Pro LAN), in Cloud e Self-Hosted.' },
+        { question: 'Qual è la differenza principale tra Brandyar e Zoho One?', answer: 'Zoho collega molte app separate solo in cloud. Brandyar è una singola piattaforma unificata con un solo database, disponibile offline (Start), in rete locale (LAN), in Cloud e Self-Hosted.' },
         { question: 'Devo configurare sincronizzazioni tra CRM e contabilità?', answer: 'No. Anagrafiche, prodotti, fatture, magazzino e partita doppia condividono nativamente gli stessi dati.' },
         { question: 'Come posso provarlo senza impegno?', answer: 'Scarica Brandyar Start gratis per sempre oppure attiva 30 giorni di prova su Brandyar Cloud.' },
       ],
@@ -1623,7 +1623,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
     },
     es: {
       eyebrow: 'Comparativa · Brandyar vs Zoho One',
-      lead: 'Zoho agrupa decenas de aplicaciones independientes bajo una suscripción, con interfaces distintas, sincronizaciones entre módulos y dependencia total de la nube. Brandyar es un único sistema cohesivo para escritorio (Start/Pro LAN) y Cloud.',
+      lead: 'Zoho agrupa decenas de aplicaciones independientes bajo una suscripción, con interfaces distintas, sincronizaciones entre módulos y dependencia total de la nube. Brandyar es un único sistema cohesivo para escritorio (Start/LAN) y Cloud.',
       highlights: [
         { value: '1 base de datos', label: 'Sin sincronizar apps separadas de CRM, stock y contabilidad' },
         { value: 'Offline y LAN', label: 'Trabaja sin Internet en tu PC o en tu red de oficina' },
@@ -1635,7 +1635,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       freeComparisonSubheading: 'Cómo un único modelo de datos elimina fricción, duplicidades y mantenimiento.',
       freeComparisonRows: [
         { criterion: 'Arquitectura y sincronización', brandyarFree: 'Una única base para CRM, inventario, proyectos y finanzas', typicalCompetitor: 'Apps separadas (CRM, Books, Inventory) que requieren sincronización' },
-        { criterion: 'Escritorio offline y red LAN', brandyarFree: 'Start (gratis offline) y Pro (red LAN) nativos', typicalCompetitor: 'Solo nube, sin operación offline ni en red local' },
+        { criterion: 'Escritorio offline y red LAN', brandyarFree: 'Start (gratis offline) y LAN (red local) nativos', typicalCompetitor: 'Solo nube, sin operación offline ni en red local' },
         { criterion: 'Comienzo gratuito', brandyarFree: 'Suite completa gratis para siempre para 1 puesto local', typicalCompetitor: 'Planes gratuitos fragmentados y muy acotados por app' },
         { criterion: 'Gestión de permisos', brandyarFree: 'Un panel único de roles y privacidad en 3 niveles', typicalCompetitor: 'Configuraciones y permisos distintos en cada aplicación' },
       ],
@@ -1654,7 +1654,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
         {
           title: 'Libertad para alojar tus datos donde prefieras',
           before: 'Dependes de forma permanente de un entorno exclusivamente en la nube.',
-          after: 'Elige entre escritorio offline (Start), red de oficina (Pro LAN), Cloud o Self-Hosted.',
+          after: 'Elige entre escritorio offline (Start), red de oficina (LAN), Cloud o Self-Hosted.',
         },
       ],
       featuresHeading: 'Un solo producto pensado de principio a fin',
@@ -1670,7 +1670,7 @@ export const EU_SEO_SOLUTIONS_AND_COMPARE: Record<
       relatedHeading: 'Otras comparativas y calculadoras',
       relatedRoutes: ['compare-odoo', 'tool-stack-savings', 'pricing', 'download'],
       faqs: [
-        { question: '¿Cuál es la mayor diferencia entre Brandyar y Zoho One?', answer: 'Zoho conecta muchas aplicaciones separadas únicamente en la nube. Brandyar es un solo sistema integrado con una sola base de datos, disponible offline (Start), en red local (Pro LAN), en Cloud y Self-Hosted.' },
+        { question: '¿Cuál es la mayor diferencia entre Brandyar y Zoho One?', answer: 'Zoho conecta muchas aplicaciones separadas únicamente en la nube. Brandyar es un solo sistema integrado con una sola base de datos, disponible offline (Start), en red local (LAN), en Cloud y Self-Hosted.' },
         { question: '¿Hace falta sincronizar CRM y contabilidad en Brandyar?', answer: 'No. Clientes, catálogo, inventario, facturas y contabilidad comparten los mismos datos de origen.' },
         { question: '¿Cómo puedo probarlo sin compromiso?', answer: 'Descarga Brandyar Start gratis para siempre o disfruta de 30 días de prueba en Brandyar Cloud.' },
       ],

@@ -199,7 +199,7 @@ const INTEGRATIONS_BY_LOCALE: Record<SupportedLocale, IntegrationGroup[]> = {
     },
     {
       kicker: 'زیرساخت، فایل‌ها و انتقال اطلاعات',
-      title: 'استقرار اختصاصی، دامنه اختصاصی و انتقال کلود و دسکتاپ',
+      title: 'استقرار اختصاصی، دامنه اختصاصی و انتقال ابری و دسکتاپ',
       items: [
         'استقرار اختصاصی روی زیرساخت خودتان یا هر مدل متناسب با نیاز سازمان شما',
         'نگهداری فایل‌ها در فضای اختصاصی شرکت + تنظیم قالب ایمیل‌های اختصاصی',
@@ -788,10 +788,10 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                 <p className="text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff]">
                   {t({
                     fa: 'فروشگاه‌ساز داخلی نسخه ابری',
-                    en: 'Built-In Storefront Builder (Pro Cloud)',
-                    de: 'Integrierter Online-Shop (Pro Cloud)',
-                    it: 'Negozio online integrato (Pro Cloud)',
-                    es: 'Tienda online integrada (Pro Cloud)',
+                    en: 'Built-In Storefront Builder (Cloud)',
+                    de: 'Integrierter Online-Shop (Cloud)',
+                    it: 'Negozio online integrato (Cloud)',
+                    es: 'Tienda online integrada (Cloud)',
                   })}
                 </p>
                 <h2 className="mt-2.5 text-[28px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#fafafa] sm:text-[36px]">
@@ -957,10 +957,10 @@ export function ProductView({ locale, routeId, onNavigate }: ProductViewProps) {
                 <p className="mt-5 text-[17.5px] leading-[1.7] text-[#a1a1a6]">
                   {t({
                     fa: 'دستیار هوشمند برندیار در نسخه ابری صرفاً یک چت ساده نیست؛ مستقیماً به ۱۸ ابزار گزارش‌گیری و ثبت اطلاعات وصل است و دقیقاً همان مجوزها و حریم مشتریان همان کاربر را رعایت می‌کند.',
-                    en: 'No toy chatbot wrapper: Brandyar’s Pro Cloud AI Copilot invokes 18 real read and action tools under the exact permissions and sales-rep visibility of the logged-in user, logging every operation to the Audit Trail.',
-                    de: 'Kein einfacher Chatbot: Der KI-Copilot in Pro Cloud nutzt 18 echte Auswertungs- und Aktionswerkzeuge genau im Rahmen der Rechte des angemeldeten Benutzers und protokolliert jeden Schritt im Audit-Log.',
-                    it: 'Nessun semplice chatbot: il Copilot IA di Pro Cloud usa 18 strumenti reali di analisi e azione rispettando esattamente permessi e visibilità dell’utente collegato, con registrazione nel registro di controllo.',
-                    es: 'Nada de un simple chat: el Copiloto IA de Pro Cloud ejecuta 18 herramientas reales de consulta y acción bajo los permisos exactos del usuario activo y deja traza completa en auditoría.',
+                    en: 'No toy chatbot wrapper: Brandyar’s Cloud AI Copilot invokes 18 real read and action tools under the exact permissions and sales-rep visibility of the logged-in user, logging every operation to the Audit Trail.',
+                    de: 'Kein einfacher Chatbot: Der KI-Copilot in Cloud nutzt 18 echte Auswertungs- und Aktionswerkzeuge genau im Rahmen der Rechte des angemeldeten Benutzers und protokolliert jeden Schritt im Audit-Log.',
+                    it: 'Nessun semplice chatbot: il Copilot IA di Cloud usa 18 strumenti reali di analisi e azione rispettando esattamente permessi e visibilità dell’utente collegato, con registrazione nel registro di controllo.',
+                    es: 'Nada de un simple chat: el Copiloto IA de Cloud ejecuta 18 herramientas reales de consulta y acción bajo los permisos exactos del usuario activo y deja traza completa en auditoría.',
                   })}
                 </p>
               </div>

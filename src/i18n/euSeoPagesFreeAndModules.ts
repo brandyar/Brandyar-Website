@@ -92,7 +92,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       highlights: [
         { value: 'Kostenlos (1 Platz)', label: 'Dauerhaft offline auf Windows, macOS & Linux' },
         { value: 'Keine Limits', label: 'Unbegrenzte Kunden, Belege, Artikel und Buchungen' },
-        { value: 'Jederzeit skalierbar', label: 'Später nahtlos auf Pro (LAN) oder Cloud erweitern' },
+        { value: 'Jederzeit skalierbar', label: 'Später nahtlos auf LAN oder Cloud erweitern' },
       ],
       freeComparisonHeading: 'Wirklich kostenlos – keine versteckte Testfalle.',
       freeComparisonSubheading: 'Alle Kernfunktionen bleiben auf Ihrem Computer dauerhaft nutzbar, ohne Kreditkarte.',
@@ -100,7 +100,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
         { criterion: 'Laufzeit & Ablauf', brandyarFree: 'Dauerhaft kostenlos für 1 aktiven lokalen Platz', typicalCompetitor: '7 bis 14 Tage Testzeitraum mit Zwangsupgrade' },
         { criterion: 'Kunden, Rechnungen & Artikel', brandyarFree: 'Unbegrenzt – keine monatliche Belegbremse', typicalCompetitor: 'Oft auf 5 Rechnungen oder 50 Kontakte begrenzt' },
         { criterion: 'Internet & Datensouveränität', brandyarFree: '100 % offline nutzbar, lokale Datenbank', typicalCompetitor: 'Reine Cloud mit Pflichtkonto und Internetzwang' },
-        { criterion: 'Späterer Team-Ausbau', brandyarFree: 'Nahtloser Wechsel zu Pro (LAN) oder Cloud ohne Datenverlust', typicalCompetitor: 'Komplizierter CSV-Export oder Systemwechsel' },
+        { criterion: 'Späterer Team-Ausbau', brandyarFree: 'Nahtloser Wechsel zu LAN oder Cloud ohne Datenverlust', typicalCompetitor: 'Komplizierter CSV-Export oder Systemwechsel' },
       ],
       problemsHeading: 'Warum viele Teams mit Brandyar Start beginnen',
       problems: [
@@ -128,14 +128,14 @@ export const EU_SEO_FREE_AND_MODULES: Record<
         { title: 'Doppelte Buchführung', description: 'Kontenplan, automatische Buchungssätze, GuV, Bilanz und offene Posten.' },
         { title: 'Mehrlager-Bestandsführung', description: 'Wareneingänge, Reservierungen, Mindestbestände und vollständige Lagerhistorie.' },
         { title: 'Aufgaben, Projekte & Verträge', description: 'Folgeaufgaben, Projektmeilensteine und wiederkehrende Abrechnungen direkt am Kunden.' },
-        { title: '1-Klick-Upgrade ins Team', description: 'Wenn weitere Mitarbeitende dazukommen, wechseln Sie ohne Datenverlust zu Pro (LAN) oder Cloud.' },
+        { title: '1-Klick-Upgrade ins Team', description: 'Wenn weitere Mitarbeitende dazukommen, wechseln Sie ohne Datenverlust zu LAN oder Cloud.' },
       ],
       relatedHeading: 'Weiterführende Seiten zu Brandyar Start',
       relatedRoutes: ['free-crm', 'free-accounting', 'free-inventory', 'download'],
       faqs: [
         { question: 'Ist Brandyar Start wirklich dauerhaft kostenlos?', answer: 'Ja. Brandyar Start ist für 1 aktiven Benutzer auf einem lokalen Rechner dauerhaft kostenlos – ohne Ablaufdatum und ohne künstliche Beleglimits.' },
         { question: 'Brauche ich eine Internetverbindung für Brandyar Start?', answer: 'Nein. Nach der Installation läuft Brandyar Start vollständig offline auf Windows, macOS und Linux.' },
-        { question: 'Wie wechsle ich später auf Pro (Büronetzwerk) oder Cloud?', answer: 'Sie übernehmen Ihre bestehende Datenbank direkt in Brandyar Pro für Ihr Büronetzwerk (LAN) oder in die Brandyar Cloud.' },
+        { question: 'Wie wechsle ich später auf LAN (Büronetzwerk) oder Cloud?', answer: 'Sie übernehmen Ihre bestehende Datenbank direkt in Brandyar LAN für Ihr Büronetzwerk oder in die Brandyar Cloud.' },
       ],
       closingHeading: 'Heute kostenlos offline starten.',
       closingBody: 'Laden Sie Brandyar Start herunter und testen Sie CRM, Rechnungen, Lager und Buchhaltung direkt auf Ihrem Rechner.',
@@ -146,7 +146,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       highlights: [
         { value: 'Gratis (1 utente)', label: 'Per sempre offline su Windows, macOS e Linux' },
         { value: 'Nessun limite', label: 'Clienti, fatture, articoli e scritture illimitati' },
-        { value: 'Pronto a crescere', label: 'Passa a Pro (LAN) o Cloud quando il team cresce' },
+        { value: 'Pronto a crescere', label: 'Passa a LAN o Cloud quando il team cresce' },
       ],
       freeComparisonHeading: 'Davvero gratuito, senza trappole dopo 14 giorni.',
       freeComparisonSubheading: 'Lavora in autonomia sul tuo computer senza carta di credito e senza limiti artificiali.',
@@ -154,7 +154,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
         { criterion: 'Durata e scadenza', brandyarFree: 'Gratis per sempre per 1 utente locale attivo', typicalCompetitor: 'Prova di 7–14 giorni con blocco finale' },
         { criterion: 'Clienti, fatture e articoli', brandyarFree: 'Illimitati, senza tetti mensili nascosti', typicalCompetitor: 'Spesso limitati a 5 fatture o pochi contatti' },
         { criterion: 'Connessione e dati', brandyarFree: '100% offline con database locale sul tuo PC', typicalCompetitor: 'Solo cloud con obbligo di connessione' },
-        { criterion: 'Crescita del team', brandyarFree: 'Passaggio immediato a Pro (LAN) o Cloud con tutto lo storico', typicalCompetitor: 'Esportazioni manuali o cambio software' },
+        { criterion: 'Crescita del team', brandyarFree: 'Passaggio immediato a LAN o Cloud con tutto lo storico', typicalCompetitor: 'Esportazioni manuali o cambio software' },
       ],
       problemsHeading: 'Perché professionisti e PMI scelgono Brandyar Start',
       problems: [
@@ -189,7 +189,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       faqs: [
         { question: 'Brandyar Start è davvero gratis senza scadenza?', answer: 'Sì. Brandyar Start è gratuito per sempre per 1 utente attivo su un singolo computer locale, senza limiti su clienti o fatture.' },
         { question: 'Serve Internet per usare Brandyar Start?', answer: 'No. Dopo il download lavora completamente offline su Windows, macOS e Linux.' },
-        { question: 'Posso passare in seguito a Pro (LAN) o Cloud?', answer: 'Sì, puoi migrare i tuoi dati su Brandyar Pro in rete locale o su Brandyar Cloud in qualsiasi momento.' },
+        { question: 'Posso passare in seguito a LAN o Cloud?', answer: 'Sì, puoi migrare i tuoi dati su Brandyar LAN in rete locale o su Brandyar Cloud in qualsiasi momento.' },
       ],
       closingHeading: 'Inizia gratis offline già oggi.',
       closingBody: 'Scarica Brandyar Start sul tuo desktop e organizza clienti, fatture, magazzino e contabilità in un solo posto.',
@@ -200,7 +200,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       highlights: [
         { value: 'Gratis (1 puesto)', label: 'Para siempre offline en Windows, macOS y Linux' },
         { value: 'Sin límites', label: 'Clientes, facturas, productos y asientos ilimitados' },
-        { value: 'Escala cuando quieras', label: 'Pasa a Pro (LAN) o Cloud sin perder datos' },
+        { value: 'Escala cuando quieras', label: 'Pasa a LAN o Cloud sin perder datos' },
       ],
       freeComparisonHeading: 'Realmente gratis, sin trampas tras 14 días.',
       freeComparisonSubheading: 'Trabaja en tu ordenador sin tarjeta de crédito ni topes mensuales escondidos.',
@@ -208,7 +208,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
         { criterion: 'Duración y caducidad', brandyarFree: 'Gratis para siempre para 1 usuario local activo', typicalCompetitor: 'Prueba de 7–14 días con bloqueo obligatorio' },
         { criterion: 'Clientes, facturas y artículos', brandyarFree: 'Ilimitados, sin cupo mensual de documentos', typicalCompetitor: 'Suelen limitar a 5 facturas o 50 contactos' },
         { criterion: 'Conexión y control de datos', brandyarFree: '100 % offline con base de datos en tu equipo', typicalCompetitor: 'Solo en la nube y dependiente de Internet' },
-        { criterion: 'Paso a equipo completo', brandyarFree: 'Salto directo a Pro (LAN) o Cloud conservando todo', typicalCompetitor: 'Exportaciones manuales o migraciones costosas' },
+        { criterion: 'Paso a equipo completo', brandyarFree: 'Salto directo a LAN o Cloud conservando todo', typicalCompetitor: 'Exportaciones manuales o migraciones costosas' },
       ],
       problemsHeading: 'Por qué muchos negocios empiezan con Brandyar Start',
       problems: [
@@ -243,7 +243,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       faqs: [
         { question: '¿Brandyar Start es gratis para siempre de verdad?', answer: 'Sí. Brandyar Start es gratuito sin fecha de caducidad para 1 usuario activo en un único PC local, sin límites de facturas ni contactos.' },
         { question: '¿Necesito Internet para trabajar con Brandyar Start?', answer: 'No. Una vez instalado funciona completamente sin conexión en Windows, macOS y Linux.' },
-        { question: '¿Cómo paso después a Pro (LAN) o Cloud?', answer: 'Puedes llevar tu base de datos actual a Brandyar Pro para tu red local o a Brandyar Cloud sin perder historial.' },
+        { question: '¿Cómo paso después a LAN o Cloud?', answer: 'Puedes llevar tu base de datos actual a Brandyar LAN para tu red local o a Brandyar Cloud sin perder historial.' },
       ],
       closingHeading: 'Empieza gratis y sin conexión hoy mismo.',
       closingBody: 'Descarga Brandyar Start y organiza clientes, facturas, inventario y contabilidad en un solo lugar.',
@@ -291,14 +291,14 @@ export const EU_SEO_FREE_AND_MODULES: Record<
         { title: 'Aufgaben & Erinnerungen', description: 'Verknüpfen Sie Rückrufe und Nachfass-Termine direkt mit Leads und Angeboten.' },
         { title: '1-Klick-Angebot & PDF', description: 'Erstellen Sie saubere Angebote direkt aus dem Deal und wandeln Sie sie in Rechnungen um.' },
         { title: 'Schnelle Suche & Filter', description: 'Finden Sie Kunden nach Status, Region, Umsatz oder letzter Aktivität in Sekunden.' },
-        { title: 'Bereit für Team-Wachstum', description: 'Später einfach auf Pro (LAN) oder Cloud wechseln und 3-Stufen-Datenschutz nutzen.' },
+        { title: 'Bereit für Team-Wachstum', description: 'Später einfach auf LAN oder Cloud wechseln und 3-Stufen-Datenschutz nutzen.' },
       ],
       relatedHeading: 'Weitere Module rund um Ihr CRM',
       relatedRoutes: ['module-crm', 'module-sales-invoicing', 'free', 'download'],
       faqs: [
         { question: 'Wie viele Kontakte kann ich im kostenlosen CRM speichern?', answer: 'Unbegrenzt viele. Brandyar Start setzt keine Obergrenze für Kontakte, Firmen, Deals oder Notizen.' },
         { question: 'Kann ich Angebote und Rechnungen direkt aus dem CRM erstellen?', answer: 'Ja. Angebote, Aufträge und Direktrechnungen sind fest mit der Kundenakte verbunden.' },
-        { question: 'Kann mein Team später gemeinsam mit denselben CRM-Daten arbeiten?', answer: 'Ja. Mit dem Wechsel auf Pro (Büronetzwerk LAN) oder Cloud arbeiten mehrere Nutzer mit feinen Rollenrechten auf derselben Datenbasis.' },
+        { question: 'Kann mein Team später gemeinsam mit denselben CRM-Daten arbeiten?', answer: 'Ja. Mit dem Wechsel auf LAN (Büronetzwerk) oder Cloud arbeiten mehrere Nutzer mit feinen Rollenrechten auf derselben Datenbasis.' },
       ],
       closingHeading: 'Ihr strukturiertes CRM – kostenlos und lokal.',
       closingBody: 'Laden Sie Brandyar Start herunter und verwalten Sie Kontakte, Deals und Angebote ohne Limit.',
@@ -344,14 +344,14 @@ export const EU_SEO_FREE_AND_MODULES: Record<
         { title: 'Attività e promemoria', description: 'Programma chiamate e follow-up direttamente sulla scheda del cliente.' },
         { title: 'Preventivi PDF in un clic', description: 'Genera preventivi ordinati e convertili in fattura senza doppi inserimenti.' },
         { title: 'Ricerca e filtri rapidi', description: 'Trova subito clienti per stato, valore o ultimo contatto.' },
-        { title: 'Pronto per il team', description: 'Quando assumi altri venditori passi a Pro (LAN) o Cloud con permessi a 3 livelli.' },
+        { title: 'Pronto per il team', description: 'Quando assumi altri venditori passi a LAN o Cloud con permessi a 3 livelli.' },
       ],
       relatedHeading: 'Esplora i moduli collegati al CRM',
       relatedRoutes: ['module-crm', 'module-sales-invoicing', 'free', 'download'],
       faqs: [
         { question: 'Quanti contatti posso salvare nel CRM gratuito?', answer: 'Illimitati. Brandyar Start non impone limiti su contatti, aziende, trattative o note.' },
         { question: 'Posso emettere preventivi e fatture direttamente dal CRM?', answer: 'Sì, preventivi, ordini e fatturazione diretta sono integrati nella stessa anagrafica.' },
-        { question: 'Posso condividere il CRM con il team in futuro?', answer: 'Sì, passando a Pro in rete locale (LAN) o a Cloud tutto il team lavora sullo stesso archivio con visibilità a 3 livelli.' },
+        { question: 'Posso condividere il CRM con il team in futuro?', answer: 'Sì, passando a LAN in rete locale o a Cloud tutto il team lavora sullo stesso archivio con visibilità a 3 livelli.' },
       ],
       closingHeading: 'Organizza i tuoi clienti gratis e offline.',
       closingBody: 'Scarica Brandyar Start e gestisci trattative, attività e preventivi senza limiti.',
@@ -397,14 +397,14 @@ export const EU_SEO_FREE_AND_MODULES: Record<
         { title: 'Tareas y recordatorios', description: 'Agenda llamadas y revisiones ligadas directamente a cada cliente.' },
         { title: 'Presupuestos y factura directa', description: 'Emite PDFs profesionales y conviértelos en factura sin reescribir líneas.' },
         { title: 'Búsqueda instantánea', description: 'Filtra por estado, volumen o última interacción en segundos.' },
-        { title: 'Preparado para crecer', description: 'Escala a Pro (LAN) o Cloud con privacidad comercial en 3 niveles.' },
+        { title: 'Preparado para crecer', description: 'Escala a LAN o Cloud con privacidad comercial en 3 niveles.' },
       ],
       relatedHeading: 'Explora los módulos ligados al CRM',
       relatedRoutes: ['module-crm', 'module-sales-invoicing', 'free', 'download'],
       faqs: [
         { question: '¿Cuántos contactos admite el CRM gratuito?', answer: 'Ilimitados. Brandyar Start no limita el número de contactos, empresas ni oportunidades.' },
         { question: '¿Puedo crear presupuestos y facturas desde el CRM?', answer: 'Sí, la facturación directa y los pedidos comparten la misma base de clientes.' },
-        { question: '¿Podrá usarlo mi equipo más adelante?', answer: 'Sí. Al pasar a Pro (red local LAN) o Cloud tu equipo colabora con permisos y visibilidad en 3 niveles.' },
+        { question: '¿Podrá usarlo mi equipo más adelante?', answer: 'Sí. Al pasar a LAN (red local) o Cloud tu equipo colabora con permisos y visibilidad en 3 niveles.' },
       ],
       closingHeading: 'Tu CRM ordenado, gratis y sin conexión.',
       closingBody: 'Descarga Brandyar Start y controla contactos, embudo comercial y presupuestos desde hoy.',
@@ -620,7 +620,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       faqs: [
         { question: 'Wie viele Artikel und Lagerorte unterstützt Brandyar Start?', answer: 'Unbegrenzt viele. Es gibt keine Artikel- oder Lagerbegrenzung in der kostenlosen Start-Version.' },
         { question: 'Wird der Bestand beim Schreiben einer Rechnung automatisch abgezogen?', answer: 'Ja. Aufträge und Rechnungen reservieren und buchen den Bestand direkt im gewählten Lager.' },
-        { question: 'Kann ich später mehrere Mitarbeitende im Lager anbinden?', answer: 'Ja, mit Pro im Büronetzwerk (LAN) oder in der Cloud greift das gesamte Team in Echtzeit auf dieselben Bestände zu.' },
+        { question: 'Kann ich später mehrere Mitarbeitende im Lager anbinden?', answer: 'Ja, mit LAN im Büronetzwerk oder in der Cloud greift das gesamte Team in Echtzeit auf dieselben Bestände zu.' },
       ],
       closingHeading: 'Lagerbestand im Griff – kostenlos ab heute.',
       closingBody: 'Laden Sie Brandyar Start herunter und ersetzen Sie fehleranfällige Lagerlisten durch echte Mehrlager-Bestandsführung.',
@@ -673,7 +673,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       faqs: [
         { question: 'Quanti articoli e magazzini posso gestire gratis?', answer: 'Illimitati. Brandyar Start non impone limiti sul numero di SKU o magazzini.' },
         { question: 'Le fatture aggiornano le giacenze in automatico?', answer: 'Sì, ordini e fatture impegnano e scaricano automaticamente il magazzino selezionato.' },
-        { question: 'Posso aggiungere più utenti in magazzino in futuro?', answer: 'Sì, con Brandyar Pro su rete locale (LAN) o in Cloud tutto il team lavora sulle stesse giacenze in tempo reale.' },
+        { question: 'Posso aggiungere più utenti in magazzino in futuro?', answer: 'Sì, con Brandyar LAN su rete locale o in Cloud tutto il team lavora sulle stesse giacenze in tempo reale.' },
       ],
       closingHeading: 'Metti ordine nel tuo magazzino già oggi.',
       closingBody: 'Scarica Brandyar Start gratis e gestisci articoli, scorte e movimenti senza fogli Excel.',
@@ -726,7 +726,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       faqs: [
         { question: '¿Cuántos productos y almacenes incluye Brandyar Start?', answer: 'Ilimitados. No hay tope de referencias ni de almacenes en la versión gratuita.' },
         { question: '¿Se descuenta el stock automáticamente al facturar?', answer: 'Sí. Los pedidos y facturas reservan y actualizan el almacén seleccionado automáticamente.' },
-        { question: '¿Puede acceder más personal del almacén después?', answer: 'Sí, pasando a Brandyar Pro en red local (LAN) o Cloud todo el equipo consulta el stock en tiempo real.' },
+        { question: '¿Puede acceder más personal del almacén después?', answer: 'Sí, pasando a Brandyar LAN en red local o Cloud todo el equipo consulta el stock en tiempo real.' },
       ],
       closingHeading: 'Controla tu inventario gratis desde hoy.',
       closingBody: 'Descarga Brandyar Start y reemplaza las hojas manuales por un inventario multialmacén real.',
@@ -774,7 +774,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       faqs: [
         { question: 'Wie funktioniert der 3-Stufen-Datenschutz im CRM?', answer: 'Sie legen pro Rolle fest, ob ein Mitarbeiter nur eigene Kunden, die seines Teams oder sämtliche Unternehmenskontakte einsehen darf.' },
         { question: 'Ist das CRM mit Rechnungen und Lager verbunden?', answer: 'Ja. Aus jedem Deal entstehen mit einem Klick Angebote, Aufträge und Rechnungen – inklusive Bestandsprüfung und automatischer Verbuchung.' },
-        { question: 'Kann ich das CRM erst allein testen und später erweitern?', answer: 'Ja. Starten Sie kostenlos mit Brandyar Start und wechseln Sie bei Bedarf auf Pro (LAN) oder Cloud.' },
+        { question: 'Kann ich das CRM erst allein testen und später erweitern?', answer: 'Ja. Starten Sie kostenlos mit Brandyar Start und wechseln Sie bei Bedarf auf LAN oder Cloud.' },
       ],
       closingHeading: 'Vertrieb und Finanzen endlich in derselben Kundenakte.',
       closingBody: 'Testen Sie Brandyar CRM 30 Tage kostenlos in der Cloud oder starten Sie direkt offline auf dem Desktop.',
@@ -820,7 +820,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       faqs: [
         { question: 'Come funziona la visibilità a 3 livelli nel CRM?', answer: 'Puoi impostare per ruolo se un utente vede solo i propri clienti, quelli del proprio team o l’intero database aziendale.' },
         { question: 'Il CRM è collegato a fatturazione e magazzino?', answer: 'Sì: da ogni trattativa generi preventivi, ordini e fatture con controllo immediato delle giacenze e scrittura contabile.' },
-        { question: 'Posso iniziare da solo e poi coinvolgere il team?', answer: 'Certo. Parti gratis con Brandyar Start e passa a Pro (LAN) o Cloud quando aggiungi venditori.' },
+        { question: 'Posso iniziare da solo e poi coinvolgere il team?', answer: 'Certo. Parti gratis con Brandyar Start e passa a LAN o Cloud quando aggiungi venditori.' },
       ],
       closingHeading: 'Vendite, clienti e incassi nella stessa vista.',
       closingBody: 'Prova Brandyar Cloud gratis per 30 giorni oppure scarica subito Brandyar Start sul tuo desktop.',
@@ -866,7 +866,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       faqs: [
         { question: '¿Cómo funciona la privacidad en 3 niveles?', answer: 'Puedes configurar por rol si un comercial accede solo a sus propios clientes, a los de su equipo o a toda la cartera de la empresa.' },
         { question: '¿El CRM se conecta con facturación e inventario?', answer: 'Sí. Desde cada oportunidad puedes generar presupuestos, pedidos y facturas que actualizan stock y contabilidad.' },
-        { question: '¿Puedo empezar gratis y añadir luego a mi equipo?', answer: 'Sí. Empieza con Brandyar Start offline y amplía a Pro (LAN) o Cloud cuando necesites más usuarios.' },
+        { question: '¿Puedo empezar gratis y añadir luego a mi equipo?', answer: 'Sí. Empieza con Brandyar Start offline y amplía a LAN o Cloud cuando necesites más usuarios.' },
       ],
       closingHeading: 'Tu CRM y tu facturación hablando el mismo idioma.',
       closingBody: 'Prueba Brandyar Cloud 30 días gratis o descarga Brandyar Start en tu ordenador.',
@@ -1054,7 +1054,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       faqs: [
         { question: 'Bucht Brandyar Rechnungen automatisch in die doppelte Buchführung?', answer: 'Ja. Ausgangsrechnungen, Eingangsrechnungen, Zahlungen, Gutschriften und Wareneinsatz erzeugen automatisch ausgeglichene Buchungssätze.' },
         { question: 'Unterstützt das System mehrere Währungen?', answer: 'Ja. Sie können Rechnungen und Bankkonten in verschiedenen Währungen mit sauberer Kursumrechnung führen.' },
-        { question: 'Kann ich die Buchhaltung offline betreiben?', answer: 'Ja. In Brandyar Start (1 Platz) und Brandyar Pro (Büronetzwerk LAN) läuft die komplette Buchhaltung lokal ohne Cloud-Zwang.' },
+        { question: 'Kann ich die Buchhaltung offline betreiben?', answer: 'Ja. In Brandyar Start (1 Platz) und Brandyar LAN (Büronetzwerk) läuft die komplette Buchhaltung lokal ohne Cloud-Zwang.' },
       ],
       closingHeading: 'Tagesaktuelle Zahlen statt warten auf den Monatsabschluss.',
       closingBody: 'Testen Sie Brandyar Finanzen 30 Tage kostenlos in der Cloud oder starten Sie lokal mit Brandyar Start.',
@@ -1100,7 +1100,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       faqs: [
         { question: 'Le fatture generano automaticamente le scritture in partita doppia?', answer: 'Sì. Fatture attive, passive, pagamenti, note di credito e movimenti di magazzino producono automaticamente registrazioni quadrate.' },
         { question: 'È gestita la contabilità multivaluta?', answer: 'Sì, puoi emettere fatture e gestire conti in più valute con tracciamento dei tassi di cambio.' },
-        { question: 'Posso usare la contabilità offline o in rete locale?', answer: 'Sì. Con Brandyar Start (1 utente) e Pro (rete d’ufficio LAN) i dati contabili restano in locale.' },
+        { question: 'Posso usare la contabilità offline o in rete locale?', answer: 'Sì. Con Brandyar Start (1 utente) e LAN (rete d’ufficio) i dati contabili restano in locale.' },
       ],
       closingHeading: 'Numeri aziendali sempre pronti, non a fine trimestre.',
       closingBody: 'Prova Brandyar Cloud gratis per 30 giorni oppure scarica Brandyar Start sul tuo PC.',
@@ -1146,7 +1146,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       faqs: [
         { question: '¿Los asientos de partida doble se generan automáticamente?', answer: 'Sí. Facturas de venta, compras, cobros, pagos y movimientos de inventario generan asientos cuadrados automáticamente.' },
         { question: '¿Admite operaciones en varias divisas?', answer: 'Sí, soporta facturación y tesorería multidivisa con registro de tipos de cambio.' },
-        { question: '¿Puedo llevar la contabilidad en local sin depender de la nube?', answer: 'Sí. Tanto Brandyar Start (1 puesto) como Brandyar Pro (red local LAN) funcionan íntegramente en tu infraestructura.' },
+        { question: '¿Puedo llevar la contabilidad en local sin depender de la nube?', answer: 'Sí. Tanto Brandyar Start (1 puesto) como Brandyar LAN (red local) funcionan íntegramente en tu infraestructura.' },
       ],
       closingHeading: 'Finanzas claras hoy, sin esperar al cierre del mes.',
       closingBody: 'Prueba Brandyar Cloud 30 días gratis o descarga Brandyar Start en tu escritorio.',
@@ -1854,11 +1854,11 @@ export const EU_SEO_FREE_AND_MODULES: Record<
   },
   'module-offline-lan': {
     de: {
-      eyebrow: 'Desktop Start (Offline) & Pro (Büronetzwerk LAN)',
-      lead: 'Arbeiten Sie allein 100 % offline mit Brandyar Start oder verbinden Sie 10 bis 25 Arbeitsplätze im eigenen Büronetzwerk (LAN) mit Brandyar Pro – volle Geschwindigkeit, lokale Datenhoheit und null Abhängigkeit vom Internet.',
+      eyebrow: 'Desktop Start (Offline) & LAN (Büronetzwerk)',
+      lead: 'Arbeiten Sie allein 100 % offline mit Brandyar Start oder verbinden Sie 10 bis 25 Arbeitsplätze im eigenen Büronetzwerk (LAN) mit Brandyar LAN – volle Geschwindigkeit, lokale Datenhoheit und null Abhängigkeit vom Internet.',
       highlights: [
         { value: 'Start: 1 Platz offline', label: 'Dauerhaft kostenlos lokal auf Windows, macOS & Linux' },
-        { value: 'Pro: 10–25 im LAN', label: 'Gemeinsame Datenbank im lokalen Büronetzwerk' },
+        { value: 'LAN: 10–25 Nutzer', label: 'Gemeinsame Datenbank im lokalen Büronetzwerk' },
         { value: 'Volle Datenhoheit', label: 'Keine Zwangs-Cloud, jederzeit lokale Backups' },
       ],
       problemsHeading: 'Lokale Kontrolle ohne auf moderne Software zu verzichten',
@@ -1866,7 +1866,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
         {
           title: 'Betrieb läuft weiter – auch ohne Internet',
           before: 'Fällt das Büro-Internet aus, stehen Verkauf, Kasse und Lager bei reinen Cloud-Tools still.',
-          after: 'Start läuft komplett offline auf Ihrem PC; Pro arbeitet im lokalen Büronetzwerk (LAN) blitzschnell weiter.',
+          after: 'Start läuft komplett offline auf Ihrem PC; LAN arbeitet im lokalen Büronetzwerk (LAN) blitzschnell weiter.',
         },
         {
           title: 'Sensible Geschäftsdaten bleiben im Haus',
@@ -1883,7 +1883,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       featuresSubheading: 'Starten Sie lokal und wechseln Sie nur in die Cloud, wenn Sie verteilte Standorte verbinden.',
       features: [
         { title: 'Brandyar Start (1 Platz offline)', description: 'Kostenlos für Einzelunternehmer auf Windows, macOS und Linux ohne Internetzwang.' },
-        { title: 'Brandyar Pro (Büronetzwerk LAN)', description: 'Ein Büro-PC hostet die Datenbank, 10 bis 25 Kollegen greifen im lokalen Netz in Echtzeit zu.' },
+        { title: 'Brandyar LAN (Büronetzwerk)', description: 'Ein Büro-PC hostet die Datenbank, 10 bis 25 Kollegen greifen im lokalen Netz in Echtzeit zu.' },
         { title: 'Echte Rollen & Zugriffsrechte', description: 'Auch im LAN gelten alle Rollen, Module und der 3-Stufen-Datenschutz.' },
         { title: 'Lokale Backups & Export', description: 'Erstellen Sie vollständige Datensicherungen direkt auf eigene Laufwerke oder NAS.' },
         { title: 'Alle 14 Module an Bord', description: 'CRM, Verkauf, doppelte Buchführung, Mehrlager, Projekte und Provisionen lokal verfügbar.' },
@@ -1892,19 +1892,19 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       relatedHeading: 'Weitere Betriebsmodelle vergleichen',
       relatedRoutes: ['compare-offline-vs-cloud', 'deploy-self-hosted', 'security', 'download'],
       faqs: [
-        { question: 'Was ist der Unterschied zwischen Brandyar Start und Brandyar Pro?', answer: 'Brandyar Start ist dauerhaft kostenlos für 1 aktiven lokalen Nutzer auf einem PC. Brandyar Pro verbindet 10 bis 25 Teammitglieder im lokalen Büronetzwerk (LAN) auf einer gemeinsamen Datenbank.' },
-        { question: 'Funktioniert Brandyar Pro im Büronetzwerk auch bei Internetausfall?', answer: 'Ja. Solange Ihr lokales Büronetzwerk (LAN) läuft, arbeitet das gesamte Team ohne Unterbrechung weiter.' },
+        { question: 'Was ist der Unterschied zwischen Brandyar Start und Brandyar LAN?', answer: 'Brandyar Start ist dauerhaft kostenlos für 1 aktiven lokalen Nutzer auf einem PC. Brandyar LAN verbindet 10 bis 25 Teammitglieder im lokalen Büronetzwerk (LAN) auf einer gemeinsamen Datenbank.' },
+        { question: 'Funktioniert Brandyar LAN im Büronetzwerk auch bei Internetausfall?', answer: 'Ja. Solange Ihr lokales Büronetzwerk (LAN) läuft, arbeitet das gesamte Team ohne Unterbrechung weiter.' },
         { question: 'Auf welchen Betriebssystemen läuft die Desktop-App?', answer: 'Brandyar Desktop ist nativ für Windows, macOS (Apple Silicon & Intel) sowie Linux verfügbar.' },
       ],
       closingHeading: 'Lokale Geschwindigkeit und volle Kontrolle über Ihre Daten.',
-      closingBody: 'Laden Sie Brandyar Start kostenlos herunter oder vergleichen Sie Pro (LAN) und Cloud auf der Preisseite.',
+      closingBody: 'Laden Sie Brandyar Start kostenlos herunter oder vergleichen Sie LAN und Cloud auf der Preisseite.',
     },
     it: {
-      eyebrow: 'Desktop Start (Offline) e Pro (Rete d’ufficio LAN)',
-      lead: 'Lavora da solo al 100% offline con Brandyar Start oppure collega da 10 a 25 postazioni nella rete locale del tuo ufficio (LAN) con Brandyar Pro: massima velocità, dati in casa e zero dipendenza da Internet.',
+      eyebrow: 'Desktop Start (Offline) e LAN (Rete d’ufficio)',
+      lead: 'Lavora da solo al 100% offline con Brandyar Start oppure collega da 10 a 25 postazioni nella rete locale del tuo ufficio (LAN) con Brandyar LAN: massima velocità, dati in casa e zero dipendenza da Internet.',
       highlights: [
         { value: 'Start: 1 posto offline', label: 'Gratis per sempre in locale su Windows, macOS e Linux' },
-        { value: 'Pro: 10–25 in LAN', label: 'Database condiviso nella rete interna d’ufficio' },
+        { value: 'LAN: 10–25 utenti', label: 'Database condiviso nella rete interna d’ufficio' },
         { value: 'Controllo totale', label: 'Nessun obbligo cloud e backup locali sempre tuoi' },
       ],
       problemsHeading: 'Controllo locale con un’esperienza moderna',
@@ -1912,7 +1912,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
         {
           title: 'L’ufficio non si ferma se cade Internet',
           before: 'Con i gestionali solo cloud un guasto alla linea blocca fatture, cassa e magazzino.',
-          after: 'Start lavora offline sul tuo PC e Pro continua a girare veloce sulla rete d’ufficio (LAN).',
+          after: 'Start lavora offline sul tuo PC e LAN continua a girare veloce sulla rete d’ufficio (LAN).',
         },
         {
           title: 'I dati sensibili restano dentro l’azienda',
@@ -1929,7 +1929,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       featuresSubheading: 'Parti in locale e aggiungi il Cloud solo se ti serve accesso da più sedi.',
       features: [
         { title: 'Brandyar Start (1 postazione offline)', description: 'Gratuito per sempre su Windows, macOS e Linux senza bisogno di connessione.' },
-        { title: 'Brandyar Pro (Rete locale LAN)', description: 'Un PC dell’ufficio ospita il database e da 10 a 25 colleghi lavorano insieme in tempo reale.' },
+        { title: 'Brandyar LAN (Rete locale)', description: 'Un PC dell’ufficio ospita il database e da 10 a 25 colleghi lavorano insieme in tempo reale.' },
         { title: 'Permessi e ruoli completi', description: 'Anche in LAN restano attivi ruoli granulari e visibilità a 3 livelli.' },
         { title: 'Backup locali immediati', description: 'Salva copie complete del database su disco locale o NAS aziendale.' },
         { title: 'Tutti i moduli inclusi', description: 'CRM, vendite, partita doppia, magazzino multi-sede, progetti e provvigioni in locale.' },
@@ -1938,19 +1938,19 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       relatedHeading: 'Confronta tutte le modalità di installazione',
       relatedRoutes: ['compare-offline-vs-cloud', 'deploy-self-hosted', 'security', 'download'],
       faqs: [
-        { question: 'Qual è la differenza tra Brandyar Start e Brandyar Pro?', answer: 'Start è gratis per sempre per 1 utente locale su un singolo PC. Pro collega da 10 a 25 utenti sulla rete locale d’ufficio (LAN) con database condiviso.' },
-        { question: 'Brandyar Pro funziona anche se manca Internet?', answer: 'Sì. Finché la rete locale (LAN) è attiva, tutto l’ufficio continua a lavorare senza rallentamenti.' },
+        { question: 'Qual è la differenza tra Brandyar Start e Brandyar LAN?', answer: 'Start è gratis per sempre per 1 utente locale su un singolo PC. LAN collega da 10 a 25 utenti sulla rete locale d’ufficio (LAN) con database condiviso.' },
+        { question: 'Brandyar LAN funziona anche se manca Internet?', answer: 'Sì. Finché la rete locale (LAN) è attiva, tutto l’ufficio continua a lavorare senza rallentamenti.' },
         { question: 'Su quali sistemi operativi gira Brandyar Desktop?', answer: 'È disponibile per Windows, macOS (Apple Silicon e Intel) e Linux.' },
       ],
       closingHeading: 'Velocità locale e piena sovranità sui dati aziendali.',
-      closingBody: 'Scarica gratis Brandyar Start oppure scopri i piani Pro (LAN) e Cloud nella pagina prezzi.',
+      closingBody: 'Scarica gratis Brandyar Start oppure scopri i piani LAN e Cloud nella pagina prezzi.',
     },
     es: {
-      eyebrow: 'Desktop Start (Offline) y Pro (Red de oficina LAN)',
-      lead: 'Trabaja solo 100 % sin conexión con Brandyar Start o conecta entre 10 y 25 puestos en la red local de tu oficina (LAN) con Brandyar Pro: rapidez local, soberanía total de datos y cero dependencia de Internet.',
+      eyebrow: 'Desktop Start (Offline) y LAN (Red de oficina)',
+      lead: 'Trabaja solo 100 % sin conexión con Brandyar Start o conecta entre 10 y 25 puestos en la red local de tu oficina (LAN) con Brandyar LAN: rapidez local, soberanía total de datos y cero dependencia de Internet.',
       highlights: [
         { value: 'Start: 1 puesto offline', label: 'Gratis para siempre en Windows, macOS y Linux' },
-        { value: 'Pro: 10–25 en LAN', label: 'Base de datos compartida en tu red interna de oficina' },
+        { value: 'LAN: 10–25 puestos', label: 'Base de datos compartida en tu red interna de oficina' },
         { value: 'Propiedad total', label: 'Sin nube obligatoria y copias locales siempre bajo tu control' },
       ],
       problemsHeading: 'Control local sin renunciar a un software moderno',
@@ -1958,7 +1958,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
         {
           title: 'Tu negocio sigue operando aunque caiga Internet',
           before: 'Un corte de conexión paraliza ventas, facturación y almacén en herramientas solo web.',
-          after: 'Start trabaja offline en tu PC y Pro sigue operando a máxima velocidad en tu red local (LAN).',
+          after: 'Start trabaja offline en tu PC y LAN sigue operando a máxima velocidad en tu red local (LAN).',
         },
         {
           title: 'Tus datos confidenciales no salen de tu oficina',
@@ -1975,7 +1975,7 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       featuresSubheading: 'Empieza en tu equipo y da el salto a la nube solo cuando necesites acceso desde varias sedes.',
       features: [
         { title: 'Brandyar Start (1 puesto offline)', description: 'Gratis para siempre en Windows, macOS y Linux sin necesidad de conexión.' },
-        { title: 'Brandyar Pro (Red local LAN)', description: 'Un equipo de la oficina aloja la base y entre 10 y 25 usuarios trabajan sincronizados.' },
+        { title: 'Brandyar LAN (Red local)', description: 'Un equipo de la oficina aloja la base y entre 10 y 25 usuarios trabajan sincronizados.' },
         { title: 'Permisos y roles completos', description: 'En red local dispones de los mismos roles y privacidad comercial en 3 niveles.' },
         { title: 'Copias locales cuando quieras', description: 'Exporta respaldos completos directamente a tus propios discos o servidor NAS.' },
         { title: 'Todos los módulos integrados', description: 'CRM, ventas, partida doble, inventario multialmacén, proyectos y comisiones en local.' },
@@ -1984,12 +1984,12 @@ export const EU_SEO_FREE_AND_MODULES: Record<
       relatedHeading: 'Compara las opciones de despliegue',
       relatedRoutes: ['compare-offline-vs-cloud', 'deploy-self-hosted', 'security', 'download'],
       faqs: [
-        { question: '¿En qué se diferencian Brandyar Start y Brandyar Pro?', answer: 'Start es gratuito para siempre para 1 usuario local en un solo ordenador. Pro conecta de 10 a 25 usuarios dentro de tu red de oficina (LAN) sobre la misma base de datos.' },
-        { question: '¿Brandyar Pro sigue funcionando si se corta Internet?', answer: 'Sí. Mientras la red interna (LAN) de la oficina esté activa, todo el equipo trabaja sin interrupciones.' },
+        { question: '¿En qué se diferencian Brandyar Start y Brandyar LAN?', answer: 'Start es gratuito para siempre para 1 usuario local en un solo ordenador. LAN conecta de 10 a 25 usuarios dentro de tu red de oficina (LAN) sobre la misma base de datos.' },
+        { question: '¿Brandyar LAN sigue funcionando si se corta Internet?', answer: 'Sí. Mientras la red interna (LAN) de la oficina esté activa, todo el equipo trabaja sin interrupciones.' },
         { question: '¿En qué sistemas operativos funciona Brandyar Desktop?', answer: 'Está disponible de forma nativa para Windows, macOS (Apple Silicon e Intel) y Linux.' },
       ],
       closingHeading: 'Rapidez en red local y soberanía real sobre tus datos.',
-      closingBody: 'Descarga Brandyar Start gratis o revisa los planes Pro (LAN) y Cloud en la página de precios.',
+      closingBody: 'Descarga Brandyar Start gratis o revisa los planes LAN y Cloud en la página de precios.',
     },
   },
 };

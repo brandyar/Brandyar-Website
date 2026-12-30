@@ -120,7 +120,7 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
 
     const deploymentLabel =
       form.deployment === 'cloud'
-        ? 'Pro Cloud'
+        ? 'Cloud'
         : form.deployment === 'desktop-lan'
           ? 'Desktop Offline / Office LAN'
           : 'Enterprise (Self-Hosted / Custom)';
@@ -207,10 +207,10 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
             <p className="mt-4 text-[16px] leading-[1.68] text-[#6e6e73] dark:text-[#b4b4bd]">
               {t({
                 fa: 'چه قصد شروع با نسخه ابری را داشته باشید، چه کار آفلاین روی شبکه داخلی دفتر یا نصب اختصاصی روی سرور شرکت، جلسه معرفی دقیقاً بر اساس نیاز تیم شما برگزار می‌شود.',
-                en: 'Whether launching Pro Cloud, setting up Office LAN, or planning a custom Enterprise deployment, we tailor the walkthrough to your team.',
-                de: 'Ob Pro Cloud, Büronetzwerk (LAN) oder individueller Self-Hosted-Betrieb: wir richten die Live-Demo genau nach den Anforderungen Ihres Teams aus.',
-                it: 'Che tu voglia avviare Pro Cloud, la Rete d’ufficio (LAN) o una soluzione Enterprise Self-Hosted, personalizziamo la demo sulle esigenze del tuo team.',
-                es: 'Tanto si buscas Pro Cloud, Red de oficina (LAN) o un despliegue Self-Hosted a medida, adaptamos la demostración a tu equipo.',
+                en: 'Whether launching Cloud, setting up Office LAN, or planning a custom Enterprise deployment, we tailor the walkthrough to your team.',
+                de: 'Ob Cloud, Büronetzwerk (LAN) oder individueller Self-Hosted-Betrieb: wir richten die Live-Demo genau nach den Anforderungen Ihres Teams aus.',
+                it: 'Che tu voglia avviare Cloud, la Rete d’ufficio (LAN) o una soluzione Enterprise Self-Hosted, personalizziamo la demo sulle esigenze del tuo team.',
+                es: 'Tanto si buscas Cloud, Red de oficina (LAN) o un despliegue Self-Hosted a medida, adaptamos la demostración a tu equipo.',
               })}
             </p>
 
@@ -246,10 +246,10 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
               >
                 {t({
                   fa: 'ورود به نسخه ابری',
-                  en: 'Open Pro Cloud',
-                  de: 'Pro Cloud öffnen',
-                  it: 'Apri Pro Cloud',
-                  es: 'Abrir Pro Cloud',
+                  en: 'Open Cloud',
+                  de: 'Cloud öffnen',
+                  it: 'Apri Cloud',
+                  es: 'Abrir Cloud',
                 })}
               </a>
             </div>
@@ -338,10 +338,10 @@ export function DemoView({ locale, onNavigate }: DemoViewProps) {
                             id: 'cloud',
                             label: t({
                               fa: 'نسخه ابری',
-                              en: 'Pro Cloud',
-                              de: 'Pro Cloud',
-                              it: 'Pro Cloud',
-                              es: 'Pro Cloud',
+                              en: 'Cloud',
+                              de: 'Cloud',
+                              it: 'Cloud',
+                              es: 'Cloud',
                             }),
                           },
                           {

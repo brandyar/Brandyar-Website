@@ -49,7 +49,7 @@ const PRINCIPLES_BY_LOCALE: Record<
     {
       num: '03.',
       title: 'True Data Ownership & Zero Cloud Lock-In',
-      body: 'Your business records should never be held hostage. Run free and offline on Desktop, collaborate over Office LAN, launch on Pro Cloud, or deploy Enterprise your way—moving full workspace backups freely.',
+      body: 'Your business records should never be held hostage. Run free and offline on Desktop, collaborate over Office LAN, launch on Cloud, or deploy Enterprise your way—moving full workspace backups freely.',
     },
     {
       num: '04.',
@@ -71,7 +71,7 @@ const PRINCIPLES_BY_LOCALE: Record<
     {
       num: '03.',
       title: 'Echte Datensouveränität ohne Cloud-Zwang',
-      body: 'Ihre Geschäftsdaten gehören Ihnen. Arbeiten Sie kostenlos offline auf dem Desktop, im Büronetzwerk (LAN), in der Pro Cloud oder Self-Hosted — mit vollständigem Export und Wechsel in beide Richtungen.',
+      body: 'Ihre Geschäftsdaten gehören Ihnen. Arbeiten Sie kostenlos offline auf dem Desktop, im Büronetzwerk (LAN), in der Cloud oder Self-Hosted — mit vollständigem Export und Wechsel in beide Richtungen.',
     },
     {
       num: '04.',
@@ -93,7 +93,7 @@ const PRINCIPLES_BY_LOCALE: Record<
     {
       num: '03.',
       title: 'Vera proprietà dei dati, zero vincoli Cloud',
-      body: 'I dati aziendali non dovrebbero mai restare prigionieri di un servizio. Lavora gratis offline su Desktop, in Rete d’ufficio (LAN), in Pro Cloud o Self-Hosted spostando i backup liberamente.',
+      body: 'I dati aziendali non dovrebbero mai restare prigionieri di un servizio. Lavora gratis offline su Desktop, in Rete d’ufficio (LAN), in Cloud o Self-Hosted spostando i backup liberamente.',
     },
     {
       num: '04.',
@@ -115,7 +115,7 @@ const PRINCIPLES_BY_LOCALE: Record<
     {
       num: '03.',
       title: 'Propiedad real de tus datos, sin ataduras',
-      body: 'La información de tu empresa nunca debe quedar cautiva. Trabaja gratis en escritorio offline, en Red de oficina (LAN), en Pro Cloud o Self-Hosted moviendo copias completas cuando quieras.',
+      body: 'La información de tu empresa nunca debe quedar cautiva. Trabaja gratis en escritorio offline, en Red de oficina (LAN), en Cloud o Self-Hosted moviendo copias completas cuando quieras.',
     },
     {
       num: '04.',
@@ -340,10 +340,10 @@ export function AboutView({ locale, onNavigate }: AboutViewProps) {
             <p className="mt-3 text-[16px] leading-relaxed text-[#a1a1a6]">
               {t({
                 fa: 'نسخه ابری را ۳۰ روز رایگان تست کنید، دسکتاپ آفلاین را دریافت نمایید یا جلسه معرفی رزرو کنید.',
-                en: 'Try Pro Cloud free for 30 days, download Offline Desktop, or schedule a tailored demo.',
-                de: 'Testen Sie Pro Cloud 30 Tage kostenlos, laden Sie den Offline-Desktop oder vereinbaren Sie eine persönliche Demo.',
-                it: 'Prova Pro Cloud gratis per 30 giorni, scarica il Desktop offline o prenota una demo su misura.',
-                es: 'Prueba Pro Cloud gratis 30 días, descarga Desktop offline o agenda una demo personalizada.',
+                en: 'Try Cloud free for 30 days, download Offline Desktop, or schedule a tailored demo.',
+                de: 'Testen Sie Cloud 30 Tage kostenlos, laden Sie den Offline-Desktop oder vereinbaren Sie eine persönliche Demo.',
+                it: 'Prova Cloud gratis per 30 giorni, scarica il Desktop offline o prenota una demo su misura.',
+                es: 'Prueba Cloud gratis 30 días, descarga Desktop offline o agenda una demo personalizada.',
               })}
             </p>
           </div>

@@ -88,11 +88,11 @@ export const ARCHITECTURE_STATS: { value: BilingualText; label: BilingualText }[
   },
   {
     value: { fa: '۴ مدل استقرار', en: '4 Editions' },
-    label: { fa: 'شروع، پرو LAN، کلود و استقرار اختصاصی', en: 'Start, Pro (LAN), Cloud, or Self-Hosted' },
+    label: { fa: 'انفرادی، شبکه، ابری و استقرار اختصاصی', en: 'Start, LAN, Cloud, or Self-Hosted' },
   },
   {
     value: { fa: 'شروع رایگان', en: 'Free Forever' },
-    label: { fa: 'دسکتاپ تک‌کاربره + ۳۰ روز تست کلود', en: '1-seat desktop app + 30-day Cloud trial' },
+    label: { fa: 'دسکتاپ تک‌کاربره + ۳۰ روز تست ابری', en: '1-seat desktop app + 30-day Cloud trial' },
   },
 ];
 
@@ -372,7 +372,7 @@ export const DEPLOYMENT_MODES: DeploymentModeItem[] = [
   {
     id: 'free-solo',
     eyebrow: { fa: 'رایگان همیشگی · ۱ کاربر', en: 'Free Forever · 1 Seat' },
-    title: { fa: 'شروع', en: 'Start' },
+    title: { fa: 'انفرادی', en: 'Start' },
     subtitle: {
       fa: 'ویندوز، مک و لینوکس · روی یک سیستم',
       en: 'Windows, macOS & Linux · Single PC',
@@ -399,7 +399,7 @@ export const DEPLOYMENT_MODES: DeploymentModeItem[] = [
   {
     id: 'pro-lan',
     eyebrow: { fa: 'یک‌بار پرداخت · دائمی · ۱۰ تا ۲۵ کاربر', en: 'One-Time · Perpetual · 10–25 Seats' },
-    title: { fa: 'پرو LAN', en: 'Pro (LAN)' },
+    title: { fa: 'شبکه', en: 'LAN' },
     subtitle: {
       fa: 'مالکیت دائمی محلی · شبکه داخلی دفتر',
       en: 'Perpetual Local Ownership · Office LAN',
@@ -426,10 +426,10 @@ export const DEPLOYMENT_MODES: DeploymentModeItem[] = [
   {
     id: 'pro-cloud',
     eyebrow: { fa: 'محبوب‌ترین · ۱۰ تا ۵۰۰ کاربر', en: 'Most Popular · 10–500 Seats' },
-    title: { fa: 'کلود', en: 'Cloud' },
+    title: { fa: 'ابری', en: 'Cloud' },
     subtitle: { fa: 'my.brandyar.com · آماده در یک دقیقه', en: 'my.brandyar.com · Ready in 1 Minute' },
     description: {
-      fa: 'دسترسی از همه‌جا با فروشگاه آنلاین ۵ قالبه، پنل مشتری، لینک پرداخت، دستیار هوشمند و انتقال آزاد بین کلود و دسکتاپ.',
+      fa: 'دسترسی از همه‌جا با فروشگاه آنلاین ۵ قالبه، پنل مشتری، لینک پرداخت، دستیار هوشمند و انتقال آزاد بین ابری و دسکتاپ.',
       en: 'Work from anywhere with a 5-theme online store, Customer Portal, payment links, 18 AI tools, and two-way sync with Desktop.',
     },
     points: {
@@ -444,7 +444,7 @@ export const DEPLOYMENT_MODES: DeploymentModeItem[] = [
         'Online Storefront, Client Portal, Stripe/PayPal & 18 AI tools',
       ],
     },
-    ctaLabel: { fa: 'شروع با کلود', en: 'Start with Cloud' },
+    ctaLabel: { fa: 'شروع با پلن ابری', en: 'Start with Cloud' },
     ctaAction: 'cloud',
     featured: true,
   },
@@ -1152,7 +1152,7 @@ export const MODULES_INVENTORY: ModuleDetailItem[] = [
         'ساخت خودکار پروژه بعد از تأیید سفارش خدماتی یا تبدیل یک‌کلیک از فرصت فروش',
         'برد کانبان با زیرکارها، اولویت، مسئول و تایمر زنده روی هر کار',
         'تفکیک ساعات قابل صورتحساب و داخلی همراه با مبلغ کارکرد فاکتورنشده',
-        'نمایش پیشرفت پروژه برای مشتری در پنل اختصاصی نسخه کلود',
+        'نمایش پیشرفت پروژه برای مشتری در پنل اختصاصی پلن ابری',
       ],
       en: [
         'Auto-create projects from confirmed service orders or convert any CRM deal in one click',
@@ -1236,7 +1236,7 @@ export const MODULES_INVENTORY: ModuleDetailItem[] = [
       fa: 'فروشگاه متصل به انبار بدون وردپرس، وبلاگ، سئو و پرداخت آنلاین',
       en: 'Online store synced to live inventory, 5 themes, blog, SEO, and Client Portal',
     },
-    editionNote: { fa: 'در پلن کلود و سازمانی', en: 'Included in Cloud & Enterprise' },
+    editionNote: { fa: 'در پلن ابری و سازمانی', en: 'Included in Cloud & Enterprise' },
     description: {
       fa: 'سایت و فروشگاه اینترنتی خود را با ۵ قالب روی دامنه اختصاصی‌تان بالا بیاورید، بدون وردپرس و افزونه. قیمت و موجودی زنده از انبار خوانده می‌شود و مشتریان پنل اختصاصی برای تأیید پیش‌فاکتور و پرداخت دارند.',
       en: 'Launch your website and store on your own domain with 5 built-in themes—no plugins needed. Prices and stock sync live from Inventory, and clients get a portal to approve quotes and pay online.',
@@ -1340,7 +1340,7 @@ export const MODULES_INVENTORY: ModuleDetailItem[] = [
     capabilities: {
       fa: [
         'پیوست مستقیم فایل‌ها به مشتریان، قراردادها، پروژه‌ها، فاکتورها و محصولات',
-        'ذخیره‌سازی روی سیستم خودتان در دسکتاپ و فضای S3 در نسخه کلود',
+        'ذخیره‌سازی روی سیستم خودتان در دسکتاپ و فضای S3 در پلن ابری',
         'اعمال سطح دسترسی روی دانلود فایل‌ها تا هر نفر فقط اسناد مجاز خودش را ببیند',
       ],
       en: [
@@ -1359,7 +1359,7 @@ export const MODULES_INVENTORY: ModuleDetailItem[] = [
       fa: 'پرسش و اقدام به زبان فارسی با رعایت کامل سطح دسترسی هر کاربر',
       en: 'Ask questions or take action inside your permissions, plus 6 MCP tools',
     },
-    editionNote: { fa: 'دستیار هوشمند در کلود · سرور MCP در سازمانی', en: 'AI Copilot in Cloud · MCP Server in Enterprise' },
+    editionNote: { fa: 'دستیار هوشمند در پلن ابری · سرور MCP در سازمانی', en: 'AI Copilot in Cloud · MCP Server in Enterprise' },
     description: {
       fa: 'به زبان فارسی ساده از وضعیت فروش، چک‌ها و بدهکاران گزارش بگیرید یا بخواهید پیش‌فاکتور، کار یا سفارش ثبت کند؛ بدون اینکه هرگز از محدوده دسترسی کاربر فراتر برود.',
       en: 'Ask about overdue invoices, cash balances, or stock—or create quotes, deals, orders, and tasks in plain language. Every request respects the user’s access level and is recorded in the Audit Log.',
@@ -1389,15 +1389,15 @@ export const MODULES_INVENTORY: ModuleDetailItem[] = [
     name: { fa: 'امنیت، چند شرکت و استودیو ترجمه', en: 'Security, Workspaces & Translation Studio' },
     shortName: { fa: 'امنیت و استودیو ترجمه', en: 'Security & Studio' },
     tagline: {
-      fa: 'کلیدهای API، تاریخچه تغییرات، ایمیل سفارشی و انتقال کلود و دسکتاپ',
+      fa: 'کلیدهای API، تاریخچه تغییرات، ایمیل سفارشی و انتقال ابری و دسکتاپ',
       en: 'Scoped API keys, Audit Log, custom email templates, and workspace transfer',
     },
     description: {
-      fa: 'جداسازی کامل اطلاعات هر شرکت و شعبه، ثبت تغییرات حساس در تاریخچه، کلیدهای API، انتقال دوطرفه بین دسکتاپ و کلود و استودیو ترجمه برای تغییر اصطلاحات نرم‌افزار.',
+      fa: 'جداسازی کامل اطلاعات هر شرکت و شعبه، ثبت تغییرات حساس در تاریخچه، کلیدهای API، انتقال دوطرفه بین دسکتاپ و ابری و استودیو ترجمه برای تغییر اصطلاحات نرم‌افزار.',
       en: 'Keep each company or branch cleanly separated, track sensitive changes in the Audit Log, manage scoped API keys, move data between Desktop and Cloud, and customize wording in Translation Studio.',
     },
     subSections: {
-      fa: ['جداسازی شرکت‌ها و شعب', 'تاریخچه تغییرات', 'کلیدهای API', 'انتقال دسکتاپ و کلود', 'استودیو ترجمه'],
+      fa: ['جداسازی شرکت‌ها و شعب', 'تاریخچه تغییرات', 'کلیدهای API', 'انتقال دسکتاپ و ابری', 'استودیو ترجمه'],
       en: ['Workspace Isolation', 'Audit Log', 'Scoped API Keys', 'Desktop ↔ Cloud Transfer', 'Translation Studio'],
     },
     capabilities: {
@@ -1405,7 +1405,7 @@ export const MODULES_INVENTORY: ModuleDetailItem[] = [
         'جداسازی کامل اطلاعات هر شرکت و شعبه با رمزنگاری استاندارد و نشست‌های امن',
         'ثبت خودکار تغییرات حساس مثل تغییر دسترسی، اسناد مالی، چک‌ها، کلیدهای API و اقدامات هوشمند',
         'ساخت و لغو فوری کلیدهای API با مجوز مشخص + تنظیم قالب ایمیل‌های شرکت',
-        'استودیو ترجمه برای تغییر دلخواه واژه‌ها و انتقال کامل اطلاعات بین دسکتاپ و کلود',
+        'استودیو ترجمه برای تغییر دلخواه واژه‌ها و انتقال کامل اطلاعات بین دسکتاپ و ابری',
       ],
       en: [
         'Strict separation between companies and branches with encrypted credentials and signed sessions',
@@ -1421,12 +1421,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'cloud-free-trial',
     question: {
-      fa: 'تفاوت پلن شروع، پرو LAN و کلود چیست؟',
-      en: 'What is the difference between Start, Pro (LAN), and Cloud?',
+      fa: 'تفاوت پلن انفرادی، شبکه و ابری چیست؟',
+      en: 'What is the difference between Start, LAN, and Cloud?',
     },
     answer: {
-      fa: 'پلن شروع برای ۱ کاربر محلی همیشه رایگان است. پلن پرو LAN مالکیت دائمی محلی است (یک‌بار پرداخت، ۱۰ تا ۲۵ کاربر، شامل ۱ سال آپدیت و پشتیبانی رایگان و تمدید اختیاری ۲۵٪ سالانه) و پس از سال اول هرگز قفل نمی‌شود. کلود اشتراکی (ماهانه/سالانه) از ۱۰ تا ۵۰۰ کاربر را پوشش می‌دهد؛ همگام‌سازی ابری، دستیار هوش مصنوعی (AI) و فروشگاه آنلاین اشتراک/افزونه مجزا هستند و در لایسنس دائمی پرو LAN ادغام نشده‌اند.',
-      en: 'Start is free forever for 1 local seat. Pro (LAN) is a one-time perpetual local license (10–25 office seats, 1 year free updates & support, optional 25%/yr renewal) that never locks. Cloud is a monthly/annual subscription (10–500 seats). Cloud sync, AI Copilot, and the online storefront remain separate add-ons/subscriptions and are not bundled into the perpetual Pro (LAN) license.',
+      fa: 'پلن انفرادی برای ۱ کاربر محلی همیشه رایگان است. پلن شبکه مالکیت دائمی محلی است (یک‌بار پرداخت، ۱۰ تا ۲۵ کاربر، شامل ۱ سال آپدیت و پشتیبانی رایگان و تمدید اختیاری ۲۵٪ سالانه) و پس از سال اول هرگز قفل نمی‌شود. ابری اشتراکی (ماهانه/سالانه) از ۱۰ تا ۵۰۰ کاربر را پوشش می‌دهد؛ همگام‌سازی ابری، دستیار هوش مصنوعی (AI) و فروشگاه آنلاین اشتراک/افزونه مجزا هستند و در لایسنس دائمی شبکه ادغام نشده‌اند.',
+      en: 'Start is free forever for 1 local seat. LAN is a one-time perpetual local license (10–25 office seats, 1 year free updates & support, optional 25%/yr renewal) that never locks. Cloud is a monthly/annual subscription (10–500 seats). Cloud sync, AI Copilot, and the online storefront remain separate add-ons/subscriptions and are not bundled into the perpetual LAN license.',
     },
   },
   {
@@ -1436,8 +1436,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       en: 'Is Desktop really free and able to run offline?',
     },
     answer: {
-      fa: 'بله. پلن شروع روی ویندوز، مک و لینوکس با دیتابیس داخلی بدون نیاز به اینترنت و بدون محدودیت زمانی برای ۱ کاربر رایگان است. برای کار تیمی روی شبکه دفتر می‌توانید لایسنس دائمی پرو LAN (۱۰ تا ۲۵ کاربر) بخرید. نصب‌های قبلی نسخه ۱.۰.۹ با ۲ یا ۳ کاربر، ظرفیت قبلی خود را حفظ می‌کنند.',
-      en: 'Yes. Start runs locally on Windows, macOS, and Linux with no internet and no time limit for 1 user. For office teams, buy a perpetual Pro (LAN) license for 10 to 25 seats. Existing v1.0.9 installs with 2–3 users keep their grandfathered seats.',
+      fa: 'بله. پلن انفرادی روی ویندوز، مک و لینوکس با دیتابیس داخلی بدون نیاز به اینترنت و بدون محدودیت زمانی برای ۱ کاربر رایگان است. برای کار تیمی روی شبکه دفتر می‌توانید لایسنس دائمی شبکه (۱۰ تا ۲۵ کاربر) بخرید. نصب‌های قبلی نسخه ۱.۰.۹ با ۲ یا ۳ کاربر، ظرفیت قبلی خود را حفظ می‌کنند.',
+      en: 'Yes. Start runs locally on Windows, macOS, and Linux with no internet and no time limit for 1 user. For office teams, buy a perpetual LAN license for 10 to 25 seats. Existing v1.0.9 installs with 2–3 users keep their grandfathered seats.',
     },
   },
   {
@@ -1447,18 +1447,18 @@ export const FAQ_ITEMS: FaqItem[] = [
       en: 'How does Office LAN sharing work—and what if I do not renew updates?',
     },
     answer: {
-      fa: 'روی یکی از سیستم‌های دفتر، لایسنس دائمی پرو LAN را فعال کرده و حالت میزبان را روشن می‌کنید. تا ۲۵ همکار روی شبکه داخلی دفتر بدون نیاز به اینترنت متصل می‌شوند. سال اول آپدیت و پشتیبانی رایگان است؛ پس از آن تمدید سالانه (۲۵٪ مبلغ لایسنس) کاملاً اختیاری است و اگر تمدید نکنید، برنامه و شبکه داخلی روی همان نسخه برای همیشه فعال می‌مانند.',
-      en: 'Activate a perpetual Pro (LAN) license on one office PC and turn on Host Mode. Up to 25 teammates connect over local Wi-Fi or Ethernet with live sync and no internet needed. Year 1 includes free updates & support. After year 1, renewal (25% of license price) is 100% optional—if you do not renew, the app and office LAN keep running forever on that version with zero lock-out.',
+      fa: 'روی یکی از سیستم‌های دفتر، لایسنس دائمی شبکه را فعال کرده و حالت میزبان را روشن می‌کنید. تا ۲۵ همکار روی شبکه داخلی دفتر بدون نیاز به اینترنت متصل می‌شوند. سال اول آپدیت و پشتیبانی رایگان است؛ پس از آن تمدید سالانه (۲۵٪ مبلغ لایسنس) کاملاً اختیاری است و اگر تمدید نکنید، برنامه و شبکه داخلی روی همان نسخه برای همیشه فعال می‌مانند.',
+      en: 'Activate a perpetual LAN license on one office PC and turn on Host Mode. Up to 25 teammates connect over local Wi-Fi or Ethernet with live sync and no internet needed. Year 1 includes free updates & support. After year 1, renewal (25% of license price) is 100% optional—if you do not renew, the app and office LAN keep running forever on that version with zero lock-out.',
     },
   },
   {
     id: 'cloud-offline-migration',
     question: {
-      fa: 'آیا می‌توانم دیتای دسکتاپ را به کلود ببرم یا برعکس؟',
+      fa: 'آیا می‌توانم دیتای دسکتاپ را به پلن ابری ببرم یا برعکس؟',
       en: 'Can I move my data between Desktop and Cloud later?',
     },
     answer: {
-      fa: 'بله. از بخش تنظیمات می‌توانید هر زمان کل اطلاعات شرکت—مشتریان، سفارش‌ها، حسابداری، انبار و فایل‌ها—را بین دسکتاپ و کلود جابه‌جا کنید.',
+      fa: 'بله. از بخش تنظیمات می‌توانید هر زمان کل اطلاعات شرکت—مشتریان، سفارش‌ها، حسابداری، انبار و فایل‌ها—را بین دسکتاپ و ابری جابه‌جا کنید.',
       en: 'Yes. Built-in transfer tools in Settings let you move your entire workspace—customers, orders, accounting, stock, and files—between Desktop and Cloud anytime.',
     },
   },
@@ -1569,13 +1569,13 @@ export const PLAN_HIGHLIGHTS: Record<string, LocalizedStringList> = {
       '۱ کاربر روی کامپیوتر محلی، بدون شبکه دفتر',
       'دیتابیس داخلی بدون نیاز به اینترنت',
       'CRM، فروش و فاکتور، انبار، مالی و تقویم',
-      'بکاپ دستی و ارتقای آسان به پرو LAN یا کلود',
+      'بکاپ دستی و ارتقای آسان به شبکه یا ابری',
     ],
     en: [
       '1 user on one local computer (no LAN)',
       'Built-in local storage, works offline',
       'CRM, Sales & Invoicing, Inventory, Finance & Tasks',
-      'Local backups and easy upgrade to Pro (LAN) or Cloud',
+      'Local backups and easy upgrade to LAN or Cloud',
     ],
   },
   pro_lan: {
@@ -1584,7 +1584,7 @@ export const PLAN_HIGHLIGHTS: Record<string, LocalizedStringList> = {
       'لایسنس دائمی بدون قفل‌شدن پس از سال اول',
       '۱ سال آپدیت و پشتیبانی رایگان + تمدید اختیاری ۲۵٪',
       'پروژه‌ها، منابع انسانی، اتوماسیون و دسترسی ۳ سطحی',
-      'سرویس‌های کلود، هوش مصنوعی (AI) و فروشگاه مجزا هستند',
+      'سرویس‌های ابری، هوش مصنوعی (AI) و فروشگاه مجزا هستند',
     ],
     en: [
       '10 base seats (up to 25) with live Office LAN sync',
@@ -1600,7 +1600,7 @@ export const PLAN_HIGHLIGHTS: Record<string, LocalizedStringList> = {
       'دسترسی از همه‌جا روی وب و دسکتاپ با سینک زنده',
       'فروشگاه ۵ قالبه، دامنه اختصاصی و پنل مشتری',
       'دستیار هوشمند با ۱۸ ابزار و لینک پرداخت زیبال',
-      'انتقال دوطرفه کلود و دسکتاپ + پشتیبانی اولویت‌دار',
+      'انتقال دوطرفه ابری و دسکتاپ + پشتیبانی اولویت‌دار',
     ],
     en: [
       '10 base seats (up to 500) · 2 devices per user',

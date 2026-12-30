@@ -133,7 +133,7 @@ const FALLBACK_PLANS: PublicPlan[] = [
     code: 'free',
     slug: 'free',
     name: 'Start',
-    nameFa: 'شروع',
+    nameFa: 'انفرادی',
     nameEn: 'Start',
     includedSeats: 1,
     maxSeats: 1,
@@ -159,9 +159,9 @@ const FALLBACK_PLANS: PublicPlan[] = [
   {
     code: 'pro_lan',
     slug: 'pro_lan',
-    name: 'Pro (LAN)',
-    nameFa: 'پرو LAN',
-    nameEn: 'Pro (LAN)',
+    name: 'LAN',
+    nameFa: 'شبکه',
+    nameEn: 'LAN',
     includedSeats: 10,
     maxSeats: 25,
     priceMonthlyIrt: 14900000,
@@ -189,7 +189,7 @@ const FALLBACK_PLANS: PublicPlan[] = [
     code: 'pro',
     slug: 'pro',
     name: 'Cloud',
-    nameFa: 'کلود',
+    nameFa: 'ابری',
     nameEn: 'Cloud',
     includedSeats: 10,
     maxSeats: 500,
@@ -298,7 +298,7 @@ function normalizePlan(raw: Record<string, unknown>, fallback: PublicPlan): Publ
     code: String(raw.code || raw.slug || fallback.code).toLowerCase(),
     slug: String(raw.slug || raw.code || fallback.slug || fallback.code).toLowerCase(),
     name:
-      fallback.code === 'free' || isProLan
+      fallback.code === 'free' || isProLan || fallback.code === 'pro'
         ? fallback.name
         : typeof raw.name === 'string'
           ? raw.name
@@ -306,7 +306,7 @@ function normalizePlan(raw: Record<string, unknown>, fallback: PublicPlan): Publ
             ? localizedName.en
             : fallback.name,
     nameFa:
-      fallback.code === 'free' || isProLan
+      fallback.code === 'free' || isProLan || fallback.code === 'pro'
         ? fallback.nameFa
         : typeof raw.nameFa === 'string'
           ? raw.nameFa
@@ -314,7 +314,7 @@ function normalizePlan(raw: Record<string, unknown>, fallback: PublicPlan): Publ
             ? localizedName.fa
             : fallback.nameFa,
     nameEn:
-      fallback.code === 'free' || isProLan
+      fallback.code === 'free' || isProLan || fallback.code === 'pro'
         ? fallback.nameEn
         : typeof raw.nameEn === 'string'
           ? raw.nameEn
